@@ -1636,10 +1636,10 @@ html.nacht body { background: #000; }
     var leiste = document.createElement('div'); leiste.className = 'etc-karte-filter';
     function hat(q, ts) { return (q[5] || []).some(function (t) { return ts.indexOf(t) >= 0; }); }
     function nutz(n) { return function (q) { return q[7] === n; }; }
-    var FILTER = [['alle', null],
-      ['Umbau', function (q) { return hat(q, ['umbau', 'bestand', 'anbau']); }],
+    var FILTER = [['Alle', null],
       ['Wohnen', nutz('Wohnen')], ['Kultur', function (q) { return q[7] === 'Kultur' || q[7] === 'Sakralbau'; }],  /* Sakralbauten zählen zur Kultur (Christian, 29.11.) */
-      ['Bildung', nutz('Bildung')], ['Arbeit', nutz('Arbeit')], ['Öffentlich', nutz('Öffentlich')]];
+      ['Bildung', nutz('Bildung')], ['Arbeit', nutz('Arbeit')],
+      ['Umbau', function (q) { return hat(q, ['umbau', 'bestand', 'anbau']); }], ['Öffentlich', nutz('Öffentlich')]];
     var jahre = KD.punkte.map(function (q) { return q[6]; }).filter(function (j) { return j > 0; });
     var J0 = Math.floor(Math.min.apply(null, jahre.concat([1900])) / 50) * 50, J1 = new Date().getFullYear();
     var thema = 0, von = J0, bis = J1;
