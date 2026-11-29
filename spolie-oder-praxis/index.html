@@ -295,6 +295,11 @@ html.nacht body { background: #000; }
 .etc .etc-welt-knopf svg { display: block; width: 100%; height: 100%; flex: 0 0 auto; }
 .etc .etc-kopf .etc-welt-knopf svg * { vector-effect: none; stroke-width: 7px; }
 @media (max-width: 800px) { .etc .etc-welt-knopf { width: 32px; height: 32px; } }
+/* mobil: die Seite steht seitlich fest, nur senkrecht scrollen; Wischen zur Sammlung geht weiter über touchstart/touchend (Christian, 29.11.) */
+@media (max-width: 800px) {
+  html, body { overflow-x: hidden; overscroll-behavior-x: none; }
+  .etc .etc-raster, .etc .etc-tafel { touch-action: pan-y pinch-zoom; }
+}
 /* am Rechner wie bei haegeman-temmerman: die Kachel erscheint erst, wenn die Maus links auf dem Fundus ist;
    bei den Projekten bleibt das Zeichen stehen, damit man sieht, dass man woanders ist */
 @media (hover: hover) and (min-width: 801px) {
