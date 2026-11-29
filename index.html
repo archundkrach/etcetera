@@ -28,6 +28,8 @@ html.nacht body { background: #000; }
 .etc .etc-typ { color: var(--grau); }
 .etc summary:hover .etc-ti { color: var(--grau); }
 .etc li.etc-such-wahl:not(.etc-auf-tafel) > details > summary { background: rgba(0,0,0,.07); }
+.etc .etc-karte.etc-sam-wahl > .etc-karte-kopf { background: rgba(0,0,0,.07); }
+.nacht .etc .etc-karte.etc-sam-wahl > .etc-karte-kopf { background: rgba(255,255,255,.12); }
 .nacht .etc li.etc-such-wahl:not(.etc-auf-tafel) > details > summary { background: rgba(255,255,255,.12); }
 .etc .etc-auf-tafel > details > summary { background: var(--ink); color: var(--grund); }
 .etc .etc-auf-tafel > details > summary .etc-typ, .etc .etc-auf-tafel > details > summary .etc-nr { color: rgba(255,255,255,.62); }
@@ -1296,7 +1298,42 @@ html.nacht body { background: #000; }
     suchMarke(i >= 0 ? t[i] : null);
     if (i < 0) window.scrollTo({ top: 0 });
   });
-  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !sucheAn && suchWahl) suchMarke(null); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !sucheAn && suchWahl && !samWahl) suchMarke(null); });
+  /* Pfeil rechts: in die Sammlung, Pfeil links: zurück zur Liste; in der Sammlung wandern hoch/runter durch die Beiträge,
+     Escape nimmt den markierten heraus (Christian, 29.11.) */
+  var samWahl = null;
+  function samKarten() { return Array.prototype.slice.call(tafelEl.querySelectorAll('.etc-karte')); }
+  function samMarke(k) {
+    if (samWahl) samWahl.classList.remove('etc-sam-wahl');
+    samWahl = k || null;
+    if (samWahl) { samWahl.classList.add('etc-sam-wahl'); samWahl.scrollIntoView({ block: 'nearest' }); }
+  }
+  function schmal() { return window.matchMedia && window.matchMedia('(max-width: 800px)').matches; }
+  document.addEventListener('keydown', function (ev) {
+    if (ev.metaKey || ev.ctrlKey || ev.altKey || ev.shiftKey || sucheAn || !wahlListe.hidden) return;
+    var z = ev.target, tag = z && z.tagName ? z.tagName.toLowerCase() : '';
+    if (/^(input|textarea|select)$/.test(tag) || (z && z.isContentEditable)) return;
+    if (samWahl && !tafelEl.contains(samWahl)) samMarke(null);
+    var ks = samKarten();
+    if (ev.key === 'ArrowRight' && !samWahl) {
+      if (!ks.length) return;
+      ev.preventDefault(); if (schmal()) zeigeSammlung(true); samMarke(ks[0]); return;
+    }
+    if (!samWahl) return;
+    var i = ks.indexOf(samWahl);
+    if (ev.key === 'ArrowLeft') { ev.preventDefault(); samMarke(null); if (schmal()) zeigeSammlung(false); return; }
+    if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      samMarke(ks[ev.key === 'ArrowDown' ? Math.min(i + 1, ks.length - 1) : Math.max(i - 1, 0)]); return;
+    }
+    if (ev.key === 'Escape') {
+      ev.preventDefault(); ev.stopPropagation();
+      var id = samWahl.getAttribute('data-karte'), naechste = ks[i + 1] || ks[i - 1] || null;
+      tafelEl.removeChild(samWahl); samWahl = null;
+      aufTafel = aufTafel.filter(function (x) { return x !== id; }); aktualisiere();
+      if (naechste) samMarke(naechste); else if (schmal()) zeigeSammlung(false);
+    }
+  }, true);
   wahlListe.addEventListener('mouseover', function () { fokus(null); });
   wahlListe.addEventListener('keydown', function (ev) {
     var ps = Array.prototype.slice.call(wahlListe.querySelectorAll('.etc-wahl-punkt')), i = ps.indexOf(document.activeElement);
