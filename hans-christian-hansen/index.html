@@ -299,7 +299,11 @@ html.nacht body { background: #000; }
 @media (max-width: 800px) {
   html, body { overflow-x: hidden; overscroll-behavior-x: none; }
   .etc { overflow-x: clip; }  /* auch während die Sammlung seitlich hereingleitet */
-  .etc .etc-raster, .etc .etc-tafel { touch-action: pan-y pinch-zoom; }
+  html, .etc, .etc .etc-raster, .etc .etc-tafel { touch-action: pan-y pinch-zoom; }  /* kein seitliches Ziehen, kein Doppeltipp-Zoom */
+  .etc img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
+  .etc .etc-raster img { -webkit-touch-callout: none; }
+  .etc .etc-text .tw table { width: 100%; table-layout: fixed; }  /* Tabellen umbrechen statt seitlich scrollen */
+  .etc .etc-text .tw td, .etc .etc-text .tw th { overflow-wrap: anywhere; }
   /* iOS zoomt beim Antippen von Feldern unter 16 px hinein und bleibt dann seitlich verschiebbar */
   .etc input, .etc .etc-suche-kopf, .etc select, .etc textarea { font-size: 16px; }
 }
