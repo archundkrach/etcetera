@@ -1279,8 +1279,24 @@ html.nacht body { background: #000; }
     if (ev.key !== 'Enter' || ev.metaKey || ev.ctrlKey || ev.altKey || sucheAn || !wahlListe.hidden) return;
     var z = ev.target, tag = z && z.tagName ? z.tagName.toLowerCase() : '';
     if (/^(input|textarea|select|button|a|summary)$/.test(tag) || (z && z.isContentEditable)) return;
-    ev.preventDefault(); menueAuf();
+    ev.preventDefault();
+    if (suchWahl && suchWahl.offsetParent !== null) { tafel(suchWahl.getAttribute('data-id')); return; }  /* markierter Eintrag → Sammlung */
+    menueAuf();
   });
+  /* Pfeiltasten in einer Liste (index, wissen, bauwerke …) wandern durch die Einträge wie in der Suche; Escape hebt auf (Christian, 29.11.) */
+  document.addEventListener('keydown', function (ev) {
+    if ((ev.key !== 'ArrowDown' && ev.key !== 'ArrowUp') || ev.metaKey || ev.ctrlKey || ev.altKey || ev.shiftKey || sucheAn || !wahlListe.hidden) return;
+    var z = ev.target, tag = z && z.tagName ? z.tagName.toLowerCase() : '';
+    if (/^(input|textarea|select)$/.test(tag) || (z && z.isContentEditable)) return;
+    if (ansicht === 'graph' || ansicht === 'karte' || ansicht === 'tafel' || ihalt.style.display === 'none') return;
+    var t = suchTreffer(); if (!t.length) return;
+    ev.preventDefault();
+    var i = suchWahl ? t.indexOf(suchWahl) : -1;
+    i = ev.key === 'ArrowDown' ? Math.min(i + 1, t.length - 1) : i - 1;
+    suchMarke(i >= 0 ? t[i] : null);
+    if (i < 0) window.scrollTo({ top: 0 });
+  });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !sucheAn && suchWahl) suchMarke(null); });
   wahlListe.addEventListener('mouseover', function () { fokus(null); });
   wahlListe.addEventListener('keydown', function (ev) {
     var ps = Array.prototype.slice.call(wahlListe.querySelectorAll('.etc-wahl-punkt')), i = ps.indexOf(document.activeElement);
@@ -1296,7 +1312,7 @@ html.nacht body { background: #000; }
     if ((ev.metaKey || ev.ctrlKey) && !ev.altKey && (ev.key === 'f' || ev.key === 'F')) { ev.preventDefault(); waehle('__suche'); }
   });
   function waehle(k) {
-    fokus(null);
+    fokus(null); suchMarke(null);
     if (k === '__suche') { sucheModus(true); return; }
     if (sucheAn) { sucheFeld.value = ''; loesch.hidden = true; zahl.textContent = ''; sucheModus(false); filterAnsicht(''); }
     var b = wahlListe.querySelector('[data-wert="' + k + '"]');
