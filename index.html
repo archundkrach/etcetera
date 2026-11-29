@@ -1296,6 +1296,7 @@ html.nacht body { background: #000; }
     if ((ev.metaKey || ev.ctrlKey) && !ev.altKey && (ev.key === 'f' || ev.key === 'F')) { ev.preventDefault(); waehle('__suche'); }
   });
   function waehle(k) {
+    fokus(null);
     if (k === '__suche') { sucheModus(true); return; }
     if (sucheAn) { sucheFeld.value = ''; loesch.hidden = true; zahl.textContent = ''; sucheModus(false); filterAnsicht(''); }
     var b = wahlListe.querySelector('[data-wert="' + k + '"]');
@@ -1311,18 +1312,18 @@ html.nacht body { background: #000; }
     wahlListe.style.left = Math.round(b.left - k.left) + 'px'; wahlListe.style.right = Math.round(k.right - b.right) + 'px';
   }
   wahlKnopf.addEventListener('click', function (ev) {
-    ev.stopPropagation(); wahlPlatz(); wahlListe.hidden = !wahlListe.hidden; wahlKnopf.setAttribute('aria-expanded', String(!wahlListe.hidden));
+    ev.stopPropagation(); fokus(null); wahlPlatz(); wahlListe.hidden = !wahlListe.hidden; wahlKnopf.setAttribute('aria-expanded', String(!wahlListe.hidden));
     if (!wahlListe.hidden && ev.detail === 0) fokus(wahlListe.querySelector('.etc-wahl-punkt.etc-aktiv') || wahlListe.querySelector('.etc-wahl-punkt'));  /* per Tastatur geöffnet */
   });
   wahlListe.addEventListener('click', function (ev) { if (ev.detail > 1) return; /* zweiter Klick eines Doppelklicks: Suche statt Auswahl */ var b = ev.target.closest('[data-wert]'); if (b) waehle(b.getAttribute('data-wert')); });
-  document.addEventListener('click', function (ev) { if (!wahlListe.hidden && !kopf.contains(ev.target)) wahlListe.hidden = true; });
+  document.addEventListener('click', function (ev) { if (!wahlListe.hidden && !kopf.contains(ev.target)) { wahlListe.hidden = true; fokus(null); } });
   /* Doppelklick auf die Menüleiste öffnet die Suche (nicht im Suchfeld selbst, dort markiert er Wörter) */
   kopf.addEventListener('dblclick', function (ev) {
     if (sucheAn || sucheBox.contains(ev.target) || fertig.contains(ev.target)) return;
     ev.preventDefault(); if (window.getSelection) window.getSelection().removeAllRanges();
     waehle('__suche');
   });
-  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') wahlListe.hidden = true; });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') { wahlListe.hidden = true; fokus(null); } });
   var ihalt = el('div', 'etc-ihalt');
   var gbereich = el('div', 'etc-graph-bereich');
   var kbereich = el('div', 'etc-graph-bereich etc-karte-bereich'); kbereich.style.display = 'none';
