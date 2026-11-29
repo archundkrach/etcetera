@@ -1265,7 +1265,7 @@ html.nacht body { background: #000; }
     sucheFeld.value = ev.key; loesch.hidden = false;
     clearTimeout(sucheZeit); sucheZeit = setTimeout(function () { suche(sucheFeld.value); }, 120);
   });
-  /* Enter irgendwo auf der Seite (nicht in Feldern, Knöpfen, Links) öffnet das Menü, oben steht „suchen“;
+  /* Enter irgendwo auf der Seite (nicht in Feldern, Knöpfen, Links) öffnet das Menü beim aktuellen Bereich, oben steht „suchen“;
      Pfeiltasten wandern durch die Punkte, Enter wählt, Escape schließt (Christian, 29.11.) */
   function fokus(p) {
     var ps = wahlListe.querySelectorAll('.etc-fokus'); for (var i = 0; i < ps.length; i++) ps[i].classList.remove('etc-fokus');
@@ -1273,7 +1273,7 @@ html.nacht body { background: #000; }
   }
   function menueAuf() {
     wahlPlatz(); wahlListe.hidden = false; wahlKnopf.setAttribute('aria-expanded', 'true');
-    fokus(wahlListe.querySelector('.etc-wahl-punkt'));
+    fokus(wahlListe.querySelector('.etc-wahl-punkt.etc-aktiv') || wahlListe.querySelector('.etc-wahl-punkt'));  /* beim aktuellen Bereich starten */
   }
   document.addEventListener('keydown', function (ev) {
     if (ev.key !== 'Enter' || ev.metaKey || ev.ctrlKey || ev.altKey || sucheAn || !wahlListe.hidden) return;
@@ -1312,7 +1312,7 @@ html.nacht body { background: #000; }
   }
   wahlKnopf.addEventListener('click', function (ev) {
     ev.stopPropagation(); wahlPlatz(); wahlListe.hidden = !wahlListe.hidden; wahlKnopf.setAttribute('aria-expanded', String(!wahlListe.hidden));
-    if (!wahlListe.hidden && ev.detail === 0) fokus(wahlListe.querySelector('.etc-wahl-punkt'));  /* per Tastatur geöffnet */
+    if (!wahlListe.hidden && ev.detail === 0) fokus(wahlListe.querySelector('.etc-wahl-punkt.etc-aktiv') || wahlListe.querySelector('.etc-wahl-punkt'));  /* per Tastatur geöffnet */
   });
   wahlListe.addEventListener('click', function (ev) { if (ev.detail > 1) return; /* zweiter Klick eines Doppelklicks: Suche statt Auswahl */ var b = ev.target.closest('[data-wert]'); if (b) waehle(b.getAttribute('data-wert')); });
   document.addEventListener('click', function (ev) { if (!wahlListe.hidden && !kopf.contains(ev.target)) wahlListe.hidden = true; });
