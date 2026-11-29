@@ -304,6 +304,10 @@ html.nacht body { background: #000; }
   .etc .etc-raster img { -webkit-touch-callout: none; }
   .etc .etc-text .tw table { width: 100%; table-layout: fixed; }  /* Tabellen umbrechen statt seitlich scrollen */
   .etc .etc-text .tw td, .etc .etc-text .tw th { overflow-wrap: anywhere; }
+  /* Tafel mobil: alle Bilder in einer Spur, volle Breite, keine Luft daneben (Christian, 29.11.) */
+  .etc .etc-raster { align-items: stretch; }
+  .etc .etc-raster-bild, .etc .etc-raster-bild:nth-child(4n+2), .etc .etc-raster-bild:nth-child(4n+3), .etc .etc-raster-bild:nth-child(4n) { max-width: 100%; width: 100%; }
+  .etc .etc-raster-bild img { width: 100%; max-height: none; }
   /* iOS zoomt beim Antippen von Feldern unter 16 px hinein und bleibt dann seitlich verschiebbar */
   .etc input, .etc .etc-suche-kopf, .etc select, .etc textarea { font-size: 16px; }
 }
