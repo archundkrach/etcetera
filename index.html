@@ -125,6 +125,7 @@ html.nacht body { background: #000; }
   padding: 3px 10px 3px 10px; text-align: left; cursor: default; }
 .etc .etc-wahl-punkt.etc-aktiv { text-decoration: underline; text-underline-offset: 2px; }
 .etc .etc-wahl-punkt:hover, .etc .etc-wahl-punkt.etc-fokus { background: #2a6ee8; color: #fff; }
+.etc .etc-wahl-liste.etc-tasten .etc-wahl-punkt:hover:not(.etc-fokus) { background: none; color: inherit; }
 .etc .etc-wahl-punkt:focus { outline: none; }
 
 /* Graph */
@@ -1271,7 +1272,8 @@ html.nacht body { background: #000; }
      Pfeiltasten wandern durch die Punkte, Enter wählt, Escape schließt (Christian, 29.11.) */
   function fokus(p) {
     var ps = wahlListe.querySelectorAll('.etc-fokus'); for (var i = 0; i < ps.length; i++) ps[i].classList.remove('etc-fokus');
-    if (p) { p.classList.add('etc-fokus'); p.focus(); }
+    wahlListe.classList.remove('etc-tasten');
+    if (p) { p.classList.add('etc-fokus'); p.focus(); wahlListe.classList.add('etc-tasten'); }  /* Tastatur: Maus-Hover ausblenden */
   }
   function menueAuf() {
     wahlPlatz(); wahlListe.hidden = false; wahlKnopf.setAttribute('aria-expanded', 'true');
@@ -1334,7 +1336,13 @@ html.nacht body { background: #000; }
       if (naechste) samMarke(naechste); else if (schmal()) zeigeSammlung(false);
     }
   }, true);
-  wahlListe.addEventListener('mouseover', function () { fokus(null); });
+  var mausXY = '';  /* erst wenn die Maus sich wirklich bewegt, gilt wieder sie */
+  wahlListe.addEventListener('mousemove', function (ev) {
+    var xy = ev.screenX + ',' + ev.screenY; if (xy === mausXY) return; var erst = !mausXY; mausXY = xy; if (erst && wahlListe.classList.contains('etc-tasten')) return;
+    if (wahlListe.classList.contains('etc-tasten')) { wahlListe.classList.remove('etc-tasten'); var ps = wahlListe.querySelectorAll('.etc-fokus'); for (var i = 0; i < ps.length; i++) ps[i].classList.remove('etc-fokus'); }
+    var b = ev.target.closest && ev.target.closest('.etc-wahl-punkt');  /* Pfeiltasten machen dort weiter, wo die Maus steht */
+    if (b && document.activeElement !== b) b.focus({ preventScroll: true });
+  });
   wahlListe.addEventListener('keydown', function (ev) {
     var ps = Array.prototype.slice.call(wahlListe.querySelectorAll('.etc-wahl-punkt')), i = ps.indexOf(document.activeElement);
     if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
