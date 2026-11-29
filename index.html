@@ -298,6 +298,7 @@ html.nacht body { background: #000; }
 /* mobil: die Seite steht seitlich fest, nur senkrecht scrollen; Wischen zur Sammlung geht weiter über touchstart/touchend (Christian, 29.11.) */
 @media (max-width: 800px) {
   html, body { overflow-x: hidden; overscroll-behavior-x: none; }
+  .etc .etc-karte-filter { gap: 2px 7px; }  /* Filter der Karte in einer Zeile */
   .etc { overflow-x: clip; }  /* auch während die Sammlung seitlich hereingleitet */
   html, .etc, .etc .etc-raster, .etc .etc-tafel { touch-action: pan-y pinch-zoom; }  /* kein seitliches Ziehen, kein Doppeltipp-Zoom */
   .etc img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
@@ -1637,7 +1638,7 @@ html.nacht body { background: #000; }
     function nutz(n) { return function (q) { return q[7] === n; }; }
     var FILTER = [['alle', null],
       ['Umbau', function (q) { return hat(q, ['umbau', 'bestand', 'anbau']); }],
-      ['Wohnen', nutz('Wohnen')], ['Kultur', nutz('Kultur')], ['Sakralbau', nutz('Sakralbau')],
+      ['Wohnen', nutz('Wohnen')], ['Kultur', function (q) { return q[7] === 'Kultur' || q[7] === 'Sakralbau'; }],  /* Sakralbauten zählen zur Kultur (Christian, 29.11.) */
       ['Bildung', nutz('Bildung')], ['Arbeit', nutz('Arbeit')], ['Öffentlich', nutz('Öffentlich')]];
     var jahre = KD.punkte.map(function (q) { return q[6]; }).filter(function (j) { return j > 0; });
     var J0 = Math.floor(Math.min.apply(null, jahre.concat([1900])) / 50) * 50, J1 = new Date().getFullYear();

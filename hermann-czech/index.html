@@ -298,6 +298,7 @@ html.nacht body { background: #000; }
 /* mobil: die Seite steht seitlich fest, nur senkrecht scrollen; Wischen zur Sammlung geht weiter über touchstart/touchend (Christian, 29.11.) */
 @media (max-width: 800px) {
   html, body { overflow-x: hidden; overscroll-behavior-x: none; }
+  .etc .etc-karte-filter { gap: 2px 7px; }  /* Filter der Karte in einer Zeile */
   .etc { overflow-x: clip; }  /* auch während die Sammlung seitlich hereingleitet */
   html, .etc, .etc .etc-raster, .etc .etc-tafel { touch-action: pan-y pinch-zoom; }  /* kein seitliches Ziehen, kein Doppeltipp-Zoom */
   .etc img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
