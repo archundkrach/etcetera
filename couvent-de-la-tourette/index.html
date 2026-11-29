@@ -304,6 +304,8 @@ html.nacht body { background: #000; }
   .etc .etc-raster img { -webkit-touch-callout: none; }
   .etc .etc-text .tw table { width: 100%; table-layout: fixed; }  /* Tabellen umbrechen statt seitlich scrollen */
   .etc .etc-text .tw td, .etc .etc-text .tw th { overflow-wrap: anywhere; }
+  /* die inneren Scrollbereiche (Liste, Sammlung) nur senkrecht: iOS lässt sie sonst beim diagonalen Wischen seitlich ausschwingen */
+  .etc .etc-ihalt, .etc .etc-tafel { overflow-x: hidden; overflow-y: auto; overscroll-behavior-x: none; touch-action: pan-y pinch-zoom; }
   /* Tafel mobil: alle Bilder in einer Spur, volle Breite, keine Luft daneben (Christian, 29.11.) */
   .etc .etc-raster { align-items: stretch; }
   .etc .etc-raster-bild, .etc .etc-raster-bild:nth-child(4n+2), .etc .etc-raster-bild:nth-child(4n+3), .etc .etc-raster-bild:nth-child(4n) { max-width: 100%; width: 100%; }
