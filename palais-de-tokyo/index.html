@@ -24,6 +24,8 @@ html.nacht body { background: #000; }
 .etc summary { display: grid; grid-template-columns: var(--spalte) minmax(0, 1fr) auto; gap: 0 16px; padding: 7px var(--rand); cursor: pointer; list-style: none; }
 .etc summary::-webkit-details-marker { display: none; }
 .etc .etc-ti { min-width: 0; }
+.etc summary .etc-fund { grid-column: 2 / -1; display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.4; color: var(--grau); }
+.etc summary .etc-fund mark { background: none; color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
 .etc .etc-nr, .etc .etc-typ, .etc .etc-pos { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .etc .etc-typ { color: var(--grau); }
 .etc summary:hover .etc-ti { color: var(--grau); }
