@@ -34,6 +34,7 @@ html.nacht body { background: #000; }
 .etc .etc-karte.etc-sam-wahl > .etc-karte-kopf { background: rgba(0,0,0,.07); }
 .nacht .etc .etc-karte.etc-sam-wahl > .etc-karte-kopf { background: rgba(255,255,255,.12); }
 .nacht .etc li.etc-such-wahl:not(.etc-auf-tafel) > details > summary { background: rgba(255,255,255,.12); }
+.etc li.etc-such-wahl.etc-auf-tafel > details > summary { box-shadow: inset 3px 0 0 var(--grau); }  /* auch auf gesammelten (invertierten) Zeilen sichtbar */
 .etc .etc-auf-tafel > details > summary { background: var(--ink); color: var(--grund); }
 .etc .etc-auf-tafel > details > summary .etc-fund mark { color: var(--grund); }
 .etc .etc-auf-tafel > details > summary .etc-typ, .etc .etc-auf-tafel > details > summary .etc-nr { color: rgba(255,255,255,.62); }
@@ -108,7 +109,8 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
   color: var(--ink); background: var(--feld) no-repeat right 9px center / 8px 12px; border: 1px solid var(--feldrand); border-radius: 6px; padding: 3px 28px 3px 10px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 12'%3E%3Cpath d='M1 4.5 4 1.5 7 4.5M1 7.5 4 10.5 7 7.5' fill='none' stroke='%23333' stroke-width='1.3'/%3E%3C/svg%3E"); }
 .etc button, .etc input { -webkit-tap-highlight-color: transparent; }
-.etc button:focus, .etc button:focus-visible { outline: none; }
+.etc button:focus { outline: none; }
+.etc button:focus-visible { outline: 1px solid currentColor; outline-offset: 2px; }  /* Tastatur: sichtbarer Fokus */
 .etc .etc-wahl-liste { position: absolute; top: 10px; left: calc(var(--rand) - 11px); right: var(--rand); z-index: 30; padding: 5px 5px 10px;
   background: #f4f4f4; color: #000; border-radius: 7px; box-shadow: 0 0 0 .5px rgba(0,0,0,.25), 0 10px 30px rgba(0,0,0,.18); font-size: 14px; line-height: 1.25; }
 .etc .etc-wahl-liste[hidden] { display: none; }
@@ -365,4 +367,4 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
 <p>Wallpaper erinnert daran, dass als einflussreichster Architekt Sri Lankas meist Geoffrey Bawa gilt, der später kam, und plädiert für ihre Anerkennung. Spät ehrte die SLIA sie 1996 mit der Goldmedaille. Ihre Autobiografie erschien erst nach ihrem Tod und ist unvollständig; 2024 folgte bei Mack Anooradha Iyer Siddiqis Buch „Minnette de Silva: Intersections“.</p>
 <p>Das Regionale war bei ihr kein Stilzitat, sondern Zusammenarbeit mit denen, die das Material beherrschen.</p>
 <h3>Quellen</h3>
-<ul><li><a href="https://en.wikipedia.org/wiki/Minnette_de_Silva" target="_blank" rel="noopener">Wikipedia (en), Minnette de Silva</a></li><li><a href="https://wallpaper.com/architecture/minnette-de-silva-sri-lankan-modernist-architect" target="_blank" rel="noopener">Wallpaper*, Meet Minnette de Silva, the trailblazing Sri Lankan modernist architect</a></li></ul></div><p class="etc-einzel-fuss"><a href="../#minnette-de-silva">im Fundus öffnen</a></p></main></div><script>document.addEventListener('keydown',function(e){var t=e.target,g=t&&t.tagName?t.tagName.toLowerCase():'';if(e.metaKey||e.ctrlKey||e.altKey||!e.key||e.key.length!==1||e.key===' '||/^(input|textarea|select)$/.test(g))return;e.preventDefault();try{sessionStorage.setItem('etc-suche-start',e.key)}catch(x){}location.href='../';});</script></body></html>
+<ul><li><a href="https://en.wikipedia.org/wiki/Minnette_de_Silva" target="_blank" rel="noopener">Wikipedia (en), Minnette de Silva</a></li><li><a href="https://wallpaper.com/architecture/minnette-de-silva-sri-lankan-modernist-architect" target="_blank" rel="noopener">Wallpaper*, Meet Minnette de Silva, the trailblazing Sri Lankan modernist architect</a></li></ul></div><p class="etc-einzel-fuss"><a href="../#minnette-de-silva">im Fundus öffnen</a></p></main></div><script>document.addEventListener('keydown',function(e){var t=e.target,g=t&&t.tagName?t.tagName.toLowerCase():'';if(e.metaKey||e.ctrlKey||e.altKey||!e.key||e.key.length!==1||e.key===' '||/^(input|textarea|select)$/.test(g))return;e.preventDefault();var k='etc-suche-start',s='';try{s=sessionStorage.getItem(k)||''}catch(x){}try{sessionStorage.setItem(k,s+e.key)}catch(x){}if(!window.__weg){window.__weg=1;location.href='../';}});</script></body></html>
