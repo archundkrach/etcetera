@@ -2687,10 +2687,20 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
       }
       clearTimeout(sucheZeit); suche(sucheFeld.value);
     }
-    if (ev.key === 'Escape') { suchMarke(null); waehle('index'); }
+    if (ev.key === 'Escape') {  /* in Graph, Karte und Tafel: erst das Feld leeren (neue Suche), dann schließen und in der Ansicht bleiben (Christian, 04.12.26) */
+      suchMarke(null);
+      if (bildAnsicht() && sucheFeld.value) { clearTimeout(sucheZeit); sucheFeld.value = ''; loesch.hidden = true; suche(''); return; }
+      sucheZu();
+    }
   });
   loesch.addEventListener('click', function () { sucheFeld.value = ''; loesch.hidden = true; suche(''); sucheFeld.focus(); });
-  fertig.addEventListener('click', function () { waehle('index'); });
+  function bildAnsicht() { return ansicht === 'graph' || ansicht === 'karte' || ansicht === 'tafel'; }
+  function sucheZu() {  /* Graph, Karte, Tafel bleiben stehen (nicht neu gemischt, nicht neu gesetzt); nur der Filter fällt weg */
+    if (!bildAnsicht()) { waehle('index'); return; }
+    clearTimeout(sucheZeit); suchMarke(null); sucheFeld.value = ''; loesch.hidden = true; zahl.textContent = ''; letzteSuche = '';
+    sucheModus(false); filterAnsicht(''); zahl.textContent = '';
+  }
+  fertig.addEventListener('click', sucheZu);
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest && ev.target.closest('[data-zur-karte]'); if (!a) return;
     ev.preventDefault(); var id = a.getAttribute('data-zur-karte');
@@ -3300,24 +3310,32 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
         else if (n.wichtig) { a = mix(0.7, anPr[i] ? 0.6 : 0.32); pri = 3 - prT; }
         else { a = Math.min(1, Math.max(0, (stufe - 1.5) / 0.7)) * mix(0.7, anPr[i] ? 0.7 : 0.4); pri = 1; }
         if (a <= 0.02) return;
-        L.push({ i: i, a: a, pri: pri + n.nb.length / 1000 });
+        L.push({ i: i, a: a, pri: pri + n.nb.length / 1000 + (n.zeigt ? 0.5 : 0) });  /* wer schon steht, behält seinen Platz */
       });
       /* Beschriftungen, die sich überdecken würden, entfallen; die wichtigere bleibt (Christian, 03.12.26: zu eng) */
       L.sort(function (p, q) { return q.pri - p.pri; });
       var belegt = [], hz = 14 / z, pad = 3 / z;
       /* keine Bereichsnamen im Netz (Christian, 03.12.26: „sowas weg“) */
       L.forEach(function (l) {
-        var n = N[l.i], tx = n.t.length > 34 ? n.t.slice(0, 32) + '…' : n.t, w = ctx.measureText(tx).width, x0 = n.dx - w / 2, y0;
-        if (n.k === 'projekt') y0 = n.dy - (rs(n) * (1 + 0.4 * prT) + 4 + 3 * prT) / z - hz;
-        else y0 = n.dy + (rs(n) + 4) / z;
+        var n = N[l.i], tx = n.t.length > 34 ? n.t.slice(0, 32) + '…' : n.t, w = ctx.measureText(tx).width, y0, yb;
+        var ab = n.k === 'projekt' ? -(rs(n) * (1 + 0.4 * prT) + 4 + 3 * prT) / z - hz : (rs(n) + 4) / z;
+        y0 = n.dy + ab;
+        /* Überdeckung an der Ruhelage prüfen, nicht an der schwebenden Stelle: sonst kommen und gehen Titel im Takt des Waberns */
+        var x0 = n.x - w / 2; yb = n.y * streck + ab;
+        var pd = n.zeigt ? -2 / z : pad, frei = true;  /* stehende Titel weichen erst bei echter Überdeckung, neue brauchen Abstand: kein Flackern */
         if (l.i !== hover) for (var k = 0; k < belegt.length; k++) {
           var r = belegt[k];
-          if (x0 < r[2] + pad && x0 + w + pad > r[0] && y0 < r[3] && y0 + hz > r[1]) return;
+          if (x0 < r[2] + pd && x0 + w + pd > r[0] && yb < r[3] && yb + hz > r[1]) { frei = false; break; }
         }
-        belegt.push([x0, y0, x0 + w, y0 + hz]);
-        ctx.fillStyle = 'rgba(' + F + ',' + Math.min(1, l.a * 1.15) + ')';
+        n.zeigt = frei;
+        n.la = (n.la || 0) + ((frei ? 1 : 0) - (n.la || 0)) * (frei ? 0.12 : 0.2);  /* weich ein- und ausblenden */
+        if (frei) belegt.push([x0, yb, x0 + w, yb + hz]);
+        if (n.la < 0.02) return;
+        ctx.fillStyle = 'rgba(' + F + ',' + Math.min(1, l.a * 1.15) * n.la + ')';
         ctx.fillText(tx, n.dx, y0);
       });
+      var inL = {}; L.forEach(function (l) { inL[l.i] = 1; });
+      N.forEach(function (n, i) { if (n.zeigt && !inL[i]) { n.zeigt = false; n.la = 0; } });
     }
     function lauf() {
       if (!document.body.contains(box)) return;
