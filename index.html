@@ -159,6 +159,7 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
 .etc .etc-raster { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; padding: 18px var(--rand) 0; }
 .etc .etc-raster-bild { position: relative; display: block; max-width: 100%; margin: 0; padding: 0; font: inherit; color: inherit; text-align: left;
   background: none; border: 0; cursor: pointer; }
+.etc .etc-raster-bild.etc-such-wahl { outline: 1px solid currentColor; outline-offset: 4px; }
 .etc .etc-raster-bild img { display: block; width: auto; height: auto; max-width: 100%; max-height: 52vh; }
 /* mal kleiner: wechselnde Breiten, alles rechtsbündig */
 .etc .etc-raster-bild:nth-child(4n+2) { max-width: 72%; }
@@ -2571,6 +2572,7 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
   kopf.appendChild(sammelKnopf);
   function suche(q) {
     if (typeof suchMarke === 'function') suchMarke(null);
+    if (typeof bildMarke === 'function' && bildWahl) bildMarke(null);
     q = (q || '').trim().toLowerCase();
     letzteSuche = q;
     if (ansicht === 'graph' || ansicht === 'karte' || ansicht === 'tafel') { filterAnsicht(q); return; }
@@ -2586,9 +2588,9 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
       for (var i = 0; i < lis.length; i++) {
         fundWeg(lis[i]);
         var hs = lis[i].getAttribute('data-such') || '';
-        var ok = worte.every(function (w) { return hs.indexOf(w) >= 0; });
+        var ok = passt(hs, worte);
         var vt = ok ? '' : volltext(lis[i]);
-        var imT = !ok && vt && worte.every(function (w) { return (hs + ' ' + vt).indexOf(w) >= 0; });
+        var imT = !ok && vt && passt(hs + ' ' + vt, worte);
         if (imT) { fundZeigen(lis[i], worte); imText.push(lis[i]); }
         lis[i].style.display = ok || imT ? '' : 'none'; if (ok || imT) sicht++;
       }
@@ -2613,9 +2615,14 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
       ls.sort(function (a, b) { return a._pos - b._pos; }).forEach(function (li) { li.parentNode.appendChild(li); });
     });
   }
+  /* Suchwörter passen am Wortanfang: „taut“ findet Taut und Tauts, nicht Mitautor (Christian, 04.12.26) */
+  var WRX = {};
+  function wortRx(w) { return WRX[w] || (WRX[w] = new RegExp('(^|[^0-9a-zà-ÿßœæ])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))); }
+  function wortStelle(t, w) { var m = wortRx(w).exec(t); return m ? m.index + m[1].length : -1; }
+  function passt(t, worte) { return worte.every(function (w) { return wortRx(w).test(t); }); }
   function fundWeg(li) { var f = li.querySelector('.etc-fund'); if (f) f.parentNode.removeChild(f); }
   function fundZeigen(li, worte) {  /* kurzer Ausschnitt um das erste Suchwort, damit man sieht, warum der Eintrag gefunden wurde */
-    var roh = li._vtRoh || '', p = li._vt.indexOf(worte[0]); if (p < 0) return;
+    var roh = li._vtRoh || '', p = wortStelle(li._vt, worte[0]); if (p < 0) return;
     var a = Math.max(0, p - 60), b = Math.min(roh.length, p + worte[0].length + 80);
     var sp = el('span', 'etc-fund');
     sp.appendChild(document.createTextNode((a ? '…' : '') + roh.slice(a, p)));
@@ -2632,10 +2639,10 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
       var lis = themen[k].querySelectorAll('li[data-id]');
       for (var i = 0; i < lis.length; i++) {
         var hs = lis[i].getAttribute('data-such') || '', id = lis[i].getAttribute('data-id');
-        if (!m[id] && (worte.every(function (w) { return hs.indexOf(w) >= 0; }) || worte.every(function (w) { return (hs + ' ' + volltext(lis[i])).indexOf(w) >= 0; }))) { m[id] = 1; n++; }
+        if (!m[id] && (passt(hs, worte) || passt(hs + ' ' + volltext(lis[i]), worte))) { m[id] = 1; n++; }
       }
     }
-    if (GD_NETZ) GD_NETZ.nodes.forEach(function (nd) { if (nd[2] === 'tag' && worte.every(function (w) { return nd[1].toLowerCase().indexOf(w) >= 0; })) m[nd[0]] = 1; });
+    if (GD_NETZ) GD_NETZ.nodes.forEach(function (nd) { if (nd[2] === 'tag' && passt(nd[1].toLowerCase(), worte)) m[nd[0]] = 1; });
     m.__n = n; return m;
   }
   function filterAnsicht(q) {
@@ -2651,6 +2658,7 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
     sucheAn = an;
     wahlKnopf.hidden = an; sucheBox.hidden = !an; fertig.hidden = !an; wahlListe.hidden = true; sammelKnopf.hidden = an; weltKnopf.hidden = an || !hatPr;
     if (an) { sucheFeld.focus(); sucheFeld.select(); }
+    else if (document.activeElement === sucheFeld) sucheFeld.blur();
   }
   sucheFeld.addEventListener('input', function () {
     loesch.hidden = !sucheFeld.value;
@@ -2668,6 +2676,12 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
     if (suchWahl) { suchWahl.classList.add('etc-such-wahl'); suchWahl.scrollIntoView({ block: 'nearest' }); }
   }
   sucheFeld.addEventListener('keydown', function (ev) {
+    if ((ev.key === 'ArrowDown' || ev.key === 'ArrowUp') && bildAnsicht()) {
+      ev.preventDefault();
+      clearTimeout(sucheZeit); if (sucheFeld.value.trim().toLowerCase() !== letzteSuche) suche(sucheFeld.value);
+      bildPfeil(ev.key === 'ArrowDown' ? 1 : -1); return;
+    }
+    if (ev.key === 'Enter' && bildAnsicht() && bildWahl) { ev.preventDefault(); bildNimm(); return; }
     if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
       ev.preventDefault();
       clearTimeout(sucheZeit); if (sucheFeld.value.trim().toLowerCase() !== letzteSuche) suche(sucheFeld.value);
@@ -2687,20 +2701,71 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
       }
       clearTimeout(sucheZeit); suche(sucheFeld.value);
     }
-    if (ev.key === 'Escape') {  /* in Graph, Karte und Tafel: erst das Feld leeren (neue Suche), dann schließen und in der Ansicht bleiben (Christian, 04.12.26) */
-      suchMarke(null);
-      if (bildAnsicht() && sucheFeld.value) { clearTimeout(sucheZeit); sucheFeld.value = ''; loesch.hidden = true; suche(''); return; }
-      sucheZu();
-    }
+    if (ev.key === 'Escape') sucheEsc();
   });
+  /* Pfeiltasten in Graph, Karte und Tafel: durch die Treffer wandern, Enter legt den gewählten in die Sammlung (Christian, 04.12.26) */
+  var bildWahl = null;
+  function bildTreffer() {
+    var m = suchMenge(sucheFeld.value.trim().toLowerCase()); if (!m) return [];
+    if (ansicht === 'graph' && graphen.netz && graphen.netz._treffer) return graphen.netz._treffer(m);
+    if (ansicht === 'karte' && karteBox && karteBox._treffer) return karteBox._treffer(m);
+    return Array.prototype.filter.call(ihalt.querySelectorAll('.etc-raster-bild'), function (b) { return b.style.display !== 'none'; });
+  }
+  function bildMarke(w) {
+    if (bildWahl && bildWahl.nodeType) bildWahl.classList.remove('etc-such-wahl');
+    bildWahl = w || null;
+    if (ansicht === 'graph' && graphen.netz && graphen.netz._zeige) graphen.netz._zeige(bildWahl);
+    if (!bildWahl) return;
+    if (bildWahl.nodeType) { bildWahl.classList.add('etc-such-wahl'); bildWahl.scrollIntoView({ block: 'nearest' }); }
+    else if (ansicht === 'karte' && karteBox) karteBox._zeige(bildWahl);
+  }
+  function bildPfeil(d) {
+    var t = bildTreffer(); if (!t.length) return;
+    var i = bildWahl ? t.indexOf(bildWahl) : -1;
+    i = d > 0 ? Math.min(i + 1, t.length - 1) : i - 1;
+    bildMarke(i >= 0 ? t[i] : null);
+  }
+  function bildNimm() {
+    if (!bildWahl) return;
+    if (bildWahl.nodeType) bildWahl.click(); else tafel(bildWahl);
+  }
+  function sucheEsc() {  /* in Graph, Karte und Tafel: erst das Feld leeren (neue Suche), dann schließen und in der Ansicht bleiben (Christian, 04.12.26) */
+    suchMarke(null);
+    if (bildAnsicht() && sucheFeld.value) { clearTimeout(sucheZeit); sucheFeld.value = ''; loesch.hidden = true; suche(''); sucheFeld.focus(); return; }
+    sucheZu();
+  }
+  /* Suche offen, Fokus woanders (z. B. nach einem Klick in den Graphen): Tippen schreibt weiter ins Feld, Löschtaste löscht, Esc wie im Feld */
+  document.addEventListener('keydown', function (ev) {
+    if (!sucheAn || ev.target === sucheFeld || ev.metaKey || ev.ctrlKey || ev.altKey) return;
+    if (samWahl && /^(Arrow|Escape)/.test(ev.key)) return;  /* in der Sammlung gelten deren Tasten */
+    var z = ev.target, tag = z && z.tagName ? z.tagName.toLowerCase() : '';
+    if (/^(input|textarea|select)$/.test(tag) || (z && z.isContentEditable)) return;
+    if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); sucheEsc(); return; }
+    if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp' || (ev.key === 'Enter' && !(z && z.closest && z.closest('a, button, summary')))) {
+      ev.preventDefault(); ev.stopPropagation(); sucheFeld.focus();
+      sucheFeld.dispatchEvent(new KeyboardEvent('keydown', { key: ev.key, bubbles: true, cancelable: true })); return;
+    }
+    var neu = null;
+    if (ev.key === 'Backspace') neu = sucheFeld.value.slice(0, -1);
+    else if (ev.key && ev.key.length === 1) neu = sucheFeld.value + ev.key;
+    if (neu === null) return;
+    ev.preventDefault();
+    sucheFeld.value = neu; loesch.hidden = !neu; sucheFeld.focus();
+    clearTimeout(sucheZeit); sucheZeit = setTimeout(function () { suche(sucheFeld.value); }, 120);
+  }, true);
   loesch.addEventListener('click', function () { sucheFeld.value = ''; loesch.hidden = true; suche(''); sucheFeld.focus(); });
   function bildAnsicht() { return ansicht === 'graph' || ansicht === 'karte' || ansicht === 'tafel'; }
   function sucheZu() {  /* Graph, Karte, Tafel bleiben stehen (nicht neu gemischt, nicht neu gesetzt); nur der Filter fällt weg */
     if (!bildAnsicht()) { waehle('index'); return; }
-    clearTimeout(sucheZeit); suchMarke(null); sucheFeld.value = ''; loesch.hidden = true; zahl.textContent = ''; letzteSuche = '';
+    clearTimeout(sucheZeit); suchMarke(null); bildMarke(null); sucheFeld.value = ''; loesch.hidden = true; zahl.textContent = ''; letzteSuche = '';
     sucheModus(false); filterAnsicht(''); zahl.textContent = '';
   }
   fertig.addEventListener('click', sucheZu);
+  document.addEventListener('pointerup', function (ev) {
+    if (!sucheAn || ev.pointerType === 'touch' || !bildAnsicht() || kopf.contains(ev.target)) return;
+    if (ev.target.closest && ev.target.closest('a, input, textarea, select, button')) return;
+    setTimeout(function () { if (sucheAn && document.activeElement !== sucheFeld) sucheFeld.focus({ preventScroll: true }); }, 0);
+  });
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest && ev.target.closest('[data-zur-karte]'); if (!a) return;
     ev.preventDefault(); var id = a.getAttribute('data-zur-karte');
@@ -2760,18 +2825,20 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
   }
   function schmal() { return window.matchMedia && window.matchMedia('(max-width: 800px)').matches; }
   document.addEventListener('keydown', function (ev) {
-    if (ev.metaKey || ev.ctrlKey || ev.altKey || ev.shiftKey || sucheAn || !wahlListe.hidden) return;
-    var z = ev.target, tag = z && z.tagName ? z.tagName.toLowerCase() : '';
-    if (/^(input|textarea|select)$/.test(tag) || (z && z.isContentEditable)) return;
+    if (ev.metaKey || ev.ctrlKey || ev.altKey || ev.shiftKey || !wahlListe.hidden) return;
+    var z = ev.target, tag = z && z.tagName ? z.tagName.toLowerCase() : '', imFeld = z === sucheFeld;
+    if (!imFeld && (/^(input|textarea|select)$/.test(tag) || (z && z.isContentEditable))) return;
     if (samWahl && !tafelEl.contains(samWahl)) samMarke(null);
     var ks = samKarten();
     if (ev.key === 'ArrowRight' && !samWahl) {
       if (!ks.length) return;
+      if (imFeld && sucheFeld.selectionStart < sucheFeld.value.length) return;  /* im Suchfeld erst, wenn der Cursor am Ende steht */
+      ev.stopPropagation();
       ev.preventDefault(); if (schmal()) zeigeSammlung(true); samMarke(ks[0]); return;
     }
     if (!samWahl) return;
     var i = ks.indexOf(samWahl);
-    if (ev.key === 'ArrowLeft') { ev.preventDefault(); samMarke(null); if (schmal()) zeigeSammlung(false); return; }
+    if (ev.key === 'ArrowLeft') { ev.preventDefault(); ev.stopPropagation(); samMarke(null); if (schmal()) zeigeSammlung(false); if (sucheAn) sucheFeld.focus(); return; }
     if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
       ev.preventDefault(); ev.stopImmediatePropagation();
       samMarke(ks[ev.key === 'ArrowDown' ? Math.min(i + 1, ks.length - 1) : Math.max(i - 1, 0)]); return;
@@ -3060,6 +3127,7 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
       if (L.length === 1) nz = Math.min(nz, zFit * 8);
       z = nz; ox = W / 2 - (x0 + x1) / 2 * z; oy = H / 2 - (y0 + y1) / 2 * z; eigen = true; zeichne();
     }
+    box._treffer = function (f) { return P.filter(function (p) { return f && f[p.id]; }).map(function (p) { return p.id; }); };
     box._passeAn = function (f) { aufPunkte(P.map(function (p, i) { return i; }).filter(function (i) { return f[P[i].id]; })); };
     box._zeige = function (id) {
       var i = P.map(function (p) { return p.id; }).indexOf(id); if (i < 0) return;
@@ -3211,6 +3279,8 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
     var markiert = {};
     box._markiere = function (m) { markiert = m; };
     var filter = null; box._filter = function (f) { filter = f; };
+    box._treffer = function (f) { return N.filter(function (n) { return f && f[n.id] && n.k !== 'tag'; }).sort(function (a, b) { return (a.y - b.y) || (a.x - b.x); }).map(function (n) { return n.id; }); };
+    box._zeige = function (id) { var i = id == null ? -1 : idx[id]; hover = i == null ? -1 : i; zeigeInfo(hover); };
     var z = 1, ox = 0, oy = 0, alpha = 1, hover = -1, drag = -1, pan = null, moved = false, eigen = false;
     function groesse() {
       W = host.clientWidth || 300;
@@ -3860,6 +3930,8 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
   }
   vonAdresse(true);
   window.addEventListener('hashchange', vonAdresse);
+  var mitSuche = null; try { mitSuche = sessionStorage.getItem('etc-suche-start'); sessionStorage.removeItem('etc-suche-start'); } catch (e) {}
+  if (mitSuche) { waehle('__suche'); sucheFeld.value = mitSuche; loesch.hidden = false; sucheFeld.setSelectionRange(mitSuche.length, mitSuche.length); suche(mitSuche); }
 })();
 </script>
 </body></html>

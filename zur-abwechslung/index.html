@@ -159,6 +159,7 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
 .etc .etc-raster { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; padding: 18px var(--rand) 0; }
 .etc .etc-raster-bild { position: relative; display: block; max-width: 100%; margin: 0; padding: 0; font: inherit; color: inherit; text-align: left;
   background: none; border: 0; cursor: pointer; }
+.etc .etc-raster-bild.etc-such-wahl { outline: 1px solid currentColor; outline-offset: 4px; }
 .etc .etc-raster-bild img { display: block; width: auto; height: auto; max-width: 100%; max-height: 52vh; }
 /* mal kleiner: wechselnde Breiten, alles rechtsbündig */
 .etc .etc-raster-bild:nth-child(4n+2) { max-width: 72%; }
@@ -362,4 +363,4 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
 <p>Im selben Jahr notierte Czech, einen Bestand umzubauen sei interessanter als neu zu bauen, weil im Grunde alles Umbau sei. Gegen Holleins „Alles ist Architektur“ setzte er „Architektur ist Hintergrund“, und präzisierte: Hintergrund heiße nicht unauffällig, man könne sich daran anlehnen, und er halte.</p>
 <p>Wie das gebaut aussieht, zeigt das <a href="../kleines-cafe/">Kleine Café</a>. Eine klügere Theorie des Umbaus gibt es auf Deutsch kaum.</p>
 <h3>Quellen</h3>
-<ul><li><a href="https://e-book.fwf.ac.at/o:1852" target="_blank" rel="noopener">Eva Kuss, Hermann Czech. An Architect in Vienna, Open-Access-Ausgabe beim FWF</a></li><li><a href="https://austria-forum.org/af/AEIOU/Czech,_Hermann" target="_blank" rel="noopener">Austria-Forum, Hermann Czech</a></li></ul></div><p class="etc-einzel-fuss"><a href="../#zur-abwechslung">im Fundus öffnen</a></p></main></div></body></html>
+<ul><li><a href="https://e-book.fwf.ac.at/o:1852" target="_blank" rel="noopener">Eva Kuss, Hermann Czech. An Architect in Vienna, Open-Access-Ausgabe beim FWF</a></li><li><a href="https://austria-forum.org/af/AEIOU/Czech,_Hermann" target="_blank" rel="noopener">Austria-Forum, Hermann Czech</a></li></ul></div><p class="etc-einzel-fuss"><a href="../#zur-abwechslung">im Fundus öffnen</a></p></main></div><script>document.addEventListener('keydown',function(e){var t=e.target,g=t&&t.tagName?t.tagName.toLowerCase():'';if(e.metaKey||e.ctrlKey||e.altKey||!e.key||e.key.length!==1||e.key===' '||/^(input|textarea|select)$/.test(g))return;e.preventDefault();try{sessionStorage.setItem('etc-suche-start',e.key)}catch(x){}location.href='../';});</script></body></html>
