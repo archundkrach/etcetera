@@ -258,6 +258,11 @@ html.nacht body { background: #000; }
   .etc .etc-ihalt .etc-thema:first-child h2 { padding-top: 24px; }
   .etc summary { grid-template-columns: var(--spalte) minmax(0, 1fr); }
   .etc .etc-typ { display: none; }
+  .etc { --spalte: 7.5ch; }
+  .etc .etc-dl { grid-template-columns: 10ch minmax(0, 1fr); }
+  .etc summary { column-gap: 12px; }
+  .etc details > .etc-auf { padding-left: calc(var(--rand) + var(--spalte) + 12px); }
+  .etc summary > .etc-ti { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.008em; } /* mobil jeder Titel eine Zeile (Christian, 03.12.26) */
   .etc .etc-tafel { grid-template-columns: 1fr; }
   .etc .etc-tafel > :first-child { margin-top: 8px; }
   .etc .etc-karte-kopf { grid-template-columns: var(--pos) minmax(0, 1fr) auto; }
