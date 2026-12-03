@@ -25,6 +25,7 @@ html.nacht body { background: #000; }
 .etc summary::-webkit-details-marker { display: none; }
 .etc .etc-ti { min-width: 0; }
 .etc summary .etc-fund { grid-column: 2 / -1; display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.4; color: var(--grau); }
+.etc mark.etc-treffer { background: var(--ink); color: var(--grund); border-radius: 1px; box-shadow: 0 0 0 1px var(--ink); }
 .etc summary .etc-fund mark { background: none; color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
 .etc .etc-nr, .etc .etc-typ, .etc .etc-pos { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .etc .etc-typ { color: var(--grau); }
@@ -34,6 +35,7 @@ html.nacht body { background: #000; }
 .nacht .etc .etc-karte.etc-sam-wahl > .etc-karte-kopf { background: rgba(255,255,255,.12); }
 .nacht .etc li.etc-such-wahl:not(.etc-auf-tafel) > details > summary { background: rgba(255,255,255,.12); }
 .etc .etc-auf-tafel > details > summary { background: var(--ink); color: var(--grund); }
+.etc .etc-auf-tafel > details > summary .etc-fund mark { color: var(--grund); }
 .etc .etc-auf-tafel > details > summary .etc-typ, .etc .etc-auf-tafel > details > summary .etc-nr { color: rgba(255,255,255,.62); }
 .etc .etc-auf-tafel > details > summary:hover .etc-ti { color: inherit; }
 
@@ -2575,6 +2577,7 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
     if (typeof bildMarke === 'function' && bildWahl) bildMarke(null);
     q = (q || '').trim().toLowerCase();
     letzteSuche = q;
+    setTimeout(function () { trefferMarken(); }, 0);
     if (ansicht === 'graph' || ansicht === 'karte' || ansicht === 'tafel') { filterAnsicht(q); return; }
     reiheZurueck();
     if (!q) { Array.prototype.forEach.call(ihalt.querySelectorAll('.etc-fund'), function (f) { f.parentNode.removeChild(f); }); zeigeListe('index'); zahl.textContent = ''; return; }
@@ -2620,6 +2623,32 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
   function wortRx(w) { return WRX[w] || (WRX[w] = new RegExp('(^|[^0-9a-zà-ÿßœæ])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))); }
   function wortStelle(t, w) { var m = wortRx(w).exec(t); return m ? m.index + m[1].length : -1; }
   function passt(t, worte) { return worte.every(function (w) { return wortRx(w).test(t); }); }
+  /* Suchwörter in den Notizen der Sammlung invertiert hinterlegen, wie eine ausgewählte Zeile (Christian, 04.12.26) */
+  function trefferMarken(id) {
+    Array.prototype.forEach.call(tafelEl.querySelectorAll('mark.etc-treffer'), function (m) {
+      var p = m.parentNode; p.replaceChild(document.createTextNode(m.textContent), m); p.normalize();
+    });
+    var q = sucheAn ? letzteSuche : ''; if (!q) return null;
+    var worte = q.split(/\s+/).filter(Boolean).map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); });
+    var rx = new RegExp('(^|[^0-9a-zà-ÿßœæ])((?:' + worte.join('|') + ')[0-9a-zà-ÿßœæ]*)', 'gi'), erste = null;
+    var ziel = id ? tafelEl.querySelector('[data-karte="' + id + '"]') : null;
+    var tw = document.createTreeWalker(tafelEl, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+      var e = n.parentNode; return !e || e.closest('script, style, button, mark, .etc-karte-kopf-knoepfe') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
+    var knoten = []; while (tw.nextNode()) knoten.push(tw.currentNode);
+    knoten.forEach(function (n) {
+      var t = n.nodeValue, m, pos = 0, frag = null; rx.lastIndex = 0;
+      while ((m = rx.exec(t))) {
+        if (!frag) frag = document.createDocumentFragment();
+        var a = m.index + m[1].length;
+        frag.appendChild(document.createTextNode(t.slice(pos, a)));
+        var mk = document.createElement('mark'); mk.className = 'etc-treffer'; mk.textContent = m[2]; frag.appendChild(mk);
+        if (!erste && ziel && ziel.contains(n)) erste = mk;
+        pos = a + m[2].length; if (m[0].length === 0) rx.lastIndex++;
+      }
+      if (frag) { frag.appendChild(document.createTextNode(t.slice(pos))); n.parentNode.replaceChild(frag, n); }
+    });
+    return erste;
+  }
   function fundWeg(li) { var f = li.querySelector('.etc-fund'); if (f) f.parentNode.removeChild(f); }
   function fundZeigen(li, worte) {  /* kurzer Ausschnitt um das erste Suchwort, damit man sieht, warum der Eintrag gefunden wurde */
     var roh = li._vtRoh || '', p = wortStelle(li._vt, worte[0]); if (p < 0) return;
@@ -2659,6 +2688,7 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
     wahlKnopf.hidden = an; sucheBox.hidden = !an; fertig.hidden = !an; wahlListe.hidden = true; sammelKnopf.hidden = an; weltKnopf.hidden = an || !hatPr;
     if (an) { sucheFeld.focus(); sucheFeld.select(); }
     else if (document.activeElement === sucheFeld) sucheFeld.blur();
+    if (!an) trefferMarken();
   }
   sucheFeld.addEventListener('input', function () {
     loesch.hidden = !sucheFeld.value;
@@ -3612,6 +3642,8 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
     tafelEl.insertBefore(da, tafelEl.firstChild);
     da.classList.remove('etc-neu-da'); void da.offsetWidth; da.classList.add('etc-neu-da');
     tafelEl.scrollTop = 0;
+    var stelle = trefferMarken(id);  /* bei offener Suche: zur ersten Fundstelle in der Notiz */
+    if (stelle && stelle.offsetParent) { var tr = tafelEl.getBoundingClientRect(), sr = stelle.getBoundingClientRect(); if (sr.bottom > tr.bottom - 40) tafelEl.scrollTop += sr.top - tr.top - tr.height / 3; }
     aktualisiere();
     sammelKnopf.classList.remove('etc-puls'); void sammelKnopf.offsetWidth; sammelKnopf.classList.add('etc-puls');
     seiten.classList.remove('etc-puls'); void seiten.offsetWidth; seiten.classList.add('etc-puls');

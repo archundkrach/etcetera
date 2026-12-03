@@ -25,6 +25,7 @@ html.nacht body { background: #000; }
 .etc summary::-webkit-details-marker { display: none; }
 .etc .etc-ti { min-width: 0; }
 .etc summary .etc-fund { grid-column: 2 / -1; display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.4; color: var(--grau); }
+.etc mark.etc-treffer { background: var(--ink); color: var(--grund); border-radius: 1px; box-shadow: 0 0 0 1px var(--ink); }
 .etc summary .etc-fund mark { background: none; color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
 .etc .etc-nr, .etc .etc-typ, .etc .etc-pos { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .etc .etc-typ { color: var(--grau); }
@@ -34,6 +35,7 @@ html.nacht body { background: #000; }
 .nacht .etc .etc-karte.etc-sam-wahl > .etc-karte-kopf { background: rgba(255,255,255,.12); }
 .nacht .etc li.etc-such-wahl:not(.etc-auf-tafel) > details > summary { background: rgba(255,255,255,.12); }
 .etc .etc-auf-tafel > details > summary { background: var(--ink); color: var(--grund); }
+.etc .etc-auf-tafel > details > summary .etc-fund mark { color: var(--grund); }
 .etc .etc-auf-tafel > details > summary .etc-typ, .etc .etc-auf-tafel > details > summary .etc-nr { color: rgba(255,255,255,.62); }
 .etc .etc-auf-tafel > details > summary:hover .etc-ti { color: inherit; }
 
