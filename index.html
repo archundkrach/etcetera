@@ -3454,12 +3454,28 @@ html.nacht body { background: #000; }
     sammelKnopf.classList.remove('etc-puls'); void sammelKnopf.offsetWidth; sammelKnopf.classList.add('etc-puls');
     seiten.classList.remove('etc-puls'); void seiten.offsetWidth; seiten.classList.add('etc-puls');
   }
-  /* Klick auf eine Zeile in der Liste legt sie auf die Tafel */
+  /* Klick auf eine Zeile in der Liste legt sie auf die Tafel; ein zweiter Klick nimmt sie wieder weg (Christian, 03.12.26) */
+  function nimmKarte(id) {
+    var a = tafelEl.querySelector('[data-karte="' + id + '"]'); if (!a) return;
+    tafelEl.removeChild(a); aufTafel = aufTafel.filter(function (x) { return x !== id; }); aktualisiere();
+    if (ADR[id] && location.hash === '#' + ADR[id] && window.history && history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+  }
+  function nimmBild(bid) {
+    var fig = tafelEl.querySelector('figure[data-bild="' + bid + '"]'); if (!fig) return;
+    var bb = fig.parentNode; bb.removeChild(fig);
+    if (!bb.querySelector('figure')) bb.parentNode.removeChild(bb); else bilderKnoepfe(bb);
+    aktualisiere();
+  }
   ihalt.addEventListener('click', function (ev) {
-    var rb = ev.target.closest('.etc-raster-bild'); if (rb) { tafel(rb.getAttribute('data-id')); return; }
+    var rb = ev.target.closest('.etc-raster-bild');
+    if (rb) {
+      if (rb.classList.contains('etc-auf-tafel')) nimmBild(rb.getAttribute('data-id')); else tafel(rb.getAttribute('data-id'));
+      return;
+    }
     var s = ev.target.closest('summary'); if (!s) return;
     ev.preventDefault();
-    tafel(s.parentNode.parentNode.getAttribute('data-id'));
+    var zeile = s.parentNode.parentNode, zid = zeile.getAttribute('data-id');
+    if (zeile.classList.contains('etc-auf-tafel')) nimmKarte(wer(zid)); else tafel(zid);
   });
   /* Länger (1,5 s) über dem × eines Bildes: es wird zum Knopf zum Aufspannen bzw. Verkleinern */
   var haltZeit = null;
