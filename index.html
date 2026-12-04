@@ -2474,6 +2474,11 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
   function suchTreffer() {
     return Array.prototype.filter.call(ihalt.querySelectorAll('.etc-thema li[data-id]'), function (li) { return li.offsetParent !== null; });
   }
+  /* Enter auf der markierten Zeile legt sie in die Sammlung, ein zweites Enter nimmt sie wieder heraus, wie beim Klick (Christian, 04.12.26) */
+  function legeOderNimm(li) {
+    var id = li.getAttribute('data-id');
+    if (li.classList.contains('etc-auf-tafel')) nimmKarte(wer(id)); else tafel(id);
+  }
   function suchMarke(li) {
     if (suchWahl) suchWahl.classList.remove('etc-such-wahl');
     suchWahl = li || null;
@@ -2496,7 +2501,7 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
       return;
     }
     if (ev.key === 'Enter') {
-      if (suchWahl && suchWahl.offsetParent !== null) { ev.preventDefault(); tafel(suchWahl.getAttribute('data-id')); return; }
+      if (suchWahl && suchWahl.offsetParent !== null) { ev.preventDefault(); legeOderNimm(suchWahl); return; }
       /* nur ein einziger Treffer (in jeder Ansicht): Enter legt ihn in die Sammlung */
       var einz = suchMenge(falt(sucheFeld.value.trim().toLowerCase()));
       if (einz) {  /* Bilder zählen zu ihrer Notiz */
@@ -2602,7 +2607,7 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
     var z = ev.target, tag = z && z.tagName ? z.tagName.toLowerCase() : '';
     if (/^(input|textarea|select)$/.test(tag) || (z && z.isContentEditable)) return;
     /* markierter Eintrag → Sammlung, auch wenn noch ein Knopf (z. B. das Menü) den Fokus hat (Christian, 04.12.26) */
-    if (suchWahl && suchWahl.offsetParent !== null) { ev.preventDefault(); if (z && z.blur && z !== document.body) z.blur(); tafel(suchWahl.getAttribute('data-id')); return; }
+    if (suchWahl && suchWahl.offsetParent !== null) { ev.preventDefault(); if (z && z.blur && z !== document.body) z.blur(); legeOderNimm(suchWahl); return; }
     if (/^(button|a|summary)$/.test(tag)) return;
     ev.preventDefault();
     menueAuf();
