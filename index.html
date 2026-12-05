@@ -3846,6 +3846,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   var D = null;
   try { D = JSON.parse(document.getElementById('etc-wolke-daten').textContent); } catch (e) { D = null; }
   var MQ = '(min-width: 801px) and (hover: hover)';
+  var ruhig = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);  /* wer wenig Bewegung will: kein Schweben, kein Kreisen, kurze Übergänge */
   var desktop = window.matchMedia && matchMedia(MQ).matches;
   if (!D || !D.n || !D.n.length || !desktop) { frei(); return; }
   window.etcWolkeDa = true;
@@ -3863,10 +3864,12 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     + '#etc-wolke canvas.zieht{cursor:grabbing}#etc-wolke canvas.zeigt{cursor:pointer}'
     + '#etc-wolke .ew-bau{position:absolute;inset:0;pointer-events:none;overflow:hidden}'
     + '#etc-wolke>button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}'
-    + '#etc-wolke .ew-weiter{position:absolute;left:64px;top:9px;line-height:28px;color:#8a8a8a;transition:opacity .25s}#etc-wolke .ew-weiter:hover{color:inherit}'
+    + '#etc-wolke .ew-weiter{position:absolute;left:64px;top:9px;line-height:28px;color:#6f6f6f;transition:opacity .25s;padding:0 10px!important;margin-left:-10px!important;border-radius:999px;background:rgba(255,255,255,.8)!important}#etc-wolke .ew-weiter:hover{color:inherit}'
+    + 'html.nacht #etc-wolke .ew-weiter{color:#9a9a9a;background:rgba(0,0,0,.62)!important}html.nacht #etc-wolke .ew-weiter:hover{color:#fff}'
     + '#etc-wolke .ew-welt{position:absolute;left:17px;top:9px;width:28px;height:28px;box-sizing:border-box;border:1px solid transparent;border-radius:6px;overflow:hidden}'
     + '#etc-wolke .ew-welt[hidden]{display:none}#etc-wolke .ew-welt svg{display:block;width:100%;height:100%}'
-    + '#etc-wolke .ew-hinweis{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);color:#8a8a8a;font-size:12px;white-space:nowrap;pointer-events:none;transition:opacity .6s}'
+    + '#etc-wolke .ew-hinweis{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);color:#6f6f6f;font-size:12px;white-space:nowrap;pointer-events:none;transition:opacity .6s;background:rgba(255,255,255,.8);padding:3px 12px;border-radius:999px}'
+    + 'html.nacht #etc-wolke .ew-hinweis{color:#9a9a9a;background:rgba(0,0,0,.72)}'
     + '#etc-wolke .ew-hinweis.weg,#etc-wolke.bau .ew-hinweis,#etc-wolke.bau .ew-weiter{opacity:0}';
   document.head.appendChild(stil);
   var cv = huelle.querySelector('canvas'), ctx = cv.getContext('2d');
@@ -3882,7 +3885,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
 
   N.forEach(function (n, i) {
     n.i = i; n.p = [0, 0, 0, 0, 0]; n.von = [0, 0, 0, 0, 0]; n.nach = [0, 0, 0, 0, 0]; n.t0 = 0; n.dau = 850; n.bogen = (rnd() - .5) * 520;
-    n.hl = 0; n.hs = 0; n.la = 0; n.tw = 0; n.tk = ''; n.sicht = 0; n.q = null; n.box = null; n.pr = n.b === 'projekte'; n.beiPr = false; n.be = 0; n.bz = null; n.bv = 0; n.kr = 0; n.sx = 0; n.sy = 0;
+    n.hl = 0; n.hs = 0; n.la = 0; n.tw = 0; n.tk = ''; n.sicht = 0; n.q = null; n.box = null; n.pr = n.b === 'projekte'; n.beiPr = false; n.be = 0; n.bz = null; n.bv = 0; n.kr = 0; n.sx = 0; n.sy = 0; n.sf = .32 + rnd() * .4; n.sp = rnd() * 6.2832;
   });
   N.forEach(function (n) { if (n.pr) n.l.forEach(function (j) { N[j].beiPr = true; }); });  /* woraus sich ein Projekt speist */
   var KANTEN = []; N.forEach(function (n) { n.l.forEach(function (j) { if (j > n.i) KANTEN.push([n.i, j]); }); });
@@ -3911,7 +3914,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
         for (j = 0; j < 3; j++) { K[i][j] += (c2[j] - P[i][j]) * g; P[i][j] += kl(K[i][j], -m, m); }
       }
     }
-    NETZ = P.map(function (p, i) { var n = N[i]; return [p[0], p[1], p[2], n.a >= 0 ? 66 + Math.min(n.l.length, 9) * 8 : 0, 200]; });  /* wer viel verbindet, ist größer */
+    NETZ = P.map(function (p, i) { var n = N[i]; return [p[0], p[1], p[2], n.a >= 0 ? (66 + Math.min(n.l.length, 9) * 8) * (n.b === 'personen' ? .8 : n.b === 'bauwerke' ? 1.12 : 1) : 0, 200]; });  /* wer viel verbindet, ist größer; Bauten etwas größer, Köpfe etwas kleiner, sonst ist die Wolke eine Wand aus Gesichtern */
     var weiten = P.map(function (p) { return Math.sqrt(p[0] * p[0] + p[1] * p[1] + p[2] * p[2]); }).sort(function (a, b) { return a - b; });
     RAUM = weiten[Math.floor(weiten.length * .92)] + 60;
   })();
@@ -3923,6 +3926,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   var weltPr = false, richtung = 1, lauf = 0, zuletzt = 0, seite = document.getElementById('etc');
   var ges = {}, gesText = '', gesZahl = 0;      /* was in der Sammlung liegt */
   var MX = 0, eile = 0;
+  var hovWar = -1, hovSeit = 0, fokus = -1, fokNah = {};  /* ruht die Maus kurz auf einem Eintrag, treten seine Verbindungen hervor (wie im flachen Graph) */
   var bau = null, bauU = 0, hinweisZeit = 0;
   var bauLage = huelle.querySelector('.ew-bau'), hinweis = huelle.querySelector('.ew-hinweis'), weiter = huelle.querySelector('.ew-weiter'), weltK = huelle.querySelector('.ew-welt');
   var orig = document.querySelector('.etc .etc-welt-knopf');
@@ -4030,7 +4034,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     var e = n.be, rest = 1 - e, schrift = kl(1 - 3 * e, 0, 1);  /* beim Bauen der Seite wandert der Punkt zu seiner Zeile und gibt den Namen dorthin ab */
     if (e > 0 && n.bz && bau && bau.flach) { ctx.fillStyle = farbe(TINTE, e * .9); ctx.beginPath(); ctx.arc(sx, sy, n.bz[2] || 2.2, 0, 6.2832); ctx.fill(); }  /* im flachen Graph ist jeder Eintrag ein Punkt */
     var klein = 1 - Math.pow(e, bau && bau.flach ? 2.4 : 1.5);  /* die Bilder fliegen mit und ziehen sich erst gegen Ende zusammen */
-    var liegt = !!ges[n.i], vorn = n.i === sel || n.i === hov || n.i === tast, nah = sel >= 0 && !!nachbar[n.i];
+    var liegt = !!ges[n.i], vorn = n.i === sel || n.i === hov || n.i === tast, nah = sel >= 0 && !!nachbar[n.i], fn = fokus >= 0 && !!fokNah[n.i];
     var hell = kl((1.62 - rel) / .55, .14, 1) * n.hl;
     if (vorn || liegt) hell = Math.max(hell, liegt && !vorn && sel >= 0 ? .6 : 1); else if (nah) hell = Math.max(hell, .82);
     var fest = vorn || nah || liegt, durch = (fest ? 1 : kl((q[3] - 150) / 240, 0, 1)) * (n.bz ? kl(rest * 4, 0, 1) : rest);  /* beim Hineinfahren weicht, was direkt vor der Kamera liegt */
@@ -4046,10 +4050,11 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       if (atlasDa) ctx.drawImage(atlas, (n.a % SP) * Z, Math.floor(n.a / SP) * Z, n.w, n.h, x, y, pw, ph);
       else { ctx.fillStyle = farbe(TINTE, .08); ctx.fillRect(x, y, pw, ph); }
       if (hell < .99) { ctx.fillStyle = farbe(GRUND, 1 - hell); ctx.fillRect(x - .5, y - .5, pw + 1, ph + 1); }
+      if (pw > 16 && !(vorn || liegt)) { ctx.strokeStyle = farbe(GRUND, .7); ctx.lineWidth = 1; ctx.strokeRect(x - .5, y - .5, pw + 1, ph + 1); }  /* ein schmaler Rand in der Farbe des Grunds: Bilder, die sich überdecken, bleiben einzelne Blätter */
       if (vorn || liegt) { ctx.strokeStyle = farbe(TINTE, 1); ctx.lineWidth = n.i === sel || liegt ? 2 : 1; ctx.strokeRect(x - 1, y - 1, pw + 2, ph + 2); }
       ctx.globalAlpha = 1;
       n.box = [x, y, pw, ph]; n.sicht = hell * durch;
-      schilder.push([n, sx, y + ph + 5, kl(12 * m, 10.5, 14), (fest ? 1 : immer ? durch : kl((pw - 70) / 40, 0, 1) * hell * durch * .85) * schrift, fest, 0, liegt]);
+      schilder.push([n, sx, y + ph + 5, kl(12 * m, 10.5, 14), (fest ? 1 : immer ? durch : fn ? hell * durch : kl((pw - 70) / 40, 0, 1) * hell * durch * .85) * schrift, fest, 0, liegt]);
     } else {  /* Punkt mit Namen: alles ohne Bild */
       var gross = n.i === sel, r = (gross ? 5 : liegt ? 4 : kl(2.6 * m, 1.2, 4)) * rest, fs = gross ? 17 : fest ? 13 : kl(12 * m, 10, 13.5);
       ctx.fillStyle = farbe(TINTE, hell * durch); ctx.beginPath(); ctx.arc(sx, sy, vorn && !gross ? r + 1.5 : r, 0, 6.2832); ctx.fill();
@@ -4057,7 +4062,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       var bw = breite(n) * fs / 12;
       n.box = n.la > .3 ? (links ? [sx - r - 12 - bw, sy - 10, bw + r + 22, 20] : [sx - 10, sy - 10, 22 + r + bw, 20]) : [sx - 10, sy - 10, 20, 20];
       if (gross) schilder.push([n, sx, sy + 14, fs, schrift, true, 0, liegt]);
-      else schilder.push([n, links ? sx - r - 8 : sx + r + 8, sy, fs, (fest ? 1 : immer ? durch : kl((m - .6) / .2, 0, 1) * hell * durch * .8) * schrift, fest, links ? 2 : 1, liegt]);
+      else schilder.push([n, links ? sx - r - 8 : sx + r + 8, sy, fs, (fest ? 1 : immer ? durch : fn ? hell * durch : kl((m - .6) / .2, 0, 1) * hell * durch * .8) * schrift, fest, links ? 2 : 1, liegt]);
     }
   }
   function namen(zf) {  /* zuletzt: vorn zuerst, und nur wo sie weder ein Bild noch einen anderen Namen treffen */
@@ -4080,7 +4085,10 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
           var ty = s[6] ? s[2] : s[2] + 3;
           ctx.fillStyle = farbe(TINTE, o.la); ctx.fillRect(x0 - 5, (s[6] ? y0 : y0 + 3) - 2, w + 10, h + 3);
           ctx.fillStyle = farbe(GRUND, o.la); ctx.fillText(o.tk, s[1], ty + (s[6] ? .5 : 1));
-        } else { ctx.fillStyle = farbe(TINTE, o.la); ctx.fillText(o.tk, s[1], s[2]); }
+        } else {  /* ein Hof in der Farbe des Grunds: der Name bleibt lesbar, wo Linien oder ferne Bilder hinter ihm liegen */
+          ctx.lineWidth = 3.5; ctx.lineJoin = 'round'; ctx.strokeStyle = farbe(GRUND, o.la * .8); ctx.strokeText(o.tk, s[1], s[2]);
+          ctx.fillStyle = farbe(TINTE, o.la); ctx.fillText(o.tk, s[1], s[2]);
+        }
       }
     }
   }
@@ -4093,11 +4101,14 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     if (pr !== weltPr) { weltPr = pr; eile = jetzt + 900; if (phase === 'wolke' && sel < 0 && !weg) uebersicht(); }  /* der Wechsel der Welt geht zügig */
     sammlungLesen();
     MX = W / 2;
+    if (hov !== hovWar) { hovWar = hov; hovSeit = jetzt; }
+    var fk = phase === 'wolke' && sel < 0 && hov >= 0 && !zieht && jetzt - hovSeit > 240 ? hov : -1;
+    if (fk !== fokus) { fokus = fk; fokNah = {}; if (fk >= 0) N[fk].l.forEach(function (j) { fokNah[j] = 1; }); }
     /* wie weit die Seite gebaut ist: 0 nur Wolke, 1 nur Seite */
     if (bau && bau.flach) { var lg = api().graphLage(); if (lg) for (i = 0; i < N.length; i++) { var gp = lg[N[i].id]; if (gp) N[i].bz = gp; } }  /* der Graph darunter wabert: die Ziele gehen mit */
     var U = 0; if (bau) { U = kl((jetzt - bau.t0) / bau.dauer, 0, 1); if (bau.ri < 0) U = 1 - U; } bauU = U;
     if (phase === 'wolke') {
-      if (jetzt - letzteRegung > 2200 && !zieht) ziel.yaw += (sel >= 0 || hov >= 0 ? 0 : .0009) * dt;
+      if (jetzt - letzteRegung > 2200 && !zieht && !ruhig) ziel.yaw += (sel >= 0 || hov >= 0 ? 0 : .0009) * dt;
       if (!zieht && Math.abs(schwung[0]) + Math.abs(schwung[1]) > .08) {  /* nach dem Loslassen dreht es aus */
         ziel.yaw += schwung[0] * .005 * dt; ziel.pitch = kl(ziel.pitch + schwung[1] * .004 * dt, -1.1, 1.1);
         var br = Math.pow(.93, dt); schwung[0] *= br; schwung[1] *= br; letzteRegung = jetzt;
@@ -4111,7 +4122,8 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       n = N[i]; var u = kl((jetzt - n.t0) / n.dau, 0, 1), e = weich(u);
       for (var j = 0; j < 5; j++) n.p[j] = n.von[j] + (n.nach[j] - n.von[j]) * e;
       if (u > 0 && u < 1) n.p[2] += Math.sin(Math.PI * e) * n.bogen * .18;
-      n.hl += ((sel >= 0 ? (n.i === sel || nachbar[n.i] ? 1 : .1) : grundHell(n)) - n.hl) * zu(eilig ? .34 : .14); n.hs += ((n.i === hov || n.i === tast ? 1 : 0) - n.hs) * zu(.2);
+      if (!ruhig) { var sw = (sel >= 0 && (n.i === sel || nachbar[n.i]) ? 2 : 7) * (1 - n.hs), sph = jetzt / 1000 * n.sf + n.sp; n.p[0] += Math.sin(sph) * sw; n.p[1] += Math.cos(sph * .83 + 1) * sw; n.p[2] += Math.sin(sph * .61 + 2) * sw; }  /* die Wolke schwebt: jeder Punkt treibt ein wenig, was die Maus hält, steht still */
+      n.hl += ((sel >= 0 ? (n.i === sel || nachbar[n.i] ? 1 : .1) : fokus >= 0 ? (n.i === fokus || fokNah[n.i] ? 1 : grundHell(n) * .36) : grundHell(n)) - n.hl) * zu(eilig ? .34 : .14); n.hs += ((n.i === hov || n.i === tast ? 1 : 0) - n.hs) * zu(.2);
       n.q = proj(n.p[0], n.p[1], n.p[2]);
       if (!n.q && bau && n.bz) n.q = aussen(n);  /* hinter der Kamera: kommt von außerhalb des Fensters */
       n.be = bau ? weich(kl(U * 1.35 - n.bv, 0, 1)) : 0;
@@ -4130,10 +4142,16 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     if (kf > .01) KANTEN.forEach(function (e) {
       var a = N[e[0]], b = N[e[1]]; if (!a.q || !b.q) return;
       if (e[0] === sel || e[1] === sel || e[0] === hov || e[1] === hov || e[0] === tast || e[1] === tast) { starke.push(e); return; }
-      var al = .24 * Math.min(a.hl, b.hl) * kl((1.55 - (a.q[3] + b.q[3]) / 2 / Math.max(cam.dist, 1000)) / .55, .1, 1) * kl((Math.min(a.q[3], b.q[3]) - 150) / 240, 0, 1);
-      if (ges[e[0]] || ges[e[1]]) al = Math.max(al * 2.4, sel < 0 ? .3 : .12);  /* was in der Sammlung liegt, zeigt, woran es hängt */
-      al *= kf; if (al < .012) return;
-      ctx.strokeStyle = farbe(TINTE, al); ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
+      /* jede Linie hat Tiefe: vorn kräftiger und dicker, nach hinten verliert sie sich */
+      var D0 = Math.max(cam.dist, 1000), hlm = .23 * Math.min(a.hl, b.hl) * kf, vor0 = kl((Math.min(a.q[3], b.q[3]) - 150) / 240, 0, 1);
+      var aa = hlm * vor0 * kl((1.5 - a.q[3] / D0) / .6, .06, 1), ab = hlm * vor0 * kl((1.5 - b.q[3] / D0) / .6, .06, 1);
+      if (ges[e[0]] || ges[e[1]]) { var mi = (sel < 0 ? .3 : .12) * kf; aa = Math.max(aa * 2.2, mi); ab = Math.max(ab * 2.2, mi); }  /* was in der Sammlung liegt, zeigt, woran es hängt */
+      if (fokus >= 0) { aa *= .5; ab *= .5; }
+      if (aa < .012 && ab < .012) return;
+      ctx.lineWidth = kl(F * 2 / (a.q[3] + b.q[3]), .5, 1.25);
+      if (Math.abs(aa - ab) < .035) ctx.strokeStyle = farbe(TINTE, (aa + ab) / 2);
+      else { var gv = ctx.createLinearGradient(a.sx, a.sy, b.sx, b.sy); gv.addColorStop(0, farbe(TINTE, aa)); gv.addColorStop(1, farbe(TINTE, ab)); ctx.strokeStyle = gv; }
+      ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
     });
     ordnung.sort(function (a, b) { return (b.q ? b.q[3] : 0) - (a.q ? a.q[3] : 0); });
     var nahe = [], vorne = [];
@@ -4142,7 +4160,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       if (n.i === sel || n.i === hov || n.i === tast || ges[n.i]) vorne.push(n); else if (sel >= 0 && nachbar[n.i]) nahe.push(n); else bild(n);
     }
     if (kf > .01) {
-      ctx.lineWidth = 1; ctx.strokeStyle = farbe(TINTE, .85 * kf);
+      ctx.lineWidth = 1.2; ctx.strokeStyle = farbe(TINTE, .85 * kf);
       starke.forEach(function (e) { var a = N[e[0]], b = N[e[1]]; ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke(); });
       if (sel >= 0 && N[sel].q && !bau) {  /* Lichtpunkte laufen vom gewählten Eintrag zu seinen Verbindungen */
         var s0 = N[sel].q; ctx.fillStyle = farbe(TINTE, 1);
@@ -4170,10 +4188,10 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   function anker(t) { var q = t.n.q || aussen(t.n); return [kl(q[0], -220, W + 220), kl(q[1], -220, H + 220)]; }  /* wo der Punkt gerade steht */
   function bauStart(ri, schnell, zuegig) {  /* zuegig: Wechsel über das Zeichen, ein Schalter soll nicht warten lassen */
     bauWeg();
-    bau = { ri: ri, flach: false, t0: performance.now(), dauer: schnell ? 280 : (window.etcWolke && window.etcWolke.dauer) || (zuegig ? 960 : 1350), teile: [], weg: [] };
+    bau = { ri: ri, flach: false, t0: performance.now(), dauer: schnell || ruhig ? 280 : (window.etcWolke && window.etcWolke.dauer) || (zuegig ? 960 : 1350), teile: [], weg: [] };
     N.forEach(function (n) { n.bz = null; n.bv = Math.random() * .3; n.kr = (Math.random() - .5) * 150; });
     var ih = seite && seite.querySelector('.etc-ihalt'), a = api();
-    if (schnell) return;
+    if (schnell || ruhig) return;
     var lg = a ? a.graphLage() : null;
     if (lg) {  /* Ansicht Graph: die Wolke legt sich flach, jeder Punkt geht an seinen Ort im Graph (und hebt sich von dort wieder) */
       bau.flach = true;
