@@ -2257,39 +2257,67 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   fertig.appendChild(el('span', 'etc-fertig-text', 'Fertig')); var fertigX = el('span', 'etc-fertig-x'); fertigX.innerHTML = KREUZ; fertig.appendChild(fertigX);
   kopf.appendChild(sucheBox); kopf.appendChild(fertig);
   kopf.appendChild(wahlKnopf); kopf.appendChild(wahlListe);
-  /* die Kachel neben dem Menü wechselt zwischen Fundus und Projekten; nur da, wenn es Projekte gibt.
-     Sie zeigt, wo man ist: im Fundus („et“) ein leerer Kreis, bei den Projekten („etc.“) der gefüllte Kreis mit Strahlen.
-     Beim Wechsel füllt sich der Kreis (er bleibt so groß), dann wachsen die Strahlen nacheinander heraus (und zurück). */
+  /* Das Zeichen neben dem Menü zeigt, wo man ist, und wechselt dorthin, wo man nicht ist: der Kreis = die Seite, der Funke = die Wolke
+     (mit PROJEKTE_WELT: Kreis = Fundus „et“, Funke = Projekte „et cetera“). Beim Wechsel zieht sich der Kreis zu einem Kern
+     zusammen und die Strahlen schießen heraus (und zurück). Neu gezeichnet am 05.12.26, siehe favicon/zeichen.py. */
   var hatPr = false && reihe.some(function (k) { return WELT[k] === 'pr'; });  /* false: Schalter PROJEKTE_WELT */
   var weltKnopf = el('button', 'etc-welt-knopf'); weltKnopf.type = 'button';
-  var ZEICHEN = {"m":96,"strich":7,"basis":6.2,"spitze":4.4,"kreisEt":[81.1,68.0,83.9,67.0,86.7,66.3,89.6,65.9,92.5,65.7,95.3,65.8,98.1,66.2,100.8,66.7,103.5,67.4,106.1,68.3,108.6,69.3,111.1,70.5,113.5,71.9,115.8,73.4,118.0,75.2,120.1,77.1,122.0,79.3,123.8,81.6,125.3,84.1,126.5,86.8,127.5,89.6,128.1,92.6,128.5,95.6,128.4,98.6,128.0,101.6,127.3,104.5,126.3,107.4,125.0,110.1,123.5,112.6,121.7,115.0,119.7,117.2,117.5,119.2,115.2,121.0,112.7,122.6,110.1,123.9,107.4,125.0,104.7,125.9,101.9,126.6,99.0,127.0,96.1,127.1,93.2,127.0,90.3,126.6,87.5,125.9,84.8,125.0,82.2,123.8,79.7,122.3,77.3,120.7,75.1,118.8,73.1,116.8,71.3,114.6,69.6,112.2,68.1,109.7,66.9,107.1,65.8,104.4,65.0,101.6,64.4,98.7,64.0,95.8,63.9,92.8,64.1,89.8,64.6,86.8,65.4,83.8,66.5,81.0,68.0,78.2,69.7,75.7,71.7,73.3,74.0,71.2,76.5,69.4,79.1,67.9,81.9,66.7,84.8,65.8,87.8,65.2,90.7,64.9],"kreisEtc":[81.1,68.0,83.9,67.0,86.7,66.3,89.6,65.9,92.5,65.7,95.3,65.8,98.1,66.2,100.8,66.7,103.5,67.4,106.1,68.3,108.6,69.3,111.1,70.5,113.5,71.9,115.8,73.4,118.0,75.2,120.1,77.1,122.0,79.3,123.8,81.6,125.3,84.1,126.5,86.8,127.5,89.6,128.1,92.6,128.5,95.6,128.4,98.6,128.0,101.6,127.3,104.5,126.3,107.4,125.0,110.1,123.5,112.6,121.7,115.0,119.7,117.2,117.5,119.2,115.2,121.0,112.7,122.6,110.1,123.9,107.4,125.0,104.7,125.9,101.9,126.6,99.0,127.0,96.1,127.1,93.2,127.0,90.3,126.6,87.5,125.9,84.8,125.0,82.2,123.8,79.7,122.3,77.3,120.7,75.1,118.8,73.1,116.8,71.3,114.6,69.6,112.2,68.1,109.7,66.9,107.1,65.8,104.4,65.0,101.6,64.4,98.7,64.0,95.8,63.9,92.8,64.1,89.8,64.6,86.8,65.4,83.8,66.5,81.0,68.0,78.2,69.7,75.7,71.7,73.3,74.0,71.2,76.5,69.4,79.1,67.9,81.9,66.7,84.8,65.8,87.8,65.2,90.7,64.9],"strahlen":[[102.3,64.6,103.3,61.5,104.2,58.3,105.1,55.2,105.9,52.0,106.7,48.8,107.4,45.6,108.1,42.5,108.7,39.3,109.3,36.0,109.9,32.8,110.4,29.6,110.8,26.4,111.2,23.1,111.5,19.8,111.7,16.5],[124.7,81.8,126.9,80.3,129.2,78.9,131.5,77.6,133.8,76.2,136.2,75.0,138.6,73.8,140.9,72.6,143.3,71.4,145.8,70.3,148.2,69.2,150.6,68.1,153.1,67.1,155.6,66.1,158.1,65.2,160.7,64.3],[124.7,110.2,127.4,112.1,130.3,114.0,133.1,115.7,136.0,117.4,138.9,119.0,141.9,120.5,144.9,121.9,148.0,123.3,151.0,124.6,154.1,125.9,157.2,127.1,160.3,128.3,163.5,129.5,166.6,130.6,169.8,131.7],[92.0,127.7,92.3,130.3,92.5,132.9,92.6,135.5,92.6,138.0,92.6,140.6,92.4,143.1,92.2,145.6,91.9,148.2,91.4,150.7,90.9,153.1,90.3,155.6,89.6,158.1,88.9,160.5,88.1,163.0,87.2,165.4],[68.0,111.5,65.0,112.6,62.0,113.8,59.0,115.1,56.1,116.5,53.2,117.9,50.4,119.4,47.6,120.9,44.9,122.5,42.1,124.2,39.4,126.0,36.8,127.7,34.1,129.5,31.5,131.4,28.8,133.2,26.2,135.1],[67.4,81.5,64.8,80.6,62.1,79.6,59.5,78.6,57.0,77.5,54.4,76.3,51.8,75.2,49.3,74.0,46.8,72.7,44.3,71.4,41.9,70.1,39.4,68.7,37.0,67.3,34.6,65.8,32.3,64.2,30.0,62.6]]};
+  var ZEICHEN = {"m":96,"kreis":[84.9,68.5,86.9,67.8,88.9,67.3,91.0,67.0,93.1,66.7,95.1,66.7,97.2,66.7,99.3,67.0,101.3,67.3,103.3,67.8,105.3,68.4,107.2,69.2,109.1,70.0,110.9,71.0,112.6,72.1,114.3,73.3,115.9,74.7,117.4,76.1,118.8,77.6,120.1,79.3,121.3,81.0,122.3,82.8,123.3,84.6,124.1,86.6,124.7,88.6,125.3,90.6,125.7,92.7,125.9,94.8,126.0,96.9,125.9,99.1,125.7,101.2,125.3,103.3,124.8,105.4,124.1,107.4,123.2,109.4,122.2,111.3,121.1,113.1,119.8,114.8,118.4,116.5,116.9,118.0,115.3,119.4,113.5,120.7,111.7,121.8,109.8,122.8,107.9,123.7,105.9,124.4,103.8,125.0,101.7,125.4,99.6,125.7,97.5,125.8,95.4,125.8,93.3,125.6,91.2,125.3,89.1,124.9,87.1,124.3,85.1,123.6,83.2,122.8,81.3,121.8,79.5,120.7,77.8,119.5,76.2,118.2,74.6,116.8,73.1,115.2,71.8,113.6,70.5,111.9,69.4,110.1,68.4,108.2,67.5,106.2,66.8,104.2,66.2,102.1,65.7,100.0,65.4,97.9,65.3,95.7,65.3,93.5,65.5,91.3,65.8,89.2,66.3,87.0,67.0,84.9,67.8,82.9,68.7,80.9,69.9,79.0,71.1,77.2,72.5,75.5,74.0,73.9,75.7,72.4,77.4,71.0,79.2,69.8,81.2,68.7,83.2,67.7,85.2,66.9,87.3,66.3,89.4,65.8,91.6,65.5,93.8,65.3,96.0,65.2,98.1,65.3],"strich":7.2,"kern":0.3,"strahlen":[[96.0,96.0,96.5,89.5,97.0,83.0,97.5,76.4,98.1,69.9,98.7,63.4,99.3,56.9,100.0,50.4,100.7,43.9,101.4,37.4,102.2,30.9,102.9,24.4,103.8,17.9,104.6,11.4],[96.0,96.0,99.9,92.3,103.9,88.6,107.8,84.9,111.7,81.2,115.5,77.5,119.4,73.7,123.3,70.0,127.1,66.2,131.0,62.4,134.8,58.6,138.6,54.8,142.4,51.0,146.2,47.2],[96.0,96.0,102.1,96.4,108.1,96.9,114.2,97.4,120.2,97.9,126.3,98.5,132.3,99.1,138.4,99.7,144.4,100.3,150.5,101.0,156.5,101.7,162.6,102.4,168.6,103.1,174.6,103.9],[96.0,96.0,99.1,100.0,102.2,104.0,105.3,108.1,108.4,112.1,111.4,116.2,114.5,120.2,117.5,124.3,120.5,128.4,123.5,132.5,126.4,136.7,129.4,140.8,132.3,145.0,135.2,149.1],[96.0,96.0,95.2,102.4,94.5,108.8,93.7,115.3,93.0,121.7,92.4,128.1,91.7,134.5,91.1,141.0,90.5,147.4,89.9,153.8,89.4,160.3,88.8,166.7,88.3,173.2,87.8,179.6],[96.0,96.0,91.9,99.7,87.7,103.4,83.6,107.0,79.4,110.6,75.2,114.2,70.9,117.8,66.7,121.4,62.4,124.9,58.1,128.4,53.8,131.9,49.4,135.3,45.1,138.8,40.7,142.2],[96.0,96.0,89.9,95.2,83.8,94.5,77.7,93.7,71.6,92.9,65.5,92.0,59.4,91.2,53.3,90.3,47.2,89.4,41.1,88.5,35.0,87.6,28.9,86.7,22.9,85.7,16.8,84.8],[96.0,96.0,92.7,91.9,89.4,87.9,86.0,83.9,82.7,79.9,79.3,75.9,75.9,71.9,72.4,68.0,69.0,64.1,65.5,60.1,62.0,56.2,58.5,52.4,54.9,48.5,51.3,44.7]],"basis":4.8,"mitte":6.1,"spitze":5.2,"dreh":-30};
   weltKnopf.innerHTML = '<svg viewBox="0 0 192 192" aria-hidden="true"><path class="etc-z-fuell" fill="currentColor" stroke="none"/>'
     + '<path class="etc-z-strich" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var zeichenPfad = weltKnopf.querySelector('.etc-z-strich'), zeichenFuell = weltKnopf.querySelector('.etc-z-fuell'), zeichenT = 0, zeichenLauf = null;
   function zug(f, schluss) { var z = ''; for (var i = 0; i < f.length; i += 2) z += (i ? ' L' : 'M') + (+f[i]).toFixed(1) + ' ' + (+f[i + 1]).toFixed(1); return z + (schluss ? ' Z' : ''); }
-  function zeichenZiehen(t) {  /* t = 0: leerer Kreis (et), t = 1: gefüllt, mit Strahlen (etc.); der Kreis bleibt so groß */
+  /* Das Zeichen ist eine einzige Fläche (kein Strich): der Kreis als Federzug in zwei Hälften, seine Füllung, die Strahlen.
+     Dieselbe Rechnung wie bild() in favicon/zeichen.py. Alle Teilflächen laufen in dieselbe Richtung, sonst schneiden sie Löcher. */
+  function flaeche(f) {
+    var A = 0, n = f.length, i, o;
+    for (i = 0; i < n; i += 2) A += f[i] * f[(i + 3) % n] - f[(i + 2) % n] * f[i + 1];
+    if (A < 0) { o = []; for (i = n - 2; i >= 0; i -= 2) o.push(f[i], f[i + 1]); f = o; }
+    return zug(f, true) + ' ';
+  }
+  function zBand(L, breite, vorn, hinten) {  /* eine Mittellinie als Fläche; vorn/hinten: das Ende bzw. der Anfang ist rund */
+    var n = L.length / 2, hin = [], rueck = [], dx = 0, dy = 0, w = 0, d0 = null, i, k, g, c, si;
+    for (i = 0; i < n; i++) {
+      var a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1); dx = L[2 * b] - L[2 * a]; dy = L[2 * b + 1] - L[2 * a + 1];
+      var l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l; w = breite(i / (n - 1)); if (!i) d0 = [-dx, -dy, w];
+      hin.push(L[2 * i] - dy * w, L[2 * i + 1] + dx * w); rueck.unshift(L[2 * i] + dy * w, L[2 * i + 1] - dx * w);
+    }
+    if (vorn) for (k = 1; k < 6; k++) { g = Math.PI * k / 6; c = Math.cos(g) * w; si = Math.sin(g) * w; hin.push(L[2 * n - 2] - dy * c + dx * si, L[2 * n - 1] + dx * c + dy * si); }
+    hin = hin.concat(rueck);
+    if (hinten) for (k = 1; k < 6; k++) { g = Math.PI * k / 6; c = Math.cos(g) * d0[2]; si = Math.sin(g) * d0[2]; hin.push(L[0] - d0[1] * c + d0[0] * si, L[1] + d0[0] * c + d0[1] * si); }
+    return hin;
+  }
+  function zeichenZiehen(t) {  /* t = 0: der Kreis, t = 1: der Funke (der Kreis zieht sich zum Kern zusammen, acht Strahlen schießen heraus) */
     if (!ZEICHEN) return;
-    var Z = ZEICHEN, e = 0.5 - 0.5 * Math.cos(Math.PI * t), m = Z.m;
-    function teil(a, b) { return Math.max(0, Math.min(1, (e - a) / b)); }
-    var k = Z.kreisEt, f = teil(0, 0.45), voll = [], fuell = '';
-    if (f > 0.01) {  /* die Füllung wächst von innen bis an den Rand */
-      for (var i = 0; i < k.length; i += 2) voll.push(m + (k[i] - m) * f, m + (k[i + 1] - m) * f);
-      fuell = zug(voll, true);
+    var Z = ZEICHEN, m = Z.m, K = Z.kreis, nk = K.length / 2, i;
+    function teil(a, b) { return Math.max(0, Math.min(1, (t - a) / b)); }
+    function weich(x) { return x * x * (3 - 2 * x); }
+    function aus(x) { return 1 - Math.pow(1 - x, 3); }                                          /* schnell los, weich an */
+    function ueber(x) { return 1 + 2.5 * Math.pow(x - 1, 3) + 1.5 * Math.pow(x - 1, 2); }      /* ein wenig über das Ziel und zurück */
+    function strich(u) { return Z.strich / 2 * (1.16 - 0.34 * Math.pow(u, 1.3)); }              /* der Zug setzt kräftig an und wird leichter */
+    var q = 1 - (1 - Z.kern) * weich(teil(0, 0.5)), k = [], h = nk >> 1;
+    for (i = 0; i < K.length; i++) k.push(m + (K[i] - m) * q);
+    var d = flaeche(zBand(k.slice(0, 2 * h + 2), function (u) { return strich(u * h / (nk - 1)); }, false, true))
+          + flaeche(zBand(k.slice(2 * h), function (u) { return strich((h + u * (nk - 1 - h)) / (nk - 1)); }, true, false));
+    var f = aus(teil(0, 0.4));
+    if (f > 0.01) {  /* die Füllung wächst von innen bis an den Strich */
+      var voll = []; for (i = 0; i < k.length; i++) voll.push(m + (k[i] - m) * f);
+      d += flaeche(voll);
     }
-    for (var s = 0; s < Z.strahlen.length; s++) {  /* Strahlen wachsen nacheinander, zur Spitze etwas schmaler */
-      var L = Z.strahlen[s], a = teil(0.4 + s * 0.06, 0.3), n = Math.max(2, Math.round(L.length / 2 * a));
-      if (a < 0.03) continue;
-      var hin = [], rueck = [];
+    var dreh = Z.dreh * (1 - aus(teil(0.15, 0.85))) * Math.PI / 180, co = Math.cos(dreh), sn = Math.sin(dreh);
+    var bc = 2 * Z.mitte - (Z.basis + Z.spitze) / 2;
+    for (var s = 0; s < Z.strahlen.length; s++) {  /* die Strahlen schießen kurz nacheinander aus der Mitte und drehen sich dabei an ihren Ort */
+      var a = teil(0.24 + s * 0.018, 0.6); if (a < 0.02) continue;
+      var L = Z.strahlen[s], n = L.length / 2, g = ueber(a), dick = Math.min(1, 0.4 + a * 1.5), linie = [];
       for (var j = 0; j < n; j++) {
-        var x = L[2 * j], y = L[2 * j + 1], a0 = Math.max(0, j - 1), b0 = Math.min(n - 1, j + 1);
-        var dx = L[2 * b0] - L[2 * a0], dy = L[2 * b0 + 1] - L[2 * a0 + 1], l = Math.hypot(dx, dy) || 1;
-        var w = Z.basis + (Z.spitze - Z.basis) * (j / (n - 1));
-        hin.push(x - dy / l * w, y + dx / l * w); rueck.unshift(x + dy / l * w, y - dx / l * w);
+        var u = g * j, i0 = Math.min(n - 2, Math.floor(u)), fr = u - i0;
+        var x = L[2 * i0] + (L[2 * i0 + 2] - L[2 * i0]) * fr - m, y = L[2 * i0 + 1] + (L[2 * i0 + 3] - L[2 * i0 + 1]) * fr - m;
+        linie.push(m + x * co - y * sn, m + x * sn + y * co);
       }
-      fuell += ' ' + zug(hin.concat(rueck), true);
+      d += flaeche(zBand(linie, function (v) { return dick * (Z.basis * (1 - v) * (1 - v) + 2 * bc * v * (1 - v) + Z.spitze * v * v); }, true, false));
     }
-    zeichenPfad.setAttribute('d', zug(k, false));
-    zeichenFuell.setAttribute('d', fuell);
+    zeichenPfad.setAttribute('d', '');
+    zeichenFuell.setAttribute('d', d);
   }
   /* während des Wechsels fließt auch das Favicon im Tab mit (Chrome, Firefox; Safari springt am Ende um) */
   var tabLeinwand = document.createElement('canvas'), tabZuletzt = 0;
@@ -2298,18 +2326,18 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     if (jetzt - tabZuletzt < 40 || !window.Path2D) return;
     tabZuletzt = jetzt;
     var c = tabLeinwand.getContext('2d'); if (!c) return;
-    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 64, 64); c.setTransform(64 / 192, 0, 0, 64 / 192, 0, 0);
-    c.lineWidth = 11; c.lineCap = 'round'; c.lineJoin = 'round';
+    var lupe = (2.25 - 1.25 * zeichenT) * 64 / 192;  /* der Kreis allein steht im Favicon größer im Feld (zeichen.py) */
+    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 64, 64); c.setTransform(lupe, 0, 0, lupe, 32 - 96 * lupe, 32 - 96 * lupe);
     c.strokeStyle = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? '#fff' : '#000';
     c.fillStyle = c.strokeStyle;
-    c.fill(new Path2D(zeichenFuell.getAttribute('d') || 'M0 0')); c.stroke(new Path2D(zeichenPfad.getAttribute('d')));
+    c.fill(new Path2D(zeichenFuell.getAttribute('d') || 'M0 0'));
     var url = tabLeinwand.toDataURL('image/png'), ls = document.querySelectorAll('link[rel~="icon"]');
     for (var i = 0; i < ls.length; i++) ls[i].href = url;
   }
   function zeichenNach(ziel, ohneTab) {  /* ohneTab: nur das Zeichen, Favicon und Titel bleiben (Wechsel Wolke ⇄ Seite) */
     cancelAnimationFrame(zeichenLauf);
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { zeichenT = ziel; zeichenZiehen(ziel); return; }
-    var von = zeichenT, dauer = (hatWolke ? 420 : 900) * Math.abs(ziel - von), t0 = performance.now();  /* am Rechner zügiger (Christian, 05.12.26) */
+    var von = zeichenT, dauer = (hatWolke ? 720 : 900) * Math.abs(ziel - von), t0 = performance.now();
     (function schritt(jetzt) {
       var u = dauer ? Math.min(1, (jetzt - t0) / dauer) : 1; zeichenT = von + (ziel - von) * u; zeichenZiehen(zeichenT);
       if (u < 1) { if (!ohneTab) tabZeichen(jetzt); zeichenLauf = requestAnimationFrame(schritt); }
@@ -3834,7 +3862,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   var FONT = '"Commissioner Flare", system-ui, sans-serif', NAH = 420;
   var huelle = document.createElement('div'); huelle.id = 'etc-wolke';
   huelle.innerHTML = '<canvas><\/canvas><div class="ew-bau"><\/div><button type="button" class="ew-welt"><\/button><button type="button" class="ew-weiter">zur seite<\/button>'
-    + '<div class="ew-hinweis">scrollen fährt hinein, bis hinunter zur seite · seitlich wischen schiebt · ziehen dreht · klick zeigt verbindungen, zweiter klick öffnet<\/div>';
+    + '<div class="ew-hinweis">scrollen fährt hinein, bis hinunter zur seite · seitlich wischen schiebt · ziehen oder ⌥ + wischen dreht · klick zeigt verbindungen, zweiter klick öffnet<\/div>';
   var stil = document.createElement('style');
   stil.textContent = '#etc-wolke{position:fixed;inset:0;z-index:950;font:14px/1.45 "Commissioner Flare",system-ui,sans-serif;color:#000;-webkit-font-smoothing:antialiased;overscroll-behavior:none}'
     + 'html.nacht #etc-wolke{color:#fff}'
@@ -3924,10 +3952,11 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     if (!z) { ganz(); return; } ziel.cx = s[0] / z; ziel.cy = s[1] / z; ziel.cz = s[2] / z; ziel.dist = Math.min(weit(), 1150); weg = 0; tief = 0;
   }
   function uebersicht() { if (weltPr) zuDenProjekten(); else ganz(); }
+  var darfTief = true, darfDurch = true, vorStand = 0;  /* Trackpad: ein einziger Wisch mit seinem Ausrollen öffnet keinen Eintrag und fällt nicht durch die Wolke auf die Seite, siehe wheel */
   function fahre(v, mx, my) {  /* v > 0: vorwärts, in Einheiten des Raums; die Maus lenkt */
     if (sel >= 0) {  /* ein Eintrag ist gewählt: heran und weiter hinein öffnet ihn auf der Seite, weit zurück geht es wieder ins Ganze */
       var vorher = ziel.dist; ziel.dist = kl(ziel.dist - v, NAH, 2400);
-      if (v > 0 && vorher <= NAH + 1) { tief += v; if (tief > 520) oeffne(sel); }
+      if (v > 0 && vorher <= NAH + 1) { if (darfTief) { tief += v; if (tief > 520) oeffne(sel); } }
       else if (v < 0 && vorher >= 2399) { tief += v; if (tief < -420) abwahl(); }
       else tief = 0;
       return;
@@ -3936,6 +3965,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     var A = achsen(cam), dx = mx - MX, dy = my - H / 2, k, a, b;
     if (v > 0) {
       a = Math.min(v, Math.max(0, ziel.dist - NAH)); b = v - a; k = v / F * .9;
+      if (!darfDurch) b = Math.min(b, Math.max(0, RAUM - 250 - (ziel.cx * A.D[0] + ziel.cy * A.D[1] + ziel.cz * A.D[2] - ziel.dist)));  /* am unteren Rand hält die Wolke; der nächste Wisch führt hinunter */
       ziel.dist -= a; weg += b;
       ziel.cx += (A.R[0] * dx + A.U[0] * dy) * k + A.D[0] * b; ziel.cy += (A.R[1] * dx + A.U[1] * dy) * k + A.D[1] * b; ziel.cz += (A.R[2] * dx + A.U[2] * dy) * k + A.D[2] * b;
     } else {
@@ -4099,7 +4129,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       }
       if (n.q && n.q[3] > 190 && n.hl > .05 && n.q[0] > -40 && n.q[0] < bw + 40 && n.q[1] > -40 && n.q[1] < H + 40) sichtbar++;
     }
-    var A = achsen(cam), vor = (cam.cx - A.D[0] * cam.dist) * A.D[0] + (cam.cy - A.D[1] * cam.dist) * A.D[1] + (cam.cz - A.D[2] * cam.dist) * A.D[2];
+    var A = achsen(cam), vor = (cam.cx - A.D[0] * cam.dist) * A.D[0] + (cam.cy - A.D[1] * cam.dist) * A.D[1] + (cam.cz - A.D[2] * cam.dist) * A.D[2]; vorStand = vor;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = farbe(GRUND, 1 - weich(kl((U - .3) / .6, 0, 1))); ctx.fillRect(0, 0, W, H);  /* dahinter kommt die Seite hervor */
     schilder.length = 0;
@@ -4139,7 +4169,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       return;
     }
     /* durch die Wolke hindurch, oder seitlich hinausgefahren: dann baut sich die Seite */
-    if (phase === 'wolke' && sel < 0 && weg > 0 && richtung > 0 && !zieht && (vor > RAUM - 200 || sichtbar <= 2)) ab();
+    if (phase === 'wolke' && sel < 0 && weg > 0 && richtung > 0 && !zieht && darfDurch && (vor > RAUM - 200 || sichtbar <= 2)) ab();
   }
 
   /* ── der Übergang: die Seite baut sich aus der Wolke (ri = 1) und löst sich wieder in sie auf (ri = -1) ── */
@@ -4147,7 +4177,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   function anker(t) { var q = t.n.q || aussen(t.n); return [kl(q[0], -220, W + 220), kl(q[1], -220, H + 220)]; }  /* wo der Punkt gerade steht */
   function bauStart(ri, schnell, zuegig) {  /* zuegig: Wechsel über das Zeichen, ein Schalter soll nicht warten lassen */
     bauWeg();
-    bau = { ri: ri, flach: false, t0: performance.now(), dauer: schnell ? 280 : (window.etcWolke && window.etcWolke.dauer) || (zuegig ? 780 : 1350), teile: [], weg: [] };
+    bau = { ri: ri, flach: false, t0: performance.now(), dauer: schnell ? 280 : (window.etcWolke && window.etcWolke.dauer) || (zuegig ? 960 : 1350), teile: [], weg: [] };
     N.forEach(function (n) { n.bz = null; n.bv = Math.random() * .3; n.kr = (Math.random() - .5) * 150; });
     var ih = seite && seite.querySelector('.etc-ihalt'), a = api();
     if (schnell) return;
@@ -4292,22 +4322,45 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   cv.addEventListener('pointerleave', function () { if (!zieht) hov = -1; });
   cv.addEventListener('pointercancel', function () { zieht = null; cv.classList.remove('zieht'); });
   cv.addEventListener('dblclick', function (ev) { if (phase === 'wolke' && unter(ev.clientX, ev.clientY) < 0) uebersicht(); });  /* Doppelklick ins Leere: zurück auf das Ganze */
+  /* Rad und Trackpad. Am Trackpad (Mac) kommen viele kleine Schritte, beide Achsen zugleich, und nach dem Loslassen rollt die Bewegung aus.
+     Darum: (1) feiner übersetzt als das Mausrad; (2) ein Wisch bleibt bei seiner Achse, hinein oder seitlich, statt zwischen beiden zu springen;
+     (3) das Ausrollen eines Wischs öffnet keinen Eintrag und trägt nicht durch die Wolke auf die Seite: am unteren Rand hält sie, der nächste Wisch
+     führt hinunter (wie beim Scrollen in einem Feld, das am Ende angekommen ist); (4) ⌥ + zwei Finger dreht, ohne zu klicken. */
+  var geste = { t: 0, achse: '', sx: 0, sy: 0 }, padBis = 0;
   huelle.addEventListener('wheel', function (ev) {
     ev.preventDefault(); if (phase !== 'wolke') return;
     regung();
-    var f = ev.deltaMode === 1 ? 32 : ev.deltaMode === 2 ? H : 1, dy = ev.deltaY * f, dx = ev.deltaX * f;
+    var jetzt = performance.now(), f = ev.deltaMode === 1 ? 32 : ev.deltaMode === 2 ? H : 1, dy = ev.deltaY * f, dx = ev.deltaX * f;
+    if (ev.deltaMode === 0 && (ev.wheelDeltaY === undefined || Math.abs(ev.wheelDeltaY) % 120 !== 0 || (dx && !ev.shiftKey))) padBis = jetzt + 1500;  /* ein Mausrad kommt in ganzen Rasten */
+    var pad = jetzt < padBis;
+    if (jetzt - geste.t > 140) {  /* neuer Wisch */
+      geste.achse = ''; geste.sx = geste.sy = 0; tief = 0;
+      darfTief = !pad || sel < 0 || ziel.dist <= NAH + 40;        /* schon ganz heran: jetzt öffnet weiteres Hineinfahren */
+      darfDurch = !pad || vorStand > RAUM - 620;  /* schon unten: jetzt geht es auf die Seite */
+    }
+    geste.t = jetzt;
     /* zwei Finger auseinander (Trackpad) zoomt hinein, zusammen hinaus */
-    if (ev.ctrlKey) { fahre(kl(-dy * 16, -700, 700), ev.clientX, ev.clientY); return; }
+    if (ev.ctrlKey) { fahre(kl(-dy * (pad ? 14 : 16), -700, 700), ev.clientX, ev.clientY); return; }
+    if (ev.altKey) { ziel.yaw -= kl(dx, -200, 200) * .0045; ziel.pitch = kl(ziel.pitch - kl(dy, -200, 200) * .0035, -1.1, 1.1); schwung = [0, 0]; return; }  /* ⌥: drehen, die Wolke folgt den Fingern */
     if (ev.shiftKey && !dx) { dx = dy; dy = 0; }  /* Maus: Umschalt + Rad schiebt seitlich */
-    /* Rad und zwei Finger: hinunterscrollen heißt weiter, wie auf jeder Seite; seitlich wandert die Wolke mit */
-    if (Math.abs(dx) > Math.abs(dy) * 1.1) schiebe(dx); else if (dy) fahre(kl(dy, -400, 400) * 2, ev.clientX, ev.clientY);
+    geste.sx += Math.abs(dx); geste.sy += Math.abs(dy);
+    if (!geste.achse) { if (geste.sx + geste.sy < (pad ? 5 : 0.5)) return; geste.achse = geste.sx > geste.sy * 1.15 ? 'x' : 'y'; }
+    else if (geste.achse === 'x' ? geste.sy > geste.sx * 3 && geste.sy > 90 : geste.sx > geste.sy * 3 && geste.sx > 90) { geste.achse = geste.achse === 'x' ? 'y' : 'x'; geste.sx = geste.sy = 0; }  /* deutlich umgeschwenkt */
+    /* hinunterscrollen heißt weiter, wie auf jeder Seite; seitlich wandert die Wolke mit */
+    if (geste.achse === 'x') schiebe(dx);
+    else if (dy) fahre(pad ? kl(dy, -260, 260) * 1.2 : kl(dy, -400, 400) * 2, ev.clientX, ev.clientY);
   }, { passive: false });
-  /* Safari meldet das Zoomen mit zwei Fingern als eigene Geste */
-  var gMass = 1;
-  huelle.addEventListener('gesturestart', function (ev) { ev.preventDefault(); gMass = 1; });
+  /* Safari meldet das Zoomen und Drehen mit zwei Fingern als eigene Geste */
+  var gMass = 1, gDreh = 0, gDrehAn = false;
+  huelle.addEventListener('gesturestart', function (ev) { ev.preventDefault(); gMass = 1; gDreh = 0; gDrehAn = false; tief = 0; darfTief = sel < 0 || ziel.dist <= NAH + 40; darfDurch = vorStand > RAUM - 620; });
   huelle.addEventListener('gesturechange', function (ev) {
     ev.preventDefault(); if (phase !== 'wolke') return;
-    var s = ev.scale || 1; fahre(kl((s - gMass) * 1200, -700, 700), ev.clientX || MX, ev.clientY || H / 2); gMass = s; regung();
+    var s = ev.scale || 1, r = +ev.rotation || 0;
+    if (gDrehAn || Math.abs(r) > 7) {  /* die Finger drehen: die Wolke dreht mit */
+      if (!gDrehAn) { gDrehAn = true; gDreh = r; }
+      ziel.yaw -= (r - gDreh) * Math.PI / 180; gDreh = r; schwung = [0, 0];
+    }
+    fahre(kl((s - gMass) * 1200, -700, 700), ev.clientX || MX, ev.clientY || H / 2); gMass = s; regung();
   });
   weiter.addEventListener('click', function () { ab(); });
   /* das Zeichen der Seite, an derselben Stelle: ein Klick wechselt dort die Welt, hier folgt die Betonung */
@@ -4331,7 +4384,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     if (k === 'Escape') { if (sel >= 0) abwahl(); else ab(); }
     else if (k === 'Enter') { if (sel >= 0 && tast >= 0 && nachbar[tast]) waehle(tast); else if (sel >= 0) oeffne(sel); else ab(); }
     else if ((k === 'ArrowDown' || k === 'ArrowUp') && sel >= 0) { var l = N[sel].l, p = l.indexOf(tast); if (l.length) tast = k === 'ArrowDown' ? l[(p + 1) % l.length] : l[p <= 0 ? l.length - 1 : p - 1]; }
-    else if (k === 'ArrowDown' || k === 'PageDown' || k === ' ') fahre(320, MX, H / 2);
+    else if (k === 'ArrowDown' || k === 'PageDown' || k === ' ') { darfTief = darfDurch = true; fahre(320, MX, H / 2); }
     else if (k === 'ArrowUp' || k === 'PageUp') fahre(-320, MX, H / 2);
     else if (k === 'ArrowLeft' || k === 'ArrowRight') { ziel.yaw += k === 'ArrowLeft' ? .25 : -.25; regung(); }
     else if (k.length === 1) { ab(true); fertig = false; }  /* tippen: gleich zur Seite, dort sucht es */
@@ -4341,7 +4394,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   window.addEventListener('resize', function () { if (phase === 'ab' || phase === 'an') { if (bau && bau.ri < 0) { bauWeg(); phase = 'wolke'; huelle.classList.remove('bau'); } else { schluss(); return; } } if (phase !== 'aus') groesse(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { N.forEach(function (n) { n.tw = 0; }); });
 
-  window.etcWolke = { zeige: zeige, ab: ab, waehle: waehle, stand: function () { return { phase: phase, sel: sel, weg: Math.round(weg), dist: Math.round(cam.dist), bau: +bauU.toFixed(3), flach: !!(bau && bau.flach), liegt: gesZahl, teile: bau ? bau.teile.length : 0, cx: Math.round(ziel.cx), cz: Math.round(ziel.cz) }; }, N: N, fahre: fahre, zeichne: function (z) { for (var i = 0; i < (z || 1); i++) if (phase !== 'aus') zeichne(1); } };
+  window.etcWolke = { zeige: zeige, ab: ab, waehle: waehle, stand: function () { return { vor: Math.round(vorStand), raum: Math.round(RAUM), pad: performance.now() < padBis, achse: geste.achse, durch: darfDurch, phase: phase, sel: sel, weg: Math.round(weg), dist: Math.round(cam.dist), bau: +bauU.toFixed(3), flach: !!(bau && bau.flach), liegt: gesZahl, teile: bau ? bau.teile.length : 0, cx: Math.round(ziel.cx), cz: Math.round(ziel.cz) }; }, N: N, fahre: fahre, zeichne: function (z) { for (var i = 0; i < (z || 1); i++) if (phase !== 'aus') zeichne(1); } };
 
   /* von der Seite aus jederzeit zurück: am oberen Rand weiter nach oben scrollen oder herauszoomen (Christian, 05.12.26).
      Es zählt eine neue Bewegung, nicht der Nachlauf eines Scrollens, das oben ankommt; im Graph und auf der Karte gehört das Rad dem Bild. */
