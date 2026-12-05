@@ -329,10 +329,12 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
   /* iOS zoomt beim Antippen von Feldern unter 16 px hinein und bleibt dann seitlich verschiebbar */
   .etc input, .etc .etc-suche-kopf, .etc select, .etc textarea { font-size: 16px; }
 }
-/* am Rechner wie bei haegeman-temmerman: die Kachel erscheint erst, wenn die Maus links auf dem Fundus ist;
-   bei den Projekten bleibt das Zeichen stehen, damit man sieht, dass man woanders ist */
+/* am Rechner steht das Zeichen fest oben links vor dem Menü, in beiden Welten und in der Wolke an derselben Stelle (Christian, 05.12.26);
+   vorher erschien es im Fundus erst, wenn die Maus links war */
 @media (hover: hover) and (min-width: 801px) {
-  .etc[data-welt="etc"] .etc-links:not(:hover):not(:focus-within) .etc-welt-knopf { width: 0; margin-left: -16px; opacity: 0; border-color: transparent; }
+  .etc .etc-mit-zeichen .etc-welt-knopf { order: -1; margin-left: -11px; margin-right: -6px; }
+  .etc .etc-mit-zeichen .etc-wahl-knopf, .etc .etc-mit-zeichen .etc-suche-box { margin-left: 0; width: auto; }
+  .etc .etc-mit-zeichen .etc-wahl-liste { left: calc(var(--rand) + 27px); }
 }
 
 /* Wechsel der Welt: die linke Seite blendet neu ein */
@@ -2329,6 +2331,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   weltTitel();
   weltKnopf.hidden = !hatPr;
   kopf.appendChild(weltKnopf);
+  if (hatPr) kopf.classList.add('etc-mit-zeichen');  /* am Rechner steht das Zeichen dann vorn, siehe CSS */
   weltKnopf.addEventListener('click', function () {
     welt = welt === 'etc' ? 'pr' : 'etc';
     root.setAttribute('data-welt', welt);
@@ -3776,6 +3779,8 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     }
     if (beimLaden === true && wieder && altSam === '1' && !root.classList.contains('etc-zeige-sammlung') && aufTafel.length) zeigeSammlung(true);
   }
+  /* für die Wolke (wolke.js): dieselbe Sammlung und dieselben Handgriffe wie ein Klick auf die Zeile */
+  window.etcSeite = { lege: tafel, nimm: function (id) { nimmKarte(wer(id)); }, liegt: function () { return aufTafel.slice(); }, wer: wer, ansicht: function () { return ansicht; } };
   vonAdresse(true);
   window.addEventListener('hashchange', vonAdresse);
   var mitSuche = null; try { mitSuche = sessionStorage.getItem('etc-suche-start'); sessionStorage.removeItem('etc-suche-start'); } catch (e) {}
@@ -3783,21 +3788,23 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
 })();
 </script>
 <script>
-/* Wolke: der räumliche Einstieg in die Seite (Claude, 05.12.26, Test auf Wunsch von Christian).
-   Nur am Desktop. Wer die Seite ohne Adresse eines Eintrags öffnet, steht vor der Wolke aller Fundus-Einträge;
-   scrollen fährt hindurch, dahinter liegt die Seite, wie sie ist: Am Ende der Wolke kommt sie von hinten näher, bis sie das Fenster füllt.
-   Zurück geht es jederzeit: am oberen Rand der Seite weiter nach oben scrollen (oder herauszoomen), ein Menüpunkt ist sie nicht (Christian: nur über
-   Hinein- und Herauszoomen). Der flache Graph fällt am Desktop aus dem Menü. Das Zeichen oben links wechselt wie auf der Seite zwischen Fundus (et) und Projekten (et cetera).
-   Dann weicht die Seite nach hinten und die Wolke schiebt sich wieder davor.
+/* Wolke: die Seite aus der Ferne (Claude, 05.12.26, Test auf Wunsch von Christian). Nur am Desktop.
+   Eine Seite, zwei Entfernungen: Von weitem ist der Fundus eine Wolke im Raum, aus der Nähe die Liste. Wer die Seite ohne Adresse eines Eintrags
+   öffnet, steht vor der Wolke; hineinscrollen fährt hindurch, am Ende ordnen sich die Punkte zu den Zeilen der Liste: Die Seite baut sich aus der Wolke.
+   Zurück löst sich die Liste wieder in die Wolke auf: am oberen Rand weiter nach oben scrollen oder herauszoomen. Ein Menüpunkt ist die Wolke nicht.
+   Was beide Zustände verbindet:
+   · das Zeichen oben links steht immer an derselben Stelle und wechselt hier wie dort zwischen Fundus (et) und Projekten (et cetera);
+   · die Sammlung ist dieselbe: Ein Klick auf einen Punkt legt den Eintrag in die Sammlung wie ein Klick auf die Zeile, die Sammlung steht dann
+     rechts neben der Wolke (dort liest man die Notiz), und was in der Sammlung liegt, ist in der Wolke schwarz markiert.
    Daten: #etc-wolke-daten und wolke-atlas.jpg, beides aus wolke.py. Eigene 3D-Projektion auf Canvas, keine Bibliothek. */
 (function () {
   'use strict';
   var wurzel = document.documentElement;
   function frei() { wurzel.classList.remove('etc-wolke-vor'); }
-  var D = null, ADR = {};
+  var D = null;
   try { D = JSON.parse(document.getElementById('etc-wolke-daten').textContent); } catch (e) { D = null; }
-  try { ADR = JSON.parse(document.getElementById('etc-adressen').textContent); } catch (e) { ADR = {}; }
-  var desktop = window.matchMedia && matchMedia('(min-width: 801px) and (hover: hover)').matches;
+  var MQ = '(min-width: 801px) and (hover: hover)';
+  var desktop = window.matchMedia && matchMedia(MQ).matches;
   if (!D || !D.n || !D.n.length || !desktop) { frei(); return; }
   window.etcWolkeDa = true;
 
@@ -3805,27 +3812,22 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   var BER = ['wissen', 'bauwerke', 'büros', 'literatur', 'personen', 'weiteres'];
   var FONT = '"Commissioner Flare", system-ui, sans-serif', NAH = 420;
   var huelle = document.createElement('div'); huelle.id = 'etc-wolke';
-  huelle.innerHTML = '<canvas><\/canvas><button type="button" class="ew-welt"><\/button><button type="button" class="ew-weiter">zur seite<\/button>'
-    + '<div class="ew-fuss"><span class="ew-nr"><\/span><span class="ew-ti"><\/span><span class="ew-mehr"><\/span><button type="button" class="ew-auf">öffnen ↵<\/button><\/div>'
-    + '<div class="ew-hinweis">scrollen oder zoomen fährt durch die wolke · ziehen dreht · klick wählt · dahinter liegt die seite<\/div>';
+  huelle.innerHTML = '<canvas><\/canvas><div class="ew-bau"><\/div><button type="button" class="ew-welt"><\/button><button type="button" class="ew-weiter">zur seite<\/button>'
+    + '<div class="ew-hinweis">scrollen fährt hinein, bis zur seite · seitlich wischen schiebt · ziehen dreht · klick legt in die sammlung<\/div>';
   var stil = document.createElement('style');
-  stil.textContent = '#etc-wolke{position:fixed;inset:0;z-index:950;font:14px/1.45 "Commissioner Flare",system-ui,sans-serif;color:#000;-webkit-font-smoothing:antialiased}'
+  stil.textContent = '#etc-wolke{position:fixed;inset:0;z-index:950;font:14px/1.45 "Commissioner Flare",system-ui,sans-serif;color:#000;-webkit-font-smoothing:antialiased;overscroll-behavior:none}'
     + 'html.nacht #etc-wolke{color:#fff}'
     + '#etc-wolke canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}'
     + '#etc-wolke canvas.zieht{cursor:grabbing}#etc-wolke canvas.zeigt{cursor:pointer}'
-    + '#etc-wolke button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}'
-    + '#etc-wolke .ew-weiter{position:absolute;right:22px;top:14px;color:#8a8a8a}#etc-wolke .ew-weiter:hover{color:inherit}'
-    + '#etc-wolke .ew-welt{position:absolute;left:22px;top:12px;width:28px;height:28px}#etc-wolke .ew-welt[hidden]{display:none}#etc-wolke .ew-welt svg{display:block;width:100%;height:100%}'
-    + '#etc-wolke .ew-fuss{position:absolute;left:50%;bottom:40px;transform:translate(-50%,12px);max-width:92vw;display:flex;align-items:baseline;gap:14px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}'
-    + '#etc-wolke .ew-fuss.auf{opacity:1;transform:translate(-50%,0);pointer-events:auto}'
-    + '#etc-wolke .ew-nr,#etc-wolke .ew-mehr{color:#8a8a8a;font-size:12.5px;font-variant-numeric:tabular-nums}'
-    + '#etc-wolke .ew-ti{font-size:18px;overflow:hidden;text-overflow:ellipsis;max-width:52vw;cursor:pointer}'
-    + '#etc-wolke .ew-auf{font-size:12.5px;border-bottom:1px solid currentColor}'
-    + '#etc-wolke .ew-hinweis{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);color:#8a8a8a;font-size:12px;white-space:nowrap;pointer-events:none}'
-    + '#etc-wolke.ab{pointer-events:none}#etc-wolke.ab>:not(canvas){opacity:0;transition:opacity .25s}'
-    + '';
+    + '#etc-wolke .ew-bau{position:absolute;inset:0;pointer-events:none;overflow:hidden}'
+    + '#etc-wolke>button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}'
+    + '#etc-wolke .ew-weiter{position:absolute;left:64px;top:9px;line-height:28px;color:#8a8a8a;transition:opacity .25s}#etc-wolke .ew-weiter:hover{color:inherit}'
+    + '#etc-wolke .ew-welt{position:absolute;left:17px;top:9px;width:28px;height:28px;box-sizing:border-box;border:1px solid transparent;border-radius:6px;overflow:hidden}'
+    + '#etc-wolke .ew-welt[hidden]{display:none}#etc-wolke .ew-welt svg{display:block;width:100%;height:100%}'
+    + '#etc-wolke .ew-hinweis{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);color:#8a8a8a;font-size:12px;white-space:nowrap;pointer-events:none;transition:opacity .6s}'
+    + '#etc-wolke .ew-hinweis.weg,#etc-wolke.bau .ew-hinweis,#etc-wolke.bau .ew-weiter{opacity:0}';
   document.head.appendChild(stil);
-  var cv = huelle.querySelector('canvas'), ctx = cv.getContext('2d'), fuss = huelle.querySelector('.ew-fuss');
+  var cv = huelle.querySelector('canvas'), ctx = cv.getContext('2d');
   var W = 0, H = 0, dpr = 1, GRUND = '255,255,255', TINTE = '0,0,0';
   var atlas = new Image(), atlasDa = false; atlas.onload = function () { atlasDa = true; };
 
@@ -3838,7 +3840,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
 
   N.forEach(function (n, i) {
     n.i = i; n.p = [0, 0, 0, 0, 0]; n.von = [0, 0, 0, 0, 0]; n.nach = [0, 0, 0, 0, 0]; n.t0 = 0; n.dau = 850; n.bogen = (rnd() - .5) * 520;
-    n.hl = 0; n.hs = 0; n.la = 0; n.tw = 0; n.tk = ''; n.sicht = 0; n.q = null; n.box = null; n.pr = n.b === 'projekte'; n.beiPr = false;
+    n.hl = 0; n.hs = 0; n.la = 0; n.tw = 0; n.tk = ''; n.sicht = 0; n.q = null; n.box = null; n.pr = n.b === 'projekte'; n.beiPr = false; n.be = 0; n.bz = null; n.bv = 0;
   });
   N.forEach(function (n) { if (n.pr) n.l.forEach(function (j) { N[j].beiPr = true; }); });  /* woraus sich ein Projekt speist */
   var KANTEN = []; N.forEach(function (n) { n.l.forEach(function (j) { if (j > n.i) KANTEN.push([n.i, j]); }); });
@@ -3871,12 +3873,20 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     var weiten = P.map(function (p) { return Math.sqrt(p[0] * p[0] + p[1] * p[1] + p[2] * p[2]); }).sort(function (a, b) { return a - b; });
     RAUM = weiten[Math.floor(weiten.length * .92)] + 60;
   })();
+  var NACH = {}; N.forEach(function (n) { NACH[n.id] = n; });
 
   /* ── Kamera: kreist um eine Mitte; scrollen holt sie heran und schiebt sie dann durch die Wolke ── */
   var cam = { yaw: .4, pitch: -.12, dist: 2600, cx: 0, cy: 0, cz: 0 }, ziel = { yaw: 1.1, pitch: -.12, dist: 1500, cx: 0, cy: 0, cz: 0 };
-  var phase = 'aus', sel = -1, hov = -1, tast = -1, folge = false, nachbar = {}, letzteRegung = 0, schwung = [0, 0], weg = 0, schilder = [], zieht = null;
-  var weltPr = false, richtung = 1, abStart = 0, abVon = 0, daJetzt = 0, lauf = 0, zuletzt = 0, seite = document.getElementById('etc');
-  function weit() { return kl(F * RAUM / Math.max(240, H / 2 - 60) * .8, 1000, 3400); }  /* Abstand, bei dem die ganze Wolke ins Fenster passt */
+  var phase = 'aus', sel = -1, hov = -1, tast = -1, folge = false, nachbar = {}, letzteRegung = 0, schwung = [0, 0], weg = 0, tief = 0, schilder = [], zieht = null;
+  var weltPr = false, richtung = 1, lauf = 0, zuletzt = 0, seite = document.getElementById('etc');
+  var ges = {}, gesText = '', gesZahl = 0;      /* was in der Sammlung liegt */
+  var rechts = 0, rechtsZiel = 0, halbRechts = 0, MX = 0, clipWar = -1;  /* liegt etwas in der Sammlung, steht sie rechts neben der Wolke */
+  var bau = null, bauU = 0, hinweisZeit = 0;
+  var bauLage = huelle.querySelector('.ew-bau'), hinweis = huelle.querySelector('.ew-hinweis'), weiter = huelle.querySelector('.ew-weiter'), weltK = huelle.querySelector('.ew-welt');
+  var orig = document.querySelector('.etc .etc-welt-knopf');
+  function api() { return window.etcSeite || null; }
+  function halb() { return Math.min(H, W - rechtsZiel) / 2; }
+  function weit() { return kl(F * RAUM / Math.max(240, halb() - 60) * (W - rechtsZiel < H ? 1 : .8), 1000, 3800); }  /* Abstand, bei dem die ganze Wolke ins Fenster passt */
   function achsen(k) { var cy = Math.cos(k.yaw), sy = Math.sin(k.yaw), cp = Math.cos(k.pitch), sp = Math.sin(k.pitch); return { R: [cy, 0, -sy], U: [-sy * sp, cp, -cy * sp], D: [sy * cp, sp, cy * cp] }; }
   function kamera(x, y, z) {  /* Lage vor der Kamera: rechts, unten, Tiefe */
     x -= cam.cx; y -= cam.cy; z -= cam.cz;
@@ -3884,16 +3894,23 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     c = Math.cos(cam.pitch); s = Math.sin(cam.pitch);
     return [x1, y * c - z1 * s, y * s + z1 * c + cam.dist];
   }
-  function proj(x, y, z) { var k = kamera(x, y, z); if (k[2] < 60) return null; var m = F / k[2]; return [W / 2 + k[0] * m, H / 2 + k[1] * m, m, k[2]]; }
-  function ganz() { ziel.dist = weit(); ziel.pitch = -.12; ziel.cx = ziel.cy = ziel.cz = 0; weg = 0; }
+  function proj(x, y, z) { var k = kamera(x, y, z); if (k[2] < 60) return null; var m = F / k[2]; return [MX + k[0] * m, H / 2 + k[1] * m, m, k[2]]; }
+  function ganz() { ziel.dist = weit(); ziel.pitch = -.12; ziel.cx = ziel.cy = ziel.cz = 0; weg = 0; tief = 0; }
   function zuDenProjekten() {  /* Welt „et cetera“: die Kamera rückt an die Projekte heran */
     var s = [0, 0, 0], z = 0; N.forEach(function (n) { if (n.pr) { s[0] += NETZ[n.i][0]; s[1] += NETZ[n.i][1]; s[2] += NETZ[n.i][2]; z++; } });
-    if (!z) return; ziel.cx = s[0] / z; ziel.cy = s[1] / z; ziel.cz = s[2] / z; ziel.dist = Math.min(weit(), 1150); weg = 0;
+    if (!z) { ganz(); return; } ziel.cx = s[0] / z; ziel.cy = s[1] / z; ziel.cz = s[2] / z; ziel.dist = Math.min(weit(), 1150); weg = 0; tief = 0;
   }
+  function uebersicht() { if (weltPr) zuDenProjekten(); else ganz(); }
   function fahre(v, mx, my) {  /* v > 0: vorwärts, in Einheiten des Raums; die Maus lenkt */
-    if (sel >= 0) { ziel.dist = kl(ziel.dist - v, 420, 2400); return; }
+    if (sel >= 0) {  /* ein Eintrag ist gewählt: heran und weiter hinein führt zur Seite, weit zurück wieder ins Ganze */
+      var vorher = ziel.dist; ziel.dist = kl(ziel.dist - v, NAH, 2400);
+      if (v > 0 && vorher <= NAH + 1) { tief += v; if (tief > 520) ab(); }
+      else if (v < 0 && vorher >= 2399) { tief += v; if (tief < -420) abwahl(); }
+      else tief = 0;
+      return;
+    }
     richtung = v > 0 ? 1 : -1;
-    var A = achsen(cam), dx = mx - W / 2, dy = my - H / 2, k, a, b;
+    var A = achsen(cam), dx = mx - MX, dy = my - H / 2, k, a, b;
     if (v > 0) {
       a = Math.min(v, Math.max(0, ziel.dist - NAH)); b = v - a; k = v / F * .9;
       ziel.dist -= a; weg += b;
@@ -3903,6 +3920,13 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       ziel.cx -= A.D[0] * b; ziel.cy -= A.D[1] * b; ziel.cz -= A.D[2] * b;
       if (a > 0) { ziel.dist = Math.min(weit(), ziel.dist + a); k = Math.pow(.86, a / 100); ziel.cx *= k; ziel.cy *= k; ziel.cz *= k; }  /* rückwärts hinaus: wieder die Mitte */
     }
+  }
+  function schiebe(dx) {  /* zwei Finger seitlich: die Wolke wandert mit den Fingern nach links oder rechts */
+    if (sel >= 0) return;
+    var A = achsen(cam), k = kl(dx, -300, 300) * Math.max(cam.dist, 500) / F * .9;
+    ziel.cx += A.R[0] * k; ziel.cy += A.R[1] * k; ziel.cz += A.R[2] * k;
+    var l = Math.sqrt(ziel.cx * ziel.cx + ziel.cy * ziel.cy + ziel.cz * ziel.cz), m = RAUM * 1.3 + weg;
+    if (l > m) { ziel.cx *= m / l; ziel.cy *= m / l; ziel.cz *= m / l; }
   }
 
   /* Sternbild: der gewählte Eintrag holt seine Verbindungen als Ring in die Blickebene; alles andere tritt zurück */
@@ -3914,52 +3938,89 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       var w = k / K * 6.2832 - 1.5708, rk = r * (K > 9 && k % 2 ? .7 : 1), a = Math.cos(w) * rk * 1.15, b = Math.sin(w) * rk;
       stelle(j, [c[0] + A.R[0] * a + A.U[0] * b, c[1] + A.R[1] * a + A.U[1] * b, c[2] + A.R[2] * a + A.U[2] * b, N[j].a >= 0 ? gr : 0, 140]);
     });
-    ziel.dist = Math.max(800, F * (r + 130) / Math.max(200, H / 2 - 110));
+    ziel.dist = Math.max(800, F * (r * 1.15 + 120) / Math.max(200, halb() - 70));
     stelle(i, [c[0], c[1], c[2], n.a >= 0 ? Math.max(c[3], 132) : 0, 210]);
   }
   function waehle(i) {
-    sel = i; tast = -1; folge = true; nachbar = {}; var n = N[i]; n.l.forEach(function (j) { nachbar[j] = 1; });
+    sel = i; tast = -1; folge = true; tief = 0; nachbar = {}; N[i].l.forEach(function (j) { nachbar[j] = 1; });
     sternbild(i);
-    fuss.querySelector('.ew-nr').textContent = n.nr; fuss.querySelector('.ew-ti').textContent = n.t;
-    fuss.querySelector('.ew-mehr').textContent = [n.typ, n.o, n.j].filter(Boolean).join(' · ');
-    fuss.classList.add('auf');
   }
   function abwahl() {
     N.forEach(function (o) { if (o.nach !== NETZ[o.i]) stelle(o.i, NETZ[o.i]); });
-    sel = -1; tast = -1; folge = false; nachbar = {}; fuss.classList.remove('auf'); if (weltPr) zuDenProjekten(); else ganz();
+    sel = -1; tast = -1; folge = false; nachbar = {}; uebersicht();
+  }
+
+  /* ── die Sammlung der Seite: dieselbe hier wie dort ── */
+  function sammlungLesen() {
+    var a = api(), l = a ? a.liegt() : [], s = l.join(' ');
+    if (s === gesText) return;
+    gesText = s; ges = {}; gesZahl = l.length;
+    l.forEach(function (id) { var n = NACH[id]; if (n) ges[n.i] = 1; });
+    var vorher = rechtsZiel; rechtsZiel = gesZahl ? halbRechts : 0;
+    if (phase === 'wolke') {
+      if (sel >= 0 && !ges[sel]) abwahl();  /* rechts aus der Sammlung genommen: auch hier nicht mehr gewählt */
+      else if (vorher !== rechtsZiel && sel < 0 && !weg) uebersicht();  /* die Wolke hat mehr oder weniger Platz */
+    }
+  }
+  function masse() {  /* wo auf der Seite die linke Hälfte endet und das Zeichen steht */
+    var l = seite && seite.querySelector('.etc-links'), lr = l ? l.getBoundingClientRect() : null;
+    halbRechts = lr && lr.width > 200 && lr.right < W - 200 ? Math.round(W - lr.right + 1) : 0;
+    rechtsZiel = gesZahl ? halbRechts : 0;
+    var links = 64;
+    if (orig && !orig.hidden) {
+      var r = orig.getBoundingClientRect(), cs = getComputedStyle(orig);
+      if (r.width > 8) {
+        weltK.style.left = r.left + 'px'; weltK.style.top = r.top + 'px'; weltK.style.width = r.width + 'px'; weltK.style.height = r.height + 'px';
+        weltK.style.borderColor = cs.borderTopColor; weltK.style.background = cs.backgroundColor; weltK.style.borderRadius = cs.borderTopLeftRadius;
+        links = r.right + 20; weiter.style.top = r.top + 'px'; weiter.style.lineHeight = r.height + 'px';
+      }
+    } else links = 28;
+    var wk = seite && seite.querySelector('.etc-links .etc-wahl-knopf');
+    if (wk && wk.offsetParent) { var wr = wk.getBoundingClientRect(); links = wr.left + 11; weiter.style.top = wr.top + 'px'; weiter.style.lineHeight = wr.height + 'px'; }
+    weiter.style.left = links + 'px';
+  }
+  function schneide() {  /* rechts bleibt die Seite selbst zu sehen und zu bedienen */
+    var r = Math.round(rechts);
+    if (r === clipWar) return; clipWar = r;
+    huelle.style.clipPath = r > 0 ? 'inset(0 ' + r + 'px 0 0)' : '';
+    hinweis.style.left = MX + 'px';
   }
 
   /* ── zeichnen ── */
   function breite(n) { if (!n.tw) { ctx.font = '12px ' + FONT; n.tk = kurz(n.t, 34); n.tw = ctx.measureText(n.tk).width; } return n.tw; }
-  function farbe(f, a) { return 'rgba(' + f + ',' + a.toFixed(3) + ')'; }
+  function farbe(f, a) { return 'rgba(' + f + ',' + kl(a, 0, 1).toFixed(3) + ')'; }
   function bild(n) {
     var q = n.q, sx = q[0], sy = q[1], m = q[2], gr = n.p[3], rel = q[3] / Math.max(cam.dist, 1000);
-    var vorn = n.i === sel || n.i === hov || n.i === tast, nah = sel >= 0 && !!nachbar[n.i];
+    var e = n.be, rest = 1 - e, schrift = kl(1 - 3 * e, 0, 1);  /* beim Bauen der Seite wandert der Punkt zu seiner Zeile und gibt den Namen dorthin ab */
+    if (e > 0 && n.bz) { sx += (n.bz[0] - sx) * e; sy += (n.bz[1] - sy) * e; }
+    var liegt = !!ges[n.i], vorn = n.i === sel || n.i === hov || n.i === tast, nah = sel >= 0 && !!nachbar[n.i];
     var hell = kl((1.62 - rel) / .55, .14, 1) * n.hl;
-    if (vorn) hell = 1; else if (nah) hell = Math.max(hell, .82);
-    var fest = vorn || nah, durch = fest ? 1 : kl((q[3] - 150) / 240, 0, 1), immer = fest || (weltPr && n.pr && sel < 0);  /* bei den Projekten tragen sie immer ihren Namen */  /* beim Hineinfahren weicht, was direkt vor der Kamera liegt */
+    if (vorn || liegt) hell = Math.max(hell, liegt && !vorn && sel >= 0 ? .6 : 1); else if (nah) hell = Math.max(hell, .82);
+    var fest = vorn || nah || liegt, durch = (fest ? 1 : kl((q[3] - 150) / 240, 0, 1)) * (n.bz ? kl(rest * 2.5, 0, 1) : rest);  /* beim Hineinfahren weicht, was direkt vor der Kamera liegt */
+    var immer = fest || (weltPr && n.pr && sel < 0);  /* bei den Projekten tragen sie immer ihren Namen */
     n.box = null; n.sicht = 0;
     if (durch < .04) return;
     if (n.a >= 0 && gr > .5) {
       var pw = gr * m * (1 + .3 * n.hs), ph = pw * n.h / n.w, mh = n.p[4] * m * (1 + .3 * n.hs); if (ph > mh) { pw *= mh / ph; ph = mh; }
-      if (!fest && pw > 190) { ph *= 190 / pw; pw = 190; }  /* nie größer, als das Vorschaubild hergibt */
+      if (!(vorn || nah) && pw > 190) { ph *= 190 / pw; pw = 190; }  /* nie größer, als das Vorschaubild hergibt */
+      pw *= rest; ph *= rest;
       if (pw < 1.2) return;
       var x = sx - pw / 2, y = sy - ph / 2; ctx.globalAlpha = durch;
       if (atlasDa) ctx.drawImage(atlas, (n.a % SP) * Z, Math.floor(n.a / SP) * Z, n.w, n.h, x, y, pw, ph);
       else { ctx.fillStyle = farbe(TINTE, .08); ctx.fillRect(x, y, pw, ph); }
       if (hell < .99) { ctx.fillStyle = farbe(GRUND, 1 - hell); ctx.fillRect(x - .5, y - .5, pw + 1, ph + 1); }
+      if (vorn || liegt) { ctx.strokeStyle = farbe(TINTE, 1); ctx.lineWidth = n.i === sel || liegt ? 2 : 1; ctx.strokeRect(x - 1, y - 1, pw + 2, ph + 2); }
       ctx.globalAlpha = 1;
-      if (vorn) { ctx.strokeStyle = farbe(TINTE, 1); ctx.lineWidth = n.i === sel ? 2 : 1; ctx.strokeRect(x - 1, y - 1, pw + 2, ph + 2); }
       n.box = [x, y, pw, ph]; n.sicht = hell * durch;
-      schilder.push([n, sx, y + ph + 5, kl(12 * m, 10.5, 14), fest ? 1 : immer ? durch : kl((pw - 70) / 40, 0, 1) * hell * durch * .85, fest, 0]);
+      schilder.push([n, sx, y + ph + 5, kl(12 * m, 10.5, 14), (fest ? 1 : immer ? durch : kl((pw - 70) / 40, 0, 1) * hell * durch * .85) * schrift, fest, 0, liegt]);
     } else {  /* Punkt mit Namen: alles ohne Bild */
-      var gross = n.i === sel, r = gross ? 5 : kl(2.6 * m, 1.2, 4), fs = gross ? 17 : fest ? 13 : kl(12 * m, 10, 13.5);
+      var gross = n.i === sel, r = (gross ? 5 : liegt ? 4 : kl(2.6 * m, 1.2, 4)) * rest, fs = gross ? 17 : fest ? 13 : kl(12 * m, 10, 13.5);
       ctx.fillStyle = farbe(TINTE, hell * durch); ctx.beginPath(); ctx.arc(sx, sy, vorn && !gross ? r + 1.5 : r, 0, 6.2832); ctx.fill();
       var links = nah && sel >= 0 && N[sel].q && sx < N[sel].q[0] - 4;  /* im Ring stehen die Namen nach außen */
       var bw = breite(n) * fs / 12;
       n.box = n.la > .3 ? (links ? [sx - r - 12 - bw, sy - 10, bw + r + 22, 20] : [sx - 10, sy - 10, 22 + r + bw, 20]) : [sx - 10, sy - 10, 20, 20];
-      if (gross) schilder.push([n, sx, sy + 14, fs, 1, true, 0]);
-      else schilder.push([n, links ? sx - r - 6 : sx + r + 6, sy, fs, fest ? 1 : immer ? durch : kl((m - .6) / .2, 0, 1) * hell * durch * .8, fest, links ? 2 : 1]);
+      if (gross) schilder.push([n, sx, sy + 14, fs, schrift, true, 0, liegt]);
+      else schilder.push([n, links ? sx - r - 8 : sx + r + 8, sy, fs, (fest ? 1 : immer ? durch : kl((m - .6) / .2, 0, 1) * hell * durch * .8) * schrift, fest, links ? 2 : 1, liegt]);
     }
   }
   function namen(zf) {  /* zuletzt: vorn zuerst, und nur wo sie weder ein Bild noch einen anderen Namen treffen */
@@ -3969,122 +4030,199 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     for (i = 0; i < schilder.length; i++) {
       s = schilder[i]; o = s[0]; w = breite(o) * s[3] / 12; h = s[3] * 1.3;
       x0 = s[6] === 1 ? s[1] : s[6] === 2 ? s[1] - w : s[1] - w / 2; y0 = s[6] ? s[2] - h / 2 : s[2];
-      ok = s[4] > .03 && (s[5] || sel < 0);  /* ist etwas gewählt, tragen nur seine Verbindungen Namen */
+      ok = s[4] > .03 && (s[5] || sel < 0);  /* ist etwas gewählt, tragen nur seine Verbindungen und die Sammlung Namen */
       if (ok && !s[5]) {
         for (j = 0; j < belegt.length && ok; j++) { r = belegt[j]; if (x0 < r[0] + r[2] + 8 && x0 + w + 8 > r[0] && y0 < r[1] + r[3] + 3 && y0 + h + 3 > r[1]) ok = false; }
         for (j = 0; j < kaesten.length && ok; j++) { if (kaesten[j] === o) continue; r = kaesten[j].box; if (x0 < r[0] + r[2] + 2 && x0 + w + 2 > r[0] && y0 < r[1] + r[3] + 2 && y0 + h + 2 > r[1]) ok = false; }
       }
       if (ok) belegt.push([x0, y0, w, h]);
-      o.la = s[5] ? 1 : o.la + ((ok ? s[4] : 0) - o.la) * zf;
+      o.la = s[5] ? s[4] : o.la + ((ok ? s[4] : 0) - o.la) * zf;
       if (o.la > .03) {
         ctx.font = s[3] + 'px ' + FONT; ctx.textAlign = s[6] === 1 ? 'left' : s[6] === 2 ? 'right' : 'center'; ctx.textBaseline = s[6] ? 'middle' : 'top';
-        ctx.fillStyle = farbe(TINTE, o.la); ctx.fillText(o.tk, s[1], s[2]);
+        if (s[7]) {  /* in der Sammlung: schwarz hinterlegt wie die Zeile in der Liste */
+          var ty = s[6] ? s[2] : s[2] + 3;
+          ctx.fillStyle = farbe(TINTE, o.la); ctx.fillRect(x0 - 5, (s[6] ? y0 : y0 + 3) - 2, w + 10, h + 3);
+          ctx.fillStyle = farbe(GRUND, o.la); ctx.fillText(o.tk, s[1], ty + (s[6] ? .5 : 1));
+        } else { ctx.fillStyle = farbe(TINTE, o.la); ctx.fillText(o.tk, s[1], s[2]); }
       }
     }
   }
   var ordnung = N.map(function (n) { return n; });
+  function grundHell(n) { return weltPr ? (n.pr ? 1 : n.beiPr ? .75 : .2) : (n.pr ? .32 : 1); }  /* je nach Welt tritt der Fundus oder treten die Projekte hervor */
   function zeichne(dtFest) {
     var jetzt = performance.now(), i, n, dt = dtFest || kl(jetzt - (zuletzt || jetzt), 1, 400) / 16.7; zuletzt = jetzt;
     function zu(r) { return 1 - Math.pow(1 - r, dt); }  /* gleiches Tempo bei jeder Bildrate */
     var pr = !!seite && seite.getAttribute('data-welt') === 'pr';
-    if (pr !== weltPr) { weltPr = pr; if (phase === 'wolke' && sel < 0 && !weg) { if (pr) zuDenProjekten(); else ganz(); } }
-    if (jetzt - letzteRegung > 2200 && !zieht) ziel.yaw += (sel >= 0 || hov >= 0 ? 0 : .0009) * dt;
-    if (!zieht && Math.abs(schwung[0]) + Math.abs(schwung[1]) > .08) {  /* nach dem Loslassen dreht es aus */
-      ziel.yaw += schwung[0] * .005 * dt; ziel.pitch = kl(ziel.pitch + schwung[1] * .004 * dt, -1.1, 1.1);
-      var br = Math.pow(.93, dt); schwung[0] *= br; schwung[1] *= br; letzteRegung = jetzt;
+    if (pr !== weltPr) { weltPr = pr; if (phase === 'wolke' && sel < 0 && !weg) uebersicht(); }
+    sammlungLesen();
+    rechts += (rechtsZiel - rechts) * zu(.14); if (Math.abs(rechtsZiel - rechts) < .6) rechts = rechtsZiel;
+    MX = (W - rechts) / 2; schneide();
+    /* wie weit die Seite gebaut ist: 0 nur Wolke, 1 nur Seite */
+    var U = 0; if (bau) { U = kl((jetzt - bau.t0) / bau.dauer, 0, 1); if (bau.ri < 0) U = 1 - U; } bauU = U;
+    if (phase === 'wolke') {
+      if (jetzt - letzteRegung > 2200 && !zieht) ziel.yaw += (sel >= 0 || hov >= 0 ? 0 : .0009) * dt;
+      if (!zieht && Math.abs(schwung[0]) + Math.abs(schwung[1]) > .08) {  /* nach dem Loslassen dreht es aus */
+        ziel.yaw += schwung[0] * .005 * dt; ziel.pitch = kl(ziel.pitch + schwung[1] * .004 * dt, -1.1, 1.1);
+        var br = Math.pow(.93, dt); schwung[0] *= br; schwung[1] *= br; letzteRegung = jetzt;
+      }
     }
-    if (folge && sel >= 0) { n = N[sel]; ziel.cx = n.p[0]; ziel.cy = n.p[1] + 26 * cam.dist / F; ziel.cz = n.p[2]; }  /* etwas über der Mitte, unten steht die Zeile */
+    if (folge && sel >= 0) { n = N[sel]; ziel.cx = n.p[0]; ziel.cy = n.p[1]; ziel.cz = n.p[2]; }
     for (var k in ziel) cam[k] += (ziel[k] - cam[k]) * zu(.1);
-    var sichtbar = 0;
+    var sichtbar = 0, bw = W - rechts;
     for (i = 0; i < N.length; i++) {
       n = N[i]; var u = kl((jetzt - n.t0) / n.dau, 0, 1), e = weich(u);
       for (var j = 0; j < 5; j++) n.p[j] = n.von[j] + (n.nach[j] - n.von[j]) * e;
       if (u > 0 && u < 1) n.p[2] += Math.sin(Math.PI * e) * n.bogen * .18;
-      var grund = weltPr ? (n.pr ? 1 : n.beiPr ? .75 : .2) : (n.pr ? .32 : 1);  /* je nach Welt tritt der Fundus oder treten die Projekte hervor */
-      n.hl += ((sel >= 0 ? (n.i === sel || nachbar[n.i] ? 1 : .1) : grund) - n.hl) * zu(.14); n.hs += ((n.i === hov || n.i === tast ? 1 : 0) - n.hs) * zu(.2);
+      n.hl += ((sel >= 0 ? (n.i === sel || nachbar[n.i] ? 1 : .1) : grundHell(n)) - n.hl) * zu(.14); n.hs += ((n.i === hov || n.i === tast ? 1 : 0) - n.hs) * zu(.2);
       n.q = proj(n.p[0], n.p[1], n.p[2]);
-      if (n.q && n.q[3] > 190 && n.hl > .05 && n.q[0] > -40 && n.q[0] < W + 40 && n.q[1] > -40 && n.q[1] < H + 40) sichtbar++;
+      n.be = bau ? weich(kl(U * 1.35 - n.bv, 0, 1)) : 0;
+      if (n.q && n.q[3] > 190 && n.hl > .05 && n.q[0] > -40 && n.q[0] < bw + 40 && n.q[1] > -40 && n.q[1] < H + 40) sichtbar++;
     }
-    /* wie weit die Seite schon da ist: 0 nur Wolke, 1 nur Seite. Sie liegt hinter der Wolke und kommt beim Durchfahren näher. */
     var A = achsen(cam), vor = (cam.cx - A.D[0] * cam.dist) * A.D[0] + (cam.cy - A.D[1] * cam.dist) * A.D[1] + (cam.cz - A.D[2] * cam.dist) * A.D[2];
-    var da = sel < 0 && weg > 0 ? kl((vor - (RAUM - 560)) / 640, 0, 1) : 0;
-    if (phase === 'ab') {  /* ohne Scrollen hinaus: die Kamera fährt von selbst durch den Rest */
-      var ta = kl((jetzt - abStart) / (350 + 850 * (1 - abVon)), 0, 1); da = Math.max(da, abVon + (1 - abVon) * weich(ta));  /* von dort weiter, wo die Seite schon war */
-      var tempo = 34 * dt * (.3 + ta); ziel.cx += A.D[0] * tempo; ziel.cy += A.D[1] * tempo; ziel.cz += A.D[2] * tempo;
-    }
-    daJetzt = da; seiteStellen(da);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = farbe(GRUND, 1 - da); ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = farbe(GRUND, 1 - weich(kl((U - .3) / .6, 0, 1))); ctx.fillRect(0, 0, W, H);  /* dahinter kommt die Seite hervor */
     schilder.length = 0;
-    ctx.lineWidth = 1; var starke = [];
-    KANTEN.forEach(function (e) {
+    ctx.lineWidth = 1; var starke = [], kf = kl(1 - 2.5 * U, 0, 1);
+    if (kf > .01) KANTEN.forEach(function (e) {
       var a = N[e[0]], b = N[e[1]]; if (!a.q || !b.q) return;
       if (e[0] === sel || e[1] === sel || e[0] === hov || e[1] === hov || e[0] === tast || e[1] === tast) { starke.push(e); return; }
       var al = .24 * Math.min(a.hl, b.hl) * kl((1.55 - (a.q[3] + b.q[3]) / 2 / Math.max(cam.dist, 1000)) / .55, .1, 1) * kl((Math.min(a.q[3], b.q[3]) - 150) / 240, 0, 1);
-      if (al < .012) return;
+      if (ges[e[0]] || ges[e[1]]) al = Math.max(al * 2.4, sel < 0 ? .3 : .12);  /* was in der Sammlung liegt, zeigt, woran es hängt */
+      al *= kf; if (al < .012) return;
       ctx.strokeStyle = farbe(TINTE, al); ctx.beginPath(); ctx.moveTo(a.q[0], a.q[1]); ctx.lineTo(b.q[0], b.q[1]); ctx.stroke();
     });
     ordnung.sort(function (a, b) { return (b.q ? b.q[3] : 0) - (a.q ? a.q[3] : 0); });
     var nahe = [], vorne = [];
     for (i = 0; i < ordnung.length; i++) {
       n = ordnung[i]; if (!n.q) { n.box = null; continue; }
-      if (n.i === sel || n.i === hov || n.i === tast) vorne.push(n); else if (sel >= 0 && nachbar[n.i]) nahe.push(n); else bild(n);
+      if (n.i === sel || n.i === hov || n.i === tast || ges[n.i]) vorne.push(n); else if (sel >= 0 && nachbar[n.i]) nahe.push(n); else bild(n);
     }
-    ctx.lineWidth = 1; ctx.strokeStyle = farbe(TINTE, .85);
-    starke.forEach(function (e) { var a = N[e[0]], b = N[e[1]]; ctx.beginPath(); ctx.moveTo(a.q[0], a.q[1]); ctx.lineTo(b.q[0], b.q[1]); ctx.stroke(); });
-    if (sel >= 0 && N[sel].q) {  /* Lichtpunkte laufen vom gewählten Eintrag zu seinen Verbindungen */
-      var s0 = N[sel].q; ctx.fillStyle = farbe(TINTE, 1);
-      N[sel].l.forEach(function (j, k) { var b = N[j].q; if (!b) return; var t = (jetzt / 1700 + k * .37) % 1; ctx.beginPath(); ctx.arc(s0[0] + (b[0] - s0[0]) * t, s0[1] + (b[1] - s0[1]) * t, 1.9, 0, 6.2832); ctx.fill(); });
+    if (kf > .01) {
+      ctx.lineWidth = 1; ctx.strokeStyle = farbe(TINTE, .85 * kf);
+      starke.forEach(function (e) { var a = N[e[0]], b = N[e[1]]; ctx.beginPath(); ctx.moveTo(a.q[0], a.q[1]); ctx.lineTo(b.q[0], b.q[1]); ctx.stroke(); });
+      if (sel >= 0 && N[sel].q && !bau) {  /* Lichtpunkte laufen vom gewählten Eintrag zu seinen Verbindungen */
+        var s0 = N[sel].q; ctx.fillStyle = farbe(TINTE, 1);
+        N[sel].l.forEach(function (j, k) { var b = N[j].q; if (!b) return; var t = (jetzt / 1700 + k * .37) % 1; ctx.beginPath(); ctx.arc(s0[0] + (b[0] - s0[0]) * t, s0[1] + (b[1] - s0[1]) * t, 1.9, 0, 6.2832); ctx.fill(); });
+      }
     }
     nahe.forEach(bild); vorne.sort(function (a, b) { return (a.i === sel) - (b.i === sel); }); vorne.forEach(bild);
     namen(zu(.16));
-    if (da >= .999 && (phase === 'ab' || (weg > 0 && richtung > 0))) { schluss(); return; }  /* angekommen */
-    if (phase === 'wolke' && sel < 0 && weg > 0 && richtung > 0 && !zieht && sichtbar <= 2) ab();  /* seitlich hinausgefahren: auch dann weiter zur Seite */
+    if (bau) {
+      for (i = 0; i < bau.teile.length; i++) {  /* die Zeilen der Liste: jede kommt von ihrem Punkt und landet genau auf ihrem Platz */
+        var t = bau.teile[i], te = weich(kl(U * 1.35 - t.v, 0, 1)), an = anker(t), s = t.s0 + (1 - t.s0) * te;
+        t.el.style.transform = 'translate(' + ((an[0] - t.ax) * (1 - te)).toFixed(1) + 'px,' + ((an[1] - t.ay) * (1 - te)).toFixed(1) + 'px) scale(' + s.toFixed(3) + ')';
+        t.el.style.opacity = kl((te - .04) / .5, 0, 1).toFixed(3);
+      }
+      if (jetzt - bau.t0 >= bau.dauer) { if (bau.ri > 0) { schluss(); return; } bauWeg(); phase = 'wolke'; huelle.classList.remove('bau'); letzteRegung = jetzt; }
+      return;
+    }
+    /* durch die Wolke hindurch, oder seitlich hinausgefahren: dann baut sich die Seite */
+    if (phase === 'wolke' && sel < 0 && weg > 0 && richtung > 0 && !zieht && (vor > RAUM - 200 || sichtbar <= 2)) ab();
   }
 
-  /* ── hinaus ── */
-  function seiteStellen(da) {
-    if (!seite) return;
-    seite.style.transformOrigin = '50% 50%'; seite.style.willChange = 'transform';
-    seite.style.transform = 'scale(' + (.84 + .16 * (1 - Math.pow(1 - da, 2))).toFixed(4) + ')';
+  /* ── der Übergang: die Seite baut sich aus der Wolke (ri = 1) und löst sich wieder in sie auf (ri = -1) ── */
+  function anker(t) {  /* wo der Punkt gerade steht; liegt er hinter der Kamera, kommt die Zeile von außerhalb des Fensters */
+    var q = t.n.q; if (q) return [kl(q[0], -220, W + 220), kl(q[1], -220, H + 220)];
+    if (!t.aus) { var k = kamera(t.n.p[0], t.n.p[1], t.n.p[2]), l = Math.sqrt(k[0] * k[0] + k[1] * k[1]) || 1, r = Math.max(W, H) * .7; t.aus = [MX + k[0] / l * r, H / 2 + k[1] / l * r]; }
+    return t.aus;
   }
-  function ab(id) {  /* „zur seite“, Esc, Enter oder ein geöffneter Eintrag */
+  function bauStart(ri, schnell) {
+    bauWeg();
+    bau = { ri: ri, t0: performance.now(), dauer: schnell ? 280 : (window.etcWolke && window.etcWolke.dauer) || 1150, teile: [], weg: [] };
+    N.forEach(function (n) { n.bz = null; n.bv = Math.random() * .3; });
+    var ih = seite && seite.querySelector('.etc-ihalt'), a = api();
+    if (schnell || !ih || !ih.offsetParent) return;
+    /* erst alles messen, dann erst umbauen: sonst rechnet der Browser die lange Liste für jede Zeile neu */
+    var ir = ih.getBoundingClientRect(), els = ih.querySelectorAll('[data-id]'), huellen = [], mass = [], zahl = 0, i, j;
+    for (i = 0; i < els.length; i++) {
+      var el = els[i]; if (!el.offsetParent) continue;
+      var n = NACH[a ? a.wer(el.getAttribute('data-id')) : el.getAttribute('data-id')]; if (!n) continue;
+      var r = el.getBoundingClientRect(); if (r.width < 4 || r.height < 4) continue;
+      var drin = r.bottom > ir.top && r.top < ir.bottom && zahl < 120, ti = drin ? el.querySelector('.etc-ti') : null;
+      if (drin) zahl++;
+      mass.push([el, n, r, ti ? ti.getBoundingClientRect() : null, drin]);
+    }
+    var tiLinks = 0; for (i = 0; i < mass.length; i++) if (mass[i][3]) { tiLinks = mass[i][3].left - mass[i][2].left; break; }
+    for (i = 0; i < mass.length; i++) {
+      var m = mass[i]; el = m[0]; n = m[1]; r = m[2]; var tr = m[3], zeile = el.tagName === 'LI';
+      var ax = tr ? tr.left : zeile ? r.left + tiLinks : r.left + r.width / 2, ay = tr ? tr.top + tr.height / 2 : r.top + r.height / 2;
+      if (!m[4]) {  /* außerhalb des Fensters: der Punkt zieht dorthin, wo seine Zeile steht */
+        if (!n.bz) n.bz = [ax, kl(ay, ir.top - 60, H + 60)];
+        continue;
+      }
+      var v = .35 * kl((r.top - ir.top) / Math.max(ir.height, 1), 0, 1);
+      n.bz = [ax, ay]; n.bv = v;
+      /* Abbild der Zeile: dieselben Klassen ringsum, damit sie genau so gesetzt ist wie auf der Seite */
+      var k = el.cloneNode(true), auf = k.querySelector('.etc-auf'); if (auf) auf.parentNode.removeChild(auf);
+      k.removeAttribute('id');
+      k.style.cssText = 'position:fixed;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;margin:0;box-sizing:border-box;pointer-events:none;'
+        + 'transform-origin:' + (ax - r.left).toFixed(1) + 'px ' + (ay - r.top).toFixed(1) + 'px;will-change:transform,opacity;opacity:0';
+      var eltern = el.parentElement, h = null;
+      for (j = 0; j < huellen.length; j++) if (huellen[j][0] === eltern) h = huellen[j][1];
+      if (!h) {
+        var innen = null, aussen = null;
+        for (var p = eltern; p; p = p.parentElement) {
+          var c = p.cloneNode(false); c.removeAttribute('id'); c.removeAttribute('hidden'); c.style.cssText = 'display:contents';
+          if (!innen) innen = c; if (aussen) c.appendChild(aussen); aussen = c;
+          if (p === seite) break;
+        }
+        huellen.push([eltern, innen, aussen]); h = innen;
+      }
+      h.appendChild(k);
+      bau.weg.push(el);
+      bau.teile.push({ n: n, el: k, ax: ax, ay: ay, v: v, s0: tr ? .86 : kl(56 / r.width, .12, 1), aus: null });
+    }
+    for (j = 0; j < huellen.length; j++) bauLage.appendChild(huellen[j][2]);
+    for (j = 0; j < bau.weg.length; j++) bau.weg[j].style.visibility = 'hidden';
+    bau.t0 = performance.now();
+  }
+  function bauWeg() {
+    if (bau) bau.weg.forEach(function (el) { el.style.visibility = ''; });
+    bau = null; bauU = 0; bauLage.innerHTML = '';
+    N.forEach(function (n) { n.bz = null; n.be = 0; });
+  }
+  function ab(schnell) {  /* hindurchgefahren, in einen Eintrag hineingezoomt, „zur seite“, Esc oder Enter */
     if (phase !== 'wolke') return;
-    if (id && ADR[id]) { try { location.hash = '#' + ADR[id]; } catch (e) {} }  /* zuerst öffnen, damit die Seite schon im richtigen Zustand näher kommt */
-    N.forEach(function (o) { if (o.nach !== NETZ[o.i]) stelle(o.i, NETZ[o.i]); });
-    sel = -1; hov = -1; tast = -1; folge = false; nachbar = {}; schwung = [0, 0]; zieht = null;
-    phase = 'ab'; abStart = performance.now(); abVon = daJetzt; huelle.classList.add('ab'); frei();
+    var ih = seite && seite.querySelector('.etc-ihalt');
+    if (sel >= 0 && ih && ih.offsetParent) {  /* die Liste steht dort, wo der gewählte Eintrag ist */
+      var li = ih.querySelector('li[data-id="' + N[sel].id + '"]');
+      if (li && li.offsetParent) { var r = li.getBoundingClientRect(), ir = ih.getBoundingClientRect(); if (r.top < ir.top + 30 || r.bottom > ir.bottom - 30) ih.scrollTop += r.top - ir.top - ir.height * .4; }
+    }
+    hov = -1; tast = -1; schwung = [0, 0]; zieht = null; cv.classList.remove('zieht', 'zeigt');
+    phase = 'ab'; huelle.classList.add('bau'); frei(); bauStart(1, schnell === true);
   }
   function schluss() {
-    phase = 'aus'; if (lauf) cancelAnimationFrame(lauf); lauf = 0;
+    bauWeg(); phase = 'aus'; if (lauf) cancelAnimationFrame(lauf); lauf = 0;
     if (huelle.parentNode) huelle.parentNode.removeChild(huelle);
-    huelle.classList.remove('ab'); fuss.classList.remove('auf'); cv.classList.remove('zieht', 'zeigt');
-    if (seite) { seite.style.transform = ''; seite.style.transformOrigin = ''; seite.style.willChange = ''; }
+    huelle.classList.remove('bau'); cv.classList.remove('zieht', 'zeigt');
+    sel = -1; folge = false; nachbar = {};
   }
   function runde() { lauf = requestAnimationFrame(runde); try { if (phase !== 'aus') zeichne(0); } catch (e) { schluss(); frei(); } }
 
   /* ── hinein ── */
-  function groesse() { dpr = Math.min(window.devicePixelRatio || 1, 2); W = window.innerWidth; H = window.innerHeight; cv.width = W * dpr; cv.height = H * dpr; if (phase === 'wolke' && sel < 0 && !weg) ziel.dist = weit(); }
-  function zeige(vonHinten) {
-    if (phase !== 'aus' || !matchMedia('(min-width: 801px) and (hover: hover)').matches) { frei(); return; }
+  function groesse() { dpr = Math.min(window.devicePixelRatio || 1, 2); W = window.innerWidth; H = window.innerHeight; cv.width = W * dpr; cv.height = H * dpr; masse(); clipWar = -1; if (phase === 'wolke' && sel < 0 && !weg) ziel.dist = weit(); }
+  function zeige(vonDerSeite) {
+    if (phase !== 'aus' || !matchMedia(MQ).matches) { frei(); return; }
     var nacht = wurzel.classList.contains('nacht'); GRUND = nacht ? '0,0,0' : '255,255,255'; TINTE = nacht ? '255,255,255' : '0,0,0';
     if (!atlas.src) atlas.src = 'wolke-atlas.jpg';
-    document.body.appendChild(huelle); groesse();
+    document.body.appendChild(huelle);
+    gesText = '\n'; phase = 'bereit'; groesse(); sammlungLesen(); rechts = rechtsZiel; MX = (W - rechts) / 2;
     var jetzt = performance.now();
-    sel = -1; hov = -1; tast = -1; folge = false; nachbar = {}; weg = 0; schwung = [0, 0]; zieht = null; zuletzt = 0; letzteRegung = jetzt; daJetzt = 0; abVon = 0; richtung = 1;
-    N.forEach(function (n) { n.von = NETZ[n.i].slice(); n.nach = NETZ[n.i]; n.p = NETZ[n.i].slice(); n.t0 = jetzt - 2000; n.hl = vonHinten ? .6 : 0; n.la = 0; });
-    cam.pitch = ziel.pitch = -.12; cam.cx = cam.cy = cam.cz = 0;
-    if (vonHinten) {  /* von der Seite zurück: die Kamera steht hinter der Wolke und fährt rückwärts hinein, die Seite weicht */
-      cam.yaw = ziel.yaw = 1.1; cam.dist = ziel.dist = NAH;
-      var A = achsen(cam), w0 = RAUM + 80 + NAH;
-      cam.cx = ziel.cx = A.D[0] * w0; cam.cy = ziel.cy = A.D[1] * w0; cam.cz = ziel.cz = A.D[2] * w0; weg = w0; daJetzt = 1;
-      phase = 'wolke'; fahre(-(RAUM + 260), W / 2, H / 2);
-    } else { cam.yaw = .4; cam.dist = 2600; ziel.yaw = 1.1; weltPr = !!seite && seite.getAttribute('data-welt') === 'pr'; if (weltPr) zuDenProjekten(); else ganz(); phase = 'wolke'; }
+    sel = -1; hov = -1; tast = -1; folge = false; nachbar = {}; weg = 0; tief = 0; schwung = [0, 0]; zieht = null; zuletzt = 0; letzteRegung = jetzt; richtung = 1;
+    weltPr = !!seite && seite.getAttribute('data-welt') === 'pr';
+    N.forEach(function (n) { n.von = NETZ[n.i].slice(); n.nach = NETZ[n.i]; n.p = NETZ[n.i].slice(); n.t0 = jetzt - 2000; n.hl = vonDerSeite ? grundHell(n) : 0; n.la = 0; });
+    cam.pitch = ziel.pitch = -.12; cam.cx = cam.cy = cam.cz = 0; ziel.yaw = 1.1;
+    hinweis.classList.remove('weg'); clearTimeout(hinweisZeit); hinweisZeit = 0;
+    if (vonDerSeite) {  /* von der Seite zurück: die Zeilen lösen sich und fliegen an ihren Ort in der Wolke */
+      uebersicht(); for (var k in ziel) cam[k] = ziel[k];
+      phase = 'an'; huelle.classList.add('bau'); bauStart(-1, false);
+    } else { cam.yaw = .4; cam.dist = 2600; uebersicht(); phase = 'wolke'; }
     zeichne(1); frei();
     if (!lauf) lauf = requestAnimationFrame(runde);
   }
 
   /* ── Maus und Tasten ── */
+  function regung() { letzteRegung = performance.now(); if (!hinweisZeit) hinweisZeit = setTimeout(function () { hinweis.classList.add('weg'); }, 7000); }
   function trifft(n, x, y) { var b = n.box; return b && x >= b[0] && x <= b[0] + b[2] && y >= b[1] && y <= b[1] + b[3]; }
   function unter(x, y) {
     var i, n;
@@ -4092,20 +4230,20 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       if (trifft(N[sel], x, y)) return sel;
       for (i = 0; i < N[sel].l.length; i++) if (trifft(N[N[sel].l[i]], x, y)) return N[sel].l[i];
     }
-    for (i = ordnung.length - 1; i >= 0; i--) { n = ordnung[i]; if (n.p[3] > .5 && n.hl > .1 && trifft(n, x, y)) return n.i; }
+    for (i = ordnung.length - 1; i >= 0; i--) { n = ordnung[i]; if (n.p[3] > .5 && (n.hl > .1 || ges[n.i]) && trifft(n, x, y)) return n.i; }
     var best = -1, nah = 20 * 20;  /* Punkte sind klein: der nächste im Umkreis zählt */
-    for (i = 0; i < N.length; i++) { n = N[i]; if (!n.q || !n.box || n.hl <= .1 || n.p[3] > .5) continue; var d = (n.q[0] - x) * (n.q[0] - x) + (n.q[1] - y) * (n.q[1] - y); if (d < nah) { nah = d; best = i; } }
+    for (i = 0; i < N.length; i++) { n = N[i]; if (!n.q || !n.box || (n.hl <= .1 && !ges[n.i]) || n.p[3] > .5) continue; var d = (n.q[0] - x) * (n.q[0] - x) + (n.q[1] - y) * (n.q[1] - y); if (d < nah) { nah = d; best = i; } }
     return best;
   }
   cv.addEventListener('pointerdown', function (ev) {
     if (phase !== 'wolke' || ev.button) return;
     schwung = [0, 0]; zieht = { x: ev.clientX, y: ev.clientY, weg: 0 }; try { cv.setPointerCapture(ev.pointerId); } catch (e) {}
-    cv.classList.add('zieht'); letzteRegung = performance.now();
+    cv.classList.add('zieht'); regung();
   });
   cv.addEventListener('pointermove', function (ev) {
     if (phase !== 'wolke') return;
     if (zieht) {  /* die Wolke folgt der Hand: nach rechts ziehen dreht die Vorderseite nach rechts */
-      var dx = ev.clientX - zieht.x, dy = ev.clientY - zieht.y; zieht.x = ev.clientX; zieht.y = ev.clientY; zieht.weg += Math.abs(dx) + Math.abs(dy); letzteRegung = performance.now();
+      var dx = ev.clientX - zieht.x, dy = ev.clientY - zieht.y; zieht.x = ev.clientX; zieht.y = ev.clientY; zieht.weg += Math.abs(dx) + Math.abs(dy); regung();
       ziel.yaw += dx * .005; ziel.pitch = kl(ziel.pitch + dy * .004, -1.1, 1.1); schwung = [schwung[0] * .5 + dx * .5, schwung[1] * .5 + dy * .5];
       return;
     }
@@ -4114,59 +4252,66 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   cv.addEventListener('pointerup', function (ev) {
     var z = zieht; zieht = null; cv.classList.remove('zieht'); if (phase !== 'wolke' || !z || z.weg > 6) return;
     schwung = [0, 0];
-    var i = unter(ev.clientX, ev.clientY);
+    var i = unter(ev.clientX, ev.clientY), a = api();
     if (i < 0) { if (sel >= 0) abwahl(); }
-    else if (i === sel) ab(N[i].id);  /* zweiter Klick öffnet den Eintrag auf der Seite */
-    else waehle(i);
+    else if (i === sel) ab();  /* zweiter Klick: hinein in den Eintrag, zur Seite */
+    else {  /* ein Klick legt den Eintrag in die Sammlung, wie ein Klick auf seine Zeile; rechts steht dann seine Notiz */
+      if (a && !ges[i]) { try { a.lege(N[i].id); } catch (e) {} sammlungLesen(); }
+      waehle(i);
+    }
   });
   cv.addEventListener('pointerleave', function () { if (!zieht) hov = -1; });
   cv.addEventListener('pointercancel', function () { zieht = null; cv.classList.remove('zieht'); });
-  cv.addEventListener('dblclick', function (ev) { if (phase === 'wolke' && unter(ev.clientX, ev.clientY) < 0) ganz(); });  /* Doppelklick ins Leere: zurück auf das Ganze */
+  cv.addEventListener('dblclick', function (ev) { if (phase === 'wolke' && unter(ev.clientX, ev.clientY) < 0) uebersicht(); });  /* Doppelklick ins Leere: zurück auf das Ganze */
   huelle.addEventListener('wheel', function (ev) {
     ev.preventDefault(); if (phase !== 'wolke') return;
-    letzteRegung = performance.now();
-    var d = ev.deltaY * (ev.deltaMode === 1 ? 32 : ev.deltaMode === 2 ? H : 1);
-    /* Rad und zwei Finger: hinunterscrollen heißt weiter, wie auf jeder Seite; zwei Finger auseinander (Trackpad) zoomt hinein, zusammen hinaus */
-    fahre(ev.ctrlKey ? kl(-d * 16, -700, 700) : kl(d, -400, 400) * 2, ev.clientX, ev.clientY);
+    regung();
+    var f = ev.deltaMode === 1 ? 32 : ev.deltaMode === 2 ? H : 1, dy = ev.deltaY * f, dx = ev.deltaX * f;
+    /* zwei Finger auseinander (Trackpad) zoomt hinein, zusammen hinaus */
+    if (ev.ctrlKey) { fahre(kl(-dy * 16, -700, 700), ev.clientX, ev.clientY); return; }
+    if (ev.shiftKey && !dx) { dx = dy; dy = 0; }  /* Maus: Umschalt + Rad schiebt seitlich */
+    /* Rad und zwei Finger: hinunterscrollen heißt weiter, wie auf jeder Seite; seitlich wandert die Wolke mit */
+    if (Math.abs(dx) > Math.abs(dy) * 1.1) schiebe(dx); else if (dy) fahre(kl(dy, -400, 400) * 2, ev.clientX, ev.clientY);
   }, { passive: false });
   /* Safari meldet das Zoomen mit zwei Fingern als eigene Geste */
   var gMass = 1;
   huelle.addEventListener('gesturestart', function (ev) { ev.preventDefault(); gMass = 1; });
   huelle.addEventListener('gesturechange', function (ev) {
     ev.preventDefault(); if (phase !== 'wolke') return;
-    var s = ev.scale || 1; fahre(kl((s - gMass) * 1200, -700, 700), ev.clientX || W / 2, ev.clientY || H / 2); gMass = s; letzteRegung = performance.now();
+    var s = ev.scale || 1; fahre(kl((s - gMass) * 1200, -700, 700), ev.clientX || MX, ev.clientY || H / 2); gMass = s; regung();
   });
-  huelle.querySelector('.ew-weiter').addEventListener('click', function () { ab(); });
-  /* das Zeichen der Seite, gespiegelt: ein Klick wechselt dort die Welt, hier folgt die Betonung */
-  var weltK = huelle.querySelector('.ew-welt'), orig = document.querySelector('.etc .etc-welt-knopf');
+  weiter.addEventListener('click', function () { ab(); });
+  /* das Zeichen der Seite, an derselben Stelle: ein Klick wechselt dort die Welt, hier folgt die Betonung */
   if (orig && !orig.hidden) {
     weltK.innerHTML = '<svg viewBox="0 0 192 192" aria-hidden="true"><path fill="currentColor" stroke="none"/><path fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><\/svg>';
     var op = orig.querySelectorAll('path'), mp = weltK.querySelectorAll('path');
     var spiegeln = function () { for (var i = 0; i < mp.length && i < op.length; i++) mp[i].setAttribute('d', op[i].getAttribute('d') || ''); weltK.title = orig.title; weltK.setAttribute('aria-label', orig.title); };
     spiegeln(); if (window.MutationObserver) new MutationObserver(spiegeln).observe(orig, { attributes: true, subtree: true });
-    weltK.addEventListener('click', function () { weltK.blur(); orig.click(); });
+    weltK.addEventListener('click', function () { weltK.blur(); if (phase !== 'wolke') return; if (sel >= 0) abwahl(); orig.click(); });
   } else weltK.hidden = true;
-  fuss.addEventListener('click', function (ev) { if (sel >= 0 && ev.target.closest('.ew-auf, .ew-ti')) ab(N[sel].id); });
   document.addEventListener('keydown', function (ev) {
+    if (phase === 'ab' || phase === 'an') { if (!ev.metaKey && !ev.ctrlKey && !ev.altKey) { ev.preventDefault(); ev.stopPropagation(); } return; }
     if (phase !== 'wolke') return;
     if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+    var t = ev.target; if (t && t.closest && t.closest('input, select, textarea')) return;  /* rechts in der Sammlung wird geschrieben */
     var k = ev.key, fertig = true;
     if (k === 'Escape') { if (sel >= 0) abwahl(); else ab(); }
-    else if (k === 'Enter') { if (sel >= 0 && tast >= 0 && nachbar[tast]) waehle(tast); else if (sel >= 0) ab(N[sel].id); else ab(); }
+    else if (k === 'Enter') { if (sel >= 0 && tast >= 0 && nachbar[tast]) { var a = api(); if (a && !ges[tast]) { try { a.lege(N[tast].id); } catch (e) {} sammlungLesen(); } waehle(tast); } else ab(); }
     else if ((k === 'ArrowDown' || k === 'ArrowUp') && sel >= 0) { var l = N[sel].l, p = l.indexOf(tast); if (l.length) tast = k === 'ArrowDown' ? l[(p + 1) % l.length] : l[p <= 0 ? l.length - 1 : p - 1]; }
-    else if (k === 'ArrowDown' || k === 'PageDown' || k === ' ') fahre(320, W / 2, H / 2);
-    else if (k === 'ArrowUp' || k === 'PageUp') fahre(-320, W / 2, H / 2);
-    else if (k === 'ArrowLeft' || k === 'ArrowRight') { ziel.yaw += k === 'ArrowLeft' ? .25 : -.25; letzteRegung = performance.now(); }
-    else if (k.length === 1) { ab(); fertig = false; }  /* tippen: weiter zur Seite, dort sucht es */
+    else if (k === 'ArrowDown' || k === 'PageDown' || k === ' ') fahre(320, MX, H / 2);
+    else if (k === 'ArrowUp' || k === 'PageUp') fahre(-320, MX, H / 2);
+    else if (k === 'ArrowLeft' || k === 'ArrowRight') { ziel.yaw += k === 'ArrowLeft' ? .25 : -.25; regung(); }
+    else if (k.length === 1) { ab(true); fertig = false; }  /* tippen: gleich zur Seite, dort sucht es */
     else fertig = false;
     if (fertig) { ev.preventDefault(); ev.stopPropagation(); }
   }, true);
-  window.addEventListener('resize', function () { if (phase !== 'aus') groesse(); });
+  window.addEventListener('resize', function () { if (phase === 'ab' || phase === 'an') { if (bau && bau.ri < 0) { bauWeg(); phase = 'wolke'; huelle.classList.remove('bau'); } else { schluss(); return; } } if (phase !== 'aus') { groesse(); rechts = rechtsZiel; } });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { N.forEach(function (n) { n.tw = 0; }); });
 
-  window.etcWolke = { zeige: zeige, stand: function () { return { phase: phase, sel: sel, weg: Math.round(weg), dist: Math.round(cam.dist), da: +daJetzt.toFixed(3) }; }, N: N, fahre: fahre, zeichne: function (z) { for (var i = 0; i < (z || 1); i++) if (phase !== 'aus') zeichne(1); } };
+  window.etcWolke = { zeige: zeige, ab: ab, waehle: waehle, stand: function () { return { phase: phase, sel: sel, weg: Math.round(weg), dist: Math.round(cam.dist), bau: +bauU.toFixed(3), rechts: Math.round(rechts), liegt: gesZahl, teile: bau ? bau.teile.length : 0, cx: Math.round(ziel.cx), cz: Math.round(ziel.cz) }; }, N: N, fahre: fahre, zeichne: function (z) { for (var i = 0; i < (z || 1); i++) if (phase !== 'aus') zeichne(1); } };
+
   /* von der Seite aus jederzeit zurück: am oberen Rand weiter nach oben scrollen oder herauszoomen (Christian, 05.12.26).
-     Nur eine neue Bewegung zählt, nicht der Nachlauf eines Scrollens, das oben ankommt; im Graph und auf der Karte gehört das Rad dem Bild. */
+     Es zählt eine neue Bewegung, nicht der Nachlauf eines Scrollens, das oben ankommt; im Graph und auf der Karte gehört das Rad dem Bild. */
   var radZuletzt = 0, radSumme = 0, radGilt = false;
   function obenAngekommen(el) {
     for (; el && el !== document.documentElement; el = el.parentElement) {
@@ -4175,20 +4320,20 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     return !(document.scrollingElement && document.scrollingElement.scrollTop > 0);
   }
   window.addEventListener('wheel', function (ev) {
-    if (phase !== 'aus' || !matchMedia('(min-width: 801px) and (hover: hover)').matches) return;
-    var t = ev.target, jetzt = performance.now(), neu = jetzt - radZuletzt > 260; radZuletzt = jetzt;
+    if (phase !== 'aus' || !matchMedia(MQ).matches) return;
+    var t = ev.target, jetzt = performance.now(), neu = jetzt - radZuletzt > 160; radZuletzt = jetzt;
     if (!t || !t.closest || t.closest('.etc-graph-bereich, .etc-wahl-liste, input, select, textarea')) { radGilt = false; return; }
     var d = ev.deltaY * (ev.deltaMode === 1 ? 32 : 1), hinaus = ev.ctrlKey ? d > 0 : d < 0;
     if (ev.ctrlKey && hinaus) ev.preventDefault();  /* herauszoomen meint hier die Wolke, nicht die Schriftgröße */
     if (neu) { radSumme = 0; radGilt = hinaus && (ev.ctrlKey || obenAngekommen(t)); }
     if (!radGilt || !hinaus) { radGilt = false; return; }
     radSumme += Math.abs(d);
-    if (radSumme > (ev.ctrlKey ? 30 : 260)) { radGilt = false; radSumme = 0; zeige(true); }
+    if (radSumme > (ev.ctrlKey ? 10 : 130)) { radGilt = false; radSumme = 0; zeige(true); }
   }, { passive: false, capture: true });
-
   window.addEventListener('gesturechange', function (ev) {  /* Safari: auf der Seite mit zwei Fingern herauszoomen */
-    if (phase !== 'aus' || !matchMedia('(min-width: 801px) and (hover: hover)').matches || !(ev.scale < 1)) return;
-    ev.preventDefault(); if (ev.scale < .82) zeige(true);
+    if (phase !== 'aus' || !matchMedia(MQ).matches) return;
+    if (!(ev.scale < 1)) return;
+    ev.preventDefault(); if (ev.scale < .92) zeige(true);
   });
 
   if (wurzel.classList.contains('etc-wolke-vor')) zeige(false);
