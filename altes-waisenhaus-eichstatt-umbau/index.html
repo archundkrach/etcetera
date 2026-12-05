@@ -339,7 +339,8 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
 
 /* Wechsel der Welt: die linke Seite blendet neu ein */
 @keyframes etc-welt { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.etc .etc-weltwechsel .etc-ihalt { animation: etc-welt .4s ease-out; }  /* der Graph bleibt stehen, nur seine Betonung gleitet */
+.etc .etc-weltwechsel .etc-ihalt { animation: etc-welt .4s ease-out; }
+@media (hover: hover) and (min-width: 801px) { .etc .etc-weltwechsel .etc-ihalt { animation-duration: .22s; } }  /* der Graph bleibt stehen, nur seine Betonung gleitet */
 
 /* Nacht: schwarzer Grund, weiße Schrift (Klasse „nacht“ am html, gesetzt im Kopf) */
 .nacht .etc { --grund: #000; --ink: #fff; --linie: rgba(255,255,255,.5); --haar: rgba(255,255,255,.2);

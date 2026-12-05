@@ -339,7 +339,8 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
 
 /* Wechsel der Welt: die linke Seite blendet neu ein */
 @keyframes etc-welt { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.etc .etc-weltwechsel .etc-ihalt { animation: etc-welt .4s ease-out; }  /* der Graph bleibt stehen, nur seine Betonung gleitet */
+.etc .etc-weltwechsel .etc-ihalt { animation: etc-welt .4s ease-out; }
+@media (hover: hover) and (min-width: 801px) { .etc .etc-weltwechsel .etc-ihalt { animation-duration: .22s; } }  /* der Graph bleibt stehen, nur seine Betonung gleitet */
 
 /* Nacht: schwarzer Grund, weiße Schrift (Klasse „nacht“ am html, gesetzt im Kopf) */
 .nacht .etc { --grund: #000; --ink: #fff; --linie: rgba(255,255,255,.5); --haar: rgba(255,255,255,.2);
@@ -2233,7 +2234,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     wahlListe.innerHTML = '';
     /* oben suchen, unten über (Christian, 24.11.) */
     wahlListe.appendChild(suchPunkt);
-    [[['index', 'index']].concat(hatWolke ? [] : [['graph', 'graph']]).concat(themen[schl('bilder')] ? [['tafel', 'tafel']] : []).concat(KD && KD.punkte.length ? [['karte', 'karte']] : []),
+    [[['index', 'index'], ['graph', 'graph']].concat(themen[schl('bilder')] ? [['tafel', 'tafel']] : []).concat(KD && KD.punkte.length ? [['karte', 'karte']] : []),
      listenReiheVon(welt, 'menue').map(function (k) { return [k, themen[k].getAttribute('data-titel')]; }),
      [['ueber', 'über']]
     ].forEach(function (gr) {
@@ -2307,7 +2308,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   function zeichenNach(ziel) {
     cancelAnimationFrame(zeichenLauf);
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { zeichenT = ziel; zeichenZiehen(ziel); return; }
-    var von = zeichenT, dauer = 900 * Math.abs(ziel - von), t0 = performance.now();
+    var von = zeichenT, dauer = (hatWolke ? 420 : 900) * Math.abs(ziel - von), t0 = performance.now();  /* am Rechner zügiger (Christian, 05.12.26) */
     (function schritt(jetzt) {
       var u = dauer ? Math.min(1, (jetzt - t0) / dauer) : 1; zeichenT = von + (ziel - von) * u; zeichenZiehen(zeichenT);
       if (u < 1) { tabZeichen(jetzt); zeichenLauf = requestAnimationFrame(schritt); }
@@ -2690,7 +2691,6 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   });
   var bereich = 'index', vorSuche = 'index';  /* gewählter Bereich und der Bereich vor dem Öffnen der Suche (Esc kehrt dorthin zurück) */
   function waehle(k) {
-    if (k === 'graph' && hatWolke) k = 'index';
     fokus(null); suchMarke(null);
     if (k === '__suche') { samMarke(null); if (!sucheAn) vorSuche = bereich; sucheModus(true); return; }  /* offene Suche: Tasten gehören ihr, nicht der Sammlung */
     if (sucheAn) { clearTimeout(sucheZeit); letzteSuche = ''; bildMarke(null); sucheFeld.value = ''; loesch.hidden = true; zahl.textContent = ''; sucheModus(false); filterAnsicht(''); }
@@ -3114,6 +3114,17 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     var filter = null; box._filter = function (f) { filter = f; };
     box._treffer = function (f) { return N.filter(function (n) { return f && f[n.id] && n.k !== 'tag'; }).sort(function (a, b) { return (a.y - b.y) || (a.x - b.x); }).map(function (n) { return n.id; }); };
     box._zeige = function (id) { var i = id == null ? -1 : idx[id]; hover = i == null ? -1 : i; zeigeInfo(hover); };
+    /* für die Wolke: wo jeder Punkt gerade im Fenster steht, wie weit hineingezoomt ist, und zurück auf das Ganze */
+    box._lage = function () {
+      if (!host.clientWidth) return null;
+      if (W !== host.clientWidth || H !== host.clientHeight) groesse();
+      if (!eigen) einpassen();
+      var r = cv.getBoundingClientRect(), zeit = (window.performance ? performance.now() : Date.now()) / 1000, o = {};
+      N.forEach(function (n) { if (n.k === 'tag') return; drift(n, zeit); o[n.id] = [r.left + W / 2 + ox + n.dx * z, r.top + H / 2 + oy + n.dy * z, rs(n)]; });
+      return o;
+    };
+    box._zoom = function () { return eigen ? z / zFit : 1; };
+    box._passend = function () { eigen = false; };
     var z = 1, ox = 0, oy = 0, alpha = 1, hover = -1, drag = -1, pan = null, moved = false, eigen = false;
     function groesse() {
       W = host.clientWidth || 300;
@@ -3314,7 +3325,9 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     cv.addEventListener('wheel', function (ev) {
       ev.preventDefault(); eigen = true;
       var r = cv.getBoundingClientRect(), mx = ev.clientX - r.left - W / 2, my = ev.clientY - r.top - H / 2;
-      var nz = Math.min(8, Math.max(0.15, z * Math.exp(-ev.deltaY * 0.0015)));
+      /* mit der Wolke (Rechner): das Rad wie dort, hinunter heißt hinein, hinauf hinaus und am Ende in die Wolke; zwei Finger zoomen wie überall */
+      var dz = hatWolke && !ev.ctrlKey ? ev.deltaY : -ev.deltaY;
+      var nz = Math.min(8, Math.max(0.15, z * Math.exp(dz * 0.0015)));
       ox = mx - (mx - ox) * nz / z; oy = my - (my - oy) * nz / z; z = nz;
     }, { passive: false });
     window.addEventListener('resize', function () { if (document.body.contains(box)) groesse(); });
@@ -3780,7 +3793,10 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     if (beimLaden === true && wieder && altSam === '1' && !root.classList.contains('etc-zeige-sammlung') && aufTafel.length) zeigeSammlung(true);
   }
   /* für die Wolke (wolke.js): dieselbe Sammlung und dieselben Handgriffe wie ein Klick auf die Zeile */
-  window.etcSeite = { lege: tafel, nimm: function (id) { nimmKarte(wer(id)); }, liegt: function () { return aufTafel.slice(); }, wer: wer, ansicht: function () { return ansicht; } };
+  window.etcSeite = { lege: tafel, nimm: function (id) { nimmKarte(wer(id)); }, liegt: function () { return aufTafel.slice(); }, wer: wer, ansicht: function () { return ansicht; }, zeige: waehle,
+    graphLage: function () { return ansicht === 'graph' && graphen.netz && graphen.netz._lage ? graphen.netz._lage() : null; },
+    graphZoom: function () { return graphen.netz && graphen.netz._zoom ? graphen.netz._zoom() : 1; },
+    graphPassend: function () { if (graphen.netz && graphen.netz._passend) graphen.netz._passend(); } };
   vonAdresse(true);
   window.addEventListener('hashchange', vonAdresse);
   var mitSuche = null; try { mitSuche = sessionStorage.getItem('etc-suche-start'); sessionStorage.removeItem('etc-suche-start'); } catch (e) {}
@@ -3788,14 +3804,15 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
 })();
 </script>
 <script>
-/* Wolke: die Seite aus der Ferne (Claude, 05.12.26, Test auf Wunsch von Christian). Nur am Desktop.
-   Eine Seite, zwei Entfernungen: Von weitem ist der Fundus eine Wolke im Raum, aus der Nähe die Liste. Wer die Seite ohne Adresse eines Eintrags
-   öffnet, steht vor der Wolke; hineinscrollen fährt hindurch, am Ende ordnen sich die Punkte zu den Zeilen der Liste: Die Seite baut sich aus der Wolke.
-   Zurück löst sich die Liste wieder in die Wolke auf: am oberen Rand weiter nach oben scrollen oder herauszoomen. Ein Menüpunkt ist die Wolke nicht.
+/* Wolke: der Fundus als Wolke über der Seite (Claude, 05.12.26, Test auf Wunsch von Christian). Nur am Desktop.
+   Die Wolke hängt über der Seite, die Seite liegt unten. Wer die Seite ohne Adresse eines Eintrags öffnet, steht vor der Wolke; hineinscrollen
+   fährt hindurch, unten setzen sich die Punkte zur Seite: im Index fliegt jede Zeile von ihrem Punkt an ihren Platz, im Graph legt sich die Wolke flach.
+   Zurück nach oben: am oberen Rand weiter nach oben scrollen, im Graph weiter herauszoomen. Man kommt von unten in die Wolke, dort, wo man sie
+   verlassen hat. Ein Menüpunkt ist die Wolke nicht; räumlich ist sie nur im ganzen Fenster, neben der Sammlung ist der Graph flach (Christian).
    Was beide Zustände verbindet:
    · das Zeichen oben links steht immer an derselben Stelle und wechselt hier wie dort zwischen Fundus (et) und Projekten (et cetera);
-   · die Sammlung ist dieselbe: Ein Klick auf einen Punkt legt den Eintrag in die Sammlung wie ein Klick auf die Zeile, die Sammlung steht dann
-     rechts neben der Wolke (dort liest man die Notiz), und was in der Sammlung liegt, ist in der Wolke schwarz markiert.
+   · die Sammlung ist dieselbe: Ein Klick auf einen Punkt legt den Eintrag in die Sammlung wie ein Klick auf die Zeile und führt hinunter auf die
+     Seite, links der flache Graph, rechts die Notiz; was in der Sammlung liegt, ist in der Wolke schwarz markiert.
    Daten: #etc-wolke-daten und wolke-atlas.jpg, beides aus wolke.py. Eigene 3D-Projektion auf Canvas, keine Bibliothek. */
 (function () {
   'use strict';
@@ -3813,7 +3830,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   var FONT = '"Commissioner Flare", system-ui, sans-serif', NAH = 420;
   var huelle = document.createElement('div'); huelle.id = 'etc-wolke';
   huelle.innerHTML = '<canvas><\/canvas><div class="ew-bau"><\/div><button type="button" class="ew-welt"><\/button><button type="button" class="ew-weiter">zur seite<\/button>'
-    + '<div class="ew-hinweis">scrollen fährt hinein, bis zur seite · seitlich wischen schiebt · ziehen dreht · klick legt in die sammlung<\/div>';
+    + '<div class="ew-hinweis">scrollen fährt hinein, bis hinunter zur seite · seitlich wischen schiebt · ziehen dreht · klick öffnet den eintrag<\/div>';
   var stil = document.createElement('style');
   stil.textContent = '#etc-wolke{position:fixed;inset:0;z-index:950;font:14px/1.45 "Commissioner Flare",system-ui,sans-serif;color:#000;-webkit-font-smoothing:antialiased;overscroll-behavior:none}'
     + 'html.nacht #etc-wolke{color:#fff}'
@@ -3880,13 +3897,13 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   var phase = 'aus', sel = -1, hov = -1, tast = -1, folge = false, nachbar = {}, letzteRegung = 0, schwung = [0, 0], weg = 0, tief = 0, schilder = [], zieht = null;
   var weltPr = false, richtung = 1, lauf = 0, zuletzt = 0, seite = document.getElementById('etc');
   var ges = {}, gesText = '', gesZahl = 0;      /* was in der Sammlung liegt */
-  var rechts = 0, rechtsZiel = 0, halbRechts = 0, MX = 0, clipWar = -1;  /* liegt etwas in der Sammlung, steht sie rechts neben der Wolke */
+  var MX = 0, eile = 0;
   var bau = null, bauU = 0, hinweisZeit = 0;
   var bauLage = huelle.querySelector('.ew-bau'), hinweis = huelle.querySelector('.ew-hinweis'), weiter = huelle.querySelector('.ew-weiter'), weltK = huelle.querySelector('.ew-welt');
   var orig = document.querySelector('.etc .etc-welt-knopf');
   function api() { return window.etcSeite || null; }
-  function halb() { return Math.min(H, W - rechtsZiel) / 2; }
-  function weit() { return kl(F * RAUM / Math.max(240, halb() - 60) * (W - rechtsZiel < H ? 1 : .8), 1000, 3800); }  /* Abstand, bei dem die ganze Wolke ins Fenster passt */
+  function halb() { return Math.min(H, W) / 2; }
+  function weit() { return kl(F * RAUM / Math.max(240, halb() - 60) * (W < H ? 1 : .8), 1000, 3800); }  /* Abstand, bei dem die ganze Wolke ins Fenster passt */
   function achsen(k) { var cy = Math.cos(k.yaw), sy = Math.sin(k.yaw), cp = Math.cos(k.pitch), sp = Math.sin(k.pitch); return { R: [cy, 0, -sy], U: [-sy * sp, cp, -cy * sp], D: [sy * cp, sp, cy * cp] }; }
   function kamera(x, y, z) {  /* Lage vor der Kamera: rechts, unten, Tiefe */
     x -= cam.cx; y -= cam.cy; z -= cam.cz;
@@ -3956,16 +3973,8 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     if (s === gesText) return;
     gesText = s; ges = {}; gesZahl = l.length;
     l.forEach(function (id) { var n = NACH[id]; if (n) ges[n.i] = 1; });
-    var vorher = rechtsZiel; rechtsZiel = gesZahl ? halbRechts : 0;
-    if (phase === 'wolke') {
-      if (sel >= 0 && !ges[sel]) abwahl();  /* rechts aus der Sammlung genommen: auch hier nicht mehr gewählt */
-      else if (vorher !== rechtsZiel && sel < 0 && !weg) uebersicht();  /* die Wolke hat mehr oder weniger Platz */
-    }
   }
   function masse() {  /* wo auf der Seite die linke Hälfte endet und das Zeichen steht */
-    var l = seite && seite.querySelector('.etc-links'), lr = l ? l.getBoundingClientRect() : null;
-    halbRechts = lr && lr.width > 200 && lr.right < W - 200 ? Math.round(W - lr.right + 1) : 0;
-    rechtsZiel = gesZahl ? halbRechts : 0;
     var links = 64;
     if (orig && !orig.hidden) {
       var r = orig.getBoundingClientRect(), cs = getComputedStyle(orig);
@@ -3979,20 +3988,16 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     if (wk && wk.offsetParent) { var wr = wk.getBoundingClientRect(); links = wr.left + 11; weiter.style.top = wr.top + 'px'; weiter.style.lineHeight = wr.height + 'px'; }
     weiter.style.left = links + 'px';
   }
-  function schneide() {  /* rechts bleibt die Seite selbst zu sehen und zu bedienen */
-    var r = Math.round(rechts);
-    if (r === clipWar) return; clipWar = r;
-    huelle.style.clipPath = r > 0 ? 'inset(0 ' + r + 'px 0 0)' : '';
-    hinweis.style.left = MX + 'px';
-  }
-
   /* ── zeichnen ── */
   function breite(n) { if (!n.tw) { ctx.font = '12px ' + FONT; n.tk = kurz(n.t, 34); n.tw = ctx.measureText(n.tk).width; } return n.tw; }
   function farbe(f, a) { return 'rgba(' + f + ',' + kl(a, 0, 1).toFixed(3) + ')'; }
   function bild(n) {
     var q = n.q, sx = q[0], sy = q[1], m = q[2], gr = n.p[3], rel = q[3] / Math.max(cam.dist, 1000);
     var e = n.be, rest = 1 - e, schrift = kl(1 - 3 * e, 0, 1);  /* beim Bauen der Seite wandert der Punkt zu seiner Zeile und gibt den Namen dorthin ab */
-    if (e > 0 && n.bz) { sx += (n.bz[0] - sx) * e; sy += (n.bz[1] - sy) * e; }
+    if (e > 0 && n.bz) {
+      sx += (n.bz[0] - sx) * e; sy += (n.bz[1] - sy) * e;
+      if (bau && bau.flach) { ctx.fillStyle = farbe(TINTE, e * .9); ctx.beginPath(); ctx.arc(sx, sy, n.bz[2] || 2.2, 0, 6.2832); ctx.fill(); }  /* im flachen Graph ist jeder Eintrag ein Punkt */
+    }
     var liegt = !!ges[n.i], vorn = n.i === sel || n.i === hov || n.i === tast, nah = sel >= 0 && !!nachbar[n.i];
     var hell = kl((1.62 - rel) / .55, .14, 1) * n.hl;
     if (vorn || liegt) hell = Math.max(hell, liegt && !vorn && sel >= 0 ? .6 : 1); else if (nah) hell = Math.max(hell, .82);
@@ -4053,11 +4058,11 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     var jetzt = performance.now(), i, n, dt = dtFest || kl(jetzt - (zuletzt || jetzt), 1, 400) / 16.7; zuletzt = jetzt;
     function zu(r) { return 1 - Math.pow(1 - r, dt); }  /* gleiches Tempo bei jeder Bildrate */
     var pr = !!seite && seite.getAttribute('data-welt') === 'pr';
-    if (pr !== weltPr) { weltPr = pr; if (phase === 'wolke' && sel < 0 && !weg) uebersicht(); }
+    if (pr !== weltPr) { weltPr = pr; eile = jetzt + 900; if (phase === 'wolke' && sel < 0 && !weg) uebersicht(); }  /* der Wechsel der Welt geht zügig */
     sammlungLesen();
-    rechts += (rechtsZiel - rechts) * zu(.14); if (Math.abs(rechtsZiel - rechts) < .6) rechts = rechtsZiel;
-    MX = (W - rechts) / 2; schneide();
+    MX = W / 2;
     /* wie weit die Seite gebaut ist: 0 nur Wolke, 1 nur Seite */
+    if (bau && bau.flach) { var lg = api().graphLage(); if (lg) for (i = 0; i < N.length; i++) { var gp = lg[N[i].id]; if (gp) N[i].bz = gp; } }  /* der Graph darunter wabert: die Ziele gehen mit */
     var U = 0; if (bau) { U = kl((jetzt - bau.t0) / bau.dauer, 0, 1); if (bau.ri < 0) U = 1 - U; } bauU = U;
     if (phase === 'wolke') {
       if (jetzt - letzteRegung > 2200 && !zieht) ziel.yaw += (sel >= 0 || hov >= 0 ? 0 : .0009) * dt;
@@ -4067,14 +4072,15 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       }
     }
     if (folge && sel >= 0) { n = N[sel]; ziel.cx = n.p[0]; ziel.cy = n.p[1]; ziel.cz = n.p[2]; }
-    for (var k in ziel) cam[k] += (ziel[k] - cam[k]) * zu(.1);
-    var sichtbar = 0, bw = W - rechts;
+    for (var k in ziel) cam[k] += (ziel[k] - cam[k]) * zu(jetzt < eile ? .22 : .1);
+    var sichtbar = 0, bw = W, eilig = jetzt < eile;
     for (i = 0; i < N.length; i++) {
       n = N[i]; var u = kl((jetzt - n.t0) / n.dau, 0, 1), e = weich(u);
       for (var j = 0; j < 5; j++) n.p[j] = n.von[j] + (n.nach[j] - n.von[j]) * e;
       if (u > 0 && u < 1) n.p[2] += Math.sin(Math.PI * e) * n.bogen * .18;
-      n.hl += ((sel >= 0 ? (n.i === sel || nachbar[n.i] ? 1 : .1) : grundHell(n)) - n.hl) * zu(.14); n.hs += ((n.i === hov || n.i === tast ? 1 : 0) - n.hs) * zu(.2);
+      n.hl += ((sel >= 0 ? (n.i === sel || nachbar[n.i] ? 1 : .1) : grundHell(n)) - n.hl) * zu(eilig ? .34 : .14); n.hs += ((n.i === hov || n.i === tast ? 1 : 0) - n.hs) * zu(.2);
       n.q = proj(n.p[0], n.p[1], n.p[2]);
+      if (!n.q && bau && n.bz) n.q = aussen(n);  /* hinter der Kamera: kommt von außerhalb des Fensters */
       n.be = bau ? weich(kl(U * 1.35 - n.bv, 0, 1)) : 0;
       if (n.q && n.q[3] > 190 && n.hl > .05 && n.q[0] > -40 && n.q[0] < bw + 40 && n.q[1] > -40 && n.q[1] < H + 40) sichtbar++;
     }
@@ -4121,17 +4127,19 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   }
 
   /* ── der Übergang: die Seite baut sich aus der Wolke (ri = 1) und löst sich wieder in sie auf (ri = -1) ── */
-  function anker(t) {  /* wo der Punkt gerade steht; liegt er hinter der Kamera, kommt die Zeile von außerhalb des Fensters */
-    var q = t.n.q; if (q) return [kl(q[0], -220, W + 220), kl(q[1], -220, H + 220)];
-    if (!t.aus) { var k = kamera(t.n.p[0], t.n.p[1], t.n.p[2]), l = Math.sqrt(k[0] * k[0] + k[1] * k[1]) || 1, r = Math.max(W, H) * .7; t.aus = [MX + k[0] / l * r, H / 2 + k[1] / l * r]; }
-    return t.aus;
-  }
+  function aussen(n) { var k = kamera(n.p[0], n.p[1], n.p[2]), l = Math.sqrt(k[0] * k[0] + k[1] * k[1]) || 1, r = Math.max(W, H) * .75; return [MX + k[0] / l * r, H / 2 + k[1] / l * r, 1.5, 600]; }
+  function anker(t) { var q = t.n.q || aussen(t.n); return [kl(q[0], -220, W + 220), kl(q[1], -220, H + 220)]; }  /* wo der Punkt gerade steht */
   function bauStart(ri, schnell) {
     bauWeg();
-    bau = { ri: ri, t0: performance.now(), dauer: schnell ? 280 : (window.etcWolke && window.etcWolke.dauer) || 1150, teile: [], weg: [] };
+    bau = { ri: ri, flach: false, t0: performance.now(), dauer: schnell ? 280 : (window.etcWolke && window.etcWolke.dauer) || 1150, teile: [], weg: [] };
     N.forEach(function (n) { n.bz = null; n.bv = Math.random() * .3; });
     var ih = seite && seite.querySelector('.etc-ihalt'), a = api();
-    if (schnell || !ih || !ih.offsetParent) return;
+    if (schnell) return;
+    var lg = a ? a.graphLage() : null;
+    if (lg) {  /* Ansicht Graph: die Wolke legt sich flach, jeder Punkt geht an seinen Ort im Graph (und hebt sich von dort wieder) */
+      bau.flach = true; N.forEach(function (n) { if (lg[n.id]) n.bz = lg[n.id]; }); bau.t0 = performance.now(); return;
+    }
+    if (!ih || !ih.offsetParent) return;
     /* erst alles messen, dann erst umbauen: sonst rechnet der Browser die lange Liste für jede Zeile neu */
     var ir = ih.getBoundingClientRect(), els = ih.querySelectorAll('[data-id]'), huellen = [], mass = [], zahl = 0, i, j;
     for (i = 0; i < els.length; i++) {
@@ -4200,22 +4208,27 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   function runde() { lauf = requestAnimationFrame(runde); try { if (phase !== 'aus') zeichne(0); } catch (e) { schluss(); frei(); } }
 
   /* ── hinein ── */
-  function groesse() { dpr = Math.min(window.devicePixelRatio || 1, 2); W = window.innerWidth; H = window.innerHeight; cv.width = W * dpr; cv.height = H * dpr; masse(); clipWar = -1; if (phase === 'wolke' && sel < 0 && !weg) ziel.dist = weit(); }
+  function groesse() { dpr = Math.min(window.devicePixelRatio || 1, 2); W = window.innerWidth; H = window.innerHeight; cv.width = W * dpr; cv.height = H * dpr; masse(); if (phase === 'wolke' && sel < 0 && !weg) ziel.dist = weit(); }
   function zeige(vonDerSeite) {
     if (phase !== 'aus' || !matchMedia(MQ).matches) { frei(); return; }
     var nacht = wurzel.classList.contains('nacht'); GRUND = nacht ? '0,0,0' : '255,255,255'; TINTE = nacht ? '255,255,255' : '0,0,0';
     if (!atlas.src) atlas.src = 'wolke-atlas.jpg';
     document.body.appendChild(huelle);
-    gesText = '\n'; phase = 'bereit'; groesse(); sammlungLesen(); rechts = rechtsZiel; MX = (W - rechts) / 2;
+    gesText = '\n'; phase = 'bereit'; groesse(); sammlungLesen(); MX = W / 2;
     var jetzt = performance.now();
     sel = -1; hov = -1; tast = -1; folge = false; nachbar = {}; weg = 0; tief = 0; schwung = [0, 0]; zieht = null; zuletzt = 0; letzteRegung = jetzt; richtung = 1;
     weltPr = !!seite && seite.getAttribute('data-welt') === 'pr';
     N.forEach(function (n) { n.von = NETZ[n.i].slice(); n.nach = NETZ[n.i]; n.p = NETZ[n.i].slice(); n.t0 = jetzt - 2000; n.hl = vonDerSeite ? grundHell(n) : 0; n.la = 0; });
+    var yawWar = cam.yaw, a0 = api();
     cam.pitch = ziel.pitch = -.12; cam.cx = cam.cy = cam.cz = 0; ziel.yaw = 1.1;
     hinweis.classList.remove('weg'); clearTimeout(hinweisZeit); hinweisZeit = 0;
-    if (vonDerSeite) {  /* von der Seite zurück: die Zeilen lösen sich und fliegen an ihren Ort in der Wolke */
-      uebersicht(); for (var k in ziel) cam[k] = ziel[k];
+    if (vonDerSeite) {  /* von der Seite zurück nach oben: man kommt von unten in die Wolke; Zeilen und Punkte lösen sich und steigen an ihren Ort */
+      if (a0) a0.graphPassend();
+      cam.yaw = ziel.yaw = yawWar; cam.dist = ziel.dist = NAH;
+      var A = achsen(cam), w0 = RAUM + 80 + NAH;
+      cam.cx = ziel.cx = A.D[0] * w0; cam.cy = ziel.cy = A.D[1] * w0; cam.cz = ziel.cz = A.D[2] * w0; weg = w0;
       phase = 'an'; huelle.classList.add('bau'); bauStart(-1, false);
+      fahre(-RAUM * .95, MX, H / 2);  /* bis in die Mitte: unter und hinter einem liegt die Seite, vor einem die obere Hälfte der Wolke */
     } else { cam.yaw = .4; cam.dist = 2600; uebersicht(); phase = 'wolke'; }
     zeichne(1); frei();
     if (!lauf) lauf = requestAnimationFrame(runde);
@@ -4253,12 +4266,10 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     var z = zieht; zieht = null; cv.classList.remove('zieht'); if (phase !== 'wolke' || !z || z.weg > 6) return;
     schwung = [0, 0];
     var i = unter(ev.clientX, ev.clientY), a = api();
-    if (i < 0) { if (sel >= 0) abwahl(); }
-    else if (i === sel) ab();  /* zweiter Klick: hinein in den Eintrag, zur Seite */
-    else {  /* ein Klick legt den Eintrag in die Sammlung, wie ein Klick auf seine Zeile; rechts steht dann seine Notiz */
-      if (a && !ges[i]) { try { a.lege(N[i].id); } catch (e) {} sammlungLesen(); }
-      waehle(i);
-    }
+    if (i < 0) return;
+    /* ein Klick legt den Eintrag in die Sammlung, wie ein Klick auf seine Zeile, und führt hinunter auf die Seite: links der flache Graph, rechts die Notiz */
+    if (a) { try { a.lege(N[i].id); if (a.ansicht() !== 'graph') a.zeige('graph'); } catch (e) {} sammlungLesen(); }
+    ab();
   });
   cv.addEventListener('pointerleave', function () { if (!zieht) hov = -1; });
   cv.addEventListener('pointercancel', function () { zieht = null; cv.classList.remove('zieht'); });
@@ -4305,10 +4316,10 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     else fertig = false;
     if (fertig) { ev.preventDefault(); ev.stopPropagation(); }
   }, true);
-  window.addEventListener('resize', function () { if (phase === 'ab' || phase === 'an') { if (bau && bau.ri < 0) { bauWeg(); phase = 'wolke'; huelle.classList.remove('bau'); } else { schluss(); return; } } if (phase !== 'aus') { groesse(); rechts = rechtsZiel; } });
+  window.addEventListener('resize', function () { if (phase === 'ab' || phase === 'an') { if (bau && bau.ri < 0) { bauWeg(); phase = 'wolke'; huelle.classList.remove('bau'); } else { schluss(); return; } } if (phase !== 'aus') groesse(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { N.forEach(function (n) { n.tw = 0; }); });
 
-  window.etcWolke = { zeige: zeige, ab: ab, waehle: waehle, stand: function () { return { phase: phase, sel: sel, weg: Math.round(weg), dist: Math.round(cam.dist), bau: +bauU.toFixed(3), rechts: Math.round(rechts), liegt: gesZahl, teile: bau ? bau.teile.length : 0, cx: Math.round(ziel.cx), cz: Math.round(ziel.cz) }; }, N: N, fahre: fahre, zeichne: function (z) { for (var i = 0; i < (z || 1); i++) if (phase !== 'aus') zeichne(1); } };
+  window.etcWolke = { zeige: zeige, ab: ab, waehle: waehle, stand: function () { return { phase: phase, sel: sel, weg: Math.round(weg), dist: Math.round(cam.dist), bau: +bauU.toFixed(3), flach: !!(bau && bau.flach), liegt: gesZahl, teile: bau ? bau.teile.length : 0, cx: Math.round(ziel.cx), cz: Math.round(ziel.cz) }; }, N: N, fahre: fahre, zeichne: function (z) { for (var i = 0; i < (z || 1); i++) if (phase !== 'aus') zeichne(1); } };
 
   /* von der Seite aus jederzeit zurück: am oberen Rand weiter nach oben scrollen oder herauszoomen (Christian, 05.12.26).
      Es zählt eine neue Bewegung, nicht der Nachlauf eines Scrollens, das oben ankommt; im Graph und auf der Karte gehört das Rad dem Bild. */
@@ -4322,8 +4333,15 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   window.addEventListener('wheel', function (ev) {
     if (phase !== 'aus' || !matchMedia(MQ).matches) return;
     var t = ev.target, jetzt = performance.now(), neu = jetzt - radZuletzt > 160; radZuletzt = jetzt;
-    if (!t || !t.closest || t.closest('.etc-graph-bereich, .etc-wahl-liste, input, select, textarea')) { radGilt = false; return; }
+    if (!t || !t.closest || t.closest('.etc-karte-bereich, .etc-wahl-liste, input, select, textarea')) { radGilt = false; return; }
     var d = ev.deltaY * (ev.deltaMode === 1 ? 32 : 1), hinaus = ev.ctrlKey ? d > 0 : d < 0;
+    if (t.closest('.etc-graph-bereich')) {  /* im flachen Graph: ist das Ganze zu sehen und man zoomt weiter hinaus, hebt er sich zur Wolke */
+      var a = api(); radGilt = false;
+      if (!hinaus || !a || a.graphZoom() > 1.02) { radSumme = 0; return; }
+      radSumme += Math.abs(d);
+      if (radSumme > (ev.ctrlKey ? 14 : 200)) { radSumme = 0; ev.preventDefault(); ev.stopPropagation(); zeige(true); }
+      return;
+    }
     if (ev.ctrlKey && hinaus) ev.preventDefault();  /* herauszoomen meint hier die Wolke, nicht die Schriftgröße */
     if (neu) { radSumme = 0; radGilt = hinaus && (ev.ctrlKey || obenAngekommen(t)); }
     if (!radGilt || !hinaus) { radGilt = false; return; }
