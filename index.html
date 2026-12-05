@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow, noimageindex"><title>et</title><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" media="(prefers-color-scheme: light)"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32-dunkel.png" media="(prefers-color-scheme: dark)"><link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><script>(function(){var m='auto';try{m=localStorage.getItem('etc-modus')||'auto'}catch(e){}var h=new Date().getHours();var n=m==='dunkel'||(m==='auto'&&(h<9||h>=18));document.documentElement.classList.toggle('nacht',n);document.documentElement.classList.add('js');setTimeout(function(){var e=document.getElementById('etc');if(!e||e.className.indexOf('etc-js')<0)document.documentElement.classList.remove('js')},5000);})();(function(){try{var d=document.documentElement,n=performance.getEntriesByType('navigation')[0],s=null;try{s=sessionStorage.getItem('etc-suche-start')}catch(e){}if(!location.hash&&!s&&(!n||n.type!=='back_forward')&&matchMedia('(min-width: 801px) and (hover: hover)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('etc-wolke-vor');setTimeout(function(){if(!window.etcWolkeDa)d.classList.remove('etc-wolke-vor')},4000);}}catch(e){}})();</script><style>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow, noimageindex"><title>et</title><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" media="(prefers-color-scheme: light)"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32-dunkel.png" media="(prefers-color-scheme: dark)"><link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><script>(function(){var m='auto';try{m=localStorage.getItem('etc-modus')||'auto'}catch(e){}var h=new Date().getHours();var n=m==='dunkel'||(m==='auto'&&(h<9||h>=18));document.documentElement.classList.toggle('nacht',n);document.documentElement.classList.add('js');setTimeout(function(){var e=document.getElementById('etc');if(!e||e.className.indexOf('etc-js')<0)document.documentElement.classList.remove('js')},5000);})();</script><style>
 body { margin: 0; background: #fff; }
 html.nacht body { background: #000; }
 /* Schrift: Commissioner (SIL Open Font License), variabel mit Flare-Achse, selbst gehostet unter fonts/ */
@@ -3805,14 +3805,15 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
 </script>
 <script>
 /* Wolke: der Fundus als Wolke über der Seite (Claude, 05.12.26, Test auf Wunsch von Christian). Nur am Desktop.
-   Die Wolke hängt über der Seite, die Seite liegt unten. Wer die Seite ohne Adresse eines Eintrags öffnet, steht vor der Wolke; hineinscrollen
-   fährt hindurch, unten setzen sich die Punkte zur Seite: im Index fliegt jede Zeile von ihrem Punkt an ihren Platz, im Graph legt sich die Wolke flach.
+   Die Wolke hängt über der Seite, die Seite liegt unten. Man kommt auf der Seite an und erreicht die Wolke durch Herauszoomen (als Einstieg
+   ist sie seit 05.12.26 abends aus, Schalter WOLKE_EINSTIEG in seite.py). In der Wolke: hineinscrollen fährt hindurch, unten setzen sich die Punkte zur Seite: im Index fliegt jede Zeile von ihrem Punkt an ihren Platz, im Graph legt sich die Wolke flach.
    Zurück nach oben: am oberen Rand weiter nach oben scrollen, im Graph weiter herauszoomen. Man kommt von unten in die Wolke, dort, wo man sie
    verlassen hat. Ein Menüpunkt ist die Wolke nicht; räumlich ist sie nur im ganzen Fenster, neben der Sammlung ist der Graph flach (Christian).
    Was beide Zustände verbindet:
    · das Zeichen oben links steht immer an derselben Stelle und wechselt hier wie dort zwischen Fundus (et) und Projekten (et cetera);
-   · die Sammlung ist dieselbe: Ein Klick auf einen Punkt legt den Eintrag in die Sammlung wie ein Klick auf die Zeile und führt hinunter auf die
-     Seite, links der flache Graph, rechts die Notiz; was in der Sammlung liegt, ist in der Wolke schwarz markiert.
+   · ein Klick auf einen Punkt holt seine Verbindungen als Ring um ihn (Sternbild); ein zweiter Klick, Enter oder weiter hineinzoomen öffnet ihn:
+     Der Eintrag liegt dann in der Sammlung wie nach einem Klick auf seine Zeile, und es geht hinunter auf die Seite, links der flache Graph,
+     rechts die Notiz. Was in der Sammlung liegt, ist in der Wolke schwarz markiert.
    Daten: #etc-wolke-daten und wolke-atlas.jpg, beides aus wolke.py. Eigene 3D-Projektion auf Canvas, keine Bibliothek. */
 (function () {
   'use strict';
@@ -3830,7 +3831,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   var FONT = '"Commissioner Flare", system-ui, sans-serif', NAH = 420;
   var huelle = document.createElement('div'); huelle.id = 'etc-wolke';
   huelle.innerHTML = '<canvas><\/canvas><div class="ew-bau"><\/div><button type="button" class="ew-welt"><\/button><button type="button" class="ew-weiter">zur seite<\/button>'
-    + '<div class="ew-hinweis">scrollen fährt hinein, bis hinunter zur seite · seitlich wischen schiebt · ziehen dreht · klick öffnet den eintrag<\/div>';
+    + '<div class="ew-hinweis">scrollen fährt hinein, bis hinunter zur seite · seitlich wischen schiebt · ziehen dreht · klick zeigt verbindungen, zweiter klick öffnet<\/div>';
   var stil = document.createElement('style');
   stil.textContent = '#etc-wolke{position:fixed;inset:0;z-index:950;font:14px/1.45 "Commissioner Flare",system-ui,sans-serif;color:#000;-webkit-font-smoothing:antialiased;overscroll-behavior:none}'
     + 'html.nacht #etc-wolke{color:#fff}'
@@ -3919,9 +3920,9 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   }
   function uebersicht() { if (weltPr) zuDenProjekten(); else ganz(); }
   function fahre(v, mx, my) {  /* v > 0: vorwärts, in Einheiten des Raums; die Maus lenkt */
-    if (sel >= 0) {  /* ein Eintrag ist gewählt: heran und weiter hinein führt zur Seite, weit zurück wieder ins Ganze */
+    if (sel >= 0) {  /* ein Eintrag ist gewählt: heran und weiter hinein öffnet ihn auf der Seite, weit zurück geht es wieder ins Ganze */
       var vorher = ziel.dist; ziel.dist = kl(ziel.dist - v, NAH, 2400);
-      if (v > 0 && vorher <= NAH + 1) { tief += v; if (tief > 520) ab(); }
+      if (v > 0 && vorher <= NAH + 1) { tief += v; if (tief > 520) oeffne(sel); }
       else if (v < 0 && vorher >= 2399) { tief += v; if (tief < -420) abwahl(); }
       else tief = 0;
       return;
@@ -3961,6 +3962,11 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   function waehle(i) {
     sel = i; tast = -1; folge = true; tief = 0; nachbar = {}; N[i].l.forEach(function (j) { nachbar[j] = 1; });
     sternbild(i);
+  }
+  function oeffne(i) {  /* legt den Eintrag in die Sammlung, wie ein Klick auf seine Zeile, und führt hinunter auf die Seite: links der flache Graph, rechts die Notiz */
+    var a = api();
+    if (a) { try { a.lege(N[i].id); if (a.ansicht() !== 'graph') a.zeige('graph'); } catch (e) {} sammlungLesen(); }
+    ab();
   }
   function abwahl() {
     N.forEach(function (o) { if (o.nach !== NETZ[o.i]) stelle(o.i, NETZ[o.i]); });
@@ -4266,10 +4272,9 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     var z = zieht; zieht = null; cv.classList.remove('zieht'); if (phase !== 'wolke' || !z || z.weg > 6) return;
     schwung = [0, 0];
     var i = unter(ev.clientX, ev.clientY), a = api();
-    if (i < 0) return;
-    /* ein Klick legt den Eintrag in die Sammlung, wie ein Klick auf seine Zeile, und führt hinunter auf die Seite: links der flache Graph, rechts die Notiz */
-    if (a) { try { a.lege(N[i].id); if (a.ansicht() !== 'graph') a.zeige('graph'); } catch (e) {} sammlungLesen(); }
-    ab();
+    if (i < 0) { if (sel >= 0) abwahl(); }
+    else if (i === sel) oeffne(i);  /* zweiter Klick: hinunter auf die Seite, zur Notiz */
+    else waehle(i);  /* erster Klick: der Eintrag holt seine Verbindungen um sich (Christian: „fand ich cool“) */
   });
   cv.addEventListener('pointerleave', function () { if (!zieht) hov = -1; });
   cv.addEventListener('pointercancel', function () { zieht = null; cv.classList.remove('zieht'); });
@@ -4307,7 +4312,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     var t = ev.target; if (t && t.closest && t.closest('input, select, textarea')) return;  /* rechts in der Sammlung wird geschrieben */
     var k = ev.key, fertig = true;
     if (k === 'Escape') { if (sel >= 0) abwahl(); else ab(); }
-    else if (k === 'Enter') { if (sel >= 0 && tast >= 0 && nachbar[tast]) { var a = api(); if (a && !ges[tast]) { try { a.lege(N[tast].id); } catch (e) {} sammlungLesen(); } waehle(tast); } else ab(); }
+    else if (k === 'Enter') { if (sel >= 0 && tast >= 0 && nachbar[tast]) waehle(tast); else if (sel >= 0) oeffne(sel); else ab(); }
     else if ((k === 'ArrowDown' || k === 'ArrowUp') && sel >= 0) { var l = N[sel].l, p = l.indexOf(tast); if (l.length) tast = k === 'ArrowDown' ? l[(p + 1) % l.length] : l[p <= 0 ? l.length - 1 : p - 1]; }
     else if (k === 'ArrowDown' || k === 'PageDown' || k === ' ') fahre(320, MX, H / 2);
     else if (k === 'ArrowUp' || k === 'PageUp') fahre(-320, MX, H / 2);
