@@ -75,7 +75,7 @@ html.nacht body { background: #000; }
 .etc .etc-karte .etc-bilder.etc-mehrere img { max-height: 30vh; }
 .etc .etc-karte .etc-bilder figure.etc-gross { flex-basis: 100%; max-width: 100% !important; }
 .etc .etc-karte .etc-bilder figure.etc-gross img { width: 100%; height: auto; max-height: none !important; }
-.etc .etc-karte .etc-bilder figure.etc-gross .etc-bild-zu { opacity: 1; }
+.etc .etc-karte-bild figure.etc-gross img { width: 100%; height: auto; max-height: none; }  /* auch ein einzeln gesammeltes Bild */
 .etc .etc-bild-zu { position: absolute; top: 0; right: 0; display: flex; font: inherit; line-height: 1; padding: 5px; color: var(--ink);
   background: var(--grund); border: 0; cursor: pointer; opacity: 0; transition: opacity .15s; }
 .etc .etc-karte .etc-bilder figure:hover .etc-bild-zu { opacity: 1; }
@@ -2215,8 +2215,6 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       return themen[k].getAttribute(zweck === 'menue' ? 'data-menue' : 'data-index') !== 'nein';
     });
   }
-  var GROSS = '<svg viewBox="0 0 14 14" width="13" height="13" aria-hidden="true"><path d="M8.5 1.5h4v4M12.5 1.5 8 6M5.5 12.5h-4v-4M1.5 12.5 6 8" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
-  var KLEIN = '<svg viewBox="0 0 14 14" width="13" height="13" aria-hidden="true"><path d="M12.5 5.5h-4v-4M8.5 5.5 13 1M1.5 8.5h4v4M5.5 8.5 1 13" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
   var KREUZ = '<svg viewBox="0 0 14 14" width="13" height="13" aria-hidden="true"><path d="M1.5 1.5 12.5 12.5M12.5 1.5 1.5 12.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
 
@@ -3543,21 +3541,15 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     var zeile = s.parentNode.parentNode, zid = zeile.getAttribute('data-id');
     if (zeile.classList.contains('etc-auf-tafel')) nimmKarte(wer(zid)); else tafel(zid);
   });
-  /* Länger (1,5 s) über dem × eines Bildes: es wird zum Knopf zum Aufspannen bzw. Verkleinern */
-  var haltZeit = null;
-  tafelEl.addEventListener('mouseover', function (ev) {
-    var b = ev.target.closest && ev.target.closest('.etc-bild-zu'); if (!b || b.contains(ev.relatedTarget)) return;
-    clearTimeout(haltZeit);
-    haltZeit = setTimeout(function () {
-      var gross = b.closest('figure').classList.contains('etc-gross');
-      b.setAttribute('data-modus', 'groesse'); b.innerHTML = gross ? KLEIN : GROSS;
-      b.title = gross ? 'Bild wieder klein' : 'Bild über die ganze Breite';
-    }, 1500);
-  });
-  tafelEl.addEventListener('mouseout', function (ev) {
-    var b = ev.target.closest && ev.target.closest('.etc-bild-zu'); if (!b || b.contains(ev.relatedTarget)) return;
-    clearTimeout(haltZeit);
-    if (b.getAttribute('data-modus')) { b.removeAttribute('data-modus'); b.innerHTML = KREUZ; b.title = 'Bild aus der Sammlung nehmen'; }
+  /* Doppelklick auf ein Bild in der Sammlung spannt es über die ganze Breite auf, ein zweiter macht es wieder klein
+     (Christian, 05.12.26: statt des langen Haltens über dem ×; das × nimmt jetzt nur noch heraus) */
+  tafelEl.addEventListener('dblclick', function (ev) {
+    var t = ev.target; if (!t || t.tagName !== 'IMG') return;
+    var fg = t.closest('.etc-karte figure'); if (!fg) return;
+    ev.preventDefault();
+    fg.classList.toggle('etc-gross');
+    try { window.getSelection().removeAllRanges(); } catch (e) {}
+    if (fg.classList.contains('etc-gross')) fg.scrollIntoView({ block: 'nearest' });
   });
   /* Verweise auf der Tafel legen ihr Ziel dazu; × nimmt eine Karte weg */
   tafelEl.addEventListener('click', function (ev) {
@@ -3567,12 +3559,6 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       aktualisiere(); return;
     }
     var bz = t.closest('.etc-bild-zu');
-    if (bz && bz.getAttribute('data-modus') === 'groesse') {  /* nach langem Halten: Bild über die ganze Breite aufspannen bzw. wieder verkleinern */
-      var fg = bz.closest('figure'); fg.classList.toggle('etc-gross');
-      bz.removeAttribute('data-modus'); bz.innerHTML = KREUZ; bz.title = 'Bild aus der Sammlung nehmen';
-      if (fg.classList.contains('etc-gross')) fg.scrollIntoView({ block: 'nearest' });
-      return;
-    }
     if (bz) {
       var fig = t.closest('figure'), bb = fig.parentNode; bb.removeChild(fig);
       if (!bb.querySelector('figure')) bb.parentNode.removeChild(bb); else bilderKnoepfe(bb);
