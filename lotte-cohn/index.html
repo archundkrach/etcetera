@@ -86,6 +86,7 @@ html.nacht body { background: #000; }
 .etc .etc-ueber .etc-intro-hinweis, .etc .etc-tafel-leer .etc-intro-hinweis { color: var(--grau); margin-top: 1.6em; }
 /* Hinweise nur für das Handy (z. B. Wischen zwischen Fundus und Sammlung) */
 .etc .etc-nur-mobil { display: none; }
+@media (max-width: 800px), (hover: none) { .etc .etc-nur-rechner { display: none; } }
 @media (max-width: 800px) { .etc .etc-nur-mobil { display: block; } }
 
 /* Bühne (nur mit JavaScript; ohne steht alles untereinander): immer in der Mitte geteilt */
