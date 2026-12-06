@@ -4216,7 +4216,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   var FONT = '"Commissioner Flare", system-ui, sans-serif', NAH = 420;
   var huelle = document.createElement('div'); huelle.id = 'etc-wolke';
   huelle.innerHTML = '<canvas><\/canvas><div class="ew-bau"><\/div><button type="button" class="ew-welt"><\/button><button type="button" class="ew-weiter">zur seite<\/button><button type="button" class="ew-sammlung" hidden title="zur Sammlung auf der Seite"><\/button><div class="ew-abgelegt"><\/div>'
-    + '<div class="ew-hinweis">zwei finger wandern · aufziehen fährt hinein, bis hinunter zur seite · ziehen dreht · klick zeigt verbindungen, zweiter klick legt in die sammlung<\/div>';
+    + '<div class="ew-hinweis">zwei finger wandern hoch und runter, seitlich drehen sie · aufziehen fährt hinein, bis hinunter zur seite · ziehen dreht · klick zeigt verbindungen, zweiter klick legt in die sammlung<\/div>';
   var stil = document.createElement('style');
   stil.textContent = '#etc-wolke{position:fixed;inset:0;z-index:950;font:14px/1.45 "Commissioner Flare",system-ui,sans-serif;color:#000;-webkit-font-smoothing:antialiased;overscroll-behavior:none}'
     + 'html.nacht #etc-wolke{color:#fff}'
@@ -4788,7 +4788,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
      führt hinunter (wie beim Scrollen in einem Feld, das am Ende angekommen ist); (4) ⌥ + zwei Finger hoch/runter wandert, ohne hineinzufahren, seitlich dreht es;
      (5) Zoomen mit zwei Fingern rollt nicht aus, darum führt es ohne Halt bis hinunter auf die Seite.
      Seit 06.12.26 (Christian: „die Steuerung der zwei Finger mit Option als normale Zwei-Finger-Steuerung übernehmen, Zoom dadurch nur durch
-     Aufziehen“): Am Trackpad wandern zwei Finger nur noch, in jede Richtung, ohne hineinzufahren; hinein und hinaus geht es dort allein durch
+     Aufziehen“): Am Trackpad tun zwei Finger, was vorher ⌥ + zwei Finger tat (hoch/runter wandern, seitlich drehen), ohne hineinzufahren; hinein und hinaus geht es dort allein durch
      Auf- und Zuziehen. Das Mausrad fährt weiter hinein, denn eine Maus kann nicht aufziehen; (1) bis (3) gelten seither nur noch für sie.
      Das Aufziehen ist dafür ruhiger („robuster und weniger sensibel“): eine Totzone am Anfang (Finger setzen auf), die Richtung einer Geste
      kehrt erst nach deutlicher Gegenbewegung um (beim Abheben zucken die Finger zurück), halb so stark übersetzt (13 statt 24), und auf die
@@ -4818,12 +4818,11 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       if (zg.r > 0 && zg.w > ZOOM_ABSICHT) { darfDurch = true; zoomBis = jetzt + 1200; }
       fahre(kl(z * ZOOM_GANG, -330, 330), ev.clientX, ev.clientY); return;
     }
-    if (ev.altKey) {  /* ⌥: hoch und runter wandern, ohne hineinzufahren; seitlich dreht die Wolke wie bisher. Kippen geht mit Ziehen. */
+    if (ev.altKey || pad) {  /* ⌥, und am Trackpad immer (Christian, 06.12.26: „mit zwei Fingern die gleiche Funktion wie mit zwei Fingern + Option, also auch das Drehen“): hoch und runter wandern, ohne hineinzufahren; seitlich dreht die Wolke. Kippen geht mit Ziehen. */
       geste.sx = geste.sx * .88 + Math.abs(dx); geste.sy = geste.sy * .88 + Math.abs(dy);
       if (geste.sy >= geste.sx) hebe(dy); else ziel.yaw -= kl(dx, -200, 200) * .0045;
       schwung = [0, 0]; return;
     }
-    if (pad) { schiebe(dx); hebe(dy); schwung = [0, 0]; return; }  /* Trackpad: zwei Finger wandern, in jede Richtung; hinein geht es nur durch Aufziehen */
     if (ev.shiftKey && !dx) { dx = dy; dy = 0; }  /* Maus: Umschalt + Rad schiebt seitlich */
     /* Richtung des Wischs aus den letzten Schritten (ältere zählen immer weniger): gerade hinein ('y'), gerade seitlich ('x') oder
        schräg ('d': beides zugleich, Christian 06.12.26). Ein leicht schiefer Wisch bleibt bei seiner Achse; erst ab rund 30° gilt er als schräg,
