@@ -213,7 +213,46 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
 .etc .etc-zurueck { flex: 0 0 auto; align-items: center; height: 28px; padding: 0 10px; color: var(--ink); background: var(--feld); border: 1px solid var(--feldrand);
   border-radius: 6px; cursor: pointer; }
 .etc .etc-zurueck svg { display: block; }
-.etc .etc-gen-symbol { display: none; }
+.etc .etc-gen { display: flex; align-items: center; color: var(--ink); }  /* der Pfeil statt des Worts „erstellen“, wie mobil (Christian, 06.12.26) */
+.etc .etc-gen:hover { color: var(--grau); }
+.etc .etc-gen-text { display: none; }
+.etc .etc-gen-symbol { display: flex; }
+.etc .etc-gen-symbol svg { width: 15px; height: 15px; }
+.etc .etc-gen.etc-laeuft { cursor: progress; }
+/* Ordner: Auswahl unter dem +, im Aussehen des Menüs */
+.etc .etc-ordner-wahl { position: absolute; top: 38px; right: calc(var(--rand) - 8px); z-index: 30; min-width: 230px; max-width: min(340px, calc(100% - 2 * var(--rand) + 16px)); padding: 5px 5px 8px;
+  background: #f4f4f4; color: #000; border-radius: 7px; box-shadow: 0 0 0 .5px rgba(0,0,0,.25), 0 10px 30px rgba(0,0,0,.18); font-size: 14px; line-height: 1.25; }
+.etc .etc-ordner-wahl[hidden] { display: none; }
+.etc .etc-ordner-zeile { padding: 4px 10px 5px; color: #6f6f6f; font-weight: 250; }
+.etc .etc-ordner-wahl .etc-wahl-punkt { display: flex; justify-content: space-between; gap: 14px; cursor: pointer; }
+.etc .etc-ordner-zahl { opacity: .55; font-variant-numeric: tabular-nums; }
+.etc .etc-ordner-neu { display: block; width: calc(100% - 10px); margin: 3px 5px 0; box-sizing: border-box; font: inherit; font-size: 14px; line-height: 20px; color: #000; background: #fff;
+  border: 1px solid #c6c6c6; border-radius: 6px; padding: 2px 8px; outline: none; -webkit-appearance: none; appearance: none; }
+.etc .etc-ordner-neu:focus { border-color: #7aa7f0; box-shadow: 0 0 0 3px rgba(42,110,232,.38); }
+.etc .etc-ordner-neu::placeholder { color: #9a9a9a; }
+/* Ordner: die Ansicht im Menü */
+.etc .etc-thema h2.etc-ordner-kopf { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; color: var(--ink); font-weight: inherit; border-bottom: 1px solid var(--linie); }
+.etc .etc-ordner-teil + .etc-ordner-teil { margin-top: 26px; }
+.etc .etc-ordner-name { min-width: 0; overflow-wrap: anywhere; }
+.etc .etc-ordner-knoepfe { flex: 0 0 auto; display: flex; gap: 16px; white-space: nowrap; }
+.etc .etc-ordner-sammlung { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px var(--rand) 7px; color: var(--grau); font-weight: 250;
+  border-bottom: 1px solid var(--linie); font-variant-numeric: tabular-nums; }
+.etc .etc-leeren.etc-frage { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+.etc .etc-ordner-notiz { padding: 7px var(--rand); color: var(--grau); font-weight: 250; }
+.etc .etc-ordner-link { display: block; width: calc(100% - 2 * var(--rand)); margin: 8px var(--rand); box-sizing: border-box; font: inherit; font-size: 13px; color: var(--ink); background: var(--feld);
+  border: 1px solid var(--feldrand); border-radius: 6px; padding: 3px 8px; }
+.etc .etc-ordner-leer p.etc-grau { color: var(--grau); }
+/* Hinweise beim ersten Besuch: eine Karte oben in der Sammlung, kein Eintrag */
+.etc .etc-hinweis-karte { grid-column: 1 / -1; position: relative; padding: 20px calc(var(--rand) + 34px) 12px calc(var(--rand) + var(--pos) + 16px); border-bottom: 1px solid var(--linie); }
+.etc .etc-hinweis-text { max-width: 52ch; }
+.etc .etc-hinweis-text p { font-size: 14px; line-height: 1.45; margin: 0 0 0.9em; }
+.etc .etc-hinweis-text .etc-intro-hinweis { color: var(--grau); font-weight: 250; }
+.etc .etc-hinweis-zu { position: absolute; top: 12px; right: var(--rand); display: inline-flex; align-items: center; justify-content: center; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; }
+.etc .etc-hinweis-zu:hover { color: var(--grau); }
+.etc .etc-hinweis-zu svg { display: block; }
+/* unter „über“ stehen die Hinweise, sobald die Sammlung gefüllt ist und sie dort nicht mehr zu lesen sind */
+.etc .etc-ueber-hinweise { margin-top: 2em; }
+.etc:not(.etc-hat-sammlung) .etc-ueber-hinweise { display: none; }
 .etc .etc-gen.etc-laeuft { opacity: .45; }
 @keyframes etc-puls { 0% { background: var(--ink); color: var(--grund); } 100% { background: var(--feld); color: var(--ink); } }
 @keyframes etc-puls-mobil { 0% { opacity: .25; } 100% { opacity: 1; } }
@@ -263,6 +302,8 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
   .etc .etc-gen-text { display: none; }
   .etc .etc-gen-symbol { display: flex; }
   .etc .etc-gen-symbol svg { width: 18px; height: 18px; }
+  .etc .etc-ordner-neu, .etc .etc-ordner-link { font-size: 16px; }  /* unter 16 px zoomt das iPhone beim Tippen in das Feld */
+  .etc .etc-ordner-wahl { top: 44px; }
   .etc .etc-tafel-knoepfe .etc-karte-zu { height: 30px; }
   .etc .etc-tafel-knoepfe .etc-karte-zu svg, .etc .etc-karte-kopf .etc-karte-zu svg { width: 18px; height: 18px; }
   /* Listen und Karten */
@@ -298,7 +339,7 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
 .etc .etc-darstellung button.etc-aktiv { text-decoration: underline; text-underline-offset: 3px; }
 
 /* alle Symbole mit derselben feinen Linie, egal wie groß sie gezeichnet sind */
-.etc .etc-kopf svg *, .etc .etc-karte-zu svg *, .etc .etc-bild-zu svg *, .etc .etc-text-zu svg * { vector-effect: non-scaling-stroke; stroke-width: 1.5px; }
+.etc .etc-kopf svg *, .etc .etc-karte-zu svg *, .etc .etc-bild-zu svg *, .etc .etc-text-zu svg *, .etc .etc-hinweis-zu svg * { vector-effect: non-scaling-stroke; stroke-width: 1.5px; }
 
 /* × am Text einer Karte: wie bei den Bildern, erscheint beim Überfahren, mobil immer */
 .etc .etc-textblock { position: relative; padding-right: 30px; }
@@ -362,7 +403,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
 <body>
 <div class="etc" id="etc">
 <div class="etc-quelle">
-<section class="etc-thema" data-thema="ueber" data-welt="etc" data-titel="über"><h2>über</h2><div class="etc-ueber"><div class="etc-impressum"><p>et ist ein gemeinsamer Fundus, offen für alle, die daran mitarbeiten. Hier wird gesammelt, notiert und gesucht: Bauwerke und Fundstücke, Normen und Erfahrungen, Material, Werkzeuge, Orte und Texte. Die Einträge werden miteinander in Beziehung gesetzt; aus ihren Verbindungen entsteht die Grundlage für eigene Arbeiten in Architektur und Gestaltung.</p><p>Der Fundus bleibt offen und unfertig. Er nimmt auf, was im Alltag der Arbeit anfällt, und ebenso das, was andere gebaut und geschrieben haben. Wer mitarbeitet, bringt eigene Funde mit, ergänzt, was fehlt, und knüpft neue Verbindungen. So wächst er mit jeder Frage, die sich ein zweites Mal stellt.</p></div><div class="etc-impressum-angaben"><p class="etc-grau">impressum</p><p>Jonathan Burkard<br>Christian Sternhagen<br>Driesener Straße 6<br>10439 Berlin<br>archundkrach@gmail.com</p></div><div class="etc-darstellung"><p class="etc-grau">darstellung</p><p><button type="button" data-modus="auto">automatisch</button> <button type="button" data-modus="hell">hell</button> <button type="button" data-modus="dunkel">dunkel</button></p><p class="etc-grau">automatisch: von 9 bis 18 Uhr hell, sonst dunkel</p></div></div></section>
+<section class="etc-thema" data-thema="ueber" data-welt="etc" data-titel="über"><h2>über</h2><div class="etc-ueber"><div class="etc-impressum"><p>et ist ein gemeinsamer Fundus, offen für alle, die daran mitarbeiten. Hier wird gesammelt, notiert und gesucht: Bauwerke und Fundstücke, Normen und Erfahrungen, Material, Werkzeuge, Orte und Texte. Die Einträge werden miteinander in Beziehung gesetzt; aus ihren Verbindungen entsteht die Grundlage für eigene Arbeiten in Architektur und Gestaltung.</p><p>Der Fundus bleibt offen und unfertig. Er nimmt auf, was im Alltag der Arbeit anfällt, und ebenso das, was andere gebaut und geschrieben haben. Wer mitarbeitet, bringt eigene Funde mit, ergänzt, was fehlt, und knüpft neue Verbindungen. So wächst er mit jeder Frage, die sich ein zweites Mal stellt.</p></div><div class="etc-ueber-hinweise"><p class="etc-grau">hinweise</p><p>Der Fundus auf der linken Seite ist ein offenes Archiv aus der laufenden Arbeit an Architektur und Gestaltung, mit Bauwerken und Fundstücken, Normen und Erfahrungen, Material, Werkzeugen, Orten und Texten. Nichts davon ist fertig. Der Fundus wächst, wird ergänzt und immer wieder neu verknüpft.</p><p>Hier rechts entsteht deine eigene Sammlung. Ein Klick auf einen Eintrag im Index, einen Punkt im Graphen oder ein Bild auf der Tafel legt ihn hierher. Mit × nimmst du ganze Einträge, einzelne Bilder oder Texte wieder heraus. Unter „erstellen“ wird aus der Sammlung ein PDF.</p><p class="etc-nur-mobil">Auf dem Handy wischst du zwischen Fundus und Sammlung; die zwei Punkte unten zeigen, wo du bist. Das PDF entsteht über das Pfeil-Symbol oben rechts.</p><p class="etc-intro-hinweis">Oben links wählst du, wie du den Fundus siehst: als Liste, als Graph, als Tafel oder als Karte. <span class="etc-nur-rechner">Das Zeichen daneben wechselt zwischen der Wolke und der Seite.</span></p></div><div class="etc-impressum-angaben"><p class="etc-grau">impressum</p><p>Jonathan Burkard<br>Christian Sternhagen<br>Driesener Straße 6<br>10439 Berlin<br>archundkrach@gmail.com</p></div><div class="etc-darstellung"><p class="etc-grau">darstellung</p><p><button type="button" data-modus="auto">automatisch</button> <button type="button" data-modus="hell">hell</button> <button type="button" data-modus="dunkel">dunkel</button></p><p class="etc-grau">automatisch: von 9 bis 18 Uhr hell, sonst dunkel</p></div></div></section>
 <div class="etc-intro"><p>Der Fundus auf der linken Seite ist ein offenes Archiv aus der laufenden Arbeit an Architektur und Gestaltung, mit Bauwerken und Fundstücken, Normen und Erfahrungen, Material, Werkzeugen, Orten und Texten. Nichts davon ist fertig. Der Fundus wächst, wird ergänzt und immer wieder neu verknüpft.</p><p>Hier rechts entsteht deine eigene Sammlung. Ein Klick auf einen Eintrag im Index, einen Punkt im Graphen oder ein Bild auf der Tafel legt ihn hierher. Mit × nimmst du ganze Einträge, einzelne Bilder oder Texte wieder heraus. Unter „erstellen“ wird aus der Sammlung ein PDF.</p><p class="etc-nur-mobil">Auf dem Handy wischst du zwischen Fundus und Sammlung; die zwei Punkte unten zeigen, wo du bist. Das PDF entsteht über das Pfeil-Symbol oben rechts.</p><p class="etc-intro-hinweis">Oben links wählst du, wie du den Fundus siehst: als Liste, als Graph, als Tafel oder als Karte. <span class="etc-nur-rechner">Das Zeichen daneben wechselt zwischen der Wolke und der Seite.</span></p></div>
 <section class="etc-thema" data-thema="wissen" data-welt="etc" data-titel="wissen"><h2>wissen <span class="etc-grau">21</span></h2><ol><li id="e192" data-id="e192" data-such="fenstertausch ohne fassadendammung w-a-013 anleitung wissen art anleitung"><details><summary><span class="etc-nr">w-a-013</span><span class="etc-ti">Fenstertausch ohne Fassadendämmung</span><span class="etc-typ">anleitung</span></summary><div class="etc-auf"><dl class="etc-dl"><dt>art</dt><dd>anleitung</dd></dl><div class="etc-text"><p>Ein neues Fenster in einer ungedämmten Wand verschiebt die kälteste Stelle des Raumes. Bisher war das die Scheibe: Dort schlug sich Feuchte nieder und verdunstete wieder, ohne Schaden. Ein Fenster mit Dreifachglas ist besser gedämmt als viele alte Wände und fast luftdicht eingebaut. Dann können Laibung, Sturz, Heizkörpernische oder Raumecke kälter sein als das Glas, und die Feuchte, die nicht mehr durch die Fugen entweicht, kondensiert dort, anfangs unbemerkt. So beschreibt es die Energieagentur Rheinland-Pfalz in ihren Empfehlungen für den Fenstertausch in Gebäuden mit ungedämmten Außenwänden. Der Fenstertausch ist also kein neutraler Ersatz, sondern ein Eingriff in das Feuchtegleichgewicht des Hauses.</p>
 <p><strong>Lüftung.</strong> Nach DIN 1946-6 ist bei einer Sanierung ein Lüftungskonzept zu erstellen, wenn mehr als ein Drittel der Fenster ausgetauscht oder mehr als ein Drittel der Dachfläche abgedichtet wird. Die erste von vier Lüftungsstufen, die Lüftung zum Feuchteschutz, muss dauerhaft und nutzerunabhängig gesichert sein, auch wenn niemand zu Hause ist. Das Konzept klärt, ob der Luftaustausch durch die Hülle dafür reicht oder eine lüftungstechnische Maßnahme nötig ist. Stoßlüften als Rat an die Bewohner ist deshalb gerade keine Antwort: Die Norm verlangt das Lüften ohne ihr Zutun.</p>
@@ -2256,7 +2297,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     wahlListe.appendChild(suchPunkt);
     [[['index', 'index'], ['graph', 'graph']].concat(themen[schl('bilder')] ? [['tafel', 'tafel']] : []).concat(KD && KD.punkte.length ? [['karte', 'karte']] : []),
      listenReiheVon(welt, 'menue').map(function (k) { return [k, themen[k].getAttribute('data-titel')]; }),
-     [['ueber', 'über']]
+     [['ordner', 'ordner'], ['ueber', 'über']]
     ].forEach(function (gr) {
       wahlListe.appendChild(el('div', 'etc-wahl-trenner'));
       gr.forEach(function (o) { var b = el('button', 'etc-wahl-punkt', o[1]); b.type = 'button'; b.setAttribute('data-wert', o[0]); wahlListe.appendChild(b); });
@@ -2784,10 +2825,15 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   tgenSym.innerHTML = '<svg viewBox="0 0 16 16" width="16" height="16"><path d="M8 1.5v9M4.2 6.8 8 10.6l3.8-3.8M2 12v2.5h12V12" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
   tgen.appendChild(tgenSym);
   var tleer = el('button', 'etc-karte-zu'); tleer.innerHTML = KREUZ; tleer.type = 'button'; tleer.title = 'Sammlung leeren'; tleer.setAttribute('aria-label', 'Sammlung leeren');
-  tknoepfe.appendChild(tgen); tknoepfe.appendChild(tleer);
+  tgen.setAttribute('aria-label', 'PDF aus der Sammlung erstellen');
+  /* + legt die Sammlung in einen Ordner (Christian, 06.12.26: „oben rechts neben dem x ein + für in ordner ablegen und ein download pfeil (wie mobil)“) */
+  var tplus = el('button', 'etc-karte-zu etc-ordner-plus'); tplus.type = 'button'; tplus.title = 'Sammlung in einen Ordner ablegen'; tplus.setAttribute('aria-label', 'Sammlung in einen Ordner ablegen'); tplus.setAttribute('aria-expanded', 'false');
+  tplus.innerHTML = '<svg viewBox="0 0 14 14" width="13" height="13" aria-hidden="true"><path d="M7 .8v12.4M.8 7h12.4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
+  tknoepfe.appendChild(tgen); tknoepfe.appendChild(tplus); tknoepfe.appendChild(tleer);
+  var owahl = el('div', 'etc-ordner-wahl'); owahl.hidden = true;
   var zurueck = el('button', 'etc-zurueck'); zurueck.type = 'button'; zurueck.title = 'zurück zum Fundus'; zurueck.setAttribute('aria-label', 'zurück zum Fundus');
   zurueck.innerHTML = '<svg viewBox="0 0 18 16" width="17" height="15" aria-hidden="true"><path d="M1 3h16M1 8h16M1 13h16" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
-  tkopf.appendChild(zurueck); tkopf.appendChild(ttitel); tkopf.appendChild(tknoepfe);
+  tkopf.appendChild(zurueck); tkopf.appendChild(ttitel); tkopf.appendChild(tknoepfe); tkopf.appendChild(owahl);
   var tafelEl = el('div', 'etc-tafel');
   rechts.appendChild(tkopf); rechts.appendChild(tafelEl);
   buehne.appendChild(links); buehne.appendChild(rechts);
@@ -2880,7 +2926,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   var listeTreffer = 0;
   function zeigeListe(k, worte) {  /* worte: Suchwörter; dann stehen im Index nur die Treffer */
     var vorher = ansicht;
-    if (k === 'index' || k === 'graph' || k === 'karte' || k === 'tafel' || k === 'ueber') ansicht = k; else ansicht = 'index';
+    if (k === 'index' || k === 'graph' || k === 'karte' || k === 'tafel' || k === 'ueber' || k === 'ordner') ansicht = k; else ansicht = 'index';
     var istGraph = k === 'graph', istKarte = k === 'karte';
     ihalt.style.display = istGraph || istKarte ? 'none' : '';
     gbereich.style.display = istGraph ? '' : 'none';
@@ -2915,6 +2961,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       markiereListe();
       return;
     }
+    if (k === 'ordner') { ordnerAnsicht(); return; }
     var welche = k === 'index' ? listenReiheVon(welt) : [k === 'ueber' ? schl('ueber') : k];
     var alles = document.createDocumentFragment(); listeTreffer = 0;
     welche.forEach(function (x) {
@@ -3516,6 +3563,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     for (var gw in graphen) if (graphen[gw]._markiere) graphen[gw]._markiere(m);
     if (karteBox) karteBox._markiere(m);
     tknoepfe.style.visibility = aufTafel.length ? 'visible' : 'hidden';
+    root.classList.toggle('etc-hat-sammlung', aufTafel.length > 0); if (!aufTafel.length && !owahl.hidden) ordnerWahlZu();
     sammelZahl.textContent = aufTafel.length; seitenZahl.textContent = aufTafel.length || '';
     if (!aufTafel.length) {
       tafelEl.innerHTML = '';
@@ -3529,7 +3577,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
      (beim Öffnen über die Adresse, über einen Verweis in der Sammlung und beim Wechsel aus Graph, Karte oder Tafel).
      Eine Zeile, die schon zu sehen ist, bewegt nichts (Vorschlag Claude, Christians Ja vom 05.12.26). */
   function zurZeile(id, sanft) {
-    if (!id || ansicht === 'graph' || ansicht === 'karte' || ansicht === 'ueber') return;
+    if (!id || ansicht === 'graph' || ansicht === 'karte' || ansicht === 'ueber' || ansicht === 'ordner') return;
     id = wer(id);
     var z = ihalt.querySelector('li[data-id="' + id + '"]');
     if (!z) { var rb = ihalt.querySelectorAll('.etc-raster-bild'); for (var q = 0; q < rb.length && !z; q++) if (wer(rb[q].getAttribute('data-id')) === id) z = rb[q]; }
@@ -3591,6 +3639,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     aktualisiere();
   }
   ihalt.addEventListener('click', function (ev) {
+    var ot = ev.target.closest('[data-ordner-tat]'); if (ot) { ordnerTat(ot); return; }
     var rb = ev.target.closest('.etc-raster-bild');
     if (rb) {
       if (rb.classList.contains('etc-auf-tafel')) nimmBild(rb.getAttribute('data-id')); else tafel(rb.getAttribute('data-id'));
@@ -3614,6 +3663,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   /* Verweise auf der Tafel legen ihr Ziel dazu; × nimmt eine Karte weg */
   tafelEl.addEventListener('click', function (ev) {
     var t = ev.target;
+    if (t.closest('.etc-hinweis-zu')) { var hk = t.closest('.etc-hinweis-karte'); if (hk) hk.parentNode.removeChild(hk); return; }
     if (t.closest('.etc-text-zu')) {
       var tb = t.closest('.etc-textblock'), kt = tb.closest('[data-karte]'); tb.parentNode.removeChild(tb); kt.classList.add('etc-ohne-text');
       aktualisiere(); return;
@@ -3633,6 +3683,177 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     if (l) { ev.preventDefault(); tafel(l.getAttribute('data-ziel')); zurZeile(l.getAttribute('data-ziel'), true); }
   });
   tleer.addEventListener('click', function () { tafelEl.innerHTML = ''; aufTafel = []; aktualisiere(); adresseWeg(null); });
+
+  /* ── Hinweise beim ersten Besuch ──
+     Der Start-Text stand bisher nur in der leeren Sammlung. Seit man in der Wolke ablegt, kommt man oft mit gefüllter Sammlung auf die
+     Seite und sähe ihn nie (Christian, 06.12.26). Darum steht er beim ersten Mal als eigene Karte oben in der Sammlung, mit × zu schließen;
+     danach bleibt er unter „über“. Die Karte ist kein Eintrag: sie zählt nicht mit und kommt nicht ins PDF. Nur am Rechner. */
+  var HINWEIS = 'etc-hinweis-gesehen';
+  function hinweisKarte() {
+    var gesehen = true; try { gesehen = !!localStorage.getItem(HINWEIS); } catch (e) {}
+    if (gesehen || schmal()) return;
+    try { localStorage.setItem(HINWEIS, '1'); } catch (e) { return; }
+    if (!aufTafel.length || tafelEl.querySelector('.etc-hinweis-karte')) return;  /* die leere Sammlung zeigt den Text ohnehin */
+    var intro = quelle.querySelector('.etc-intro'); if (!intro) return;
+    var k = el('div', 'etc-hinweis-karte'), t = el('div', 'etc-hinweis-text'); t.innerHTML = intro.innerHTML;
+    var zu = el('button', 'etc-hinweis-zu'); zu.type = 'button'; zu.innerHTML = KREUZ; zu.title = 'Hinweise schließen'; zu.setAttribute('aria-label', 'Hinweise schließen');
+    k.appendChild(t); k.appendChild(zu);
+    tafelEl.insertBefore(k, tafelEl.firstChild); tafelEl.scrollTop = 0;
+  }
+
+  /* ── Ordner ──
+     Sammlungen aufheben, etwa für ein Projekt (Christian, 06.12.26: „eine Art Ordner aus verschiedenen Sammlungen“; Vorschlag Claude:
+     zuerst ohne Konto). Alles liegt im Browser der Besucherin (localStorage), es gibt keinen Server und keine Anmeldung.
+     Ein Ordner hat einen Namen und Sammlungen; eine Sammlung ist ihr Zeitpunkt und die Adressen ihrer Einträge. Herausgenommene Texte
+     und Bilder werden nicht gemerkt, nur welche Einträge es waren. Über einen Link (#ordner/…) öffnet sich ein Ordner auf einem anderen Gerät. */
+  var ORDNER = 'etc-ordner', ordnerMerk = null;
+  function ordnerLesen() {
+    if (ordnerMerk) return ordnerMerk;  /* der Browser speichert nicht (privates Fenster): die Ordner halten bis zum Schließen */
+    try {
+      var o = JSON.parse(localStorage.getItem(ORDNER) || '[]');
+      return (Array.isArray(o) ? o : []).filter(function (f) { return f && typeof f.n === 'string' && Array.isArray(f.s); });
+    } catch (e) { return []; }
+  }
+  function ordnerSchreiben(o) { try { localStorage.setItem(ORDNER, JSON.stringify(o)); ordnerMerk = null; } catch (e) { ordnerMerk = o; } }
+  function ordnerId(a) { return ZU[a] || (EIN[a] ? a : null); }
+  function ordnerName(n) { return String(n || '').replace(/\s+/g, ' ').trim().slice(0, 60); }
+  function gleicheListe(a, b) { return a.length === b.length && a.join('\n') === b.join('\n'); }
+  function ordnerMit(o, name) { for (var i = 0; i < o.length; i++) if (o[i].n.toLowerCase() === name.toLowerCase()) return o[i]; return null; }
+  function ordnerAblegen(name) {
+    name = ordnerName(name); if (!name || !aufTafel.length) return null;
+    var o = ordnerLesen(), f = ordnerMit(o, name);
+    if (!f) { f = { n: name, s: [] }; o.unshift(f); }
+    var e = aufTafel.map(function (id) { return ADR[id] || id; });
+    f.s = f.s.filter(function (x) { return !gleicheListe(x.e || [], e); });  /* dieselbe Sammlung noch einmal: nur ihr Zeitpunkt wird neu */
+    f.s.unshift({ t: stempel().kurz.slice(0, 16), e: e });
+    ordnerSchreiben(o);
+    return f.n;
+  }
+  var owahlZeit = 0;
+  function ordnerWahlZu() { owahl.hidden = true; clearTimeout(owahlZeit); tplus.setAttribute('aria-expanded', 'false'); }
+  function ordnerWahlAuf() {
+    clearTimeout(owahlZeit); owahl.innerHTML = '';
+    owahl.appendChild(el('div', 'etc-ordner-zeile', 'sammlung in ordner ablegen'));
+    var o = ordnerLesen();
+    o.forEach(function (f) {
+      var b = el('button', 'etc-wahl-punkt', f.n); b.type = 'button'; b.setAttribute('data-ordner', f.n);
+      b.appendChild(el('span', 'etc-ordner-zahl', String(f.s.length))); owahl.appendChild(b);
+    });
+    if (o.length) owahl.appendChild(el('div', 'etc-wahl-trenner'));
+    var feld = el('input', 'etc-ordner-neu'); feld.type = 'text'; feld.placeholder = 'neuer ordner'; feld.maxLength = 60;
+    feld.setAttribute('aria-label', 'Name für einen neuen Ordner'); feld.setAttribute('autocomplete', 'off'); feld.setAttribute('spellcheck', 'false');
+    owahl.appendChild(feld);
+    owahl.hidden = false; tplus.setAttribute('aria-expanded', 'true');
+    if (!o.length && !schmal()) feld.focus();
+  }
+  function ordnerWahlFertig(name) {
+    var n = ordnerAblegen(name); if (!n) return;
+    owahl.innerHTML = '';
+    owahl.appendChild(el('div', 'etc-ordner-zeile', 'liegt in „' + n + '“'));
+    var b = el('button', 'etc-wahl-punkt', 'ordner ansehen'); b.type = 'button'; b.setAttribute('data-ordner-zeigen', '1'); owahl.appendChild(b);
+    clearTimeout(owahlZeit); owahlZeit = setTimeout(ordnerWahlZu, 3600);
+    tplus.classList.remove('etc-neu-da'); void tplus.offsetWidth; tplus.classList.add('etc-neu-da');
+    if (ansicht === 'ordner') zeigeListe('ordner');
+  }
+  tplus.addEventListener('click', function (ev) { ev.stopPropagation(); if (owahl.hidden) ordnerWahlAuf(); else ordnerWahlZu(); });
+  owahl.addEventListener('click', function (ev) {
+    ev.stopPropagation();
+    var b = ev.target.closest('[data-ordner]'); if (b) { ordnerWahlFertig(b.getAttribute('data-ordner')); return; }
+    if (ev.target.closest('[data-ordner-zeigen]')) { ordnerWahlZu(); if (schmal()) zeigeSammlung(false); waehle('ordner'); }
+  });
+  owahl.addEventListener('keydown', function (ev) {
+    ev.stopPropagation();
+    if (ev.key === 'Escape') { ordnerWahlZu(); tplus.focus(); }
+    else if (ev.key === 'Enter' && ev.target.classList.contains('etc-ordner-neu')) { ev.preventDefault(); ordnerWahlFertig(ev.target.value); }
+  });
+  document.addEventListener('click', function (ev) { if (!owahl.hidden && !owahl.contains(ev.target)) ordnerWahlZu(); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !owahl.hidden) ordnerWahlZu(); });
+
+  function ordnerKnopf(text, tat, fi, si) {
+    var b = el('button', 'etc-leeren', text); b.type = 'button'; b.setAttribute('data-ordner-tat', tat); b.setAttribute('data-f', fi);
+    if (si != null) b.setAttribute('data-s', si);
+    return b;
+  }
+  function ordnerAnsicht() {
+    var o = ordnerLesen(), alles = document.createDocumentFragment();
+    if (!o.length) {
+      var leer = el('div', 'etc-ueber etc-ordner-leer');
+      leer.appendChild(el('p', null, 'Noch kein Ordner. Das + oben rechts in der Sammlung legt sie in einen Ordner, zum Beispiel für ein Projekt.'));
+      leer.appendChild(el('p', 'etc-grau', 'Ordner bleiben in diesem Browser gespeichert, ohne Konto. Mit „link“ öffnet sich ein Ordner auch auf einem anderen Gerät.'));
+      alles.appendChild(leer);
+    }
+    o.forEach(function (f, fi) {
+      var sec = el('section', 'etc-thema etc-ordner-teil'), h = el('h2', 'etc-ordner-kopf');
+      h.appendChild(el('span', 'etc-ordner-name', f.n));
+      var kn = el('span', 'etc-ordner-knoepfe'); kn.appendChild(ordnerKnopf('link', 'link', fi)); kn.appendChild(ordnerKnopf('löschen', 'weg', fi));
+      h.appendChild(kn); sec.appendChild(h);
+      f.s.forEach(function (sm, si) {
+        var z = el('div', 'etc-ordner-sammlung'), zk = el('span', 'etc-ordner-knoepfe'), ol = el('ol'), fehlt = 0;
+        z.appendChild(el('span', null, 'Sammlung ' + (sm.t || '')));
+        zk.appendChild(ordnerKnopf('alle öffnen', 'alle', fi, si)); zk.appendChild(ordnerKnopf('löschen', 'raus', fi, si));
+        z.appendChild(zk); sec.appendChild(z);
+        (sm.e || []).forEach(function (a) {
+          var id = ordnerId(a), e = id && EIN[id], li = e && e.k && themen[e.k] ? leicht(e.k).querySelector('li[data-id="' + id + '"]') : null;
+          if (li) ol.appendChild(li.cloneNode(true)); else fehlt++;
+        });
+        sec.appendChild(ol);
+        if (fehlt) sec.appendChild(el('p', 'etc-ordner-notiz', fehlt === 1 ? '1 Eintrag gibt es im Fundus nicht mehr' : fehlt + ' Einträge gibt es im Fundus nicht mehr'));
+      });
+      if (!f.s.length) sec.appendChild(el('p', 'etc-ordner-notiz', 'leer'));
+      alles.appendChild(sec);
+    });
+    ihalt.appendChild(alles);
+    markiereListe();
+  }
+  function ordnerLink(f) {
+    var teile = f.s.map(function (sm) { return String(sm.t || '').replace(/\D/g, '') + ':' + (sm.e || []).map(encodeURIComponent).join(','); });
+    return location.origin + location.pathname + '#ordner/' + encodeURIComponent(f.n) + '/' + teile.join('/');
+  }
+  function ordnerTat(b) {
+    var tat = b.getAttribute('data-ordner-tat'), fi = +b.getAttribute('data-f'), si = +b.getAttribute('data-s'), o = ordnerLesen(), f = o[fi]; if (!f) return;
+    if (tat === 'alle') {  /* legt die Einträge zur jetzigen Sammlung dazu, nimmt nichts heraus */
+      var sm = f.s[si]; if (!sm) return;
+      (sm.e || []).forEach(function (a) { var id = ordnerId(a); if (id && EIN[id] && aufTafel.indexOf(wer(id)) < 0) tafel(id); });
+    } else if (tat === 'link') {
+      var u = ordnerLink(f), gut = function () { b.textContent = 'link kopiert'; setTimeout(function () { b.textContent = 'link'; }, 2400); };
+      var zeigen = function () {  /* keine Zwischenablage: der Link steht zum Kopieren da */
+        var sec = b.closest('section'), fl = sec.querySelector('.etc-ordner-link');
+        if (!fl) { fl = el('input', 'etc-ordner-link'); fl.type = 'text'; fl.readOnly = true; fl.setAttribute('aria-label', 'Link zu diesem Ordner'); sec.insertBefore(fl, sec.children[1] || null); }
+        fl.value = u; fl.focus(); fl.select();
+      };
+      try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(gut, zeigen); else zeigen(); } catch (e) { zeigen(); }
+    } else if (tat === 'weg' || tat === 'raus') {  /* erst nachfragen: der zweite Klick löscht */
+      if (!b.classList.contains('etc-frage')) {
+        b.classList.add('etc-frage'); b.textContent = 'wirklich löschen?';
+        setTimeout(function () { b.classList.remove('etc-frage'); b.textContent = 'löschen'; }, 4000);
+        return;
+      }
+      if (tat === 'weg') o.splice(fi, 1); else f.s.splice(si, 1);
+      ordnerSchreiben(o);
+      var st = ihalt.scrollTop; zeigeListe('ordner'); ihalt.scrollTop = st;
+    }
+  }
+  /* Link zu einem Ordner: #ordner/<Name>/<TTMMJJJJHHMM>:<Adresse>,<Adresse>/… Er wird einmal übernommen, dann ist die Adresse wieder leer.
+     Gilt nur, was es im Fundus gibt; ein Ordner mit demselben Namen bekommt die Sammlungen dazu, die er noch nicht hat. */
+  function ordnerVonAdresse() {
+    var roh = location.hash.slice(1).split('/'), name = '';
+    try { name = ordnerName(decodeURIComponent(roh[1] || '')); } catch (e) { name = ''; }
+    var neu = [];
+    roh.slice(2, 62).forEach(function (teil) {
+      var p = teil.indexOf(':'); if (p < 0) return;
+      var z = teil.slice(0, p).replace(/\D/g, ''), e = [];
+      var t = z.length === 12 ? z.slice(0, 2) + '.' + z.slice(2, 4) + '.' + z.slice(4, 8) + ' ' + z.slice(8, 10) + ':' + z.slice(10, 12) : '';
+      teil.slice(p + 1).split(',').slice(0, 400).forEach(function (a) { try { a = decodeURIComponent(a); } catch (x) { return; } if (ordnerId(a) && e.indexOf(a) < 0) e.push(a); });
+      if (e.length) neu.push({ t: t, e: e });
+    });
+    if (window.history && history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+    if (!name || !neu.length) return false;
+    var o = ordnerLesen(), f = ordnerMit(o, name);
+    if (!f) { f = { n: name, s: [] }; o.unshift(f); }
+    neu.forEach(function (sm) { if (!f.s.some(function (x) { return gleicheListe(x.e || [], sm.e); })) f.s.push(sm); });
+    ordnerSchreiben(o);
+    return true;
+  }
   /* erstellen: die Sammlung als PDF direkt herunterladen (jsPDF, wird erst beim Klick geladen) */
   var JSPDF = 'fonts/jspdf.umd.min.js';  /* selbst ausgeliefert (MIT, Lizenz daneben), kein fremder Server (Claude, 04.12.26) */
   function ladeJsPDF(gut, schlecht) {
@@ -3876,11 +4097,12 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   var altWelt = null; try { altWelt = sessionStorage.getItem('etc-welt'); } catch (e) {}
   if (wieder && altWelt === 'pr' && hatPr) { welt = 'pr'; root.setAttribute('data-welt', welt); weltTitel(); menuBauen(); zeichenNach(1); }
   if (alt && WELT[alt] && WELT[alt] !== welt) alt = null;  /* ein Bereich der anderen Welt gilt nicht */
-  var gueltig = alt && (alt === 'index' || alt === 'graph' || alt === 'karte' || alt === 'ueber' || (alt === 'tafel' && themen.bilder) || themen[alt]);
+  var gueltig = alt && (alt === 'index' || alt === 'graph' || alt === 'karte' || alt === 'ueber' || alt === 'ordner' || (alt === 'tafel' && themen.bilder) || themen[alt]);
   waehle(wieder && gueltig ? alt : (starts[Math.floor(Math.random() * starts.length)] || 'index'));
   aktualisiere();
   /* Adressen: #castelvecchio öffnet den Eintrag; geöffnete Einträge zeigen ihre Adresse in der Adresszeile */
   function vonAdresse(beimLaden) {
+    if (location.hash.indexOf('#ordner/') === 0) { if (ordnerVonAdresse()) { if (schmal()) zeigeSammlung(false); waehle('ordner'); } return; }
     var h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }  /* kaputte Adresse: nichts öffnen */
     if (ZU[h]) {
       tafel(ZU[h]);
@@ -3891,12 +4113,14 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     if (beimLaden === true && wieder && altSam === '1' && !root.classList.contains('etc-zeige-sammlung') && aufTafel.length) zeigeSammlung(true);
   }
   /* für die Wolke (wolke.js): dieselbe Sammlung und dieselben Handgriffe wie ein Klick auf die Zeile */
-  window.etcSeite = { lege: tafel, nimm: function (id) { nimmKarte(wer(id)); }, liegt: function () { return aufTafel.slice(); }, wer: wer, ansicht: function () { return ansicht; }, zeige: waehle, welten: hatPr, zeichen: function (t) { zeichenNach(t, true); },
+  window.etcSeite = { lege: tafel, nimm: function (id) { nimmKarte(wer(id)); }, liegt: function () { return aufTafel.slice(); }, wer: wer, ansicht: function () { return ansicht; }, zeige: waehle, welten: hatPr, zeichen: function (t) { zeichenNach(t, true); }, unten: hinweisKarte,
     graphLage: function () { return ansicht === 'graph' && graphen.netz && graphen.netz._lage ? graphen.netz._lage() : null; },
     graphZoom: function () { return graphen.netz && graphen.netz._zoom ? graphen.netz._zoom() : 1; },
     graphPassend: function () { if (graphen.netz && graphen.netz._passend) graphen.netz._passend(); } };
   vonAdresse(true);
   window.addEventListener('hashchange', vonAdresse);
+  /* ohne Wolke davor (Adresse eines Eintrags, Neuladen) steht man schon auf der Seite: Hinweise beim ersten Besuch */
+  if (!document.documentElement.classList.contains('etc-wolke-vor') && !(window.etcWolke && window.etcWolke.stand().phase !== 'aus')) hinweisKarte();
   setTimeout(function () { if (KD && KD.punkte && KD.punkte.length) landLaden(); }, 3000);
   /* den Graphen im Leerlauf vorbauen: der erste Wechsel dorthin (auch aus der Wolke) hakt dann nicht mehr */
   setTimeout(function () {
@@ -3939,8 +4163,8 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   var BER = ['wissen', 'bauwerke', 'büros', 'literatur', 'personen', 'weiteres'];
   var FONT = '"Commissioner Flare", system-ui, sans-serif', NAH = 420;
   var huelle = document.createElement('div'); huelle.id = 'etc-wolke';
-  huelle.innerHTML = '<canvas><\/canvas><div class="ew-bau"><\/div><button type="button" class="ew-welt"><\/button><button type="button" class="ew-weiter">zur seite<\/button>'
-    + '<div class="ew-hinweis">scrollen fährt hinein, bis hinunter zur seite · seitlich wischen schiebt, schräg beides · ziehen oder ⌥ + wischen dreht · klick zeigt verbindungen, zweiter klick öffnet<\/div>';
+  huelle.innerHTML = '<canvas><\/canvas><div class="ew-bau"><\/div><button type="button" class="ew-welt"><\/button><button type="button" class="ew-weiter">zur seite<\/button><button type="button" class="ew-sammlung" hidden title="zur Sammlung auf der Seite"><\/button><div class="ew-abgelegt"><\/div>'
+    + '<div class="ew-hinweis">scrollen fährt hinein, bis hinunter zur seite · seitlich wischen schiebt, schräg beides · ziehen oder ⌥ + wischen dreht · klick zeigt verbindungen, zweiter klick legt in die sammlung<\/div>';
   var stil = document.createElement('style');
   stil.textContent = '#etc-wolke{position:fixed;inset:0;z-index:950;font:14px/1.45 "Commissioner Flare",system-ui,sans-serif;color:#000;-webkit-font-smoothing:antialiased;overscroll-behavior:none}'
     + 'html.nacht #etc-wolke{color:#fff}'
@@ -3954,7 +4178,15 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     + '#etc-wolke .ew-welt[hidden]{display:none}#etc-wolke .ew-welt svg{display:block;width:100%;height:100%}'
     + '#etc-wolke .ew-hinweis{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);color:#6f6f6f;font-size:12px;white-space:nowrap;pointer-events:none;transition:opacity .6s;background:rgba(255,255,255,.8);padding:3px 12px;border-radius:999px}'
     + 'html.nacht #etc-wolke .ew-hinweis{color:#9a9a9a;background:rgba(0,0,0,.72)}'
-    + '#etc-wolke .ew-hinweis.weg,#etc-wolke.bau .ew-hinweis,#etc-wolke.bau .ew-weiter{opacity:0}';
+    + '#etc-wolke .ew-sammlung{position:absolute;right:17px;top:9px;line-height:28px;padding:0 12px!important;border-radius:999px;background:#000!important;color:#fff!important;font-variant-numeric:tabular-nums;transition:opacity .25s}'
+    + '#etc-wolke .ew-sammlung[hidden]{display:none}html.nacht #etc-wolke .ew-sammlung{background:#fff!important;color:#000!important}'
+    + '#etc-wolke .ew-sammlung.puls{animation:ew-puls .5s ease-out}@keyframes ew-puls{0%{transform:scale(1)}35%{transform:scale(1.16)}100%{transform:scale(1)}}'
+    + '#etc-wolke .ew-abgelegt{position:absolute;right:17px;top:46px;color:#6f6f6f;font-size:12px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .5s;background:rgba(255,255,255,.8);padding:3px 12px;border-radius:999px}'
+    + 'html.nacht #etc-wolke .ew-abgelegt{color:#9a9a9a;background:rgba(0,0,0,.72)}#etc-wolke .ew-abgelegt.da{opacity:1}'
+    + '#etc-wolke .ew-flug{position:absolute;left:0;top:0;pointer-events:none;will-change:transform}#etc-wolke .ew-flug>*{display:block;transform-origin:50% 50%;will-change:transform,opacity}'
+    + '#etc-wolke .ew-flug canvas{position:static;width:auto;height:auto;cursor:default;outline:1.5px solid #000}html.nacht #etc-wolke .ew-flug canvas{outline-color:#fff}'
+    + '#etc-wolke .ew-flug span{background:#000;color:#fff;padding:2px 7px;white-space:nowrap;font-size:13px}html.nacht #etc-wolke .ew-flug span{background:#fff;color:#000}'
+    + '#etc-wolke .ew-hinweis.weg,#etc-wolke.bau .ew-hinweis,#etc-wolke.bau .ew-weiter,#etc-wolke.bau .ew-sammlung,#etc-wolke.bau .ew-abgelegt,#etc-wolke.bau .ew-flug{opacity:0}';
   document.head.appendChild(stil);
   var cv = huelle.querySelector('canvas'), ctx = cv.getContext('2d');
   var W = 0, H = 0, dpr = 1, GRUND = '255,255,255', TINTE = '0,0,0';
@@ -4016,7 +4248,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   var MX = 0, eile = 0;
   var hovWar = -1, hovSeit = 0, fokus = -1, fokNah = {};  /* ruht die Maus kurz auf einem Eintrag, treten seine Verbindungen hervor (wie im flachen Graph) */
   var bau = null, bauU = 0, hinweisZeit = 0;
-  var bauLage = huelle.querySelector('.ew-bau'), hinweis = huelle.querySelector('.ew-hinweis'), weiter = huelle.querySelector('.ew-weiter'), weltK = huelle.querySelector('.ew-welt');
+  var bauLage = huelle.querySelector('.ew-bau'), hinweis = huelle.querySelector('.ew-hinweis'), weiter = huelle.querySelector('.ew-weiter'), weltK = huelle.querySelector('.ew-welt'), samK = huelle.querySelector('.ew-sammlung'), abgelegt = huelle.querySelector('.ew-abgelegt');
   var orig = document.querySelector('.etc .etc-welt-knopf');
   function api() { return window.etcSeite || null; }
   function welten() { var a = api(); return !!(a && a.welten); }  /* gibt es die zweite Welt (Projekte)? sonst zeigt das Zeichen Wolke oder Seite */
@@ -4088,6 +4320,47 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     if (a) { try { a.lege(N[i].id); if (a.ansicht() !== 'graph') a.zeige('graph'); } catch (e) {} sammlungLesen(); }
     ab();
   }
+  /* zweiter Klick oder Enter: der Eintrag wird in die Sammlung gelegt, die Wolke bleibt (Christian, 06.12.26: „nicht zu dem eintrag wechseln
+     sondern eine animation die zeigt, dass es abgelegt wurde“). Ein weiterer Klick nimmt ihn wieder heraus, wie bei der Zeile in der Liste.
+     Zur Seite geht es über den Zähler oben rechts, über „zur seite“ oder indem man weiter in den Eintrag hineinfährt (oeffne). */
+  var flugBis = 0, abgelegtZeit = 0;
+  function zaehler(puls) {
+    samK.hidden = !gesZahl; samK.textContent = 'sammlung ' + gesZahl;
+    if (puls && gesZahl) { samK.classList.remove('puls'); void samK.offsetWidth; samK.classList.add('puls'); }
+  }
+  function gelandet(neu) {
+    flugBis = 0; zaehler(true);
+    var erst = false; try { erst = !localStorage.getItem('etc-wolke-abgelegt'); if (erst) localStorage.setItem('etc-wolke-abgelegt', '1'); } catch (e) {}
+    if (neu && erst) {  /* nur beim allerersten Mal: wo der Eintrag jetzt liegt und wie man hinkommt */
+      abgelegt.textContent = 'liegt jetzt in deiner sammlung · ein klick hier oben führt zu ihr';
+      abgelegt.classList.add('da'); clearTimeout(abgelegtZeit); abgelegtZeit = setTimeout(function () { abgelegt.classList.remove('da'); }, 7000);
+    }
+  }
+  function flug(n) {  /* das Bild (oder der Name) fliegt in einem Bogen zum Zähler */
+    var b = n.box, ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!b || ruhig || !huelle.animate || document.hidden) { gelandet(true); return; }
+    var f = document.createElement('div'), k, w, h; f.className = 'ew-flug';
+    if (n.a >= 0 && atlasDa) {
+      w = Math.max(24, Math.min(b[2], 260)); h = w * n.h / n.w;
+      k = document.createElement('canvas'); k.width = Math.round(w * dpr); k.height = Math.round(h * dpr); k.style.width = w + 'px'; k.style.height = h + 'px';
+      try { k.getContext('2d').drawImage(atlas, (n.a % SP) * Z, Math.floor(n.a / SP) * Z, n.w, n.h, 0, 0, k.width, k.height); } catch (e) {}
+    } else { k = document.createElement('span'); k.textContent = n.tk || n.t || ''; }
+    f.appendChild(k); huelle.appendChild(f);
+    if (!w) { w = k.offsetWidth; h = k.offsetHeight; }
+    var x0 = b[0] + b[2] / 2 - w / 2, y0 = b[1] + b[3] / 2 - h / 2, x1 = W - 17 - 52 - w / 2, y1 = 23 - h / 2, s = Math.min(1, 26 / Math.max(w, h)), dauer = 620;
+    flugBis = performance.now() + dauer + 200;
+    f.animate([{ transform: 'translate(' + x0 + 'px,' + y0 + 'px)' }, { transform: 'translate(' + x1 + 'px,' + y0 + 'px)' }], { duration: dauer, easing: 'cubic-bezier(.45,0,.75,.6)', fill: 'forwards' });
+    var a = k.animate([{ transform: 'translateY(0) scale(1)', opacity: 1 }, { transform: 'translateY(' + (y1 - y0) + 'px) scale(' + s + ')', opacity: .85 }], { duration: dauer, easing: 'cubic-bezier(.2,.7,.4,1)', fill: 'forwards' });
+    var fertig = false, ende = function () { if (fertig) return; fertig = true; if (f.parentNode) f.parentNode.removeChild(f); gelandet(true); };
+    a.onfinish = ende; setTimeout(ende, dauer + 160);
+  }
+  function ablegen(i) {
+    var a = api(), n = N[i]; if (!a) return;
+    try {
+      if (ges[i]) { a.nimm(n.id); sammlungLesen(); zaehler(false); }
+      else { flugBis = performance.now() + 900; a.lege(n.id); sammlungLesen(); if (ges[i]) flug(n); else flugBis = 0; }
+    } catch (e) { flugBis = 0; }
+  }
   function abwahl() {
     N.forEach(function (o) { if (o.nach !== NETZ[o.i]) stelle(o.i, NETZ[o.i]); });
     sel = -1; tast = -1; folge = false; nachbar = {}; uebersicht();
@@ -4099,6 +4372,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     if (s === gesText) return;
     gesText = s; ges = {}; gesZahl = l.length;
     l.forEach(function (id) { var n = NACH[id]; if (n) ges[n.i] = 1; });
+    if (performance.now() > flugBis) zaehler(false);
   }
   function masse() {  /* wo auf der Seite die linke Hälfte endet und das Zeichen steht */
     var links = 64;
@@ -4339,6 +4613,8 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   }
   function ab(schnell, zuegig) {  /* hindurchgefahren, in einen Eintrag hineingezoomt, „zur seite“, Esc oder Enter */
     if (phase !== 'wolke') return;
+    var a0 = api(); if (a0 && a0.unten) { try { a0.unten(); } catch (e) {} }  /* die Seite richtet sich auf die Ankunft ein (Hinweise beim ersten Besuch) */
+    abgelegt.classList.remove('da');
     var ih = seite && seite.querySelector('.etc-ihalt');
     if (sel >= 0 && ih && ih.offsetParent) {  /* die Liste steht dort, wo der gewählte Eintrag ist */
       var li = ih.querySelector('li[data-id="' + N[sel].id + '"]');
@@ -4362,7 +4638,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     var nacht = wurzel.classList.contains('nacht'); GRUND = nacht ? '0,0,0' : '255,255,255'; TINTE = nacht ? '255,255,255' : '0,0,0';
     if (!atlas.src) atlas.src = 'wolke-atlas.jpg';
     document.body.appendChild(huelle);
-    gesText = '\n'; phase = 'bereit'; groesse(); sammlungLesen(); MX = W / 2;
+    flugBis = 0; gesText = '\n'; phase = 'bereit'; groesse(); sammlungLesen(); MX = W / 2;
     var jetzt = performance.now();
     sel = -1; hov = -1; tast = -1; folge = false; nachbar = {}; weg = 0; tief = 0; schwung = [0, 0]; zieht = null; zuletzt = 0; letzteRegung = jetzt; richtung = 1;
     weltPr = !!seite && seite.getAttribute('data-welt') === 'pr';
@@ -4415,7 +4691,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     schwung = [0, 0];
     var i = unter(ev.clientX, ev.clientY), a = api();
     if (i < 0) { if (sel >= 0) abwahl(); }
-    else if (i === sel) oeffne(i);  /* zweiter Klick: hinunter auf die Seite, zur Notiz */
+    else if (i === sel) ablegen(i);  /* zweiter Klick: in die Sammlung, die Wolke bleibt; ein weiterer nimmt wieder heraus */
     else waehle(i);  /* erster Klick: der Eintrag holt seine Verbindungen um sich (Christian: „fand ich cool“) */
   });
   cv.addEventListener('pointerleave', function () { if (!zieht) hov = -1; });
@@ -4468,6 +4744,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     fahre(kl((s - gMass) * 1200, -700, 700), ev.clientX || MX, ev.clientY || H / 2); gMass = s; regung();
   });
   weiter.addEventListener('click', function () { ab(); });
+  samK.addEventListener('click', function () { ab(); });  /* der Zähler führt hinunter zur Sammlung */
   /* das Zeichen der Seite, an derselben Stelle: ein Klick wechselt dort die Welt, hier folgt die Betonung */
   if (orig && !orig.hidden) {
     weltK.innerHTML = '<svg viewBox="0 0 192 192" aria-hidden="true"><path fill="currentColor" stroke="none"/><path fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><\/svg>';
@@ -4487,7 +4764,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     var t = ev.target; if (t && t.closest && t.closest('input, select, textarea')) return;  /* rechts in der Sammlung wird geschrieben */
     var k = ev.key, fertig = true;
     if (k === 'Escape') { if (sel >= 0) abwahl(); else ab(); }
-    else if (k === 'Enter') { if (sel >= 0 && tast >= 0 && nachbar[tast]) waehle(tast); else if (sel >= 0) oeffne(sel); else ab(); }
+    else if (k === 'Enter') { if (sel >= 0 && tast >= 0 && nachbar[tast]) waehle(tast); else if (sel >= 0) ablegen(sel); else ab(); }
     else if ((k === 'ArrowDown' || k === 'ArrowUp') && sel >= 0) { var l = N[sel].l, p = l.indexOf(tast); if (l.length) tast = k === 'ArrowDown' ? l[(p + 1) % l.length] : l[p <= 0 ? l.length - 1 : p - 1]; }
     else if (k === 'ArrowDown' || k === 'PageDown' || k === ' ') { darfTief = darfDurch = true; fahre(320, MX, H / 2); }
     else if (k === 'ArrowUp' || k === 'PageUp') fahre(-320, MX, H / 2);
@@ -4499,7 +4776,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   window.addEventListener('resize', function () { if (phase === 'ab' || phase === 'an') { if (bau && bau.ri < 0) { bauWeg(); phase = 'wolke'; huelle.classList.remove('bau'); } else { schluss(); return; } } if (phase !== 'aus') groesse(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { N.forEach(function (n) { n.tw = 0; }); });
 
-  window.etcWolke = { zeige: zeige, ab: ab, waehle: waehle, stand: function () { return { vor: Math.round(vorStand), raum: Math.round(RAUM), pad: performance.now() < padBis, achse: geste.achse, durch: darfDurch, phase: phase, sel: sel, weg: Math.round(weg), dist: Math.round(cam.dist), bau: +bauU.toFixed(3), flach: !!(bau && bau.flach), liegt: gesZahl, teile: bau ? bau.teile.length : 0, cx: Math.round(ziel.cx), cz: Math.round(ziel.cz) }; }, N: N, fahre: fahre, zeichne: function (z) { for (var i = 0; i < (z || 1); i++) if (phase !== 'aus') zeichne(1); } };
+  window.etcWolke = { zeige: zeige, ab: ab, waehle: waehle, lege: ablegen, stand: function () { return { vor: Math.round(vorStand), raum: Math.round(RAUM), pad: performance.now() < padBis, achse: geste.achse, durch: darfDurch, phase: phase, sel: sel, weg: Math.round(weg), dist: Math.round(cam.dist), bau: +bauU.toFixed(3), flach: !!(bau && bau.flach), liegt: gesZahl, teile: bau ? bau.teile.length : 0, cx: Math.round(ziel.cx), cz: Math.round(ziel.cz) }; }, N: N, fahre: fahre, zeichne: function (z) { for (var i = 0; i < (z || 1); i++) if (phase !== 'aus') zeichne(1); } };
 
   /* von der Seite aus jederzeit zurück: am oberen Rand weiter nach oben scrollen oder herauszoomen (Christian, 05.12.26).
      Es zählt eine neue Bewegung, nicht der Nachlauf eines Scrollens, das oben ankommt; im Graph und auf der Karte gehört das Rad dem Bild. */

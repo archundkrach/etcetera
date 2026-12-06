@@ -213,7 +213,46 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
 .etc .etc-zurueck { flex: 0 0 auto; align-items: center; height: 28px; padding: 0 10px; color: var(--ink); background: var(--feld); border: 1px solid var(--feldrand);
   border-radius: 6px; cursor: pointer; }
 .etc .etc-zurueck svg { display: block; }
-.etc .etc-gen-symbol { display: none; }
+.etc .etc-gen { display: flex; align-items: center; color: var(--ink); }  /* der Pfeil statt des Worts „erstellen“, wie mobil (Christian, 06.12.26) */
+.etc .etc-gen:hover { color: var(--grau); }
+.etc .etc-gen-text { display: none; }
+.etc .etc-gen-symbol { display: flex; }
+.etc .etc-gen-symbol svg { width: 15px; height: 15px; }
+.etc .etc-gen.etc-laeuft { cursor: progress; }
+/* Ordner: Auswahl unter dem +, im Aussehen des Menüs */
+.etc .etc-ordner-wahl { position: absolute; top: 38px; right: calc(var(--rand) - 8px); z-index: 30; min-width: 230px; max-width: min(340px, calc(100% - 2 * var(--rand) + 16px)); padding: 5px 5px 8px;
+  background: #f4f4f4; color: #000; border-radius: 7px; box-shadow: 0 0 0 .5px rgba(0,0,0,.25), 0 10px 30px rgba(0,0,0,.18); font-size: 14px; line-height: 1.25; }
+.etc .etc-ordner-wahl[hidden] { display: none; }
+.etc .etc-ordner-zeile { padding: 4px 10px 5px; color: #6f6f6f; font-weight: 250; }
+.etc .etc-ordner-wahl .etc-wahl-punkt { display: flex; justify-content: space-between; gap: 14px; cursor: pointer; }
+.etc .etc-ordner-zahl { opacity: .55; font-variant-numeric: tabular-nums; }
+.etc .etc-ordner-neu { display: block; width: calc(100% - 10px); margin: 3px 5px 0; box-sizing: border-box; font: inherit; font-size: 14px; line-height: 20px; color: #000; background: #fff;
+  border: 1px solid #c6c6c6; border-radius: 6px; padding: 2px 8px; outline: none; -webkit-appearance: none; appearance: none; }
+.etc .etc-ordner-neu:focus { border-color: #7aa7f0; box-shadow: 0 0 0 3px rgba(42,110,232,.38); }
+.etc .etc-ordner-neu::placeholder { color: #9a9a9a; }
+/* Ordner: die Ansicht im Menü */
+.etc .etc-thema h2.etc-ordner-kopf { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; color: var(--ink); font-weight: inherit; border-bottom: 1px solid var(--linie); }
+.etc .etc-ordner-teil + .etc-ordner-teil { margin-top: 26px; }
+.etc .etc-ordner-name { min-width: 0; overflow-wrap: anywhere; }
+.etc .etc-ordner-knoepfe { flex: 0 0 auto; display: flex; gap: 16px; white-space: nowrap; }
+.etc .etc-ordner-sammlung { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px var(--rand) 7px; color: var(--grau); font-weight: 250;
+  border-bottom: 1px solid var(--linie); font-variant-numeric: tabular-nums; }
+.etc .etc-leeren.etc-frage { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+.etc .etc-ordner-notiz { padding: 7px var(--rand); color: var(--grau); font-weight: 250; }
+.etc .etc-ordner-link { display: block; width: calc(100% - 2 * var(--rand)); margin: 8px var(--rand); box-sizing: border-box; font: inherit; font-size: 13px; color: var(--ink); background: var(--feld);
+  border: 1px solid var(--feldrand); border-radius: 6px; padding: 3px 8px; }
+.etc .etc-ordner-leer p.etc-grau { color: var(--grau); }
+/* Hinweise beim ersten Besuch: eine Karte oben in der Sammlung, kein Eintrag */
+.etc .etc-hinweis-karte { grid-column: 1 / -1; position: relative; padding: 20px calc(var(--rand) + 34px) 12px calc(var(--rand) + var(--pos) + 16px); border-bottom: 1px solid var(--linie); }
+.etc .etc-hinweis-text { max-width: 52ch; }
+.etc .etc-hinweis-text p { font-size: 14px; line-height: 1.45; margin: 0 0 0.9em; }
+.etc .etc-hinweis-text .etc-intro-hinweis { color: var(--grau); font-weight: 250; }
+.etc .etc-hinweis-zu { position: absolute; top: 12px; right: var(--rand); display: inline-flex; align-items: center; justify-content: center; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; }
+.etc .etc-hinweis-zu:hover { color: var(--grau); }
+.etc .etc-hinweis-zu svg { display: block; }
+/* unter „über“ stehen die Hinweise, sobald die Sammlung gefüllt ist und sie dort nicht mehr zu lesen sind */
+.etc .etc-ueber-hinweise { margin-top: 2em; }
+.etc:not(.etc-hat-sammlung) .etc-ueber-hinweise { display: none; }
 .etc .etc-gen.etc-laeuft { opacity: .45; }
 @keyframes etc-puls { 0% { background: var(--ink); color: var(--grund); } 100% { background: var(--feld); color: var(--ink); } }
 @keyframes etc-puls-mobil { 0% { opacity: .25; } 100% { opacity: 1; } }
@@ -263,6 +302,8 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
   .etc .etc-gen-text { display: none; }
   .etc .etc-gen-symbol { display: flex; }
   .etc .etc-gen-symbol svg { width: 18px; height: 18px; }
+  .etc .etc-ordner-neu, .etc .etc-ordner-link { font-size: 16px; }  /* unter 16 px zoomt das iPhone beim Tippen in das Feld */
+  .etc .etc-ordner-wahl { top: 44px; }
   .etc .etc-tafel-knoepfe .etc-karte-zu { height: 30px; }
   .etc .etc-tafel-knoepfe .etc-karte-zu svg, .etc .etc-karte-kopf .etc-karte-zu svg { width: 18px; height: 18px; }
   /* Listen und Karten */
@@ -298,7 +339,7 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
 .etc .etc-darstellung button.etc-aktiv { text-decoration: underline; text-underline-offset: 3px; }
 
 /* alle Symbole mit derselben feinen Linie, egal wie groß sie gezeichnet sind */
-.etc .etc-kopf svg *, .etc .etc-karte-zu svg *, .etc .etc-bild-zu svg *, .etc .etc-text-zu svg * { vector-effect: non-scaling-stroke; stroke-width: 1.5px; }
+.etc .etc-kopf svg *, .etc .etc-karte-zu svg *, .etc .etc-bild-zu svg *, .etc .etc-text-zu svg *, .etc .etc-hinweis-zu svg * { vector-effect: non-scaling-stroke; stroke-width: 1.5px; }
 
 /* × am Text einer Karte: wie bei den Bildern, erscheint beim Überfahren, mobil immer */
 .etc .etc-textblock { position: relative; padding-right: 30px; }
