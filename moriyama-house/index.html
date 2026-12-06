@@ -154,7 +154,7 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
 
 /* Graph */
 .etc .etc-graph-bereich { flex: 1 1 auto; min-height: 0; position: relative; overflow: hidden; }
-.etc .etc-karte-filter { position: absolute; top: 0; left: 0; right: 0; padding: 10px var(--rand) 14px; display: flex; flex-wrap: wrap; gap: 2px 12px; pointer-events: none; background: linear-gradient(var(--grund) 75%, transparent); }
+.etc .etc-karte-filter { position: absolute; top: 0; left: 0; right: 0; padding: 10px var(--rand) 14px; display: flex; flex-wrap: wrap; gap: 2px 12px; pointer-events: none; }  /* ohne Grund und ohne Verlauf: die Karte läuft bis oben durch (Christian, 06.12.26: „den übergang weglassen“) */
 .etc .etc-karte-filter button { pointer-events: auto; font: inherit; font-size: 13px; color: var(--grau); background: none; border: 0; padding: 2px 0; cursor: pointer; }
 .etc .etc-karte-filter button.etc-aktiv { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .etc .etc-karte-zeit { flex-basis: 100%; display: flex; align-items: center; gap: 12px; pointer-events: auto; margin-top: 4px; }
