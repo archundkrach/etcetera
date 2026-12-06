@@ -151,8 +151,6 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
 .etc .etc-wahl-auf svg { display: block; transition: transform .15s; }
 .etc .etc-wahl-auf.etc-offen svg { transform: rotate(90deg); }
 .etc .etc-wahl-punkt.etc-wahl-unter { padding-left: 26px; }
-.etc .etc-wahl-fuss { display: flex; gap: 2px; }
-.etc .etc-wahl-fuss .etc-wahl-punkt { flex: 0 0 auto; width: auto; }
 
 /* Graph */
 .etc .etc-graph-bereich { flex: 1 1 auto; min-height: 0; position: relative; overflow: hidden; }
@@ -235,6 +233,7 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
 .etc .etc-ordner-wahl { position: absolute; top: 38px; right: calc(var(--rand) - 8px); z-index: 30; min-width: 230px; max-width: min(340px, calc(100% - 2 * var(--rand) + 16px)); padding: 5px 5px 8px;
   background: #f4f4f4; color: #000; border-radius: 7px; box-shadow: 0 0 0 .5px rgba(0,0,0,.25), 0 10px 30px rgba(0,0,0,.18); font-size: 14px; line-height: 1.25; }
 .etc .etc-ordner-wahl[hidden] { display: none; }
+.etc .etc-ordner-knopf.etc-an svg path { fill: currentColor; }  /* man steht gerade in den Ordnern */
 .nacht .etc .etc-ordner-wahl { background: #2a2a2a; color: #fff; box-shadow: 0 0 0 .5px rgba(255,255,255,.2), 0 10px 30px rgba(0,0,0,.6); }
 .nacht .etc .etc-ordner-zeile { color: #9a9a9a; }
 .nacht .etc .etc-ordner-neu { background: #1c1c1c; color: #fff; border-color: #555; }
@@ -309,7 +308,7 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
   /* Sammlungsleiste: Sammlung Datum Uhrzeit · Download und × rechts */
   .etc .etc-tafel-kopf { display: flex; gap: 16px; }
   .etc .etc-tafel-titel { flex: 1 1 auto; min-width: 0; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .etc .etc-tafel-kopf .etc-tafel-knoepfe { flex: 0 0 auto; justify-content: flex-end; align-items: center; gap: 22px; }
+  .etc .etc-tafel-kopf .etc-tafel-knoepfe { flex: 0 0 auto; justify-content: flex-end; align-items: center; gap: 16px; }  /* vier Zeichen: enger, damit Datum und Uhrzeit ganz bleiben */
   .etc .etc-gen { display: flex; align-items: center; justify-content: flex-end; height: 30px; padding: 0; color: var(--ink); }
   .etc .etc-gen-text { display: none; }
   .etc .etc-gen-symbol { display: flex; }
