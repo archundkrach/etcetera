@@ -233,7 +233,6 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
 .etc .etc-ordner-wahl { position: absolute; top: 38px; right: calc(var(--rand) - 8px); z-index: 30; min-width: 230px; max-width: min(340px, calc(100% - 2 * var(--rand) + 16px)); padding: 5px 5px 8px;
   background: #f4f4f4; color: #000; border-radius: 7px; box-shadow: 0 0 0 .5px rgba(0,0,0,.25), 0 10px 30px rgba(0,0,0,.18); font-size: 14px; line-height: 1.25; }
 .etc .etc-ordner-wahl[hidden] { display: none; }
-.etc .etc-ordner-knopf.etc-an svg path { fill: currentColor; }  /* man steht gerade in den Ordnern */
 .nacht .etc .etc-ordner-wahl { background: #2a2a2a; color: #fff; box-shadow: 0 0 0 .5px rgba(255,255,255,.2), 0 10px 30px rgba(0,0,0,.6); }
 .nacht .etc .etc-ordner-zeile { color: #9a9a9a; }
 .nacht .etc .etc-ordner-neu { background: #1c1c1c; color: #fff; border-color: #555; }
@@ -308,7 +307,7 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
   /* Sammlungsleiste: Sammlung Datum Uhrzeit · Download und × rechts */
   .etc .etc-tafel-kopf { display: flex; gap: 16px; }
   .etc .etc-tafel-titel { flex: 1 1 auto; min-width: 0; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .etc .etc-tafel-kopf .etc-tafel-knoepfe { flex: 0 0 auto; justify-content: flex-end; align-items: center; gap: 16px; }  /* vier Zeichen: enger, damit Datum und Uhrzeit ganz bleiben */
+  .etc .etc-tafel-kopf .etc-tafel-knoepfe { flex: 0 0 auto; justify-content: flex-end; align-items: center; gap: 22px; }
   .etc .etc-gen { display: flex; align-items: center; justify-content: flex-end; height: 30px; padding: 0; color: var(--ink); }
   .etc .etc-gen-text { display: none; }
   .etc .etc-gen-symbol { display: flex; }
@@ -2307,7 +2306,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     /* oben suchen, unten über (Christian, 24.11.) */
     wahlListe.appendChild(suchPunkt);
     /* Das Menü war zu voll (Christian, 06.12.26). Die Bereiche stecken jetzt eingeklappt unter „index“ und klappen über den Pfeil rechts
-       daneben auf (oder mit Pfeil rechts auf der Tastatur). Vorher: 13 Zeilen, jetzt 6. */
+       daneben auf (oder mit Pfeil rechts auf der Tastatur). Vorher: 13 Zeilen, jetzt 7. */
     function punkt(wert, text, wo) { var b = el('button', 'etc-wahl-punkt', text); b.type = 'button'; b.setAttribute('data-wert', wert); (wo || wahlListe).appendChild(b); return b; }
     wahlListe.appendChild(el('div', 'etc-wahl-trenner'));
     var ber = listenReiheVon(welt, 'menue');
@@ -2322,7 +2321,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     if (themen[schl('bilder')]) punkt('tafel', 'tafel');
     if (KD && KD.punkte.length) punkt('karte', 'karte');
     wahlListe.appendChild(el('div', 'etc-wahl-trenner'));
-    punkt('ueber', 'über');  /* „ordner“ steht nicht im Menü: das Ordner-Zeichen oben rechts in der Sammlung führt hin (Christian, 06.12.26) */
+    punkt('ordner', 'ordner'); punkt('ueber', 'über');  /* untereinander; nebeneinander und ein Ordner-Zeichen in der Sammlung sind verworfen (Christian, 06.12.26) */
   }
   /* die Bereiche unter „index“: zu, solange man nicht gerade in einem von ihnen steht */
   function unterZeigen(an) {
@@ -2867,12 +2866,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   /* + legt die Sammlung in einen Ordner (Christian, 06.12.26: „oben rechts neben dem x ein + für in ordner ablegen und ein download pfeil (wie mobil)“) */
   var tplus = el('button', 'etc-karte-zu etc-ordner-plus'); tplus.type = 'button'; tplus.title = 'Sammlung in einen Ordner ablegen'; tplus.setAttribute('aria-label', 'Sammlung in einen Ordner ablegen'); tplus.setAttribute('aria-expanded', 'false');
   tplus.innerHTML = '<svg viewBox="0 0 14 14" width="13" height="13" aria-hidden="true"><path d="M7 .8v12.4M.8 7h12.4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
-  /* das Ordner-Zeichen führt zu den Ordnern (links, wo sonst der Index steht), ein zweiter Klick zurück. Es steht nur da, wenn es
-     einen Ordner gibt, dann aber auch bei leerer Sammlung: so öffnet man beim nächsten Besuch, was man aufgehoben hat (Christian, 06.12.26:
-     „ordner irgendwo anders auf der Website platzieren“, nicht im Menü) */
-  var tordner = el('button', 'etc-karte-zu etc-ordner-knopf'); tordner.type = 'button'; tordner.title = 'Ordner ansehen'; tordner.setAttribute('aria-label', 'Ordner ansehen'); tordner.style.display = 'none';
-  tordner.innerHTML = '<svg viewBox="0 0 16 14" width="15" height="13" aria-hidden="true"><path d="M1.2 2.2h4.6l1.5 1.9h7.5v8.2H1.2z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>';
-  tknoepfe.appendChild(tordner); tknoepfe.appendChild(tgen); tknoepfe.appendChild(tplus); tknoepfe.appendChild(tleer);
+  tknoepfe.appendChild(tgen); tknoepfe.appendChild(tplus); tknoepfe.appendChild(tleer);
   var owahl = el('div', 'etc-ordner-wahl'); owahl.hidden = true;
   var zurueck = el('button', 'etc-zurueck'); zurueck.type = 'button'; zurueck.title = 'zurück zum Fundus'; zurueck.setAttribute('aria-label', 'zurück zum Fundus');
   zurueck.innerHTML = '<svg viewBox="0 0 18 16" width="17" height="15" aria-hidden="true"><path d="M1 3h16M1 8h16M1 13h16" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
@@ -3004,7 +2998,6 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       markiereListe();
       return;
     }
-    if (typeof ordnerKnopfStand === 'function' && typeof tordner !== 'undefined' && tordner) tordner.classList.toggle('etc-an', k === 'ordner');
     if (k === 'ordner') { ordnerAnsicht(); return; }
     var welche = k === 'index' ? listenReiheVon(welt) : [k === 'ueber' ? schl('ueber') : k];
     var alles = document.createDocumentFragment(); listeTreffer = 0;
@@ -3606,7 +3599,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     }
     for (var gw in graphen) if (graphen[gw]._markiere) graphen[gw]._markiere(m);
     if (karteBox) karteBox._markiere(m);
-    tgen.style.display = tplus.style.display = tleer.style.display = aufTafel.length ? '' : 'none';  /* das Ordner-Zeichen bleibt, wenn es Ordner gibt */
+    tknoepfe.style.visibility = aufTafel.length ? 'visible' : 'hidden';
     if (!aufTafel.length && !owahl.hidden) ordnerWahlZu();
     sammelZahl.textContent = aufTafel.length; seitenZahl.textContent = aufTafel.length || '';
     if (!aufTafel.length) {
@@ -3761,17 +3754,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       return (Array.isArray(o) ? o : []).filter(function (f) { return f && typeof f.n === 'string' && Array.isArray(f.s); });
     } catch (e) { return []; }
   }
-  function ordnerSchreiben(o) { try { localStorage.setItem(ORDNER, JSON.stringify(o)); ordnerMerk = null; } catch (e) { ordnerMerk = o; } ordnerKnopfStand(); }
-  function ordnerKnopfStand() { tordner.style.display = ordnerLesen().length ? '' : 'none'; tordner.classList.toggle('etc-an', ansicht === 'ordner'); }
-  var vorOrdner = 'index';
-  tordner.addEventListener('click', function () {
-    ordnerWahlZu();
-    if (ansicht === 'ordner') { waehle(vorOrdner || 'index'); return; }
-    vorOrdner = bereich || 'index';
-    if (schmal()) zeigeSammlung(false);
-    waehle('ordner');
-  });
-  ordnerKnopfStand();
+  function ordnerSchreiben(o) { try { localStorage.setItem(ORDNER, JSON.stringify(o)); ordnerMerk = null; } catch (e) { ordnerMerk = o; } }
   function ordnerId(a) { return ZU[a] || (EIN[a] ? a : null); }
   function ordnerName(n) { return String(n || '').replace(/\s+/g, ' ').trim().slice(0, 60); }
   function gleicheListe(a, b) { return a.length === b.length && a.join('\n') === b.join('\n'); }
