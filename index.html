@@ -4190,7 +4190,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
 <script>
 /* Wolke: der Fundus als Wolke über der Seite (Claude, 05.12.26, Test auf Wunsch von Christian). Nur am Desktop.
    Die Wolke hängt über der Seite, die Seite liegt unten. Wer die Seite ohne Adresse eines Eintrags öffnet, steht zuerst vor der Wolke
-   (Schalter WOLKE_EINSTIEG in seite.py); von der Seite aus erreicht man sie durch Herauszoomen. In der Wolke: hineinscrollen fährt hindurch, unten setzen sich die Punkte zur Seite: im Index fliegt jede Zeile von ihrem Punkt an ihren Platz, im Graph legt sich die Wolke flach.
+   (Schalter WOLKE_EINSTIEG in seite.py); von der Seite aus erreicht man sie durch Herauszoomen. In der Wolke: Aufziehen mit zwei Fingern (oder das Mausrad) fährt hindurch, zwei Finger allein wandern; unten setzen sich die Punkte zur Seite: im Index fliegt jede Zeile von ihrem Punkt an ihren Platz, im Graph legt sich die Wolke flach.
    Zurück nach oben: am oberen Rand weiter nach oben scrollen, im Graph weiter herauszoomen. Man kommt von unten in die Wolke, dort, wo man sie
    verlassen hat. Ein Menüpunkt ist die Wolke nicht; räumlich ist sie nur im ganzen Fenster, neben der Sammlung ist der Graph flach (Christian).
    Was beide Zustände verbindet:
@@ -4216,7 +4216,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   var FONT = '"Commissioner Flare", system-ui, sans-serif', NAH = 420;
   var huelle = document.createElement('div'); huelle.id = 'etc-wolke';
   huelle.innerHTML = '<canvas><\/canvas><div class="ew-bau"><\/div><button type="button" class="ew-welt"><\/button><button type="button" class="ew-weiter">zur seite<\/button><button type="button" class="ew-sammlung" hidden title="zur Sammlung auf der Seite"><\/button><div class="ew-abgelegt"><\/div>'
-    + '<div class="ew-hinweis">scrollen fährt hinein, bis hinunter zur seite · seitlich wischen schiebt, schräg beides · ⌥ + wischen wandert hoch und runter · ziehen dreht · klick zeigt verbindungen, zweiter klick legt in die sammlung<\/div>';
+    + '<div class="ew-hinweis">zwei finger wandern · aufziehen fährt hinein, bis hinunter zur seite · ziehen dreht · klick zeigt verbindungen, zweiter klick legt in die sammlung<\/div>';
   var stil = document.createElement('style');
   stil.textContent = '#etc-wolke{position:fixed;inset:0;z-index:950;font:14px/1.45 "Commissioner Flare",system-ui,sans-serif;color:#000;-webkit-font-smoothing:antialiased;overscroll-behavior:none}'
     + 'html.nacht #etc-wolke{color:#fff}'
@@ -4332,6 +4332,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   /* das untere Ende der Wolke: dort, wo sie sich lichtet (rund 85 % der Einträge liegen dann hinter einem), nicht erst beim äußersten Eintrag.
      Christian, 06.12.26: „die normale Seite kommt zu spät, wenn man durch die Wolke durch ist“. Vorher: RAUM − 200. */
   function ende() { return RAUM * .6; }
+  var ZOOM_GANG = 13, ZOOM_TOT = 2, ZOOM_KEHR = 4, ZOOM_ABSICHT = 10;  /* Aufziehen am Trackpad: Übersetzung, Totzone, Schwelle für die Umkehr, Weg, ab dem die Geste bis auf die Seite führen darf */
   var zoomBis = 0;  /* bis dahin gilt: es wird gerade mit zwei Fingern hineingezoomt; dann kommt die Seite schon in der Mitte der Wolke (Christian, 06.12.26: „kommt immer noch zu spät“) */
   var darfTief = true, darfDurch = true, vorStand = 0;  /* Trackpad: ein einziger Wisch mit seinem Ausrollen öffnet keinen Eintrag und fällt nicht durch die Wolke auf die Seite, siehe wheel */
   function fahre(v, mx, my) {  /* v > 0: vorwärts, in Einheiten des Raums; die Maus lenkt */
@@ -4363,7 +4364,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     if (l > m) { ziel.cx *= m / l; ziel.cy *= m / l; ziel.cz *= m / l; }
   }
 
-  function hebe(dy) {  /* ⌥ + zwei Finger hoch oder runter: die Wolke wandert mit den Fingern nach oben oder unten, ohne dass man hineinfährt (Christian, 06.12.26) */
+  function hebe(dy) {  /* zwei Finger hoch oder runter (bis 06.12.26 nur mit ⌥): die Wolke wandert mit den Fingern nach oben oder unten, ohne dass man hineinfährt (Christian, 06.12.26) */
     if (sel >= 0) return;
     var A = achsen(cam), k = kl(dy, -300, 300) * Math.max(cam.dist, 500) / F * .9;
     ziel.cx += A.U[0] * k; ziel.cy += A.U[1] * k; ziel.cz += A.U[2] * k;
@@ -4785,27 +4786,44 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
      Darum: (1) feiner übersetzt als das Mausrad; (2) ein gerader Wisch bleibt bei seiner Achse, hinein oder seitlich, ein schräger tut beides zugleich;
      (3) das Ausrollen eines Wischs öffnet keinen Eintrag und trägt nicht durch die Wolke auf die Seite: am unteren Rand hält sie, der nächste Wisch
      führt hinunter (wie beim Scrollen in einem Feld, das am Ende angekommen ist); (4) ⌥ + zwei Finger hoch/runter wandert, ohne hineinzufahren, seitlich dreht es;
-     (5) Zoomen mit zwei Fingern rollt nicht aus, darum führt es ohne Halt bis hinunter auf die Seite. */
+     (5) Zoomen mit zwei Fingern rollt nicht aus, darum führt es ohne Halt bis hinunter auf die Seite.
+     Seit 06.12.26 (Christian: „die Steuerung der zwei Finger mit Option als normale Zwei-Finger-Steuerung übernehmen, Zoom dadurch nur durch
+     Aufziehen“): Am Trackpad wandern zwei Finger nur noch, in jede Richtung, ohne hineinzufahren; hinein und hinaus geht es dort allein durch
+     Auf- und Zuziehen. Das Mausrad fährt weiter hinein, denn eine Maus kann nicht aufziehen; (1) bis (3) gelten seither nur noch für sie.
+     Das Aufziehen ist dafür ruhiger („robuster und weniger sensibel“): eine Totzone am Anfang (Finger setzen auf), die Richtung einer Geste
+     kehrt erst nach deutlicher Gegenbewegung um (beim Abheben zucken die Finger zurück), halb so stark übersetzt (13 statt 24), und auf die
+     Seite fällt man erst, wenn die Geste selbst schon ein Stück hineingezoomt hat. Vorher: wolke.js.v15 im Protokoll vom 06.12.26. */
   var geste = { t: 0, achse: '', sx: 0, sy: 0 }, padBis = 0;
+  var zg = { r: 0, s: 0, g: 0, w: 0 };  /* Aufziehen: Richtung der Geste (0 = noch in der Totzone), Summe in der Totzone, Gegenbewegung, Weg in dieser Richtung */
   huelle.addEventListener('wheel', function (ev) {
     ev.preventDefault(); if (phase !== 'wolke') return;
     regung();
     var jetzt = performance.now(), f = ev.deltaMode === 1 ? 32 : ev.deltaMode === 2 ? H : 1, dy = ev.deltaY * f, dx = ev.deltaX * f;
-    if (ev.deltaMode === 0 && (ev.wheelDeltaY === undefined || Math.abs(ev.wheelDeltaY) % 120 !== 0 || (dx && !ev.shiftKey))) padBis = jetzt + 1500;  /* ein Mausrad kommt in ganzen Rasten */
+    if (ev.deltaMode === 0 && (ev.wheelDeltaY === undefined || Math.abs(ev.wheelDeltaY) % 120 !== 0 || (!ev.wheelDeltaY && dy) || (dx && !ev.shiftKey))) padBis = jetzt + 1500;  /* ein Mausrad kommt in ganzen Rasten; ganz kleine Schritte (gerundet 0) gibt es nur am Trackpad, sonst liefe der Anfang eines Aufziehens als Mausrad durch */
     var pad = jetzt < padBis;
     if (jetzt - geste.t > 140) {  /* neuer Wisch */
-      geste.achse = ''; geste.sx = geste.sy = 0; tief = 0;
+      geste.achse = ''; geste.sx = geste.sy = 0; tief = 0; zg.r = zg.s = zg.g = zg.w = 0;
       darfTief = !pad || sel < 0 || ziel.dist <= NAH + 40;        /* schon ganz heran: jetzt öffnet weiteres Hineinfahren */
       darfDurch = !pad || vorStand > ende() - 380;  /* schon unten: jetzt geht es auf die Seite */
     }
     geste.t = jetzt;
     /* zwei Finger auseinander (Trackpad) zoomt hinein, zusammen hinaus */
-    if (ev.ctrlKey) { if (dy < 0) { darfDurch = true; zoomBis = jetzt + 1200; } fahre(kl(-dy * (pad ? 24 : 16), -700, 700), ev.clientX, ev.clientY); return; }  /* hineinzoomen führt bis auf die Seite, so wie herauszoomen von dort in die Wolke (Christian, 06.12.26) */
+    if (ev.ctrlKey) {  /* hineinzoomen führt bis auf die Seite, so wie herauszoomen von dort in die Wolke (Christian, 06.12.26) */
+      if (!pad) { if (dy < 0) { darfDurch = true; zoomBis = jetzt + 1200; } fahre(kl(-dy * 16, -700, 700), ev.clientX, ev.clientY); return; }
+      var z = -dy;
+      if (!zg.r) { zg.s += z; if (Math.abs(zg.s) < ZOOM_TOT) return; zg.r = zg.s > 0 ? 1 : -1; z = zg.s - zg.r * ZOOM_TOT; }
+      else if (z * zg.r < 0) { zg.g += z; if (Math.abs(zg.g) < ZOOM_KEHR) return; zg.r = -zg.r; z = zg.g; zg.g = 0; zg.w = 0; }
+      else zg.g = 0;
+      zg.w += Math.abs(z);
+      if (zg.r > 0 && zg.w > ZOOM_ABSICHT) { darfDurch = true; zoomBis = jetzt + 1200; }
+      fahre(kl(z * ZOOM_GANG, -330, 330), ev.clientX, ev.clientY); return;
+    }
     if (ev.altKey) {  /* ⌥: hoch und runter wandern, ohne hineinzufahren; seitlich dreht die Wolke wie bisher. Kippen geht mit Ziehen. */
       geste.sx = geste.sx * .88 + Math.abs(dx); geste.sy = geste.sy * .88 + Math.abs(dy);
       if (geste.sy >= geste.sx) hebe(dy); else ziel.yaw -= kl(dx, -200, 200) * .0045;
       schwung = [0, 0]; return;
     }
+    if (pad) { schiebe(dx); hebe(dy); schwung = [0, 0]; return; }  /* Trackpad: zwei Finger wandern, in jede Richtung; hinein geht es nur durch Aufziehen */
     if (ev.shiftKey && !dx) { dx = dy; dy = 0; }  /* Maus: Umschalt + Rad schiebt seitlich */
     /* Richtung des Wischs aus den letzten Schritten (ältere zählen immer weniger): gerade hinein ('y'), gerade seitlich ('x') oder
        schräg ('d': beides zugleich, Christian 06.12.26). Ein leicht schiefer Wisch bleibt bei seiner Achse; erst ab rund 30° gilt er als schräg,
@@ -4821,8 +4839,8 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     if (geste.achse !== 'x' && dy) fahre(pad ? kl(dy, -260, 260) * 1.2 : kl(dy, -400, 400) * 2, ev.clientX, ev.clientY);
   }, { passive: false });
   /* Safari meldet das Zoomen und Drehen mit zwei Fingern als eigene Geste */
-  var gMass = 1, gDreh = 0, gDrehAn = false;
-  huelle.addEventListener('gesturestart', function (ev) { ev.preventDefault(); gMass = 1; gDreh = 0; gDrehAn = false; tief = 0; darfTief = sel < 0 || ziel.dist <= NAH + 40; darfDurch = true; });
+  var gMass = 1, gDreh = 0, gDrehAn = false, gFrei = false;
+  huelle.addEventListener('gesturestart', function (ev) { ev.preventDefault(); gMass = 1; gDreh = 0; gDrehAn = false; gFrei = false; tief = 0; darfTief = sel < 0 || ziel.dist <= NAH + 40; darfDurch = vorStand > ende() - 380; });
   huelle.addEventListener('gesturechange', function (ev) {
     ev.preventDefault(); if (phase !== 'wolke') return;
     var s = ev.scale || 1, r = +ev.rotation || 0;
@@ -4830,8 +4848,9 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       if (!gDrehAn) { gDrehAn = true; gDreh = r; }
       ziel.yaw -= (r - gDreh) * Math.PI / 180; gDreh = r; schwung = [0, 0];
     }
-    if (s > gMass) zoomBis = performance.now() + 1200;
-    fahre(kl((s - gMass) * 1500, -700, 700), ev.clientX || MX, ev.clientY || H / 2); gMass = s; regung();
+    if (!gFrei) { if (Math.abs(s - 1) < .035) return; gFrei = true; gMass = s > 1 ? 1.035 : .965; }  /* Totzone wie beim Rad */
+    if (s > gMass && s > 1.15) { darfDurch = true; zoomBis = performance.now() + 1200; }
+    fahre(kl((s - gMass) * 850, -330, 330), ev.clientX || MX, ev.clientY || H / 2); gMass = s; regung();
   });
   weiter.addEventListener('click', function () { ab(); });
   samK.addEventListener('click', function () { ab(); });  /* der Zähler führt hinunter zur Sammlung */
@@ -4901,7 +4920,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     if (graphZoomt && !radGilt) { radGilt = true; radTeil = 0; radSumme = 0; }
     if (!radGilt || !hinaus) { radGilt = false; radSumme = 0; return; }
     if (graphZoomt) { ev.preventDefault(); ev.stopPropagation(); }
-    var grenze = ev.ctrlKey ? (imGraph ? 14 : 45) : pad ? 900 : 400, schritt = Math.abs(d);
+    var grenze = ev.ctrlKey ? (imGraph ? 20 : 50) : pad ? 900 : 400, schritt = Math.abs(d);
     if (pad && !ev.ctrlKey) { schritt = Math.min(schritt, grenze * .6 - radTeil); if (schritt <= 0) return; }
     radTeil += schritt; radSumme += schritt;
     if (radSumme > grenze) { radGilt = false; radSumme = 0; ev.preventDefault(); ev.stopPropagation(); zeige(true); }
@@ -4910,7 +4929,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   window.addEventListener('gesturechange', function (ev) {  /* Safari: auf der Seite mit zwei Fingern herauszoomen */
     if (phase !== 'aus' || !matchMedia(MQ).matches) return;
     var imG = ev.target && ev.target.closest && ev.target.closest('.etc-graph-bereich'), aG = imG ? api() : null;
-    ev.preventDefault(); if (ev.scale < (imG && aG && aG.graphZoom() <= 1.06 ? .92 : .78)) zeige(true);  /* hineinzoomen gibt es auf der Seite nicht; im ganzen Graph reicht ein kleines Zusammenziehen */
+    ev.preventDefault(); if (ev.scale < (imG && aG && aG.graphZoom() <= 1.06 ? .9 : .76)) zeige(true);  /* hineinzoomen gibt es auf der Seite nicht; im ganzen Graph reicht ein kleines Zusammenziehen */
   });
 
   if (wurzel.classList.contains('etc-wolke-vor')) zeige(false);
