@@ -3664,7 +3664,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   /* Verweise auf der Tafel legen ihr Ziel dazu; × nimmt eine Karte weg */
   tafelEl.addEventListener('click', function (ev) {
     var t = ev.target;
-    if (t.closest('.etc-hinweis-zu')) { var hk = t.closest('.etc-hinweis-karte'); if (hk) hk.parentNode.removeChild(hk); return; }
+    if (t.closest('.etc-hinweis-zu')) { var hk = t.closest('.etc-hinweis-karte'); if (hk) hk.parentNode.removeChild(hk); try { localStorage.setItem(HINWEIS, '1'); } catch (e) {} return; }
     if (t.closest('.etc-text-zu')) {
       var tb = t.closest('.etc-textblock'), kt = tb.closest('[data-karte]'); tb.parentNode.removeChild(tb); kt.classList.add('etc-ohne-text');
       aktualisiere(); return;
@@ -3689,11 +3689,13 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
      Der Start-Text stand bisher nur in der leeren Sammlung. Seit man in der Wolke ablegt, kommt man oft mit gefüllter Sammlung auf die
      Seite und sähe ihn nie (Christian, 06.12.26). Darum steht er beim ersten Mal als eigene Karte oben in der Sammlung, mit × zu schließen;
      danach bleibt er unter „über“. Die Karte ist kein Eintrag: sie zählt nicht mit und kommt nicht ins PDF. Nur am Rechner. */
-  var HINWEIS = 'etc-hinweis-gesehen';
+  /* Sie kommt bei jedem Besuch einmal wieder, bis man sie mit × schließt; erst das merkt sich der Browser (Christian, 06.12.26.
+     Vorher galt schon das erste Ankommen als gesehen, die Karte war dadurch kaum je zu sehen). Ein neuer Eintrag nimmt sie für diesen Besuch weg. */
+  var HINWEIS = 'etc-hinweis-zu', hinweisWar = false;
   function hinweisKarte() {
-    var gesehen = true; try { gesehen = !!localStorage.getItem(HINWEIS); } catch (e) {}
-    if (gesehen || schmal()) return;
-    try { localStorage.setItem(HINWEIS, '1'); } catch (e) { return; }
+    var zu = true; try { zu = !!localStorage.getItem(HINWEIS); } catch (e) {}
+    if (zu || hinweisWar || schmal()) return;
+    hinweisWar = true;
     if (!aufTafel.length || tafelEl.querySelector('.etc-hinweis-karte')) return;  /* die leere Sammlung zeigt den Text ohnehin */
     var intro = quelle.querySelector('.etc-intro'); if (!intro) return;
     var k = el('div', 'etc-hinweis-karte'), t = el('div', 'etc-hinweis-text'); t.innerHTML = intro.innerHTML;
