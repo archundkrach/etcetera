@@ -4332,6 +4332,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   /* das untere Ende der Wolke: dort, wo sie sich lichtet (rund 85 % der Einträge liegen dann hinter einem), nicht erst beim äußersten Eintrag.
      Christian, 06.12.26: „die normale Seite kommt zu spät, wenn man durch die Wolke durch ist“. Vorher: RAUM − 200. */
   function ende() { return RAUM * .6; }
+  var zoomBis = 0;  /* bis dahin gilt: es wird gerade mit zwei Fingern hineingezoomt; dann kommt die Seite schon in der Mitte der Wolke (Christian, 06.12.26: „kommt immer noch zu spät“) */
   var darfTief = true, darfDurch = true, vorStand = 0;  /* Trackpad: ein einziger Wisch mit seinem Ausrollen öffnet keinen Eintrag und fällt nicht durch die Wolke auf die Seite, siehe wheel */
   function fahre(v, mx, my) {  /* v > 0: vorwärts, in Einheiten des Raums; die Maus lenkt */
     if (sel >= 0) {  /* ein Eintrag ist gewählt: heran und weiter hinein öffnet ihn auf der Seite, weit zurück geht es wieder ins Ganze */
@@ -4613,7 +4614,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       return;
     }
     /* durch die Wolke hindurch, oder seitlich hinausgefahren: dann baut sich die Seite */
-    if (phase === 'wolke' && sel < 0 && weg > 0 && richtung > 0 && !zieht && darfDurch && (vor > ende() || sichtbar <= 2 || (vor > RAUM * .3 && sichtbar <= 5))) ab();  /* hinter der Mitte und kaum noch etwas vor einem: die Wolke ist durchfahren */
+    if (phase === 'wolke' && sel < 0 && weg > 0 && richtung > 0 && !zieht && darfDurch && (vor > (jetzt < zoomBis ? 0 : ende()) || sichtbar <= 2 || (vor > RAUM * .3 && sichtbar <= 5))) ab();  /* hinter der Mitte und kaum noch etwas vor einem: die Wolke ist durchfahren */
   }
 
   /* ── der Übergang: die Seite baut sich aus der Wolke (ri = 1) und löst sich wieder in sie auf (ri = -1) ── */
@@ -4799,7 +4800,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     }
     geste.t = jetzt;
     /* zwei Finger auseinander (Trackpad) zoomt hinein, zusammen hinaus */
-    if (ev.ctrlKey) { if (dy < 0) darfDurch = true; fahre(kl(-dy * (pad ? 18 : 16), -700, 700), ev.clientX, ev.clientY); return; }  /* hineinzoomen führt bis auf die Seite, so wie herauszoomen von dort in die Wolke (Christian, 06.12.26) */
+    if (ev.ctrlKey) { if (dy < 0) { darfDurch = true; zoomBis = jetzt + 1200; } fahre(kl(-dy * (pad ? 24 : 16), -700, 700), ev.clientX, ev.clientY); return; }  /* hineinzoomen führt bis auf die Seite, so wie herauszoomen von dort in die Wolke (Christian, 06.12.26) */
     if (ev.altKey) {  /* ⌥: hoch und runter wandern, ohne hineinzufahren; seitlich dreht die Wolke wie bisher. Kippen geht mit Ziehen. */
       geste.sx = geste.sx * .88 + Math.abs(dx); geste.sy = geste.sy * .88 + Math.abs(dy);
       if (geste.sy >= geste.sx) hebe(dy); else ziel.yaw -= kl(dx, -200, 200) * .0045;
@@ -4829,7 +4830,8 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       if (!gDrehAn) { gDrehAn = true; gDreh = r; }
       ziel.yaw -= (r - gDreh) * Math.PI / 180; gDreh = r; schwung = [0, 0];
     }
-    fahre(kl((s - gMass) * 1200, -700, 700), ev.clientX || MX, ev.clientY || H / 2); gMass = s; regung();
+    if (s > gMass) zoomBis = performance.now() + 1200;
+    fahre(kl((s - gMass) * 1500, -700, 700), ev.clientX || MX, ev.clientY || H / 2); gMass = s; regung();
   });
   weiter.addEventListener('click', function () { ab(); });
   samK.addEventListener('click', function () { ab(); });  /* der Zähler führt hinunter zur Sammlung */
@@ -4893,8 +4895,13 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       radTeil = 0;
       radGilt = hinaus && (imGraph ? !!a && a.graphZoom() <= 1.02 : (ev.ctrlKey || obenAngekommen(t)));
     }
+    /* im Graph mit zwei Fingern herauszoomen: sobald das Ganze zu sehen ist, zählt dieselbe Bewegung weiter und hebt ihn zur Wolke, ohne neu
+       anzusetzen; der Graph wird dabei nicht noch kleiner (Christian, 06.12.26: „früher den Übergang raus in die Wolke“) */
+    var graphZoomt = imGraph && ev.ctrlKey && hinaus && !!a && a.graphZoom() <= 1.06;
+    if (graphZoomt && !radGilt) { radGilt = true; radTeil = 0; radSumme = 0; }
     if (!radGilt || !hinaus) { radGilt = false; radSumme = 0; return; }
-    var grenze = ev.ctrlKey ? 45 : pad ? 900 : 400, schritt = Math.abs(d);
+    if (graphZoomt) { ev.preventDefault(); ev.stopPropagation(); }
+    var grenze = ev.ctrlKey ? (imGraph ? 14 : 45) : pad ? 900 : 400, schritt = Math.abs(d);
     if (pad && !ev.ctrlKey) { schritt = Math.min(schritt, grenze * .6 - radTeil); if (schritt <= 0) return; }
     radTeil += schritt; radSumme += schritt;
     if (radSumme > grenze) { radGilt = false; radSumme = 0; ev.preventDefault(); ev.stopPropagation(); zeige(true); }
@@ -4902,7 +4909,8 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   window.addEventListener('gesturestart', function (ev) { if (phase === 'aus' && matchMedia(MQ).matches) ev.preventDefault(); });
   window.addEventListener('gesturechange', function (ev) {  /* Safari: auf der Seite mit zwei Fingern herauszoomen */
     if (phase !== 'aus' || !matchMedia(MQ).matches) return;
-    ev.preventDefault(); if (ev.scale < .78) zeige(true);  /* hineinzoomen gibt es auf der Seite nicht */
+    var imG = ev.target && ev.target.closest && ev.target.closest('.etc-graph-bereich'), aG = imG ? api() : null;
+    ev.preventDefault(); if (ev.scale < (imG && aG && aG.graphZoom() <= 1.06 ? .92 : .78)) zeige(true);  /* hineinzoomen gibt es auf der Seite nicht; im ganzen Graph reicht ein kleines Zusammenziehen */
   });
 
   if (wurzel.classList.contains('etc-wolke-vor')) zeige(false);
