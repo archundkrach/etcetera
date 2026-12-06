@@ -363,14 +363,6 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
   color: var(--ink); background: var(--grund); border: 1px solid var(--feldrand); border-radius: 6px; cursor: pointer; overflow: hidden;
   transition: width .2s, margin .2s, opacity .2s, border-color .2s; }
 .etc .etc-welt-knopf[hidden] { display: none; }
-/* Ordner-Zeichen rechts neben dem Menü: Umriss, in der Ordner-Ansicht gefüllt */
-.etc .etc-ordner-knopf { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 28px; height: 28px; padding: 0;
-  margin-left: -6px; color: var(--ink); background: var(--grund); border: 1px solid var(--feldrand); border-radius: 6px; cursor: pointer; }
-.etc .etc-ordner-knopf[hidden] { display: none; }
-.etc .etc-ordner-knopf svg { display: block; }
-.etc .etc-ordner-knopf.etc-an svg path { fill: currentColor; }
-@media (hover: hover) { .etc .etc-ordner-knopf:hover { border-color: var(--grau); } }
-@media (max-width: 800px) { .etc .etc-ordner-knopf { width: 32px; height: 32px; margin-left: -4px; margin-right: -4px; } }
 .etc .etc-welt-knopf svg { display: block; width: 100%; height: 100%; flex: 0 0 auto; }
 .etc .etc-kopf .etc-welt-knopf svg * { vector-effect: none; stroke-width: 7px; }
 @media (max-width: 800px) { .etc .etc-welt-knopf { width: 32px; height: 32px; } }

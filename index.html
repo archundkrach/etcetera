@@ -363,14 +363,6 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
   color: var(--ink); background: var(--grund); border: 1px solid var(--feldrand); border-radius: 6px; cursor: pointer; overflow: hidden;
   transition: width .2s, margin .2s, opacity .2s, border-color .2s; }
 .etc .etc-welt-knopf[hidden] { display: none; }
-/* Ordner-Zeichen rechts neben dem Menü: Umriss, in der Ordner-Ansicht gefüllt */
-.etc .etc-ordner-knopf { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 28px; height: 28px; padding: 0;
-  margin-left: -6px; color: var(--ink); background: var(--grund); border: 1px solid var(--feldrand); border-radius: 6px; cursor: pointer; }
-.etc .etc-ordner-knopf[hidden] { display: none; }
-.etc .etc-ordner-knopf svg { display: block; }
-.etc .etc-ordner-knopf.etc-an svg path { fill: currentColor; }
-@media (hover: hover) { .etc .etc-ordner-knopf:hover { border-color: var(--grau); } }
-@media (max-width: 800px) { .etc .etc-ordner-knopf { width: 32px; height: 32px; margin-left: -4px; margin-right: -4px; } }
 .etc .etc-welt-knopf svg { display: block; width: 100%; height: 100%; flex: 0 0 auto; }
 .etc .etc-kopf .etc-welt-knopf svg * { vector-effect: none; stroke-width: 7px; }
 @media (max-width: 800px) { .etc .etc-welt-knopf { width: 32px; height: 32px; } }
@@ -2329,7 +2321,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     if (themen[schl('bilder')]) punkt('tafel', 'tafel');
     if (KD && KD.punkte.length) punkt('karte', 'karte');
     wahlListe.appendChild(el('div', 'etc-wahl-trenner'));
-    punkt('ordner', 'ordner'); punkt('ueber', 'über');  /* untereinander; nebeneinander und ein Ordner-Zeichen in der Sammlung sind verworfen (Christian, 06.12.26) */
+    punkt('ordner', 'ordner'); punkt('ueber', 'über');  /* die Ordner stehen nur hier: ein eigenes Ordner-Zeichen (im Kopf der Sammlung, dann neben dem Menü) hat Christian am 06.12.26 beide Male wieder verworfen */  /* untereinander; nebeneinander und ein Ordner-Zeichen in der Sammlung sind verworfen (Christian, 06.12.26) */
   }
   /* die Bereiche unter „index“: zu, solange man nicht gerade in einem von ihnen steht */
   function unterZeigen(an) {
@@ -2466,18 +2458,6 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   var sammelKnopf = el('button', 'etc-sammel-knopf'); sammelKnopf.type = 'button'; sammelKnopf.title = 'zur Sammlung';
   sammelKnopf.innerHTML = '<svg viewBox="0 0 18 16" width="17" height="15" aria-hidden="true"><rect x="1" y="4" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5 1.5h11.5V13" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
   var sammelZahl = el('span', 'etc-sammel-zahl', '0'); sammelKnopf.appendChild(sammelZahl);
-  /* das Ordner-Zeichen rechts neben dem Menü führt zu den Ordnern, ein zweiter Klick zurück. Umriss: man ist nicht dort; gefüllt: man sieht
-     sie an (Christian, 06.12.26: erst oben rechts in der Sammlung gewünscht, dann „download oben lassen und den ordner irgendwo anders
-     unterbringen“). Es steht links, weil die Ordner links erscheinen, wo sonst der Index steht. */
-  var ordnerK = el('button', 'etc-ordner-knopf'); ordnerK.type = 'button'; ordnerK.title = 'Ordner'; ordnerK.setAttribute('aria-label', 'Ordner ansehen'); ordnerK.setAttribute('aria-pressed', 'false');
-  ordnerK.innerHTML = '<svg viewBox="0 0 16 14" width="16" height="14" aria-hidden="true"><path d="M1.2 2.2h4.6l1.5 1.9h7.5v8.2H1.2z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>';
-  var vorOrdner = 'index';
-  ordnerK.addEventListener('click', function () {
-    if (ansicht === 'ordner') { waehle(vorOrdner || 'index'); return; }
-    vorOrdner = bereich || 'index';
-    waehle('ordner');
-  });
-  kopf.appendChild(ordnerK);
   kopf.appendChild(sammelKnopf);
   /* Suche: läuft bei jedem Tastendruck sofort (früher 120 ms Wartezeit und jedes Mal eine Kopie aller Notiztexte).
      Nur wenn ein Durchlauf auf einem langsamen Gerät länger braucht, wird wieder kurz gewartet (Claude, 06.12.26) */
@@ -2591,7 +2571,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   }
   function sucheModus(an) {
     sucheAn = an;
-    wahlKnopf.hidden = an; sucheBox.hidden = !an; fertig.hidden = !an; wahlListe.hidden = true; sammelKnopf.hidden = an; ordnerK.hidden = an; weltKnopf.hidden = an || !zeichenDa;
+    wahlKnopf.hidden = an; sucheBox.hidden = !an; fertig.hidden = !an; wahlListe.hidden = true; sammelKnopf.hidden = an; weltKnopf.hidden = an || !zeichenDa;
     if (an) { sucheFeld.focus(); sucheFeld.select(); }
     else if (document.activeElement === sucheFeld) sucheFeld.blur();
     if (!an) trefferMarken();
@@ -2984,7 +2964,6 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   function zeigeListe(k, worte) {  /* worte: Suchwörter; dann stehen im Index nur die Treffer */
     var vorher = ansicht;
     if (k === 'index' || k === 'graph' || k === 'karte' || k === 'tafel' || k === 'ueber' || k === 'ordner') ansicht = k; else ansicht = 'index';
-    ordnerK.classList.toggle('etc-an', ansicht === 'ordner'); ordnerK.setAttribute('aria-pressed', ansicht === 'ordner' ? 'true' : 'false');
     var istGraph = k === 'graph', istKarte = k === 'karte';
     ihalt.style.display = istGraph || istKarte ? 'none' : '';
     gbereich.style.display = istGraph ? '' : 'none';
