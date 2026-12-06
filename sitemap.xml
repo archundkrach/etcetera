@@ -30,7 +30,6 @@
 <url><loc>https://archundkrach.github.io/etcetera/assemble/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/astley-castle/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/atelier-deshaus/</loc></url>
-<url><loc>https://archundkrach.github.io/etcetera/atelier-vens-vanbelle/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/auferstehungskapelle/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/aurelio-galfetti/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/avenue-de-l-opera-baustelle/</loc></url>
@@ -115,7 +114,6 @@
 <url><loc>https://archundkrach.github.io/etcetera/dieter-oesterlen/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/discovering-the-vernacular-landscape/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/dom-hans-van-der-laan/</loc></url>
-<url><loc>https://archundkrach.github.io/etcetera/doppelhaus-gent-umbau/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/dresden-eine-kamera-klagt-an/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/e-1027/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/edificio-copan/</loc></url>
@@ -148,17 +146,18 @@
 <url><loc>https://archundkrach.github.io/etcetera/fotogrammetrie/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/franca-helg/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/frankfurter-kuche/</loc></url>
-<url><loc>https://archundkrach.github.io/etcetera/frederiksplein-1-amsterdam/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/frei-otto/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/fritz-schumacher/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/fronleichnamskirche-aachen/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/gae-aulenti/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/gamle-teglvaerker/</loc></url>
+<url><loc>https://archundkrach.github.io/etcetera/gartenstadt-falkenberg/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/gaussian-splatting/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/genius-loci/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/georg-dehio/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/georg-kolbe-museum/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/gion-a-caminada/</loc></url>
+<url><loc>https://archundkrach.github.io/etcetera/glyptothek-munchen-wiederaufbau/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/goldsmiths-cca/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/gordon-matta-clark/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/gottfried-bohm/</loc></url>
@@ -200,6 +199,7 @@
 <url><loc>https://archundkrach.github.io/etcetera/hof-in-drongen/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/holborn-house-camden/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/holzbalkendecken-im-bestand/</loc></url>
+<url><loc>https://archundkrach.github.io/etcetera/house-cg/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/house-form-and-culture/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/house/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/house14a/</loc></url>
@@ -222,6 +222,7 @@
 <url><loc>https://archundkrach.github.io/etcetera/jo-taillieu-architecten/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/josef-frank/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/josef-wiedemann/</loc></url>
+<url><loc>https://archundkrach.github.io/etcetera/joseph54-brussel/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/joao-filgueiras-lima-lele/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/joao-vilanova-artigas/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/julia-stoschek-collection/</loc></url>
@@ -236,12 +237,12 @@
 <url><loc>https://archundkrach.github.io/etcetera/kasubi-graber-kampala/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/katechismus-der-denkmalpflege/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/kazuo-shinohara/</loc></url>
-<url><loc>https://archundkrach.github.io/etcetera/kazuyo-sejima/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/kenzo-tange/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/khudi-bari/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/kimbell-art-museum/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/kisho-kurokawa/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/kleines-cafe/</loc></url>
+<url><loc>https://archundkrach.github.io/etcetera/kloster-monte-carasso-umbau/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/klosterfrau-haus-umbau/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/knut-hjeltnes-architects/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/kohlenwasche-zollverein/</loc></url>
@@ -255,13 +256,9 @@
 <url><loc>https://archundkrach.github.io/etcetera/kunsthaus-baselland/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/kolner-dom/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/l-architettura-della-citta/</loc></url>
-<url><loc>https://archundkrach.github.io/etcetera/la-balma/</loc></url>
-<url><loc>https://archundkrach.github.io/etcetera/la-borda/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/la-meme-woluwe/</loc></url>
-<url><loc>https://archundkrach.github.io/etcetera/la-raval-manresa/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/la-vie-en-kit/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/lacaton-vassal/</loc></url>
-<url><loc>https://archundkrach.github.io/etcetera/lacol/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/lara-almarcegui/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/laurie-baker/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/le-corbusier/</loc></url>
@@ -307,7 +304,6 @@
 <url><loc>https://archundkrach.github.io/etcetera/mit-mut-mortel-und-ohne-millionen/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/moderne-architektur/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/moritzburg-halle/</loc></url>
-<url><loc>https://archundkrach.github.io/etcetera/moriyama-house/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/muck-petzet/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/multihalle-mannheim/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/museu-do-pao/</loc></url>
@@ -317,12 +313,12 @@
 <url><loc>https://archundkrach.github.io/etcetera/n-john-habraken/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/neue-nationalgalerie-160401201209/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/neue-nationalgalerie/</loc></url>
+<url><loc>https://archundkrach.github.io/etcetera/neue-wache-umbau/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/neues-museum-berlin/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/new-gourna/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/newport-street-gallery/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/norman-potter/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/notre-dame-du-haut-ronchamp/</loc></url>
-<url><loc>https://archundkrach.github.io/etcetera/office-winhov/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/ole-meyer/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/om-at-opleve-arkitektur/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/onafhankelijk-koekelberg/</loc></url>
@@ -330,14 +326,17 @@
 <url><loc>https://archundkrach.github.io/etcetera/ornament-und-verbrechen/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/oscar-niemeyer/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/oswald-mathias-ungers/</loc></url>
+<url><loc>https://archundkrach.github.io/etcetera/pc-caritas-melle/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/pachtwoning-house-dilbeek/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/painting-studio/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/palais-de-tokyo/</loc></url>
+<url><loc>https://archundkrach.github.io/etcetera/palaispopulaire/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/palazzo-rucellai/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/palacio-gustavo-capanema/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/palacio-do-itamaraty/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/paul-mebes/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/paulo-mendes-da-rocha/</loc></url>
+<url><loc>https://archundkrach.github.io/etcetera/paulskirche-frankfurt-wiederaufbau/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/pendrecht/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/penton-kitchen/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/pestalozzihof-wien/</loc></url>
@@ -349,6 +348,7 @@
 <url><loc>https://archundkrach.github.io/etcetera/pinacoteca-do-estado-de-sao-paulo/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/plus/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/polycam/</loc></url>
+<url><loc>https://archundkrach.github.io/etcetera/pousada-santa-maria-do-bouro/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/primary-school-gando/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/progress-of-the-crystal-palace-at-sydenham/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/precis-des-lecons-d-architecture/</loc></url>
@@ -364,6 +364,7 @@
 <url><loc>https://archundkrach.github.io/etcetera/renaissance-und-barock/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/restauration/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/retti-kerzenladen/</loc></url>
+<url><loc>https://archundkrach.github.io/etcetera/riverside-passage-yangpu/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/robert-venturi/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/robin-hood-gardens/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/room-at-the-top/</loc></url>
@@ -376,7 +377,6 @@
 <url><loc>https://archundkrach.github.io/etcetera/rudolf-schwarz/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/rudolf-schwarz-18971961/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/runder-tisch-mit-hockern/</loc></url>
-<url><loc>https://archundkrach.github.io/etcetera/ryue-nishizawa/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/sesc-pompeia/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/saarbrucker-schloss/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/saffa-haus/</loc></url>
@@ -391,6 +391,7 @@
 <url><loc>https://archundkrach.github.io/etcetera/schloss-charlottenhof/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/schloss-stolzenfels/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/schule-cerrillo-de-maracena-erweiterung/</loc></url>
+<url><loc>https://archundkrach.github.io/etcetera/schutzbauten-uber-romischen-ruinen-chur/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/sechs-bucher-vom-bauen/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/sechs-vortrage-uber-stadtbaukunst/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/sep-ruf/</loc></url>
@@ -408,9 +409,7 @@
 <url><loc>https://archundkrach.github.io/etcetera/st-bonifaz-wiederaufbau/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/st-markus-bjorkhagen/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/st-petri-klippan/</loc></url>
-<url><loc>https://archundkrach.github.io/etcetera/staal-kade-amsterdam/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/stable-acre-norfolk/</loc></url>
-<url><loc>https://archundkrach.github.io/etcetera/stadhuis-leiden-umbau/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/steen-eiler-rasmussen/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/stilarchitektur-und-baukunst/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/stock-orchard-street/</loc></url>
@@ -474,6 +473,7 @@
 <url><loc>https://archundkrach.github.io/etcetera/wallfahrtskirche-neviges/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/walter-segal/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/walters-way-lewisham/</loc></url>
+<url><loc>https://archundkrach.github.io/etcetera/walthamstow-wetlands/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/warum-ist-landschaft-schon/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/was-wird-aus-dem-heidelberger-schloss/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/was-zusammenkommt/</loc></url>
@@ -482,6 +482,7 @@
 <url><loc>https://archundkrach.github.io/etcetera/wer-plant-die-planung/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/werkbundsiedlung-wien/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/what-is-a-designer/</loc></url>
+<url><loc>https://archundkrach.github.io/etcetera/whitechapel-gallery/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/why-bother-doing-studios/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/william-morris/</loc></url>
 <url><loc>https://archundkrach.github.io/etcetera/witherford-watson-mann-architects/</loc></url>
