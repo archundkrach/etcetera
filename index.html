@@ -2836,6 +2836,16 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     waehle('__suche');
   });
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') { wahlListe.hidden = true; fokus(null); } });
+  /* Esc räumt erst auf (Suche, Menü, Markierungen, Ordner-Wahl). Ist nichts mehr aufzuräumen, führt ein weiteres Esc hinauf in die Wolke,
+     so wie Esc in der Wolke zur Seite führt (Christian, 06.12.26). Der Stand wird gelesen, bevor die anderen Tasten-Regeln ihn ändern. */
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Escape' || ev.repeat || ev.metaKey || ev.ctrlKey || ev.altKey || ev.shiftKey) return;
+    var W = window.etcWolke; if (!W || schmal() || W.stand().phase !== 'aus') return;
+    var z = ev.target, tag = z && z.tagName ? z.tagName.toLowerCase() : '';
+    if (/^(input|textarea|select)$/.test(tag) || (z && z.isContentEditable)) return;
+    if (sucheAn || !wahlListe.hidden || !owahl.hidden || suchWahl || samWahl || bildWahl) return;  /* es gibt noch etwas aufzuräumen */
+    ev.preventDefault(); W.zeige(true, true);
+  }, true);
   var ihalt = el('div', 'etc-ihalt');
   var gbereich = el('div', 'etc-graph-bereich');
   var kbereich = el('div', 'etc-graph-bereich etc-karte-bereich'); kbereich.style.display = 'none';
