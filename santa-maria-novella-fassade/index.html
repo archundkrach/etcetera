@@ -141,6 +141,18 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
 .etc .etc-wahl-punkt:hover, .etc .etc-wahl-punkt.etc-fokus { background: #2a6ee8; color: #fff; }
 .etc .etc-wahl-liste.etc-tasten .etc-wahl-punkt:hover:not(.etc-fokus) { background: none; color: inherit; }
 .etc .etc-wahl-punkt:focus { outline: none; }
+.etc .etc-wahl-punkt[hidden] { display: none; }
+/* Bereiche eingeklappt unter „index“, „ordner“ und „über“ in einer Zeile */
+.etc .etc-wahl-zeile { display: flex; align-items: stretch; gap: 2px; }
+.etc .etc-wahl-zeile .etc-wahl-punkt { flex: 1 1 auto; width: auto; min-width: 0; }
+.etc .etc-wahl-auf { flex: 0 0 38px; display: flex; align-items: center; justify-content: center; color: inherit; opacity: .5; background: none; border: 0; border-radius: 4px; padding: 0; cursor: pointer; }
+.etc .etc-wahl-auf:hover, .etc .etc-wahl-auf:focus-visible { opacity: 1; background: rgba(0,0,0,.09); outline: none; }
+.nacht .etc .etc-wahl-auf:hover, .nacht .etc .etc-wahl-auf:focus-visible { background: rgba(255,255,255,.14); }
+.etc .etc-wahl-auf svg { display: block; transition: transform .15s; }
+.etc .etc-wahl-auf.etc-offen svg { transform: rotate(90deg); }
+.etc .etc-wahl-punkt.etc-wahl-unter { padding-left: 26px; }
+.etc .etc-wahl-fuss { display: flex; gap: 2px; }
+.etc .etc-wahl-fuss .etc-wahl-punkt { flex: 0 0 auto; width: auto; }
 
 /* Graph */
 .etc .etc-graph-bereich { flex: 1 1 auto; min-height: 0; position: relative; overflow: hidden; }
@@ -223,6 +235,9 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
 .etc .etc-ordner-wahl { position: absolute; top: 38px; right: calc(var(--rand) - 8px); z-index: 30; min-width: 230px; max-width: min(340px, calc(100% - 2 * var(--rand) + 16px)); padding: 5px 5px 8px;
   background: #f4f4f4; color: #000; border-radius: 7px; box-shadow: 0 0 0 .5px rgba(0,0,0,.25), 0 10px 30px rgba(0,0,0,.18); font-size: 14px; line-height: 1.25; }
 .etc .etc-ordner-wahl[hidden] { display: none; }
+.nacht .etc .etc-ordner-wahl { background: #2a2a2a; color: #fff; box-shadow: 0 0 0 .5px rgba(255,255,255,.2), 0 10px 30px rgba(0,0,0,.6); }
+.nacht .etc .etc-ordner-zeile { color: #9a9a9a; }
+.nacht .etc .etc-ordner-neu { background: #1c1c1c; color: #fff; border-color: #555; }
 .etc .etc-ordner-zeile { padding: 4px 10px 5px; color: #6f6f6f; font-weight: 250; }
 .etc .etc-ordner-wahl .etc-wahl-punkt { display: flex; justify-content: space-between; gap: 14px; cursor: pointer; }
 .etc .etc-ordner-zahl { opacity: .55; font-variant-numeric: tabular-nums; }

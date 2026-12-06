@@ -141,6 +141,18 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
 .etc .etc-wahl-punkt:hover, .etc .etc-wahl-punkt.etc-fokus { background: #2a6ee8; color: #fff; }
 .etc .etc-wahl-liste.etc-tasten .etc-wahl-punkt:hover:not(.etc-fokus) { background: none; color: inherit; }
 .etc .etc-wahl-punkt:focus { outline: none; }
+.etc .etc-wahl-punkt[hidden] { display: none; }
+/* Bereiche eingeklappt unter „index“, „ordner“ und „über“ in einer Zeile */
+.etc .etc-wahl-zeile { display: flex; align-items: stretch; gap: 2px; }
+.etc .etc-wahl-zeile .etc-wahl-punkt { flex: 1 1 auto; width: auto; min-width: 0; }
+.etc .etc-wahl-auf { flex: 0 0 38px; display: flex; align-items: center; justify-content: center; color: inherit; opacity: .5; background: none; border: 0; border-radius: 4px; padding: 0; cursor: pointer; }
+.etc .etc-wahl-auf:hover, .etc .etc-wahl-auf:focus-visible { opacity: 1; background: rgba(0,0,0,.09); outline: none; }
+.nacht .etc .etc-wahl-auf:hover, .nacht .etc .etc-wahl-auf:focus-visible { background: rgba(255,255,255,.14); }
+.etc .etc-wahl-auf svg { display: block; transition: transform .15s; }
+.etc .etc-wahl-auf.etc-offen svg { transform: rotate(90deg); }
+.etc .etc-wahl-punkt.etc-wahl-unter { padding-left: 26px; }
+.etc .etc-wahl-fuss { display: flex; gap: 2px; }
+.etc .etc-wahl-fuss .etc-wahl-punkt { flex: 0 0 auto; width: auto; }
 
 /* Graph */
 .etc .etc-graph-bereich { flex: 1 1 auto; min-height: 0; position: relative; overflow: hidden; }
@@ -223,6 +235,9 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
 .etc .etc-ordner-wahl { position: absolute; top: 38px; right: calc(var(--rand) - 8px); z-index: 30; min-width: 230px; max-width: min(340px, calc(100% - 2 * var(--rand) + 16px)); padding: 5px 5px 8px;
   background: #f4f4f4; color: #000; border-radius: 7px; box-shadow: 0 0 0 .5px rgba(0,0,0,.25), 0 10px 30px rgba(0,0,0,.18); font-size: 14px; line-height: 1.25; }
 .etc .etc-ordner-wahl[hidden] { display: none; }
+.nacht .etc .etc-ordner-wahl { background: #2a2a2a; color: #fff; box-shadow: 0 0 0 .5px rgba(255,255,255,.2), 0 10px 30px rgba(0,0,0,.6); }
+.nacht .etc .etc-ordner-zeile { color: #9a9a9a; }
+.nacht .etc .etc-ordner-neu { background: #1c1c1c; color: #fff; border-color: #555; }
 .etc .etc-ordner-zeile { padding: 4px 10px 5px; color: #6f6f6f; font-weight: 250; }
 .etc .etc-ordner-wahl .etc-wahl-punkt { display: flex; justify-content: space-between; gap: 14px; cursor: pointer; }
 .etc .etc-ordner-zahl { opacity: .55; font-variant-numeric: tabular-nums; }
@@ -2295,14 +2310,33 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     wahlListe.innerHTML = '';
     /* oben suchen, unten über (Christian, 24.11.) */
     wahlListe.appendChild(suchPunkt);
-    [[['index', 'index'], ['graph', 'graph']].concat(themen[schl('bilder')] ? [['tafel', 'tafel']] : []).concat(KD && KD.punkte.length ? [['karte', 'karte']] : []),
-     listenReiheVon(welt, 'menue').map(function (k) { return [k, themen[k].getAttribute('data-titel')]; }),
-     [['ordner', 'ordner'], ['ueber', 'über']]
-    ].forEach(function (gr) {
-      wahlListe.appendChild(el('div', 'etc-wahl-trenner'));
-      gr.forEach(function (o) { var b = el('button', 'etc-wahl-punkt', o[1]); b.type = 'button'; b.setAttribute('data-wert', o[0]); wahlListe.appendChild(b); });
-    });
+    /* Das Menü war zu voll (Christian, 06.12.26). Die Bereiche stecken jetzt eingeklappt unter „index“ und klappen über den Pfeil rechts
+       daneben auf (oder mit Pfeil rechts auf der Tastatur); „ordner“ und „über“ stehen nebeneinander in einer Zeile. Vorher: 13 Zeilen, jetzt 6. */
+    function punkt(wert, text, wo) { var b = el('button', 'etc-wahl-punkt', text); b.type = 'button'; b.setAttribute('data-wert', wert); (wo || wahlListe).appendChild(b); return b; }
+    wahlListe.appendChild(el('div', 'etc-wahl-trenner'));
+    var ber = listenReiheVon(welt, 'menue');
+    if (ber.length) {
+      var zeile = el('div', 'etc-wahl-zeile'); punkt('index', 'index', zeile);
+      var auf = el('button', 'etc-wahl-auf'); auf.type = 'button'; auf.title = 'Bereiche'; auf.setAttribute('aria-label', 'Bereiche zeigen'); auf.setAttribute('aria-expanded', 'false');
+      auf.innerHTML = '<svg viewBox="0 0 8 12" width="7" height="10" aria-hidden="true"><path d="M1.5 1.5 6 6 1.5 10.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
+      zeile.appendChild(auf); wahlListe.appendChild(zeile);
+      ber.forEach(function (k) { var b = punkt(k, themen[k].getAttribute('data-titel')); b.classList.add('etc-wahl-unter'); b.hidden = true; });
+    } else punkt('index', 'index');
+    punkt('graph', 'graph');
+    if (themen[schl('bilder')]) punkt('tafel', 'tafel');
+    if (KD && KD.punkte.length) punkt('karte', 'karte');
+    wahlListe.appendChild(el('div', 'etc-wahl-trenner'));
+    var fuss = el('div', 'etc-wahl-fuss'); punkt('ordner', 'ordner', fuss); punkt('ueber', 'über', fuss); wahlListe.appendChild(fuss);
   }
+  /* die Bereiche unter „index“: zu, solange man nicht gerade in einem von ihnen steht */
+  function unterZeigen(an) {
+    var u = wahlListe.querySelectorAll('.etc-wahl-unter'), a = wahlListe.querySelector('.etc-wahl-auf');
+    for (var i = 0; i < u.length; i++) u[i].hidden = !an;
+    if (a) { a.classList.toggle('etc-offen', !!an); a.setAttribute('aria-expanded', String(!!an)); }
+  }
+  function unterOffen() { var a = wahlListe.querySelector('.etc-wahl-auf'); return !!(a && a.classList.contains('etc-offen')); }
+  function unterNachStand() { unterZeigen(!!wahlListe.querySelector('.etc-wahl-unter.etc-aktiv')); }
+  function wahlPunkte() { return Array.prototype.filter.call(wahlListe.querySelectorAll('.etc-wahl-punkt'), function (b) { return !b.hidden; }); }
   menuBauen();
   /* Suchleiste im Look der Safari-Suche (⌘F): Lupe, Feld, Trefferzahl, „Fertig“; Treffer als Liste, keine Vorschläge */
   var sucheBox = el('div', 'etc-suche-box'); sucheBox.hidden = true;
@@ -2681,7 +2715,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     if (p) { p.classList.add('etc-fokus'); p.focus(); wahlListe.classList.add('etc-tasten'); }  /* Tastatur: Maus-Hover ausblenden */
   }
   function menueAuf() {
-    wahlPlatz(); wahlListe.hidden = false; wahlKnopf.setAttribute('aria-expanded', 'true');
+    wahlPlatz(); unterNachStand(); wahlListe.hidden = false; wahlKnopf.setAttribute('aria-expanded', 'true');
     fokus(wahlListe.querySelector('.etc-wahl-punkt.etc-aktiv') || wahlListe.querySelector('.etc-wahl-punkt'));  /* beim aktuellen Bereich starten */
   }
   document.addEventListener('keydown', function (ev) {
@@ -2754,8 +2788,12 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     if (b && document.activeElement !== b) b.focus({ preventScroll: true });
   });
   wahlListe.addEventListener('keydown', function (ev) {
-    var ps = Array.prototype.slice.call(wahlListe.querySelectorAll('.etc-wahl-punkt')), i = ps.indexOf(document.activeElement);
-    if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+    var ps = wahlPunkte(), i = ps.indexOf(document.activeElement), ak = document.activeElement;
+    if ((ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') && ak && ak.classList && wahlListe.querySelector('.etc-wahl-auf')) {
+      var beiIndex = ak.getAttribute('data-wert') === 'index', unter = ak.classList.contains('etc-wahl-unter');
+      if (ev.key === 'ArrowRight' && beiIndex && !unterOffen()) { ev.preventDefault(); unterZeigen(true); }
+      else if (ev.key === 'ArrowLeft' && (beiIndex || unter) && unterOffen()) { ev.preventDefault(); unterZeigen(false); fokus(wahlListe.querySelector('[data-wert="index"]')); }
+    } else if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
       ev.preventDefault();
       i = ev.key === 'ArrowDown' ? (i + 1) % ps.length : (i <= 0 ? ps.length - 1 : i - 1);
       fokus(ps[i]);
@@ -2786,10 +2824,14 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     wahlListe.style.left = Math.round(b.left - k.left) + 'px'; wahlListe.style.right = Math.round(k.right - b.right) + 'px';
   }
   wahlKnopf.addEventListener('click', function (ev) {
-    ev.stopPropagation(); fokus(null); wahlPlatz(); wahlListe.hidden = !wahlListe.hidden; wahlKnopf.setAttribute('aria-expanded', String(!wahlListe.hidden));
+    ev.stopPropagation(); fokus(null); wahlPlatz(); unterNachStand(); wahlListe.hidden = !wahlListe.hidden; wahlKnopf.setAttribute('aria-expanded', String(!wahlListe.hidden));
     if (!wahlListe.hidden && ev.detail === 0) fokus(wahlListe.querySelector('.etc-wahl-punkt.etc-aktiv') || wahlListe.querySelector('.etc-wahl-punkt'));  /* per Tastatur geöffnet */
   });
-  wahlListe.addEventListener('click', function (ev) { if (ev.detail > 1) return; /* zweiter Klick eines Doppelklicks: Suche statt Auswahl */ var b = ev.target.closest('[data-wert]'); if (b) waehle(b.getAttribute('data-wert')); });
+  wahlListe.addEventListener('click', function (ev) {
+    if (ev.target.closest('.etc-wahl-auf')) { ev.stopPropagation(); unterZeigen(!unterOffen()); return; }  /* der Pfeil klappt die Bereiche auf und zu, das Menü bleibt offen */
+    if (ev.detail > 1) return; /* zweiter Klick eines Doppelklicks: Suche statt Auswahl */
+    var b = ev.target.closest('[data-wert]'); if (b) waehle(b.getAttribute('data-wert'));
+  });
   document.addEventListener('click', function (ev) { if (!wahlListe.hidden && !kopf.contains(ev.target)) { wahlListe.hidden = true; fokus(null); } });
   /* Doppelklick auf die Menüleiste öffnet die Suche (nicht im Suchfeld selbst, dort markiert er Wörter) */
   kopf.addEventListener('dblclick', function (ev) {
