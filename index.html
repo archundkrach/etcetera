@@ -6076,6 +6076,9 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       if (nb && sg) { var dk = 2.2 * (gesZahl - 1); nb.style.transform = 'translate(' + (-dk) + 'px,' + dk + 'px)'; sg.style.transform = stapelMitte(stapelWar); nb.getBoundingClientRect();
         requestAnimationFrame(function () { nb.style.transition = sg.style.transition = 'transform .55s cubic-bezier(.3,.7,.2,1)'; nb.style.transform = ''; sg.style.transform = stapelMitte(gesZahl); }); }  /* das neue Blatt kommt hinter dem vorderen hervor, der Stapel rückt dabei in die Mitte */
     }
+    if (gesZahl > stapelWar && gesZahl > 3 && stapelWar > 0 && !ruhig) {  /* mehr als drei: das vordere Blatt malt sich kurz aus (Christian, 07.12.26 nachts) */
+      var vr = samK.querySelector('rect'); if (vr) { vr.style.fill = 'currentColor'; vr.style.fillOpacity = '1'; vr.getBoundingClientRect(); setTimeout(function () { vr.style.transition = 'fill-opacity .6s ease'; vr.style.fillOpacity = '0'; }, 260); }
+    }
     stapelWar = gesZahl; samK.setAttribute('aria-label', 'sammlung ' + zz);
     if (puls && gesZahl) { samK.classList.remove('puls'); void samK.offsetWidth; samK.classList.add('puls'); }
   }
@@ -6376,18 +6379,20 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       var so = [0, 0];
       if (bau.samW) {  /* der Zähler gibt die Karten frei, gleitet nach links und wird zur Überschrift der Sammlung */
         var sw = bau.samW, sm, sa;
-        if (sw.nr) {  /* das Quadrat oben rechts wird zum Rahmen um die Zahl (Aufbau in samWandelStart) */
-          var fz = weich(kl(U / .22, 0, 1)), fm = sanft(kl((U - .08) / .62, 0, 1)), fa = sanft(kl((U - .74) / .22, 0, 1));
-          sm = fm; sa = weich(kl((U - .7) / .16, 0, 1));
-          sw.p.style.background = 'rgba(' + sw.g0.slice(0, 3).join(',') + ',' + (sw.g0[3] * (1 - fz)).toFixed(3) + ')'; if (sw.sv) sw.sv.style.opacity = (1 - fz).toFixed(3);
+        if (sw.nr) {  /* das vordere Blatt fliegt zur Zahl und hinterlegt sie kurz (Aufbau in samWandelStart) */
+          var fz = weich(kl(U / .2, 0, 1)), fm = sanft(kl((U - .06) / .6, 0, 1)), fv = weich(kl((U - .62) / .12, 0, 1)), fx = weich(kl((U - .84) / .16, 0, 1));
+          sm = fm; sa = kl((U - .7) / .06, 0, 1);
+          sw.p.style.background = 'rgba(' + sw.g0.slice(0, 3).join(',') + ',' + (sw.g0[3] * (1 - fz)).toFixed(3) + ')';
+          sw.p.style.borderColor = 'rgba(' + sw.b0.slice(0, 3).join(',') + ',' + (sw.b0[3] * (1 - fz)).toFixed(3) + ')';
+          if (sw.sv) { var vb2 = sw.sv.querySelector('rect'), hb = sw.sv.querySelectorAll('.bl'), hi; if (vb2) vb2.style.opacity = U > 0 ? '0' : '1'; for (hi = 0; hi < hb.length; hi++) hb[hi].style.opacity = (1 - fz).toFixed(3); }  /* das vordere Blatt übernimmt das eigene Abbild, die hinteren gehen mit dem Quadrat */
           var A = sw.a, B = sw.b, fL = A[0] + (B[0] - A[0]) * fm, fT = A[1] + (B[1] - A[1]) * fm, fW = A[2] + (B[2] - A[2]) * fm, fH = A[3] + (B[3] - A[3]) * fm, fR = A[4] + (B[4] - A[4]) * fm;
           sw.f.style.left = fL.toFixed(1) + 'px'; sw.f.style.top = fT.toFixed(1) + 'px'; sw.f.setAttribute('width', fW.toFixed(1)); sw.f.setAttribute('height', fH.toFixed(1));
           sw.fr.setAttribute('x', '.5'); sw.fr.setAttribute('y', '.5'); sw.fr.setAttribute('width', Math.max(0, fW - 1).toFixed(1)); sw.fr.setAttribute('height', Math.max(0, fH - 1).toFixed(1)); sw.fr.setAttribute('rx', fR.toFixed(1));
-          var kf = function (j) { return sw.k0[j] + (sw.k1[j] - sw.k0[j]) * fm; };
-          sw.fr.setAttribute('stroke', 'rgba(' + Math.round(kf(0)) + ',' + Math.round(kf(1)) + ',' + Math.round(kf(2)) + ',' + kf(3).toFixed(3) + ')');
-          var um = 2 * (fW + fH);  /* an der Zahl baut sich der Rahmen ab, als würde er weggezeichnet; rückwärts baut er sich dort auf */
-          sw.fr.setAttribute('stroke-dasharray', um.toFixed(1) + ' ' + um.toFixed(1)); sw.fr.setAttribute('stroke-dashoffset', (um * fa).toFixed(1));
+          var kf = function (j) { return sw.k0[j] + (sw.k1[j] - sw.k0[j]) * fm; }, kc = Math.round(kf(0)) + ',' + Math.round(kf(1)) + ',' + Math.round(kf(2)), ko = kf(3) * (1 - fx);
+          sw.fr.setAttribute('stroke', 'rgba(' + kc + ',' + (ko * (1 - fv)).toFixed(3) + ')'); sw.fr.setAttribute('fill', 'rgba(' + kc + ',' + (ko * fv).toFixed(3) + ')');
           sw.t.style.opacity = sa.toFixed(3);
+          sw.t.style.color = fx < 1 && fv > 0 ? 'rgba(' + sw.grund + ',' + (1 - fx).toFixed(3) + ')' : '';  /* auf dem ausgemalten Blatt steht die Zahl hell; mit dem Blatt kehrt ihre Farbe zurück */
+          if (fx > 0 && fx < 1) { var nk = sw.k1; sw.t.style.color = 'rgb(' + [0, 1, 2].map(function (j) { var gg = +sw.grund.split(',')[j]; return Math.round(gg + (nk[j] - gg) * fx); }).join(',') + ')'; }
           so = [fL + fW / 2 - sw.cx, fT + fH / 2 - sw.y0];
         } else {
           sm = weich(kl((U - .15) / .6, 0, 1)); sa = kl((sm - .55) * 2.6, 0, 1);
@@ -6558,20 +6563,20 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     p.innerHTML = samK.innerHTML; p.className = 'ew-stapel';
     p.style.cssText = 'position:fixed;left:' + sr.left + 'px;top:' + sr.top + 'px;width:' + sr.width + 'px;height:' + sr.height + 'px;display:flex;align-items:center;justify-content:center;line-height:' + (sr.height - 2 * bw) + 'px;padding:0 ' + pd + 'px;box-sizing:border-box;white-space:nowrap;pointer-events:none;'
       + 'border:' + bw + 'px solid ' + cs.borderTopColor + ';border-radius:' + cs.borderTopLeftRadius + ';background:' + cs.backgroundColor + ';color:' + cs.color + ';font-variant-numeric:tabular-nums;transform-origin:50% 50%;will-change:transform,opacity';
-    if (nummer) {  /* zur Zahl der Karte: der Rahmen um den Stapel (das Quadrat oben rechts) fliegt hinunter und wird zum Rahmen um die Zahl der ersten
-                      sichtbaren Karte, der Stapel darin geht oben aus; an der Zahl baut sich der Rahmen ab wie weggezeichnet, rückwärts baut er sich dort
-                      auf und fliegt hinauf (Christian, 07.12.26 nachts: „der Rahmen, der das Symbol umrandet, ist das, was auch die Zahl umrandet, nicht das in
-                      der Mitte, und er baut sich auch auf und ab“). Vorher flog eine Zahl und landete bei gescrollter Liste auf einer anderen. */
+    if (nummer) {  /* zur Zahl der Karte: das vordere Blatt des Stapels fliegt hinunter zur Zahl der ersten sichtbaren Karte, Quadrat und hintere Blätter
+                      gehen oben aus. Unten malt sich das Blatt aus und hinterlegt die Zahl, wie in der Wolke, was in der Sammlung liegt, schwarz hinterlegt ist;
+                      dann geht es, und die Zahl steht wieder wie immer. Rückwärts genauso. (Christian, 07.12.26 nachts: der Rahmen um die Zahl „schaut komisch aus,
+                      aber ich möchte die Beziehung der Zahl zu dem Stapel irgendwie zeigen“.) Vorher flog eine Zahl und landete bei gescrollter Liste auf einer anderen. */
       var nc = getComputedStyle(tt), fw = farbwerte(nc.color), NS = 'http://www.w3.org/2000/svg', fs_ = document.createElementNS(NS, 'svg'), fr = document.createElementNS(NS, 'rect');
-      p.style.borderColor = 'transparent'; bauLage.appendChild(p);
-      fs_.setAttribute('style', 'position:fixed;left:0;top:0;overflow:visible;pointer-events:none'); fr.setAttribute('fill', 'none'); fr.setAttribute('stroke-width', '1'); fs_.appendChild(fr); bauLage.appendChild(fs_);
-      /* der Rahmen um die Zahl sitzt an der Schrift, nicht am Kasten der Zahl: rundum derselbe Abstand, 1 px in der Linienfarbe der Seite */
+      bauLage.appendChild(p);
+      var vb = p.querySelector('rect'), vr = vb ? vb.getBoundingClientRect() : { left: sr.left + sr.width / 2 - 4.5, top: sr.top + sr.height / 2 - 4.5, width: 9, height: 9 };
+      fs_.setAttribute('style', 'position:fixed;left:0;top:0;overflow:visible;pointer-events:none'); fr.setAttribute('stroke-width', '1'); fs_.appendChild(fr); bauLage.appendChild(fs_);
       var rg = document.createRange(); rg.selectNodeContents(tt); var gb = rg.getBoundingClientRect(), fs = parseFloat(nc.fontSize) || 11, gh = fs * .72, ga = 3, gm = gb.top + gb.height / 2 + fs * .04;
       if (gb.width < 2) gb = tr;
       nummer.style.opacity = '0';
       bau.samW = { p: p, sv: p.querySelector('svg'), f: fs_, fr: fr, t: nummer, nr: true, cx: sr.left + sr.width / 2, y0: sr.top + sr.height / 2,
-        a: [sr.left, sr.top, sr.width, sr.height, parseFloat(cs.borderTopLeftRadius) || 6], b: [gb.left - ga, gm - gh / 2 - ga, gb.width + 2 * ga, gh + 2 * ga, 1.5],
-        k0: farbwerte(cs.borderTopColor), k1: [fw[0], fw[1], fw[2], fw[3] * .5], g0: farbwerte(cs.backgroundColor) };
+        a: [vr.left - .5, vr.top - .5, vr.width + 1, vr.height + 1, 1.6], b: [gb.left - ga, gm - gh / 2 - ga, gb.width + 2 * ga, gh + 2 * ga, 2],
+        k0: farbwerte(cs.color), k1: fw, g0: farbwerte(cs.backgroundColor), b0: farbwerte(cs.borderTopColor), grund: GRUND };
       return true;
     }
     var hk = kette.cloneNode(false), innen = kettenEnde(hk, kette), t = tt.cloneNode(true);
