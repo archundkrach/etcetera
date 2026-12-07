@@ -3858,6 +3858,8 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   var zurueck = el('button', 'etc-zurueck'); zurueck.type = 'button'; zurueck.title = 'zurück zum Fundus'; zurueck.setAttribute('aria-label', 'zurück zum Fundus');
   zurueck.innerHTML = '<svg viewBox="0 0 18 16" width="17" height="15" aria-hidden="true"><path d="M1 3h16M1 8h16M1 13h16" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
   tkopf.appendChild(zurueck); tkopf.appendChild(ttitel); tkopf.appendChild(tknoepfe); tkopf.appendChild(owahl);
+  /* Safari: Karte und Graph mit höchstens 1,5-facher Pixeldichte (Christian, 07.12.26: „Performance für Safari optimieren“) */
+  var SAFARI_SEITE = /^((?!chrome|chromium|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent);
   var tafelEl = el('div', 'etc-tafel');
   rechts.appendChild(tkopf); rechts.appendChild(tafelEl);
   buehne.appendChild(links); buehne.appendChild(rechts);
@@ -4040,7 +4042,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     ST.sort(function (a, b) { return (b.nah ? 1 : 0) - (a.nah ? 1 : 0) || a[3] - b[3]; });
     var TT = (GD_NETZ && GD_NETZ.titel) || {};
     var P = KD.punkte.map(function (p) { return { id: p[0], t: p[1], k: p[2], th: TT[p[2]] || p[2], x: p[3], y: p[4] }; });
-    var ctx = cv.getContext('2d'), W = 300, H = 300, dpr = window.devicePixelRatio || 1;
+    var ctx = cv.getContext('2d'), W = 300, H = 300, dpr = Math.min(window.devicePixelRatio || 1, SAFARI_SEITE ? 1.5 : 2);
     var z = 1, zFit = 1, ox = 0, oy = 0, eigen = false, hover = -1, pan = null, moved = false, markiert = {}, druck = -1;
     function proj(lon, lat) { return [lon * 20, -Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)) * 20 * 180 / Math.PI]; }
     var A = proj(-11, 62), B = proj(27, 35);  /* Ausgangsausschnitt: Europa, die meisten Punkte liegen dort */
@@ -4278,7 +4280,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     function mix(a, b) { return a + (b - a) * prT; }
     var zFit = 1, streck = 1;
     function rs(n) { return (n.k === 'tag' ? 1.5 : 1.6 + Math.sqrt(n.nb.length) * 1.12) * Math.min(1.8, Math.max(0.75, Math.sqrt(z / zFit))); }
-    var ctx = cv.getContext('2d'), W = 300, H = 300, dpr = window.devicePixelRatio || 1;
+    var ctx = cv.getContext('2d'), W = 300, H = 300, dpr = Math.min(window.devicePixelRatio || 1, SAFARI_SEITE ? 1.5 : 2);
     var markiert = {};
     box._markiere = function (m) { markiert = m; };
     var filter = null; box._filter = function (f) { filter = f; };
@@ -5335,6 +5337,8 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   var MX = 0, eile = 0;
   var hovWar = -1, hovSeit = 0, fokus = -1, fokNah = {};  /* ruht die Maus kurz auf einem Eintrag, treten seine Verbindungen hervor (wie im flachen Graph) */
   var bau = null, bauU = 0, hinweisZeit = 0, glatt = 'high';
+  /* Safari rechnet Glättung und große Leinwände spürbar langsamer: eine Stufe weniger Glättung, höchstens 1,5-fache Pixeldichte, im Flug kein Hof um die Namen (Christian, 07.12.26: „Performance für Safari optimieren“) */
+  var SAFARI = /^((?!chrome|chromium|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent);
   var bauLage = huelle.querySelector('.ew-bau'), hinweis = huelle.querySelector('.ew-hinweis'), weiter = huelle.querySelector('.ew-weiter'), trefferK = huelle.querySelector('.ew-treffer'), weltK = huelle.querySelector('.ew-welt'), samK = huelle.querySelector('.ew-sammlung'), abgelegt = huelle.querySelector('.ew-abgelegt');
   var orig = document.querySelector('.etc .etc-welt-knopf');
   function api() { return window.etcSeite || null; }
@@ -5557,7 +5561,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       if (x > W || y > H || x + pw < 0 || y + ph < 0) { n.box = null; n.sicht = 0; ctx.globalAlpha = 1; return; }  /* außerhalb des Fensters: nichts zeichnen */
       if (atlasDa) {
         var st = stufen[0] || [atlas, 1], dw = Math.max(pw, ph) * dpr, spiel = bau || flink ? 1.7 : 1.15; for (var si = stufen.length - 1; si > 0; si--) if (dw <= Z * stufen[si][1] * spiel) { st = stufen[si]; break; }  /* in Bewegung darf es die kleinere Fassung sein */
-        var gq = st[1] < 1 && dw >= Z * st[1] * .5 ? 'low' : bau || flink ? 'medium' : 'high';  /* in Übergängen und schneller Fahrt reicht die mittlere: die hohe kostete dort jedes sechste Bild (07.12.26) */  /* einfache Glättung, wo die Stufe höchstens auf die Hälfte verkleinert wird */ if (glatt !== gq) { ctx.imageSmoothingQuality = glatt = gq; }
+        var gq = st[1] < 1 && dw >= Z * st[1] * .5 ? 'low' : bau || flink ? (SAFARI ? 'low' : 'medium') : (SAFARI ? 'medium' : 'high');  /* in Übergängen und schneller Fahrt reicht die mittlere: die hohe kostete dort jedes sechste Bild (07.12.26) */  /* einfache Glättung, wo die Stufe höchstens auf die Hälfte verkleinert wird */ if (glatt !== gq) { ctx.imageSmoothingQuality = glatt = gq; }
         ctx.drawImage(st[0], (n.a % SP) * Z * st[1], Math.floor(n.a / SP) * Z * st[1], n.w * st[1], n.h * st[1], x, y, pw, ph);
       }  /* kleine Bilder mit einfacher Glättung: die hohe kostete bei 360 Bildern die halbe Zeit (07.12.26) */
       else { ctx.fillStyle = farbe(TINTE, .08); ctx.fillRect(x, y, pw, ph); }
@@ -5608,7 +5612,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
           ctx.fillStyle = farbe(TINTE, o.la); ctx.fillRect(x0 - 5, (s[6] ? y0 : y0 + 3) - 2, w + 10, h + 3);
           ctx.fillStyle = farbe(GRUND, o.la); ctx.fillText(o.tk, s[1], ty + (s[6] ? .5 : 1));
         } else {  /* ein Hof in der Farbe des Grunds: der Name bleibt lesbar, wo Linien oder ferne Bilder hinter ihm liegen */
-          ctx.lineWidth = 3.5; ctx.lineJoin = 'round'; ctx.strokeStyle = farbe(GRUND, o.la * .8); ctx.strokeText(o.tk, s[1], s[2]);
+          if (!(SAFARI && (bau || flink))) { ctx.lineWidth = 3.5; ctx.lineJoin = 'round'; ctx.strokeStyle = farbe(GRUND, o.la * .8); ctx.strokeText(o.tk, s[1], s[2]); }
           ctx.fillStyle = farbe(TINTE, o.la); ctx.fillText(o.tk, s[1], s[2]);
         }
       }
@@ -5866,7 +5870,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   function runde() { lauf = requestAnimationFrame(runde); try { if (phase !== 'aus') zeichne(0); } catch (e) { schluss(); frei(); } }
 
   /* ── hinein ── */
-  function groesse() { dpr = Math.min(window.devicePixelRatio || 1, 2); W = window.innerWidth; H = window.innerHeight; cv.width = W * dpr; cv.height = H * dpr; masse(); if (phase === 'wolke' && sel < 0 && !weg) ziel.dist = weit(); }
+  function groesse() { dpr = Math.min(window.devicePixelRatio || 1, SAFARI ? 1.5 : 2); W = window.innerWidth; H = window.innerHeight; cv.width = W * dpr; cv.height = H * dpr; masse(); if (phase === 'wolke' && sel < 0 && !weg) ziel.dist = weit(); }
   function zeige(vonDerSeite, zuegig) {
     if (phase !== 'aus' || !matchMedia(MQ).matches) { frei(); return; }
     var nacht = wurzel.classList.contains('nacht'); GRUND = nacht ? '0,0,0' : '255,255,255'; TINTE = nacht ? '255,255,255' : '0,0,0';
