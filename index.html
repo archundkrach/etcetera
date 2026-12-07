@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow, noimageindex"><title>et</title><meta property="og:title" content="et"><meta property="og:image" content="https://archundkrach.github.io/etcetera/vorschau.png"><link rel="icon" type="image/png" sizes="32x32" href="projekte-favicon-32.png" media="(prefers-color-scheme: light)"><link rel="icon" type="image/png" sizes="32x32" href="projekte-favicon-32-dunkel.png" media="(prefers-color-scheme: dark)"><link rel="icon" type="image/png" sizes="192x192" href="projekte-favicon-192.png"><link rel="apple-touch-icon" href="projekte-apple-touch-icon.png"><link rel="preload" href="fonts/commissioner-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin><script>(function(){var m='auto';try{m=localStorage.getItem('etc-modus')||'auto'}catch(e){}var h=new Date().getHours();var n=m==='dunkel'||(m==='auto'&&(h<9||h>=18));document.documentElement.classList.toggle('nacht',n);document.documentElement.classList.add('js');setTimeout(function(){var e=document.getElementById('etc');if(!e||e.className.indexOf('etc-js')<0)document.documentElement.classList.remove('js')},5000);})();(function(){try{var d=document.documentElement,n=performance.getEntriesByType('navigation')[0],s=null;try{s=sessionStorage.getItem('etc-suche-start')}catch(e){}var o=null;try{o=sessionStorage.getItem('etc-oben')}catch(e){}if(((o&&n&&n.type==='reload')||(!location.hash&&!s&&(!n||n.type!=='back_forward')))&&matchMedia('(min-width: 801px) and (hover: hover)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('etc-wolke-vor');var l=document.createElement('link');l.rel='preload';l.as='image';l.href='wolke-atlas.jpg?v=198ff65dae';document.head.appendChild(l);setTimeout(function(){if(!window.etcWolkeDa)d.classList.remove('etc-wolke-vor')},4000);}}catch(e){}})();</script><style>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow, noimageindex"><title>et</title><meta property="og:title" content="et"><meta property="og:image" content="https://archundkrach.github.io/etcetera/vorschau.png"><link rel="icon" type="image/png" sizes="32x32" href="projekte-favicon-32.png?v=ed18ada4" media="(prefers-color-scheme: light)"><link rel="icon" type="image/png" sizes="32x32" href="projekte-favicon-32-dunkel.png?v=ed18ada4" media="(prefers-color-scheme: dark)"><link rel="icon" type="image/png" sizes="192x192" href="projekte-favicon-192.png?v=ed18ada4"><link rel="apple-touch-icon" href="projekte-apple-touch-icon.png?v=ed18ada4"><link rel="preload" href="fonts/commissioner-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin><script>(function(){var m='auto';try{m=localStorage.getItem('etc-modus')||'auto'}catch(e){}var h=new Date().getHours();var n=m==='dunkel'||(m==='auto'&&(h<9||h>=18));document.documentElement.classList.toggle('nacht',n);document.documentElement.classList.add('js');setTimeout(function(){var e=document.getElementById('etc');if(!e||e.className.indexOf('etc-js')<0)document.documentElement.classList.remove('js')},5000);})();(function(){try{var d=document.documentElement,n=performance.getEntriesByType('navigation')[0],s=null;try{s=sessionStorage.getItem('etc-suche-start')}catch(e){}var o=null;try{o=sessionStorage.getItem('etc-oben')}catch(e){}if(((o&&n&&n.type==='reload')||(!location.hash&&!s&&(!n||n.type!=='back_forward')))&&matchMedia('(min-width: 801px) and (hover: hover)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('etc-wolke-vor');var l=document.createElement('link');l.rel='preload';l.as='image';l.href='wolke-atlas.jpg?v=198ff65dae';document.head.appendChild(l);setTimeout(function(){if(!window.etcWolkeDa)d.classList.remove('etc-wolke-vor')},4000);}}catch(e){}})();</script><style>
 body { margin: 0; background: #fff; }
 html.nacht body { background: #000; }
 /* Schrift: Commissioner (SIL Open Font License), variabel mit Flare-Achse, selbst gehostet unter fonts/ */
 @font-face { font-family: "Commissioner Flare"; font-style: normal; font-weight: 100 900; font-display: swap;
   src: url("fonts/commissioner-latin-full-normal.woff2") format("woff2-variations"); }
 .etc { --grund: #fff; --ink: #000; --grau: #8a8a8a; --linie: rgba(0,0,0,.6); --haar: rgba(0,0,0,.14);
-  --feld: #f1f1f1; --feldrand: #c8c8c8; --pfeil: #333; --spalte: 10ch; --pos: 3ch; --rand: 28px;
+  --feld: rgba(0,0,0,.045); --feldrand: #c8c8c8; --pfeil: #333; --spalte: 10ch; --pos: 3ch; --rand: 28px;
   font: 300 14px/1.45 "Commissioner Flare", "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: 0.005em; color: var(--ink); background: var(--grund);
   -webkit-font-smoothing: antialiased; }
 .etc * { box-sizing: border-box; }
@@ -402,7 +402,7 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
 
 /* Nacht: schwarzer Grund, weiße Schrift (Klasse „nacht“ am html, gesetzt im Kopf) */
 .nacht .etc { --grund: #000; --ink: #fff; --linie: rgba(255,255,255,.5); --haar: rgba(255,255,255,.2);
-  --feld: #2e2e2e; --feldrand: #444; --pfeil: #ddd; }
+  --feld: rgba(255,255,255,.2); --feldrand: #444; --pfeil: #ddd; }
 .nacht .etc .etc-auf-tafel > details > summary .etc-typ, .nacht .etc .etc-auf-tafel > details > summary .etc-nr { color: rgba(0,0,0,.55); }
 .nacht .etc .etc-wahl-knopf { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 12'%3E%3Cpath d='M1 4.5 4 1.5 7 4.5M1 7.5 4 10.5 7 7.5' fill='none' stroke='%23ddd' stroke-width='1.3'/%3E%3C/svg%3E"); }
 .nacht .etc .etc-wahl-liste { background: #2a2a2a; color: #fff; box-shadow: 0 0 0 .5px rgba(255,255,255,.2), 0 10px 30px rgba(0,0,0,.6); }
@@ -3422,7 +3422,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     var ls = document.querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"]');
     for (var li = 0; li < ls.length; li++) {
       var l = ls[li], m = l.getAttribute('media') || '', s = l.getAttribute('sizes') || '';
-      l.href = l.rel === 'apple-touch-icon' ? grund.a : (s === '192x192' ? grund.g : (m.indexOf('dark') >= 0 ? ic.d32 : ic.k32));
+      l.href = (l.rel === 'apple-touch-icon' ? grund.a : (s === '192x192' ? grund.g : (m.indexOf('dark') >= 0 ? ic.d32 : ic.k32))) + '?v=ed18ada4';
     }
   }
   weltTitel();
@@ -3960,6 +3960,27 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     }
     return (RASTER[k] = aus);
   }
+  /* Tafel vorladen (Christian, 07.12.26: „die Tafel besser vorladen, flüssiger beim Starten“): im Leerlauf wird die nächste Mischung
+     schon gelegt und ihre ersten TAFEL_VOR Bilder werden geladen und entpackt; beim Öffnen steht der erste Bildschirm dann sofort */
+  var tafelVorrat = null, TAFEL_VOR = 14;
+  function tafelMischen() {
+    var bl = rasterBilder(schl('bilder')).slice();
+    for (var mi = bl.length - 1; mi > 0; mi--) { var mj = Math.floor(Math.random() * (mi + 1)), mt = bl[mi]; bl[mi] = bl[mj]; bl[mj] = mt; }
+    return bl;
+  }
+  function tafelVorbereiten() {
+    if (!themen[schl('bilder')] || tafelVorrat) return;
+    var ruhe = window.requestIdleCallback || function (f) { setTimeout(f, 50); };
+    ruhe(function () {
+      if (!themen[schl('bilder')]) return;
+      tafelVorrat = tafelMischen();
+      tafelVorrat.slice(0, TAFEL_VOR).forEach(function (bt) {
+        var im = bt.querySelector('img'); if (!im) return;
+        var v = new Image(); if (im.getAttribute('srcset')) { v.sizes = im.getAttribute('sizes') || ''; v.srcset = im.getAttribute('srcset'); } v.src = im.getAttribute('src');
+        if (v.decode) v.decode().catch(function () {});
+      });
+    });
+  }
   var listeTreffer = 0, ihaltFuer = '';  /* welche Liste gerade in ihalt steht */
   function zeigeListe(k, worte) {  /* worte: Suchwörter; dann stehen im Index nur die Treffer */
     var vorher = ansicht;
@@ -3991,16 +4012,16 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     if (k === 'tafel') {
       /* Tafel: alle Bilder und Skizzen in zwei Spalten; Klick legt ein Bild in die Sammlung */
       var raster = el('div', 'etc-raster');
-      var bl = rasterBilder(schl('bilder')).slice();
-      /* bei jedem Öffnen neu gemischt */
-      for (var mi = bl.length - 1; mi > 0; mi--) { var mj = Math.floor(Math.random() * (mi + 1)), mt = bl[mi]; bl[mi] = bl[mj]; bl[mj] = mt; }
+      /* bei jedem Öffnen neu gemischt; die Mischung steht schon im Leerlauf bereit, ihre ersten Bilder sind vorgeladen (tafelVorbereiten) */
+      var bl = tafelVorrat || tafelMischen(); tafelVorrat = null;
       /* was in der Sammlung liegt, steht vorn: zuerst die Bilder des obersten Eintrags, dann die der anderen (05.12.26) */
       if (aufTafel.length) {
         var ob = obersteKarte(), rang = function (x) { var w = wer(x.getAttribute('data-id')); return w === ob ? 0 : aufTafel.indexOf(w) >= 0 ? 1 : 2; };
         bl = bl.map(function (x, i) { return [rang(x), i, x]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; });
       }
-      for (var r = 0; r < bl.length; r++) { bl[r].style.display = ''; bl[r].classList.remove('etc-such-wahl'); raster.appendChild(bl[r]); }
+      for (var r = 0; r < bl.length; r++) { bl[r].style.display = ''; bl[r].classList.remove('etc-such-wahl'); if (r < TAFEL_VOR) bl[r].querySelector('img').loading = 'eager'; raster.appendChild(bl[r]); }
       ihalt.appendChild(raster);
+      setTimeout(tafelVorbereiten, 2500);  /* die nächste Mischung für das nächste Öffnen */
       markiereListe();
       return;
     }
@@ -5198,6 +5219,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       ruhe(function stueck() { if (graphen.netz._vor(6) > 0) ruhe(stueck); });
     });
   }, 1500);  /* Land der Karte in Ruhe vorab holen */
+  setTimeout(tafelVorbereiten, 4000);  /* nach dem Graph: die Tafel vorladen */
   var mitSuche = null; try { mitSuche = sessionStorage.getItem('etc-suche-start'); sessionStorage.removeItem('etc-suche-start'); } catch (e) {}
   if (mitSuche) { waehle('__suche'); sucheFeld.value = mitSuche; loesch.hidden = false; sucheFeld.setSelectionRange(mitSuche.length, mitSuche.length); suche(mitSuche); }
 })();
@@ -5725,7 +5747,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       if (bau.wandel) {  /* die Suche der Wolke wächst zum Menüfeld (index) und schrumpft rückwärts wieder zur Suche */
         var wn = bau.wandel, wm = weich(kl((U - .02) / .45, 0, 1)), wp = kl((wm - .55) / .45, 0, 1);
         wn.k.style.width = (wn.sw + (wn.ew - wn.sw) * wm).toFixed(1) + 'px';  /* das Feld wächst nach rechts, Rand und Ecken bleiben */
-        wn.k.style.backgroundColor = 'rgb(' + [0, 1, 2].map(function (j) { return Math.round(wn.g0[j] + (wn.g1[j] - wn.g0[j]) * wm); }).join(',') + ')';
+        wn.k.style.backgroundColor = 'rgba(' + [0, 1, 2].map(function (j) { return Math.round(wn.g0[j] + (wn.g1[j] - wn.g0[j]) * wm); }).join(',') + ',' + (wn.g0[3] + (wn.g1[3] - wn.g0[3]) * wm).toFixed(3) + ')';
         wn.a.style.opacity = (1 - kl(wm * 2.5, 0, 1)).toFixed(3); if (wn.t) wn.t.style.opacity = kl((wm - .3) * 2.5, 0, 1).toFixed(3);
         if (wn.pf) wn.k.style.backgroundSize = (8 * wp).toFixed(2) + 'px ' + (12 * wp).toFixed(2) + 'px';  /* der Pfeil des Menüs erscheint erst am Ende */
       }
@@ -5900,7 +5922,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   /* Christian, 07.12.26: „das Feld Sammlung in der Wolke irgendwohin sinnvoll animieren“: der Zähler oben rechts schwillt kurz an,
      die Karten ziehen aus ihm, er gleitet nach links an den Anfang der Kopfleiste der Sammlung und wird dort zu ihrer Überschrift */
   function sanft(x) { return x * x * x * (x * (x * 6 - 15) + 10); }  /* noch weicher an und aus als weich() */
-  function heller(c) { var v = farbwerte(c), h = wurzel.classList.contains('nacht') ? .1 : .55; return 'rgb(' + v.slice(0, 3).map(function (x) { return Math.round(x + (255 - x) * h); }).join(',') + ')'; }  /* die Suche der Wolke ist noch etwas heller als das Menüfeld (Christian, 07.12.26) */
+  function heller(c) { return wurzel.classList.contains('nacht') ? 'rgba(255,255,255,.28)' : 'rgba(255,255,255,.72)'; }  /* die Suche der Wolke: heller als das Menüfeld und durchsichtig, die Wolke scheint durch (Christian, 07.12.26 abends) */  /* die Suche der Wolke ist noch etwas heller als das Menüfeld (Christian, 07.12.26) */
   function farbwerte(c) { var m = /rgba?\(([^)]+)\)/.exec(c || ''), v = m ? m[1].split(',').map(parseFloat) : [0, 0, 0]; if (v.length < 4) v.push(1); return v; }
   function samWandelStart(tt, kette, nummer) {  /* nummer: die Zahl 01 der ersten Karte (im Abbild der Karte); dann landet der Zähler dort (Christian, 07.12.26) */
     var sr = samK.getBoundingClientRect(), tr = tt.getBoundingClientRect(); if (sr.width < 4 || tr.width < 4) return false;
@@ -5949,10 +5971,12 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   function ab(schnell, zuegig) {  /* hindurchgefahren, in einen Eintrag hineingezoomt, „zur seite“, Esc oder Enter */
     if (phase !== 'wolke') return;
     try { sessionStorage.removeItem('etc-oben'); } catch (e) {}
+    var erstes = false; try { erstes = !sessionStorage.getItem('etc-hinweis-war'); } catch (e) {}  /* erste Ankunft auf der Seite (HINWEIS in seite.py) */
     var a0 = api(); if (a0 && a0.unten) { try { a0.unten(); } catch (e) {} }  /* die Seite richtet sich auf die Ankunft ein (Hinweise beim ersten Besuch) */
-    /* hinunter kommt man im Index an, nicht im Graph oder auf der Karte (Christian, 07.12.26: „auf der 2D-Seite bitte den Index anzeigen,
-       nicht zum 2D-Graf wechseln“); vorher legte sich die Wolke in den Graph, wenn man von dort heraufgekommen war */
-    if (a0 && a0.ansicht && a0.zeige && (a0.ansicht() === 'graph' || a0.ansicht() === 'karte')) a0.zeige('index');
+    /* beim ersten Mal kommt man im Index an (mit der Notiz mit der Anleitung), nicht im Graph oder auf der Karte; danach geht es dorthin
+       zurück, wo man vorher war, also auch Karte ⇄ Wolke ⇄ Karte (Christian, 07.12.26: „nur beim ersten Mal von 3D zum Index“) */
+    if (erstes && a0 && a0.ansicht && a0.zeige && (a0.ansicht() === 'graph' || a0.ansicht() === 'karte')) a0.zeige('index');
+    else if (a0 && a0.graphPassend) a0.graphPassend();  /* zurück in den Graph: die Wolke legt sich in den ganzen Graph */
     abgelegt.classList.remove('da'); weiter.blur();
     var ih = seite && seite.querySelector('.etc-ihalt');
     if (sel >= 0 && ih && ih.offsetParent) {  /* die Liste steht dort, wo der gewählte Eintrag ist */
