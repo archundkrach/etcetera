@@ -5467,7 +5467,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   /* das untere Ende der Wolke: dort, wo sie sich lichtet (rund 85 % der Einträge liegen dann hinter einem), nicht erst beim äußersten Eintrag.
      Christian, 06.12.26: „die normale Seite kommt zu spät, wenn man durch die Wolke durch ist“. Vorher: RAUM − 200. */
   function ende() { return RAUM * .6; }
-  var ZOOM_GANG = 13, ZOOM_TOT = 2, ZOOM_KEHR = 4, ZOOM_ABSICHT = 10;  /* Aufziehen am Trackpad: Übersetzung, Totzone, Schwelle für die Umkehr, Weg, ab dem die Geste bis auf die Seite führen darf */
+  var ZOOM_GANG = 16, ZOOM_TOT = 2, ZOOM_KEHR = 4, ZOOM_ABSICHT = 10;  /* Aufziehen am Trackpad: Übersetzung, Totzone, Schwelle für die Umkehr, Weg, ab dem die Geste bis auf die Seite führen darf; 07.12.26 abends: ZOOM_GANG 16 statt 13, Grenzen 400/850 statt 330/700, Safari 1060 statt 850 (Christian: „zoomen in der Wolke etwas schneller, nicht zu doll“) */
   var zoomBis = 0;  /* (06.12.26 spät: „kommt etwas zu schnell“ – jetzt auf halbem Weg zwischen Mitte und unterem Rand, vorher in der Mitte) */
   /* bis dahin gilt: es wird gerade mit zwei Fingern hineingezoomt; dann kommt die Seite schon in der Mitte der Wolke (Christian, 06.12.26: „kommt immer noch zu spät“) */
   var darfTief = true, darfDurch = true, vorStand = 0;  /* Trackpad: ein einziger Wisch mit seinem Ausrollen öffnet keinen Eintrag und fällt nicht durch die Wolke auf die Seite, siehe wheel */
@@ -6178,14 +6178,14 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     geste.t = jetzt;
     /* zwei Finger auseinander (Trackpad) zoomt hinein, zusammen hinaus */
     if (ev.ctrlKey) {  /* hineinzoomen führt bis auf die Seite, so wie herauszoomen von dort in die Wolke (Christian, 06.12.26) */
-      if (!pad) { if (dy < 0) { darfDurch = true; zoomBis = jetzt + 1200; } fahre(kl(-dy * 16, -700, 700), ev.clientX, ev.clientY); return; }
+      if (!pad) { if (dy < 0) { darfDurch = true; zoomBis = jetzt + 1200; } fahre(kl(-dy * 20, -850, 850), ev.clientX, ev.clientY); return; }
       var z = -dy;
       if (!zg.r) { zg.s += z; if (Math.abs(zg.s) < ZOOM_TOT) return; zg.r = zg.s > 0 ? 1 : -1; z = zg.s - zg.r * ZOOM_TOT; }
       else if (z * zg.r < 0) { zg.g += z; if (Math.abs(zg.g) < ZOOM_KEHR) return; zg.r = -zg.r; z = zg.g; zg.g = 0; zg.w = 0; }
       else zg.g = 0;
       zg.w += Math.abs(z);
       if (zg.r > 0 && zg.w > ZOOM_ABSICHT) { darfDurch = true; zoomBis = jetzt + 1200; }
-      fahre(kl(z * ZOOM_GANG, -330, 330), ev.clientX, ev.clientY); return;
+      fahre(kl(z * ZOOM_GANG, -400, 400), ev.clientX, ev.clientY); return;
     }
     if (ev.altKey || pad) {  /* ⌥, und am Trackpad immer (Christian, 06.12.26: „mit zwei Fingern die gleiche Funktion wie mit zwei Fingern + Option, also auch das Drehen“): die Wolke wandert in alle Richtungen mit, ohne hineinzufahren. Drehen und Kippen gehen mit Ziehen. */
       geste.sx = geste.sx * .88 + Math.abs(dx); geste.sy = geste.sy * .88 + Math.abs(dy);
@@ -6218,7 +6218,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     }
     if (!gFrei) { if (Math.abs(s - 1) < .035) return; gFrei = true; gMass = s > 1 ? 1.035 : .965; }  /* Totzone wie beim Rad */
     if (s > gMass && s > 1.15) { darfDurch = true; zoomBis = performance.now() + 1200; }
-    fahre(kl((s - gMass) * 850, -330, 330), ev.clientX || MX, ev.clientY || H / 2); gMass = s; regung();
+    fahre(kl((s - gMass) * 1060, -400, 400), ev.clientX || MX, ev.clientY || H / 2); gMass = s; regung();
   });
   weiter.addEventListener('input', function () { suche(weiter.value); });
   weiter.addEventListener('keydown', function (ev) { if (phase === 'wolke') sucheTaste(ev); ev.stopPropagation(); });
