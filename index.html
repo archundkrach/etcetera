@@ -5577,6 +5577,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       else schilder.push([n, links ? sx - r - 8 : sx + r + 8, sy, fs, (fest ? 1 : immer ? durch : fn ? hell * durch : kl((m - .6) / .2, 0, 1) * hell * durch * .8) * schrift, fest, links ? 2 : 1, liegt]);
     }
   }
+  function rang(n) { return n.i === sel ? 3 : n.i === hov || n.i === tast ? 2 : ges[n.i] ? 1 : 0; }  /* in dieser Folge liegen die Bilder übereinander */
   function namen(zf) {  /* zuletzt: vorn zuerst, und nur wo sie weder ein Bild noch einen anderen Namen treffen */
     var kaesten = [], belegt = [], i, j, s, o, r, w, h, x0, y0, ok;
     for (i = 0; i < N.length; i++) { o = N[i]; if (o.box && o.q && o.p[3] > .5 && o.sicht > .3) kaesten.push(o); }
@@ -5589,8 +5590,17 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
         for (j = 0; j < belegt.length && ok; j++) { r = belegt[j]; if (x0 < r[0] + r[2] + 8 && x0 + w + 8 > r[0] && y0 < r[1] + r[3] + 3 && y0 + h + 3 > r[1]) ok = false; }
         for (j = 0; j < kaesten.length && ok; j++) { if (kaesten[j] === o) continue; r = kaesten[j].box; if (x0 < r[0] + r[2] + 2 && x0 + w + 2 > r[0] && y0 < r[1] + r[3] + 2 && y0 + h + 2 > r[1]) ok = false; }
       }
+      /* kein Name über einem Bild, das vor ihm liegt (Christian, 07.12.26: „Bild muss drüber sein“): auch die Namen der Sammlung und der
+         Verbindungen weichen einem Bild, das näher ist oder obenauf gezeichnet wird (gewählt, unter der Maus, in der Sammlung) */
+      var vd = false, ro = rang(o);
+      for (j = 0; j < kaesten.length && !vd; j++) {
+        var kk = kaesten[j]; if (kk === o) continue; var rk = rang(kk);
+        if (rk < ro || (rk === ro && kk.q[3] >= o.q[3])) continue;
+        r = kk.box; if (x0 < r[0] + r[2] && x0 + w > r[0] && y0 < r[1] + r[3] && y0 + h > r[1]) vd = true;
+      }
+      if (vd) ok = false;
       if (ok) belegt.push([x0, y0, w, h]);
-      o.la = s[5] ? s[4] : o.la + ((ok ? s[4] : 0) - o.la) * zf;
+      o.la = s[5] && !vd ? s[4] : o.la + ((ok ? s[4] : 0) - o.la) * zf;
       if (o.la > .03) {
         ctx.font = s[3] + 'px ' + FONT; ctx.textAlign = s[6] === 1 ? 'left' : s[6] === 2 ? 'right' : 'center'; ctx.textBaseline = s[6] ? 'middle' : 'top';
         if (s[7]) {  /* in der Sammlung: schwarz hinterlegt wie die Zeile in der Liste */
