@@ -5233,10 +5233,10 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     + '#etc-wolke canvas.zieht{cursor:grabbing}#etc-wolke canvas.zeigt{cursor:pointer}'
     + '#etc-wolke .ew-bau{position:absolute;inset:0;pointer-events:none;overflow:hidden}'
     + '#etc-wolke>button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}'
-    + '#etc-wolke .ew-weiter{position:absolute;left:64px;top:9px;height:28px;width:200px;box-sizing:border-box;font:inherit;color:inherit;border:0;outline:0;padding:0 10px;margin:0 0 0 -10px;border-radius:999px;background:rgba(255,255,255,.8);transition:opacity .25s,box-shadow .2s;-webkit-appearance:none;appearance:none}'
+    + '#etc-wolke .ew-weiter{position:absolute;left:64px;top:9px;height:28px;width:200px;box-sizing:border-box;font:inherit;color:inherit;border:0;outline:0;padding:0 10px;margin:0 0 0 -10px;border-radius:6px;background:rgba(255,255,255,.8);transition:opacity .25s,box-shadow .2s;-webkit-appearance:none;appearance:none}'
     + '#etc-wolke .ew-weiter::placeholder{color:#6f6f6f}#etc-wolke .ew-weiter:focus{box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}'
     + 'html.nacht #etc-wolke .ew-weiter{background:rgba(0,0,0,.62)}html.nacht #etc-wolke .ew-weiter::placeholder{color:#9a9a9a}html.nacht #etc-wolke .ew-weiter:focus{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}'
-    + '#etc-wolke .ew-treffer{position:absolute;left:0;top:9px;line-height:28px;font-size:12px;color:#6f6f6f;pointer-events:none;white-space:nowrap;transition:opacity .25s;background:rgba(255,255,255,.8);padding:0 10px;border-radius:999px}#etc-wolke .ew-treffer:empty{display:none}'
+    + '#etc-wolke .ew-treffer{position:absolute;left:0;top:9px;line-height:28px;font-size:12px;color:#6f6f6f;pointer-events:none;white-space:nowrap;transition:opacity .25s;background:rgba(255,255,255,.8);padding:0 10px;border-radius:6px}#etc-wolke .ew-treffer:empty{display:none}'
     + 'html.nacht #etc-wolke .ew-treffer{color:#9a9a9a;background:rgba(0,0,0,.62)}'
     + '#etc-wolke .ew-welt{position:absolute;left:17px;top:9px;width:28px;height:28px;box-sizing:border-box;border:1px solid transparent;border-radius:6px;overflow:hidden}'
     + '#etc-wolke .ew-welt[hidden]{display:none}#etc-wolke .ew-welt svg{display:block;width:100%;height:100%}'
@@ -5539,7 +5539,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       }
     } else links = 28;
     var wk = seite && seite.querySelector('.etc-links .etc-wahl-knopf');
-    if (wk && wk.offsetParent) { var wr = wk.getBoundingClientRect(); links = wr.left + 11; weiter.style.top = trefferK.style.top = wr.top + 'px'; weiter.style.height = wr.height + 'px'; trefferK.style.lineHeight = wr.height + 'px'; }
+    if (wk && wk.offsetParent) { var wr = wk.getBoundingClientRect(); links = wr.left + 11; weiter.style.borderRadius = trefferK.style.borderRadius = getComputedStyle(wk).borderTopLeftRadius; weiter.style.top = trefferK.style.top = wr.top + 'px'; weiter.style.height = wr.height + 'px'; trefferK.style.lineHeight = wr.height + 'px'; }
     weiter.style.left = links + 'px'; trefferK.style.left = (links - 10 + 200 + 6) + 'px';
   }
   /* ── zeichnen ── */
@@ -5715,12 +5715,26 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
         t.el.style.opacity = kl((te - .04) / .5, 0, 1).toFixed(3);
       }
       if (bau.kopf) { var ko = weich(kl((U - .04) / .4, 0, 1)); for (i = 0; i < bau.kopf.length; i++) { bau.kopf[i].style.opacity = ko.toFixed(3); bau.kopf[i].style.transform = 'translateY(' + (-(1 - ko) * 12).toFixed(1) + 'px)'; } }
-      if (bau.sam) for (i = 0; i < bau.sam.length; i++) {  /* die Karten der Sammlung aus dem Zähler */
+      if (bau.wandel) {  /* die Suche der Wolke wächst zum Menüfeld (index) und schrumpft rückwärts wieder zur Suche */
+        var wa = bau.wandel, wm = weich(kl((U - .02) / .45, 0, 1)), wb = wa.sw + (wa.ew - wa.sw) * wm, wl = wa.sl + (wa.el - wa.sl) * wm, wx = Math.max(0, wl - wa.el);
+        wa.k.style.clipPath = 'inset(0 ' + Math.max(0, wa.ew - wx - wb).toFixed(1) + 'px 0 ' + wx.toFixed(1) + 'px round ' + wa.r + ')';
+        wa.k.style.opacity = kl(wm * 1.8, 0, 1).toFixed(3); wa.a.style.opacity = (1 - kl(wm * 1.8, 0, 1)).toFixed(3);
+        wa.a.style.left = wl.toFixed(1) + 'px'; wa.a.style.width = wb.toFixed(1) + 'px';
+      }
+      var so = [0, 0];
+      if (bau.samW) {  /* der Zähler gibt die Karten frei, gleitet nach links und wird zur Überschrift der Sammlung */
+        var sw = bau.samW, sm = weich(kl((U - .2) / .6, 0, 1)), sa = kl((sm - .55) * 2.6, 0, 1);
+        so = [sw.dx * sm, sw.dy * sm + Math.sin(Math.PI * sm) * 14];
+        sw.p.style.transform = 'translate(' + so[0].toFixed(1) + 'px,' + so[1].toFixed(1) + 'px) scale(' + (1 + Math.sin(Math.PI * kl(U / .25, 0, 1)) * .12).toFixed(3) + ')';
+        sw.p.style.opacity = (1 - sa).toFixed(3); sw.t.style.opacity = sa.toFixed(3);
+        sw.t.style.transform = 'translateX(' + ((1 - sa) * 10).toFixed(1) + 'px)';
+      }
+      if (bau.sam) for (i = 0; i < bau.sam.length; i++) {  /* die Karten der Sammlung aus dem Zähler, der dabei weiterzieht */
         var sk = bau.sam[i], se = weich(kl((U - .12 - sk.v) / .55, 0, 1)), ss = sk.s0 + (1 - sk.s0) * se, sb = Math.sin(Math.PI * se) * 40;
-        sk.el.style.transform = 'translate(' + (-sk.dx * (1 - se) - sb).toFixed(1) + 'px,' + (-sk.dy * (1 - se)).toFixed(1) + 'px) scale(' + ss.toFixed(3) + ')';
+        sk.el.style.transform = 'translate(' + (-(sk.dx - so[0]) * (1 - se) - sb).toFixed(1) + 'px,' + (-(sk.dy - so[1]) * (1 - se)).toFixed(1) + 'px) scale(' + ss.toFixed(3) + ')';
         sk.el.style.opacity = kl(se * 2.5, 0, 1).toFixed(3);
       }
-      if (jetzt - bau.t0 >= bau.dauer) { if (bau.ri > 0) { schluss(); return; } bauWeg(); phase = 'wolke'; huelle.classList.remove('bau'); letzteRegung = obenHalt ? jetzt + 4000 : jetzt; obenHalt = false; }  /* der oberste Beitrag bleibt eine Weile vorn */
+      if (jetzt - bau.t0 >= bau.dauer) { if (bau.ri > 0) { schluss(); return; } if (bau.wandel || bau.samW) { weiter.style.transition = samK.style.transition = 'none'; requestAnimationFrame(function () { requestAnimationFrame(function () { weiter.style.transition = samK.style.transition = ''; }); }); } bauWeg(); phase = 'wolke'; huelle.classList.remove('bau'); letzteRegung = obenHalt ? jetzt + 4000 : jetzt; obenHalt = false; }  /* der oberste Beitrag bleibt eine Weile vorn */
       return;
     }
     /* durch die Wolke hindurch, oder seitlich hinausgefahren: dann baut sich die Seite */
@@ -5841,11 +5855,50 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       }
       var k = el.cloneNode(true); k.removeAttribute('id');
       var wk = k.querySelector('.etc-welt-knopf'); if (wk) wk.style.visibility = 'hidden';  /* das Zeichen steht schon als Knopf der Wolke an derselben Stelle */
+      var mz = el.closest('.etc-links') && (el.querySelector('.etc-wahl-knopf:not([hidden])') || el.querySelector('.etc-suche-box:not([hidden])'));
+      var tt = el.querySelector('.etc-tafel-titel');
+      if (tt && tt.offsetParent && !bau.samW && !samK.hidden) { var tk = k.querySelector('.etc-tafel-titel'); if (tk && samWandelStart(tt, aussen)) tk.style.visibility = 'hidden'; }
+      if (mz && mz.offsetParent && !bau.wandel) { var mk = k.querySelector('.' + mz.classList[0] + ':not([hidden])'); if (mk) { mk.style.visibility = 'hidden'; wandelStart(mz, aussen); } }
       k.style.cssText = 'position:fixed;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;margin:0;box-sizing:border-box;pointer-events:none;will-change:transform,opacity;opacity:0';
       innen.appendChild(k); bauLage.appendChild(aussen);
       bau.weg.push(el); el.style.visibility = 'hidden';
       bau.kopf.push(k);
     }
+  }
+  /* Christian, 07.12.26: „die Suche von 3D wird zum Menü index“. Ein Abbild des Menüfelds steht an seinem Platz und wird von rechts
+     her freigegeben, so breit wie die Suche der Wolke; darüber liegt die Suche als Fläche mit ihrem Text und blendet aus */
+  function kettenEnde(hk, kette) {  /* die leeren Hüllen (display:contents) noch einmal, damit das Abbild dieselben Regeln bekommt */
+    var innen = hk, q = kette;
+    while (q.firstElementChild && q.firstElementChild.style.display === 'contents') { q = q.firstElementChild; var c = q.cloneNode(false); innen.appendChild(c); innen = c; }
+    return innen;
+  }
+  /* Christian, 07.12.26: „das Feld Sammlung in der Wolke irgendwohin sinnvoll animieren“: der Zähler oben rechts schwillt kurz an,
+     die Karten ziehen aus ihm, er gleitet nach links an den Anfang der Kopfleiste der Sammlung und wird dort zu ihrer Überschrift */
+  function samWandelStart(tt, kette) {
+    var sr = samK.getBoundingClientRect(), tr = tt.getBoundingClientRect(); if (sr.width < 4 || tr.width < 4) return false;
+    var cs = getComputedStyle(samK), p = document.createElement('div');
+    p.textContent = samK.textContent;
+    p.style.cssText = 'position:fixed;left:' + sr.left + 'px;top:' + sr.top + 'px;height:' + sr.height + 'px;line-height:' + sr.height + 'px;padding:0 12px;box-sizing:border-box;white-space:nowrap;pointer-events:none;'
+      + 'border-radius:999px;background:' + cs.backgroundColor + ';color:' + cs.color + ';font-variant-numeric:tabular-nums;transform-origin:50% 50%;will-change:transform,opacity';
+    var hk = kette.cloneNode(false), innen = kettenEnde(hk, kette), t = tt.cloneNode(true);
+    t.style.cssText = 'position:fixed;left:' + tr.left + 'px;top:' + tr.top + 'px;width:' + (tr.width + 2) + 'px;height:' + tr.height + 'px;margin:0;white-space:nowrap;pointer-events:none;opacity:0;will-change:transform,opacity';
+    innen.appendChild(t); bauLage.appendChild(hk); bauLage.appendChild(p);
+    bau.samW = { p: p, t: t, dx: tr.left - 12 - sr.left, dy: (tr.top + tr.height / 2) - (sr.top + sr.height / 2) };
+    return true;
+  }
+  function wandelStart(mz, kette) {
+    var er = mz.getBoundingClientRect(), sr = weiter.getBoundingClientRect(); if (er.width < 4 || sr.width < 4) return;
+    var hk = kette.cloneNode(false), innen = kettenEnde(hk, kette);
+    var k = mz.cloneNode(true); k.removeAttribute('id');
+    k.style.cssText = 'position:fixed;left:' + er.left + 'px;top:' + er.top + 'px;width:' + er.width + 'px;height:' + er.height + 'px;margin:0;box-sizing:border-box;pointer-events:none;will-change:clip-path,opacity;opacity:0';
+    innen.appendChild(k); bauLage.appendChild(hk);
+    var a = document.createElement('div'), nacht = wurzel.classList.contains('nacht');
+    a.textContent = weiter.value || weiter.placeholder;
+    a.style.cssText = 'position:fixed;left:' + sr.left + 'px;top:' + sr.top + 'px;width:' + sr.width + 'px;height:' + sr.height + 'px;line-height:' + sr.height + 'px;box-sizing:border-box;padding:0 10px;'
+      + 'white-space:nowrap;overflow:hidden;pointer-events:none;border-radius:' + getComputedStyle(weiter).borderTopLeftRadius + ';background:' + (nacht ? 'rgba(0,0,0,.62)' : 'rgba(255,255,255,.8)')
+      + ';color:' + (weiter.value ? 'inherit' : (nacht ? '#9a9a9a' : '#6f6f6f'));
+    bauLage.appendChild(a);
+    bau.wandel = { k: k, a: a, sl: sr.left, sw: sr.width, el: er.left, ew: er.width, r: getComputedStyle(mz).borderTopLeftRadius };
   }
   function bauWeg() {
     if (bau) bau.weg.forEach(function (el) { el.style.visibility = ''; });
