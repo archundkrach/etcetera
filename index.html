@@ -6,7 +6,7 @@ html.nacht body { background: #000; }
 @font-face { font-family: "Commissioner Flare"; font-style: normal; font-weight: 100 900; font-display: swap;
   src: url("fonts/commissioner-latin-full-normal.woff2") format("woff2-variations"); }
 .etc { --grund: #fff; --ink: #000; --grau: #8a8a8a; --linie: rgba(0,0,0,.6); --haar: rgba(0,0,0,.14);
-  --feld: rgba(0,0,0,.045); --feldrand: #c8c8c8; --pfeil: #333; --spalte: 10ch; --pos: 3ch; --rand: 28px;
+  --feld: rgba(246,246,246,.94); --feldrand: #c8c8c8; --pfeil: #333; --spalte: 10ch; --pos: 3ch; --rand: 28px;
   font: 300 14px/1.45 "Commissioner Flare", "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: 0.005em; color: var(--ink); background: var(--grund);
   -webkit-font-smoothing: antialiased; }
 .etc * { box-sizing: border-box; }
@@ -402,7 +402,7 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
 
 /* Nacht: schwarzer Grund, weiße Schrift (Klasse „nacht“ am html, gesetzt im Kopf) */
 .nacht .etc { --grund: #000; --ink: #fff; --linie: rgba(255,255,255,.5); --haar: rgba(255,255,255,.2);
-  --feld: rgba(255,255,255,.2); --feldrand: #444; --pfeil: #ddd; }
+  --feld: rgba(74,74,74,.92); --feldrand: #5a5a5a; --pfeil: #ddd; }
 .nacht .etc .etc-auf-tafel > details > summary .etc-typ, .nacht .etc .etc-auf-tafel > details > summary .etc-nr { color: rgba(0,0,0,.55); }
 .nacht .etc .etc-wahl-knopf { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 12'%3E%3Cpath d='M1 4.5 4 1.5 7 4.5M1 7.5 4 10.5 7 7.5' fill='none' stroke='%23ddd' stroke-width='1.3'/%3E%3C/svg%3E"); }
 .nacht .etc .etc-wahl-liste { background: #2a2a2a; color: #fff; box-shadow: 0 0 0 .5px rgba(255,255,255,.2), 0 10px 30px rgba(0,0,0,.6); }
@@ -3389,8 +3389,10 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   /* während des Wechsels fließt auch das Favicon im Tab mit (Chrome, Firefox; Safari springt am Ende um) */
   var tabLeinwand = document.createElement('canvas'), tabZuletzt = 0;
   tabLeinwand.width = tabLeinwand.height = 64;
+  /* Safari wechselt Favicons nicht während die Seite offen ist und hielt dann den Kreis fest: dort bleiben immer die Strahlen (07.12.26) */
+  var safariTab = /^((?!chrome|chromium|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent);
   function tabZeichen(jetzt) {
-    if (jetzt - tabZuletzt < 40 || !window.Path2D) return;
+    if (safariTab || jetzt - tabZuletzt < 40 || !window.Path2D) return;
     tabZuletzt = jetzt;
     var c = tabLeinwand.getContext('2d'); if (!c) return;
     var lupe = (1.95 - .83 * zeichenT) * 64 / 192;  /* 07.12.26: der Kreis kleiner im Feld (vorher 3.05) */  /* der Kreis allein steht im Favicon größer im Feld (zeichen.py) */
@@ -3420,7 +3422,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   /* ohne Projekte zeigt das Favicon, wo man ist: Kreis = Seite, Strahlen = Wolke; beim Wechsel fließt es mit (Christian, 07.12.26:
      „den Favicon live wechseln, wo es geht“ – Chrome und Firefox zeichnen ihn um, Safari behält meist den ersten) */
   function weltTitel() {
-    var z = !hatPr ? 'zur Wolke' : welt === 'etc' ? 'zu den Projekten' : 'zum Fundus', ic = ICONS[!hatPr && (zeichenT > .5 || !hatWolke) ? 'pr' : welt], grund = ICONS[hatPr ? welt : 'pr'];  /* grund: Lesezeichen und Home-Bildschirm immer mit Strahlen */
+    var z = !hatPr ? 'zur Wolke' : welt === 'etc' ? 'zu den Projekten' : 'zum Fundus', ic = ICONS[!hatPr && (zeichenT > .5 || !hatWolke || safariTab) ? 'pr' : welt], grund = ICONS[hatPr ? welt : 'pr'];  /* grund: Lesezeichen und Home-Bildschirm immer mit Strahlen */
     weltKnopf.title = z; weltKnopf.setAttribute('aria-label', z);
     document.title = ICONS[welt].titel;
     var ls = document.querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"]');
@@ -5746,6 +5748,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
         var tx = t.ax - an[0], ty = t.ay - an[1], tl = Math.sqrt(tx * tx + ty * ty) || 1, tb = Math.sin(Math.PI * te) * t.n.kr * Math.min(1, tl / 300);
         t.el.style.transform = 'translate(' + (-tx * (1 - te) - ty / tl * tb).toFixed(1) + 'px,' + (-ty * (1 - te) + tx / tl * tb).toFixed(1) + 'px) scale(' + s.toFixed(3) + ')';
         t.el.style.opacity = kl((te - .04) / .5, 0, 1).toFixed(3);
+        if (bau.oben != null) { var yl = t.oy + (bau.oben - t.top - t.oy - (-ty * (1 - te) + tx / tl * tb)) / s; if (yl > 0 || t.cl) { t.cl = yl > 0; t.el.style.clipPath = yl > 0 ? 'inset(' + yl.toFixed(1) + 'px 0 0 0)' : ''; } }  /* nichts über der Unterkante der Kopfleiste */
       }
       if (bau.kopf) { var ko = weich(kl((U - .04) / .4, 0, 1)); for (i = 0; i < bau.kopf.length; i++) { bau.kopf[i].style.opacity = ko.toFixed(3); bau.kopf[i].style.transform = 'translateY(' + (-(1 - ko) * 12).toFixed(1) + 'px)'; } }
       if (bau.wandel) {  /* die Suche der Wolke wächst zum Menüfeld (index) und schrumpft rückwärts wieder zur Suche */
@@ -5855,9 +5858,12 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       }
       h.appendChild(k);
       bau.weg.push(el);
-      bau.teile.push({ n: n, el: k, ax: ax, ay: ay, v: v, s0: tr ? .86 : kl(56 / r.width, .12, 1), aus: null });
+      bau.teile.push({ n: n, el: k, ax: ax, ay: ay, v: v, s0: tr ? .86 : kl(56 / r.width, .12, 1), aus: null, oy: ay - r.top, top: r.top });
     }
-    for (j = 0; j < huellen.length; j++) bauLage.appendChild(huellen[j][2]);
+    /* die Zeilen liegen unter Menü und Kopfleiste und werden an deren Unterkante abgeschnitten: die Leiste ist von Anfang an „gesperrt“
+       (Christian, 07.12.26: „die Indexeinträge liegen nicht unter der Suchleiste / dem Menü, dadurch entsteht ein kurzer Anzeigefehler“) */
+    bau.oben = ir.top;
+    for (j = huellen.length - 1; j >= 0; j--) bauLage.insertBefore(huellen[j][2], bauLage.firstChild);
     for (j = 0; j < bau.weg.length; j++) bau.weg[j].style.visibility = 'hidden';
     bau.t0 = performance.now();
   }
@@ -5926,7 +5932,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   /* Christian, 07.12.26: „das Feld Sammlung in der Wolke irgendwohin sinnvoll animieren“: der Zähler oben rechts schwillt kurz an,
      die Karten ziehen aus ihm, er gleitet nach links an den Anfang der Kopfleiste der Sammlung und wird dort zu ihrer Überschrift */
   function sanft(x) { return x * x * x * (x * (x * 6 - 15) + 10); }  /* noch weicher an und aus als weich() */
-  function heller(c) { return wurzel.classList.contains('nacht') ? 'rgba(255,255,255,.28)' : 'rgba(255,255,255,.72)'; }  /* die Suche der Wolke: heller als das Menüfeld und durchsichtig, die Wolke scheint durch (Christian, 07.12.26 abends) */  /* die Suche der Wolke ist noch etwas heller als das Menüfeld (Christian, 07.12.26) */
+  function heller(c) { return wurzel.classList.contains('nacht') ? 'rgba(96,96,96,.9)' : 'rgba(252,252,252,.92)'; }  /* die Suche der Wolke: heller als das Menüfeld und durchsichtig, die Wolke scheint durch (Christian, 07.12.26 abends) */  /* die Suche der Wolke ist noch etwas heller als das Menüfeld (Christian, 07.12.26) */
   function farbwerte(c) { var m = /rgba?\(([^)]+)\)/.exec(c || ''), v = m ? m[1].split(',').map(parseFloat) : [0, 0, 0]; if (v.length < 4) v.push(1); return v; }
   function samWandelStart(tt, kette, nummer) {  /* nummer: die Zahl 01 der ersten Karte (im Abbild der Karte); dann landet der Zähler dort (Christian, 07.12.26) */
     var sr = samK.getBoundingClientRect(), tr = tt.getBoundingClientRect(); if (sr.width < 4 || tr.width < 4) return false;
