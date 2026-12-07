@@ -6187,10 +6187,9 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       if (zg.r > 0 && zg.w > ZOOM_ABSICHT) { darfDurch = true; zoomBis = jetzt + 1200; }
       fahre(kl(z * ZOOM_GANG, -330, 330), ev.clientX, ev.clientY); return;
     }
-    if (ev.altKey || pad) {  /* ⌥, und am Trackpad immer (Christian, 06.12.26: „mit zwei Fingern die gleiche Funktion wie mit zwei Fingern + Option, also auch das Drehen“): hoch und runter wandern, ohne hineinzufahren; seitlich dreht die Wolke. Kippen geht mit Ziehen. */
+    if (ev.altKey || pad) {  /* ⌥, und am Trackpad immer (Christian, 06.12.26: „mit zwei Fingern die gleiche Funktion wie mit zwei Fingern + Option, also auch das Drehen“): die Wolke wandert in alle Richtungen mit, ohne hineinzufahren. Drehen und Kippen gehen mit Ziehen. */
       geste.sx = geste.sx * .88 + Math.abs(dx); geste.sy = geste.sy * .88 + Math.abs(dy);
-      if (ev.shiftKey && pad) { schiebe(dx); hebe(dy); }  /* Umschalt gehalten: nur wandern, links, rechts, hoch, runter, ohne zu drehen (Christian, 07.12.26) */
-      else if (geste.sy >= geste.sx) hebe(dy); else ziel.yaw -= kl(dx, -200, 200) * .0045;
+      schiebe(dx); hebe(dy);  /* nur wandern: links, rechts, hoch, runter, nicht mehr drehen (Christian, 07.12.26 abends: „zwei Finger Wolke nur rechts links oben unten, nicht da drehen“); vorher drehte seitliches Wischen die Wolke, nur mit Umschalt wanderte sie */
       schwung = [0, 0]; return;
     }
     if (ev.shiftKey && !dx) { dx = dy; dy = 0; }  /* Maus: Umschalt + Rad schiebt seitlich */
