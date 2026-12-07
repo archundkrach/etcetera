@@ -3862,10 +3862,10 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     for (var i = 0; i < tabRuhe.length; i++) tabRuhe[i].rel = 'icon';
     tabLink.parentNode && tabLink.parentNode.removeChild(tabLink); tabLink = null; tabRuhe = null; tabNr = -1;
   }
-  function zeichenNach(ziel, ohneTab) {  /* ohneTab: nur das Zeichen, Favicon und Titel bleiben (Wechsel Wolke ⇄ Seite) */
+  function zeichenNach(ziel, ohneTab, ms) {  /* ms: so lange wie der Übergang der Wolke */  /* ohneTab: nur das Zeichen, Favicon und Titel bleiben (Wechsel Wolke ⇄ Seite) */
     cancelAnimationFrame(zeichenLauf);
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { zeichenT = ziel; zeichenZiehen(ziel); return; }
-    var von = zeichenT, dauer = (hatWolke ? 1150 : 1300) * Math.abs(ziel - von), t0 = performance.now();
+    var von = zeichenT, dauer = (ms || (hatWolke ? 1150 : 1300)) * Math.abs(ziel - von), t0 = performance.now();
     clearTimeout(zeichenSicher);  /* läuft der Tab im Hintergrund (kein requestAnimationFrame), steht das Zeichen trotzdem am Ende richtig */
     zeichenSicher = setTimeout(function () { if (zeichenT !== ziel) { cancelAnimationFrame(zeichenLauf); zeichenT = ziel; zeichenZiehen(ziel); if (!ohneTab) weltTitel(); } }, dauer + 400);
     (function schritt(jetzt) {
@@ -5782,7 +5782,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     if (beimLaden === true && wieder && altSam === '1' && !root.classList.contains('etc-zeige-sammlung') && aufTafel.length) zeigeSammlung(true);
   }
   /* für die Wolke (wolke.js): dieselbe Sammlung und dieselben Handgriffe wie ein Klick auf die Zeile */
-  window.etcSeite = { lege: tafel, nimm: function (id) { nimmKarte(wer(id)); }, liegt: function () { return aufTafel.slice(); }, oben: function () { var k = tafelEl.querySelector('[data-karte]'); return k ? k.getAttribute('data-karte') : null; }, wer: wer, ansicht: function () { return ansicht; }, zeige: waehle, welten: hatPr, zeichen: function (t) { zeichenNach(t, hatPr); }, unten: hinweisKarte,
+  window.etcSeite = { lege: tafel, nimm: function (id) { nimmKarte(wer(id)); }, liegt: function () { return aufTafel.slice(); }, oben: function () { var k = tafelEl.querySelector('[data-karte]'); return k ? k.getAttribute('data-karte') : null; }, wer: wer, ansicht: function () { return ansicht; }, zeige: waehle, welten: hatPr, zeichen: function (t, ms) { zeichenNach(t, hatPr, ms); }, unten: hinweisKarte,
     graphLage: function () { return ansicht === 'graph' && graphen.netz && graphen.netz._lage ? graphen.netz._lage() : null; },
     graphZoom: function () { return graphen.netz && graphen.netz._zoom ? graphen.netz._zoom() : 1; },
     graphPassend: function () { if (graphen.netz && graphen.netz._passend) graphen.netz._passend(); } };
@@ -5967,7 +5967,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   var orig = document.querySelector('.etc .etc-welt-knopf');
   function api() { return window.etcSeite || null; }
   function welten() { var a = api(); return !!(a && a.welten); }  /* gibt es die zweite Welt (Projekte)? sonst zeigt das Zeichen Wolke oder Seite */
-  function zeichen(t) { var a = api(); if (a && !a.welten && a.zeichen) a.zeichen(t); }  /* 1: Kreis mit Strahlen = Wolke, 0: Kreis = Seite */
+  function zeichen(t) { var a = api(); if (a && !a.welten && a.zeichen) a.zeichen(t, bau && bau.dauer > 300 ? bau.dauer : 0); }  /* das Zeichen wechselt so lange, wie sich die Seite auf- oder abbaut (Christian, 07.12.26 nachts) */  /* 1: Kreis mit Strahlen = Wolke, 0: Kreis = Seite */
   function halb() { return Math.min(H, W) / 2; }
   function weit() { return kl(F * RAUM / Math.max(240, halb() - 60) * (W < H ? 1 : .8), 1000, 3800); }  /* Abstand, bei dem die ganze Wolke ins Fenster passt */
   function achsen(k) { var cy = Math.cos(k.yaw), sy = Math.sin(k.yaw), cp = Math.cos(k.pitch), sp = Math.sin(k.pitch); return { R: [cy, 0, -sy], U: [-sy * sp, cp, -cy * sp], D: [sy * cp, sp, cy * cp] }; }
@@ -6376,27 +6376,19 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       var so = [0, 0];
       if (bau.samW) {  /* der Zähler gibt die Karten frei, gleitet nach links und wird zur Überschrift der Sammlung */
         var sw = bau.samW, sm, sa;
-        if (sw.nr) {  /* der Stapel fliegt als Notiz hinunter (die Fläche der Pille geht unterwegs), setzt auf der Zahl der Karte auf und zieht sich
-                         dort zu einem feinen Rahmen um die Zahl auf, das Papier aus dem Zeichen; dann erscheint die Zahl darin und der Rahmen geht
-                         (Christian, 07.12.26 nachts: „um die Zahl im Fundus wird ein Rahmen gezogen, welcher das Papier aus dem Symbol ist“) */
-          var fz = weich(kl((U - .16) / .3, 0, 1)), c = function (j) { return sw.c0[j] + (sw.c1[j] - sw.c0[j]) * fz; };
-          sm = sanft(kl((U - .16) / .56, 0, 1));
-          var g = sanft(kl((U - .7) / .2, 0, 1)), fo = 1 - weich(kl((U - .9) / .1, 0, 1)); sa = weich(kl((U - .78) / .14, 0, 1));
-          var rd = (sw.bw - sw.nw) / 2, x0 = sw.l0 + rd, nx = x0 + (sw.x1 - x0) * sm, ny = sw.y0 + (sw.y1 - sw.y0) * sm;
-          for (var bi = 0; bi < sw.bl.length; bi++) sw.bl[bi].style.opacity = (1 - kl(sm * 2.5, 0, 1)).toFixed(3);  /* im Flug wird der Stapel zu einer Notiz; hinauf wird sie erst oben wieder zum Stapel */
-          sw.p.style.left = (nx - rd).toFixed(1) + 'px'; sw.p.style.top = (ny - sw.h / 2).toFixed(1) + 'px';
-          sw.p.style.background = 'rgba(' + sw.g0.slice(0, 3).join(',') + ',' + (sw.g0[3] * (1 - fz)).toFixed(3) + ')';
-          sw.p.style.borderColor = 'rgba(' + sw.b0.slice(0, 3).join(',') + ',' + (sw.b0[3] * (1 - fz)).toFixed(3) + ')';
-          sw.p.style.color = 'rgba(' + Math.round(c(0)) + ',' + Math.round(c(1)) + ',' + Math.round(c(2)) + ',' + c(3).toFixed(3) + ')';
-          if (g > 0) {
-            if (!sw.st) { var rb = sw.rc.getBoundingClientRect(); sw.st = [rb.left - .5, rb.top - .5, rb.width + 1, rb.height + 1]; }
-            var a0 = sw.st, tb = sw.tb, z = [tb[0] - a0[0], tb[1] - a0[1], tb[2] - a0[2], tb[3] - a0[3]];
-            sw.f.style.left = (a0[0] + z[0] * g).toFixed(1) + 'px'; sw.f.style.top = (a0[1] + z[1] * g).toFixed(1) + 'px';
-            sw.f.style.width = (a0[2] + z[2] * g).toFixed(1) + 'px'; sw.f.style.height = (a0[3] + z[3] * g).toFixed(1) + 'px';
-            sw.f.style.opacity = fo.toFixed(3); sw.p.style.opacity = '0';
-          } else { sw.st = null; sw.f.style.opacity = '0'; sw.p.style.opacity = '1'; }
+        if (sw.nr) {  /* das Quadrat oben rechts wird zum Rahmen um die Zahl (Aufbau in samWandelStart) */
+          var fz = weich(kl(U / .22, 0, 1)), fm = sanft(kl((U - .08) / .62, 0, 1)), fa = sanft(kl((U - .74) / .22, 0, 1));
+          sm = fm; sa = weich(kl((U - .7) / .16, 0, 1));
+          sw.p.style.background = 'rgba(' + sw.g0.slice(0, 3).join(',') + ',' + (sw.g0[3] * (1 - fz)).toFixed(3) + ')'; if (sw.sv) sw.sv.style.opacity = (1 - fz).toFixed(3);
+          var A = sw.a, B = sw.b, fL = A[0] + (B[0] - A[0]) * fm, fT = A[1] + (B[1] - A[1]) * fm, fW = A[2] + (B[2] - A[2]) * fm, fH = A[3] + (B[3] - A[3]) * fm, fR = A[4] + (B[4] - A[4]) * fm;
+          sw.f.style.left = fL.toFixed(1) + 'px'; sw.f.style.top = fT.toFixed(1) + 'px'; sw.f.setAttribute('width', fW.toFixed(1)); sw.f.setAttribute('height', fH.toFixed(1));
+          sw.fr.setAttribute('x', '.5'); sw.fr.setAttribute('y', '.5'); sw.fr.setAttribute('width', Math.max(0, fW - 1).toFixed(1)); sw.fr.setAttribute('height', Math.max(0, fH - 1).toFixed(1)); sw.fr.setAttribute('rx', fR.toFixed(1));
+          var kf = function (j) { return sw.k0[j] + (sw.k1[j] - sw.k0[j]) * fm; };
+          sw.fr.setAttribute('stroke', 'rgba(' + Math.round(kf(0)) + ',' + Math.round(kf(1)) + ',' + Math.round(kf(2)) + ',' + kf(3).toFixed(3) + ')');
+          var um = 2 * (fW + fH);  /* an der Zahl baut sich der Rahmen ab, als würde er weggezeichnet; rückwärts baut er sich dort auf */
+          sw.fr.setAttribute('stroke-dasharray', um.toFixed(1) + ' ' + um.toFixed(1)); sw.fr.setAttribute('stroke-dashoffset', (um * fa).toFixed(1));
           sw.t.style.opacity = sa.toFixed(3);
-          so = [nx + sw.nw / 2 - sw.cx, ny - sw.y0];
+          so = [fL + fW / 2 - sw.cx, fT + fH / 2 - sw.y0];
         } else {
           sm = weich(kl((U - .15) / .6, 0, 1)); sa = kl((sm - .55) * 2.6, 0, 1);
           so = [sw.dx * sm, sw.dy * sm + Math.sin(Math.PI * sm) * 14];  /* zur Überschrift leicht durchhängend */
@@ -6566,18 +6558,20 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     p.innerHTML = samK.innerHTML; p.className = 'ew-stapel';
     p.style.cssText = 'position:fixed;left:' + sr.left + 'px;top:' + sr.top + 'px;width:' + sr.width + 'px;height:' + sr.height + 'px;display:flex;align-items:center;justify-content:center;line-height:' + (sr.height - 2 * bw) + 'px;padding:0 ' + pd + 'px;box-sizing:border-box;white-space:nowrap;pointer-events:none;'
       + 'border:' + bw + 'px solid ' + cs.borderTopColor + ';border-radius:' + cs.borderTopLeftRadius + ';background:' + cs.backgroundColor + ';color:' + cs.color + ';font-variant-numeric:tabular-nums;transform-origin:50% 50%;will-change:transform,opacity';
-    if (nummer) {  /* zur Zahl der Karte: die kleine Zahl über dem Papierstapel geht hinaus, der Stapel fliegt schräg hinunter auf die Zahl der ersten
-                      sichtbaren Karte und löst sich in sie. Vorher flog die Zahl selbst, und war die Liste gescrollt, landete 03 auf einer 05 (Christian, 07.12.26 nachts) */
-      var ws = null, zs = p.querySelector('svg');
-      bauLage.appendChild(p);
-      var ww = 0, nw = zs.getBoundingClientRect().width, nc = getComputedStyle(tt);  /* ww mit dem Abstand vor der Zahl */
-      nummer.style.opacity = '0'; p.style.transformOrigin = '50% 50%';
-      var fr = document.createElement('div'), fw = farbwerte(nc.color); fr.style.cssText = 'position:fixed;box-sizing:border-box;border:1px solid rgba(' + fw.slice(0, 3).join(',') + ',' + (fw[3] * .5).toFixed(2) + ');border-radius:1.5px;pointer-events:none;opacity:0'; bauLage.appendChild(fr);
-      /* der Rahmen sitzt an der Schrift, nicht am Kasten der Zahl: rundum derselbe Abstand (Christian, 07.12.26 nachts: „gleicher Abstand zur Zahl, weniger aufdringlich“) */
+    if (nummer) {  /* zur Zahl der Karte: der Rahmen um den Stapel (das Quadrat oben rechts) fliegt hinunter und wird zum Rahmen um die Zahl der ersten
+                      sichtbaren Karte, der Stapel darin geht oben aus; an der Zahl baut sich der Rahmen ab wie weggezeichnet, rückwärts baut er sich dort
+                      auf und fliegt hinauf (Christian, 07.12.26 nachts: „der Rahmen, der das Symbol umrandet, ist das, was auch die Zahl umrandet, nicht das in
+                      der Mitte, und er baut sich auch auf und ab“). Vorher flog eine Zahl und landete bei gescrollter Liste auf einer anderen. */
+      var nc = getComputedStyle(tt), fw = farbwerte(nc.color), NS = 'http://www.w3.org/2000/svg', fs_ = document.createElementNS(NS, 'svg'), fr = document.createElementNS(NS, 'rect');
+      p.style.borderColor = 'transparent'; bauLage.appendChild(p);
+      fs_.setAttribute('style', 'position:fixed;left:0;top:0;overflow:visible;pointer-events:none'); fr.setAttribute('fill', 'none'); fr.setAttribute('stroke-width', '1'); fs_.appendChild(fr); bauLage.appendChild(fs_);
+      /* der Rahmen um die Zahl sitzt an der Schrift, nicht am Kasten der Zahl: rundum derselbe Abstand, 1 px in der Linienfarbe der Seite */
       var rg = document.createRange(); rg.selectNodeContents(tt); var gb = rg.getBoundingClientRect(), fs = parseFloat(nc.fontSize) || 11, gh = fs * .72, ga = 3, gm = gb.top + gb.height / 2 + fs * .04;
       if (gb.width < 2) gb = tr;
-      bau.samW = { p: p, w: ws, bw: sr.width, l0: sr.left, bl: p.querySelectorAll('.bl'), rc: p.querySelector('rect'), f: fr, tb: [gb.left - ga, gm - gh / 2 - ga, gb.width + 2 * ga, gh + 2 * ga], t: nummer, nr: true, ww: ww, nw: nw, r: sr.right, h: sr.height, cx: sr.left + sr.width / 2, x1: gb.left + gb.width / 2 - nw / 2, y0: sr.top + sr.height / 2, y1: gm,
-        c0: farbwerte(cs.color), c1: farbwerte(nc.color), g0: farbwerte(cs.backgroundColor), b0: farbwerte(cs.borderTopColor), pd: pd };
+      nummer.style.opacity = '0';
+      bau.samW = { p: p, sv: p.querySelector('svg'), f: fs_, fr: fr, t: nummer, nr: true, cx: sr.left + sr.width / 2, y0: sr.top + sr.height / 2,
+        a: [sr.left, sr.top, sr.width, sr.height, parseFloat(cs.borderTopLeftRadius) || 6], b: [gb.left - ga, gm - gh / 2 - ga, gb.width + 2 * ga, gh + 2 * ga, 1.5],
+        k0: farbwerte(cs.borderTopColor), k1: [fw[0], fw[1], fw[2], fw[3] * .5], g0: farbwerte(cs.backgroundColor) };
       return true;
     }
     var hk = kette.cloneNode(false), innen = kettenEnde(hk, kette), t = tt.cloneNode(true);
@@ -6623,7 +6617,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       if (li && li.offsetParent) { var r = li.getBoundingClientRect(), ir = ih.getBoundingClientRect(); if (r.top < ir.top + 30 || r.bottom > ir.bottom - 30) ih.scrollTop += r.top - ir.top - ir.height * .4; }
     }
     hov = -1; tast = -1; schwung = [0, 0]; zieht = null; cv.classList.remove('zieht', 'zeigt');
-    phase = 'ab'; huelle.classList.add('bau'); frei(); zeichen(0); bauStart(1, schnell === true, zuegig === true);
+    phase = 'ab'; huelle.classList.add('bau'); frei(); bauStart(1, schnell === true, zuegig === true); zeichen(0);
   }
   function schluss() {
     bauWeg(); phase = 'aus'; if (lauf) cancelAnimationFrame(lauf); lauf = 0; zeichen(0);
