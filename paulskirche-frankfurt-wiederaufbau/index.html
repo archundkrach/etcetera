@@ -171,6 +171,8 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
 .etc .etc-graph { position: relative; }
 .etc .etc-graph canvas { display: block; touch-action: none; cursor: grab; }
 .etc .etc-graph-info { position: absolute; left: var(--rand); right: var(--rand); bottom: 14px; color: var(--grau); pointer-events: none; }
+/* Schrift über Karte und Graph bekommt einen Hof in der Grundfarbe, damit Punkte darunter sie nicht zerschneiden; kein Grund, kein Verlauf (Claude, 07.12.26) */
+.etc .etc-graph-info, .etc .etc-karte-filter button, .etc .etc-karte-zeit-text { text-shadow: 0 0 2px var(--grund), 0 0 4px var(--grund), 0 0 6px var(--grund); }
 
 /* Tafel links: alle Bilder untereinander über die ganze Breite, ohne Beschriftung; in der Sammlung mit Nummer */
 .etc .etc-raster { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; padding: 18px var(--rand) 0; }

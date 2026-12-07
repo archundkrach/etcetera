@@ -171,6 +171,8 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
 .etc .etc-graph { position: relative; }
 .etc .etc-graph canvas { display: block; touch-action: none; cursor: grab; }
 .etc .etc-graph-info { position: absolute; left: var(--rand); right: var(--rand); bottom: 14px; color: var(--grau); pointer-events: none; }
+/* Schrift über Karte und Graph bekommt einen Hof in der Grundfarbe, damit Punkte darunter sie nicht zerschneiden; kein Grund, kein Verlauf (Claude, 07.12.26) */
+.etc .etc-graph-info, .etc .etc-karte-filter button, .etc .etc-karte-zeit-text { text-shadow: 0 0 2px var(--grund), 0 0 4px var(--grund), 0 0 6px var(--grund); }
 
 /* Tafel links: alle Bilder untereinander über die ganze Breite, ohne Beschriftung; in der Sammlung mit Nummer */
 .etc .etc-raster { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; padding: 18px var(--rand) 0; }
@@ -3271,7 +3273,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   var wahlListe = el('div', 'etc-wahl-liste'); wahlListe.hidden = true;
   /* Bilder stehen nicht in den Listen, sondern auf der Tafel; das Menü richtet sich nach dem Fundus */
   var suchPunkt = el('button', 'etc-wahl-punkt', 'suchen'); suchPunkt.type = 'button'; suchPunkt.setAttribute('data-wert', '__suche');
-  suchPunkt.title = 'oder einfach lostippen · Pfeiltasten wählen, Enter öffnet · Doppelklick auf die Leiste';
+  suchPunkt.title = 'oder einfach lostippen, oder doppelt auf die Kopfleiste klicken · Pfeiltasten wählen, Enter öffnet';
   function menuBauen() {
     wahlListe.innerHTML = '';
     /* oben suchen, unten über (Christian, 24.11.) */
@@ -3456,7 +3458,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   }
   /* Suchtext eines Eintrags (Titel, Angaben, Tags; kommt fertig gefaltet aus seite.py), einmal gelesen */
   function suchHs(e) { return e.hs === undefined ? (e.hs = e.li.getAttribute('data-such') || '') : e.hs; }
-  function trifft(t, w) { var i = t.indexOf(w); return i === 0 || (i > 0 && wortRx(w).test(t)); }  /* erst billig nachsehen, dann am Wortanfang prüfen */
+  function trifft(t, w) { if (UMSCHRIFT.test(w)) return wortRx(w).test(t); var i = t.indexOf(w); return i === 0 || (i > 0 && wortRx(w).test(t)); }  /* erst billig nachsehen, dann am Wortanfang prüfen */
   function trifftEin(e, worte) {
     var hs = suchHs(e), i, alle = true;
     for (i = 0; i < worte.length; i++) if (!trifft(hs, worte[i])) { alle = false; break; }
@@ -3482,7 +3484,10 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   function faltGleich(t) {  /* je Zeichen falten, damit Stellen im Originaltext gleich bleiben */
     var f = ''; for (var i = 0; i < t.length; i++) { var c = falt(t[i]); f += c.length === 1 ? c : t[i]; } return f;
   }
-  function wortRx(w) { return WRX[w] || (WRX[w] = new RegExp('(^|[^\\p{L}\\p{N}])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'u')); }
+  /* „strasse“ findet Straße, „maerkli“ Märkli: ae/oe/ue dürfen für den Umlaut stehen, ss für ß und umgekehrt (Claude, 07.12.26) */
+  var UMSCHRIFT = /[aou]e|ss|ß/;
+  function muster(w) { return w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/([aou])e/g, '$1e?').replace(/ss|ß/g, '(?:ss|ß)'); }
+  function wortRx(w) { return WRX[w] || (WRX[w] = new RegExp('(^|[^\\p{L}\\p{N}])' + muster(w), 'u')); }
   function wortStelle(t, w) { var m = wortRx(w).exec(t); return m ? m.index + m[1].length : -1; }
   function passt(t, worte) { return worte.every(function (w) { return wortRx(w).test(t); }); }
   /* Suchwörter in den Notizen der Sammlung invertiert hinterlegen, wie eine ausgewählte Zeile (Christian, 04.12.26) */
@@ -3491,7 +3496,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       var p = m.parentNode; p.replaceChild(document.createTextNode(m.textContent), m); p.normalize();
     });
     var q = sucheAn ? letzteSuche : ''; if (!q) return null;
-    var worte = q.split(/\s+/).filter(Boolean).map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); });
+    var worte = q.split(/\s+/).filter(Boolean).map(muster);
     var rx = new RegExp('(^|[^\\p{L}\\p{N}])((?:' + worte.join('|') + ')[\\p{L}\\p{N}]*)', 'giu'), erste = null;
     var ziel = id ? tafelEl.querySelector('[data-karte="' + id + '"]') : null;
     var tw = document.createTreeWalker(tafelEl, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
@@ -4021,7 +4026,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     var touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
     var stand = KD.punkte.length + ' Orte · ' + (touch
       ? 'Tippen legt in die Sammlung · mit zwei Fingern zoomen, doppelt tippen setzt zurück'
-      : 'Klick legt in die Sammlung · ziehen, scrollen, Doppelklick setzt zurück');
+      : 'Klick legt in die Sammlung · ziehen, zoomen, Doppelklick setzt zurück');
     info.textContent = stand; box.appendChild(cv); box.appendChild(info);
     var prNah = {};  /* in „et cetera“: Projekte und alles, was im Graphen direkt mit ihnen verbunden ist */
     if (GD_NETZ) {
@@ -4216,6 +4221,9 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     cv.addEventListener('dblclick', function () { eigen = false; einpassen(); zeichne(); });
     cv.addEventListener('wheel', function (ev) {
       ev.preventDefault(); var r = cv.getBoundingClientRect();
+      /* wie im Graphen: zwei Finger am Trackpad verschieben die Karte, Aufziehen und das Mausrad zoomen (Claude, 07.12.26) */
+      var pad = ev.deltaMode === 0 && (ev.wheelDeltaY === undefined || Math.abs(ev.wheelDeltaY) % 120 !== 0 || !!ev.deltaX);
+      if (pad && !ev.ctrlKey) { ox -= ev.deltaX; oy -= ev.deltaY; eigen = true; zeichne(); return; }
       zoomUm(ev.clientX - r.left, ev.clientY - r.top, z * Math.exp(-ev.deltaY * 0.0015));
     }, { passive: false });
     window.addEventListener('resize', function () { if (document.body.contains(box) && host.style.display !== 'none') groesse(); });
@@ -4235,7 +4243,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     var touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
     var stand = GD.nodes.length + ' Punkte · ' + GD.edges.length + ' Verbindungen · ' + (touch
       ? 'Tippen legt in die Sammlung · mit zwei Fingern zoomen, doppelt tippen setzt zurück'
-      : 'Klick legt in die Sammlung · ziehen, scrollen, Doppelklick setzt zurück');
+      : 'Klick legt in die Sammlung · ziehen, zoomen, Doppelklick setzt zurück');
     info.textContent = stand;
     box.appendChild(cv); box.appendChild(info);
     var N = GD.nodes.map(function (n, i) {
@@ -5473,7 +5481,9 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
      Tippen irgendwo in der Wolke schreibt hinein. Was passt, bleibt hell und trägt seinen Namen, der Rest tritt zurück; ↓ ↑ gehen die Treffer durch,
      Enter holt den Treffer mit seinen Verbindungen heran, Esc leert die Suche. Zur Seite geht es weiter über das Zeichen, Esc, Aufziehen oder den Zähler. */
   function grund(t) { return (t || '').toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
-  N.forEach(function (n) { n.such = ' ' + grund(n.t) + ' ' + grund(n.id); });
+  /* „maerkli“ findet Märkli, „markli“ auch: der Name steht zusätzlich mit ae/oe/ue im Suchtext (Claude, 07.12.26) */
+  function umschrift(t) { return (t || '').replace(/[äöüÄÖÜ]/g, function (c) { return { ä: 'ae', ö: 'oe', ü: 'ue', Ä: 'Ae', Ö: 'Oe', Ü: 'Ue' }[c]; }); }
+  N.forEach(function (n) { n.such = ' ' + grund(n.t) + ' ' + grund(n.id) + (/[äöüÄÖÜ]/.test(n.t) ? ' ' + grund(umschrift(n.t)) : ''); });
   var treffer = {}, trefferL = [], suchWort = '';
   function suche(text) {
     var w = grund(text).trim(); if (w === suchWort) return; suchWort = w; treffer = {}; trefferL = []; tast = -1;
