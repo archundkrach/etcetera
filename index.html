@@ -5727,11 +5727,11 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       }
       var so = [0, 0];
       if (bau.samW) {  /* der Zähler gibt die Karten frei, gleitet nach links und wird zur Überschrift der Sammlung */
-        var sw = bau.samW, sm = weich(kl((U - .2) / .6, 0, 1)), sa = kl((sm - .55) * 2.6, 0, 1);
-        so = [sw.dx * sm, sw.dy * sm + Math.sin(Math.PI * sm) * 14];
-        sw.p.style.transform = 'translate(' + so[0].toFixed(1) + 'px,' + so[1].toFixed(1) + 'px) scale(' + (1 + Math.sin(Math.PI * kl(U / .25, 0, 1)) * .12).toFixed(3) + ')';
+        var sw = bau.samW, sm = weich(kl((U - .15) / .6, 0, 1)), sa = kl((sm - (sw.nr ? .7 : .55)) * (sw.nr ? 3.4 : 2.6), 0, 1);
+        so = [sw.dx * sm, sw.dy * sm + Math.sin(Math.PI * sm) * (sw.nr ? -30 : 14)];  /* zur Zahl in einem Bogen nach oben, zur Überschrift leicht durchhängend */
+        sw.p.style.transform = 'translate(' + so[0].toFixed(1) + 'px,' + so[1].toFixed(1) + 'px) scale(' + ((1 + Math.sin(Math.PI * kl(U / .25, 0, 1)) * .12) * (1 + (sw.s1 - 1) * sm)).toFixed(3) + ')';
         sw.p.style.opacity = (1 - sa).toFixed(3); sw.t.style.opacity = sa.toFixed(3);
-        sw.t.style.transform = 'translateX(' + ((1 - sa) * 10).toFixed(1) + 'px)';
+        if (!sw.nr) sw.t.style.transform = 'translateX(' + ((1 - sa) * 10).toFixed(1) + 'px)';
       }
       if (bau.sam) for (i = 0; i < bau.sam.length; i++) {  /* die Karten der Sammlung aus dem Zähler, der dabei weiterzieht */
         var sk = bau.sam[i], se = weich(kl((U - .12 - sk.v) / .55, 0, 1)), ss = sk.s0 + (1 - sk.s0) * se, sb = Math.sin(Math.PI * se) * 40;
@@ -5838,6 +5838,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       k.style.cssText = 'position:fixed;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + Math.min(r.height, Math.min(H, tr.bottom) - r.top) + 'px;overflow:hidden;margin:0;box-sizing:border-box;'
         + 'pointer-events:none;transform-origin:0 0;will-change:transform,opacity;opacity:0';
       hl.appendChild(k); bau.weg.push(el);
+      if (!zahl) { var po = el.querySelector('.etc-pos'), pk = k.querySelector('.etc-pos'); if (po && pk && po.offsetParent) bau.samPos = { o: po, k: pk }; }
       bau.sam.push({ el: k, dx: r.left - px, dy: r.top - py, s0: kl(40 / r.width, .03, .3), v: zahl * .055 });
       zahl++;
     }
@@ -5861,7 +5862,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       var wk = k.querySelector('.etc-welt-knopf'); if (wk) wk.style.visibility = 'hidden';  /* das Zeichen steht schon als Knopf der Wolke an derselben Stelle */
       var mz = el.closest('.etc-links') && (el.querySelector('.etc-wahl-knopf:not([hidden])') || el.querySelector('.etc-suche-box:not([hidden])'));
       var tt = el.querySelector('.etc-tafel-titel');
-      if (tt && tt.offsetParent && !bau.samW && !samK.hidden) { var tk = k.querySelector('.etc-tafel-titel'); if (tk && samWandelStart(tt, aussen)) tk.style.visibility = 'hidden'; }
+      if (tt && tt.offsetParent && !bau.samW && !samK.hidden && !(bau.samPos && samWandelStart(bau.samPos.o, null, bau.samPos.k))) { var tk = k.querySelector('.etc-tafel-titel'); if (tk && samWandelStart(tt, aussen)) tk.style.visibility = 'hidden'; }
       if (mz && mz.offsetParent && !bau.wandel) { var mk = k.querySelector('.' + mz.classList[0] + ':not([hidden])'); if (mk) { mk.style.visibility = 'hidden'; wandelStart(mz, aussen); } }
       k.style.cssText = 'position:fixed;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;margin:0;box-sizing:border-box;pointer-events:none;will-change:transform,opacity;opacity:0';
       innen.appendChild(k); bauLage.appendChild(aussen);
@@ -5878,16 +5879,21 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   }
   /* Christian, 07.12.26: „das Feld Sammlung in der Wolke irgendwohin sinnvoll animieren“: der Zähler oben rechts schwillt kurz an,
      die Karten ziehen aus ihm, er gleitet nach links an den Anfang der Kopfleiste der Sammlung und wird dort zu ihrer Überschrift */
-  function samWandelStart(tt, kette) {
+  function samWandelStart(tt, kette, nummer) {  /* nummer: die Zahl 01 der ersten Karte (im Abbild der Karte); dann landet der Zähler dort (Christian, 07.12.26) */
     var sr = samK.getBoundingClientRect(), tr = tt.getBoundingClientRect(); if (sr.width < 4 || tr.width < 4) return false;
     var cs = getComputedStyle(samK), p = document.createElement('div');
     p.textContent = samK.textContent;
     p.style.cssText = 'position:fixed;left:' + sr.left + 'px;top:' + sr.top + 'px;height:' + sr.height + 'px;line-height:' + sr.height + 'px;padding:0 12px;box-sizing:border-box;white-space:nowrap;pointer-events:none;'
       + 'border-radius:' + cs.borderTopLeftRadius + ';background:' + cs.backgroundColor + ';color:' + cs.color + ';font-variant-numeric:tabular-nums;transform-origin:50% 50%;will-change:transform,opacity';
+    if (nummer) {  /* der Zähler schrumpft auf die Zahl und geht in ihr auf */
+      nummer.style.opacity = '0'; bauLage.appendChild(p);
+      bau.samW = { p: p, t: nummer, dx: (tr.left + tr.width / 2) - (sr.left + sr.width / 2), dy: (tr.top + tr.height / 2) - (sr.top + sr.height / 2), s1: kl(tr.height / sr.height, .5, 1), nr: true };
+      return true;
+    }
     var hk = kette.cloneNode(false), innen = kettenEnde(hk, kette), t = tt.cloneNode(true);
     t.style.cssText = 'position:fixed;left:' + tr.left + 'px;top:' + tr.top + 'px;width:' + (tr.width + 2) + 'px;height:' + tr.height + 'px;margin:0;white-space:nowrap;pointer-events:none;opacity:0;will-change:transform,opacity';
     innen.appendChild(t); bauLage.appendChild(hk); bauLage.appendChild(p);
-    bau.samW = { p: p, t: t, dx: tr.left - 12 - sr.left, dy: (tr.top + tr.height / 2) - (sr.top + sr.height / 2) };
+    bau.samW = { p: p, t: t, dx: tr.left - 12 - sr.left, dy: (tr.top + tr.height / 2) - (sr.top + sr.height / 2), s1: 1 };
     return true;
   }
   function wandelStart(mz, kette) {
@@ -5913,7 +5919,9 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     if (phase !== 'wolke') return;
     try { sessionStorage.removeItem('etc-oben'); } catch (e) {}
     var a0 = api(); if (a0 && a0.unten) { try { a0.unten(); } catch (e) {} }  /* die Seite richtet sich auf die Ankunft ein (Hinweise beim ersten Besuch) */
-    if (a0 && a0.graphPassend) a0.graphPassend();  /* die Wolke legt sich in den ganzen Graph */
+    /* hinunter kommt man im Index an, nicht im Graph oder auf der Karte (Christian, 07.12.26: „auf der 2D-Seite bitte den Index anzeigen,
+       nicht zum 2D-Graf wechseln“); vorher legte sich die Wolke in den Graph, wenn man von dort heraufgekommen war */
+    if (a0 && a0.ansicht && a0.zeige && (a0.ansicht() === 'graph' || a0.ansicht() === 'karte')) a0.zeige('index');
     abgelegt.classList.remove('da'); weiter.blur();
     var ih = seite && seite.querySelector('.etc-ihalt');
     if (sel >= 0 && ih && ih.offsetParent) {  /* die Liste steht dort, wo der gewählte Eintrag ist */
