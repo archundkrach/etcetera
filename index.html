@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow, noimageindex"><title>et</title><meta property="og:title" content="et"><meta property="og:image" content="https://archundkrach.github.io/etcetera/vorschau.png"><link rel="icon" type="image/png" sizes="32x32" href="projekte-favicon-32.png?v=47adf5db" media="(prefers-color-scheme: light)"><link rel="icon" type="image/png" sizes="32x32" href="projekte-favicon-32-dunkel.png?v=47adf5db" media="(prefers-color-scheme: dark)"><link rel="icon" type="image/png" sizes="192x192" href="projekte-favicon-192.png?v=47adf5db"><link rel="apple-touch-icon" href="projekte-apple-touch-icon.png?v=47adf5db"><link rel="preload" href="fonts/commissioner-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin><script>(function(){var m='auto';try{m=localStorage.getItem('etc-modus')||'auto'}catch(e){}var h=new Date().getHours();var n=m==='dunkel'||(m==='auto'&&(h<9||h>=18));document.documentElement.classList.toggle('nacht',n);document.documentElement.classList.add('js');setTimeout(function(){var e=document.getElementById('etc');if(!e||e.className.indexOf('etc-js')<0)document.documentElement.classList.remove('js')},5000);})();(function(){try{var d=document.documentElement,n=performance.getEntriesByType('navigation')[0],s=null;try{s=sessionStorage.getItem('etc-suche-start')}catch(e){}var o=null;try{o=sessionStorage.getItem('etc-oben')}catch(e){}if(((o&&n&&n.type==='reload')||(!location.hash&&!s&&(!n||n.type!=='back_forward')))&&matchMedia('(min-width: 801px) and (hover: hover)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('etc-wolke-vor');var l=document.createElement('link');l.rel='preload';l.as='image';l.href='wolke-atlas.jpg?v=198ff65dae';document.head.appendChild(l);setTimeout(function(){if(!window.etcWolkeDa)d.classList.remove('etc-wolke-vor')},4000);}}catch(e){}})();</script><style>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow, noimageindex"><title>et</title><meta property="og:title" content="et"><meta property="og:image" content="https://archundkrach.github.io/etcetera/vorschau.png"><link rel="icon" type="image/png" sizes="32x32" href="projekte-favicon-32.png?v=6a1345f7" media="(prefers-color-scheme: light)"><link rel="icon" type="image/png" sizes="32x32" href="projekte-favicon-32-dunkel.png?v=6a1345f7" media="(prefers-color-scheme: dark)"><link rel="icon" type="image/png" sizes="192x192" href="projekte-favicon-192.png?v=6a1345f7"><link rel="apple-touch-icon" href="projekte-apple-touch-icon.png?v=6a1345f7"><link rel="preload" href="fonts/commissioner-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin><script>(function(){var m='auto';try{m=localStorage.getItem('etc-modus')||'auto'}catch(e){}var h=new Date().getHours();var n=m==='dunkel'||(m==='auto'&&(h<9||h>=18));document.documentElement.classList.toggle('nacht',n);document.documentElement.classList.add('js');setTimeout(function(){var e=document.getElementById('etc');if(!e||e.className.indexOf('etc-js')<0)document.documentElement.classList.remove('js')},5000);})();(function(){try{var d=document.documentElement,n=performance.getEntriesByType('navigation')[0],s=null;try{s=sessionStorage.getItem('etc-suche-start')}catch(e){}var o=null;try{o=sessionStorage.getItem('etc-oben')}catch(e){}if(((o&&n&&n.type==='reload')||(!location.hash&&!s&&(!n||n.type!=='back_forward')))&&matchMedia('(min-width: 801px) and (hover: hover)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('etc-wolke-vor');var l=document.createElement('link');l.rel='preload';l.as='image';l.href='wolke-atlas.jpg?v=198ff65dae';document.head.appendChild(l);setTimeout(function(){if(!window.etcWolkeDa)d.classList.remove('etc-wolke-vor')},4000);}}catch(e){}})();</script><style>
 body { margin: 0; background: #fff; }
 html.nacht body { background: #000; }
 /* Schrift: Commissioner (SIL Open Font License), variabel mit Flare-Achse, selbst gehostet unter fonts/ */
 @font-face { font-family: "Commissioner Flare"; font-style: normal; font-weight: 100 900; font-display: swap;
   src: url("fonts/commissioner-latin-full-normal.woff2") format("woff2-variations"); }
 .etc { --grund: #fff; --ink: #000; --grau: #8a8a8a; --linie: rgba(0,0,0,.6); --haar: rgba(0,0,0,.14);
-  --feld: rgba(246,246,246,.94); --feldrand: #c8c8c8; --pfeil: #333; --spalte: 10ch; --pos: 3ch; --rand: 28px;
+  --feld: rgba(0,0,0,.02); --feldrand: #c8c8c8; --pfeil: #333; --spalte: 10ch; --pos: 3ch; --rand: 28px;
   font: 300 14px/1.45 "Commissioner Flare", "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: 0.005em; color: var(--ink); background: var(--grund);
   -webkit-font-smoothing: antialiased; }
 .etc * { box-sizing: border-box; }
@@ -402,7 +402,7 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
 
 /* Nacht: schwarzer Grund, weiße Schrift (Klasse „nacht“ am html, gesetzt im Kopf) */
 .nacht .etc { --grund: #000; --ink: #fff; --linie: rgba(255,255,255,.5); --haar: rgba(255,255,255,.2);
-  --feld: rgba(74,74,74,.92); --feldrand: #5a5a5a; --pfeil: #ddd; }
+  --feld: rgba(255,255,255,.16); --feldrand: rgba(255,255,255,.38); --pfeil: #ddd; }
 .nacht .etc .etc-auf-tafel > details > summary .etc-typ, .nacht .etc .etc-auf-tafel > details > summary .etc-nr { color: rgba(0,0,0,.55); }
 .nacht .etc .etc-wahl-knopf { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 12'%3E%3Cpath d='M1 4.5 4 1.5 7 4.5M1 7.5 4 10.5 7 7.5' fill='none' stroke='%23ddd' stroke-width='1.3'/%3E%3C/svg%3E"); }
 .nacht .etc .etc-wahl-liste { background: #2a2a2a; color: #fff; box-shadow: 0 0 0 .5px rgba(255,255,255,.2), 0 10px 30px rgba(0,0,0,.6); }
@@ -3331,7 +3331,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
      (er bleibt so groß), dann wachsen alle Strahlen zugleich heraus (und zurück). Neu gezeichnet am 05.12.26, siehe favicon/zeichen.py. */
   var hatPr = false && reihe.some(function (k) { return WELT[k] === 'pr'; });  /* false: Schalter PROJEKTE_WELT */
   var weltKnopf = el('button', 'etc-welt-knopf'); weltKnopf.type = 'button';
-  var ZEICHEN = {"m":96,"kreis":[87.4,74.7,88.9,74.3,90.4,74.0,92.0,73.9,93.5,73.9,95.0,74.0,96.5,74.2,98.0,74.4,99.4,74.8,100.8,75.3,102.2,75.8,103.5,76.2,104.9,76.7,106.2,77.2,107.5,78.0,108.7,78.8,109.8,79.7,111.0,80.6,112.1,81.6,113.1,82.6,114.1,83.8,115.1,84.9,116.0,86.1,116.9,87.4,117.6,88.8,118.1,90.2,118.5,91.7,119.0,93.2,119.3,94.8,119.6,96.4,119.6,98.0,119.5,99.6,119.3,101.2,119.0,102.8,118.5,104.4,117.8,105.8,116.9,107.2,116.1,108.6,115.3,110.0,114.3,111.3,113.2,112.5,112.0,113.6,110.7,114.5,109.4,115.4,108.0,116.2,106.5,116.9,105.0,117.4,103.5,117.9,102.0,118.3,100.5,118.7,98.9,118.8,97.3,118.7,95.8,118.5,94.3,118.3,92.8,118.1,91.3,117.8,89.8,117.4,88.4,116.9,87.0,116.4,85.6,115.8,84.2,115.1,83.0,114.2,81.8,113.3,80.6,112.3,79.5,111.3,78.3,110.2,77.3,109.1,76.4,107.8,75.7,106.4,75.0,105.0,74.4,103.6,74.0,102.1,73.7,100.6,73.5,99.0,73.2,97.5,73.0,96.0,73.0,94.4,73.1,92.8,73.3,91.3,73.7,89.7,74.0,88.2,74.4,86.6,74.9,85.1,75.6,83.6,76.3,82.1,77.1,80.7,78.1,79.3,79.2,78.1,80.5,77.0,81.8,76.0,83.2,75.1,84.6,74.2,86.1,73.4,87.7,72.8,89.3,72.4,90.9,72.2],"kreisB":[3.56,3.56,3.57,3.54,3.47,3.42,3.42,3.49,3.6,3.66,3.64,3.55,3.44,3.39,3.39,3.41,3.42,3.4,3.4,3.45,3.54,3.63,3.65,3.59,3.5,3.44,3.46,3.55,3.65,3.71,3.73,3.74,3.78,3.83,3.85,3.81,3.72,3.63,3.61,3.66,3.77,3.84,3.85,3.79,3.73,3.69,3.68,3.67,3.61,3.54,3.51,3.54,3.65,3.75,3.79,3.75,3.65,3.58,3.56,3.59,3.61,3.61,3.6,3.61,3.67,3.74,3.78,3.74,3.62,3.49,3.42,3.43,3.49,3.53,3.53,3.5,3.48,3.49,3.51,3.49,3.41,3.31,3.24,3.27,3.37,3.49,3.56,3.57,3.54,3.51,3.53,3.52,3.38,3.18,3.0,2.95],"r":23.5,"kern":0.44,"kappe":0.55,"strahlen":[[96.0,96.0,96.3,94.1,96.6,92.1,96.9,90.2,97.2,88.3,97.4,86.4,97.7,84.4,98.1,82.5,98.4,80.6,98.8,78.7,99.2,76.8,99.8,74.9,100.2,73.0,100.7,71.1,101.2,69.2,101.8,67.3,102.4,65.5,103.0,63.6,103.7,61.8,104.4,59.9,105.0,58.1,105.5,56.2,105.9,54.2,106.4,52.4,106.9,50.5,107.4,48.6,107.8,46.7,108.2,44.8,108.5,42.9,108.8,40.9,108.9,39.0,109.3,37.0,109.7,35.1,110.1,33.2,110.4,31.3,110.7,29.4,111.0,27.4,111.2,25.5,111.4,23.6,111.6,21.6],[96.0,96.0,97.6,95.3,99.2,94.6,100.8,93.9,102.4,93.2,104.0,92.5,105.6,91.8,107.2,91.2,108.8,90.5,110.4,89.8,112.0,89.0,113.5,88.1,115.0,87.3,116.6,86.4,118.1,85.5,119.5,84.6,121.1,83.7,122.5,82.8,123.9,81.7,125.3,80.5,126.7,79.4,128.2,78.5,129.7,77.5,131.1,76.6,132.6,75.6,134.2,74.8,135.7,73.9,137.1,73.0,138.6,72.0,140.2,71.3,141.9,70.7,143.5,70.1,145.1,69.4,146.7,68.7,148.4,68.2,150.0,67.5,151.6,66.9,153.3,66.3,155.0,65.9,156.8,65.6],[96.0,96.0,97.8,96.9,99.5,97.8,101.3,98.7,103.0,99.7,104.7,100.7,106.4,101.7,108.1,102.6,109.9,103.6,111.6,104.6,113.3,105.6,115.0,106.6,116.7,107.6,118.4,108.6,120.2,109.5,121.9,110.4,123.7,111.3,125.4,112.3,127.0,113.4,128.7,114.5,130.5,115.4,132.3,116.2,134.0,117.2,135.7,118.1,137.5,119.1,139.2,120.0,141.0,120.9,142.7,121.8,144.6,122.5,146.5,123.1,148.4,123.7,150.3,124.4,152.1,125.1,154.0,125.7,156.0,126.1,158.0,126.5,160.0,127.0,161.9,127.4,163.9,127.9,165.9,128.4],[96.0,96.0,95.9,97.7,95.7,99.4,95.5,101.1,95.3,102.7,95.2,104.4,95.0,106.1,94.8,107.8,94.6,109.5,94.4,111.1,94.2,112.8,93.9,114.5,93.6,116.2,93.4,117.8,93.3,119.5,93.2,121.2,93.1,122.9,92.8,124.6,92.5,126.3,92.3,127.9,92.2,129.6,92.1,131.3,92.0,133.0,91.8,134.7,91.6,136.4,91.4,138.1,91.1,139.7,90.8,141.4,90.4,143.1,90.1,144.7,90.0,146.4,89.8,148.1,89.5,149.8,89.1,151.4,88.6,153.1,88.3,154.7,88.1,156.4,87.8,158.1,87.5,159.7,87.2,161.4],[96.0,96.0,94.3,96.9,92.6,97.8,90.9,98.7,89.2,99.6,87.5,100.5,85.8,101.4,84.1,102.3,82.4,103.1,80.6,104.0,78.9,104.8,77.2,105.7,75.4,106.5,73.7,107.4,72.0,108.2,70.2,109.0,68.4,109.6,66.5,110.2,64.7,111.0,63.0,111.9,61.3,112.7,59.5,113.4,57.6,114.0,55.8,114.8,54.2,115.7,52.5,116.8,50.9,117.8,49.2,118.7,47.5,119.6,45.9,120.7,44.4,121.9,42.9,123.1,41.4,124.4,39.8,125.5,38.3,126.7,36.7,127.9,35.2,129.2,33.7,130.4,32.2,131.7,30.7,132.9],[96.0,96.0,94.4,95.1,92.8,94.3,91.3,93.4,89.7,92.6,88.1,91.8,86.5,91.0,84.8,90.2,83.2,89.4,81.6,88.6,80.0,87.8,78.4,87.0,76.8,86.2,75.2,85.4,73.6,84.6,71.9,84.0,70.2,83.3,68.6,82.5,67.0,81.8,65.3,81.1,63.6,80.5,61.9,79.8,60.2,79.2,58.5,78.7,56.7,78.2,55.0,77.6,53.4,76.8,51.7,76.1,50.0,75.5,48.4,74.8,46.7,74.1,45.1,73.4,43.4,72.7,41.8,71.9,40.3,70.9,38.8,69.9,37.3,68.9,35.8,67.9,34.3,66.8,32.9,65.6]],"strahlenB":[[4.47,4.42,4.51,4.6,4.63,4.63,4.66,4.68,4.63,4.54,4.53,4.67,4.84,4.85,4.66,4.44,4.36,4.43,4.5,4.48,4.4,4.34,4.31,4.26,4.19,4.19,4.33,4.5,4.55,4.4,4.23,4.2,4.33,4.46,4.46,4.37,4.29,4.14,3.77,3.53],[4.63,4.64,4.7,4.78,4.8,4.72,4.58,4.53,4.64,4.82,4.93,4.84,4.64,4.47,4.47,4.58,4.66,4.63,4.5,4.38,4.32,4.3,4.29,4.29,4.33,4.41,4.46,4.42,4.3,4.24,4.33,4.53,4.7,4.69,4.54,4.38,4.37,4.38,4.13,3.94],[4.44,4.41,4.32,4.28,4.38,4.58,4.68,4.58,4.41,4.36,4.47,4.6,4.62,4.55,4.48,4.43,4.34,4.22,4.17,4.26,4.36,4.31,4.1,3.93,3.97,4.13,4.25,4.24,4.19,4.18,4.2,4.19,4.17,4.25,4.41,4.48,4.37,4.06,3.65,3.55],[4.59,4.65,4.57,4.44,4.37,4.38,4.43,4.45,4.45,4.48,4.56,4.65,4.64,4.53,4.4,4.38,4.51,4.7,4.82,4.83,4.76,4.71,4.7,4.7,4.65,4.58,4.56,4.63,4.72,4.72,4.58,4.37,4.21,4.19,4.27,4.36,4.37,4.22,3.85,3.65],[4.75,4.68,4.56,4.51,4.57,4.65,4.67,4.66,4.66,4.71,4.73,4.64,4.46,4.31,4.3,4.42,4.55,4.58,4.52,4.45,4.43,4.44,4.4,4.33,4.3,4.37,4.51,4.58,4.5,4.31,4.15,4.11,4.16,4.2,4.19,4.19,4.24,4.19,3.86,3.58],[4.62,4.61,4.52,4.48,4.61,4.72,4.61,4.38,4.27,4.33,4.38,4.38,4.47,4.65,4.7,4.56,4.44,4.53,4.71,4.78,4.78,4.84,4.89,4.77,4.57,4.54,4.71,4.85,4.83,4.79,4.82,4.83,4.73,4.68,4.84,5.07,5.11,4.84,4.34,4.09]]}, KNOPF_LUPE = 1.8;
+  var FAV_LUPE = 1.57, ZEICHEN = {"m":96,"kreis":[87.4,74.7,88.9,74.3,90.4,74.0,92.0,73.9,93.5,73.9,95.0,74.0,96.5,74.2,98.0,74.4,99.4,74.8,100.8,75.3,102.2,75.8,103.5,76.2,104.9,76.7,106.2,77.2,107.5,78.0,108.7,78.8,109.8,79.7,111.0,80.6,112.1,81.6,113.1,82.6,114.1,83.8,115.1,84.9,116.0,86.1,116.9,87.4,117.6,88.8,118.1,90.2,118.5,91.7,119.0,93.2,119.3,94.8,119.6,96.4,119.6,98.0,119.5,99.6,119.3,101.2,119.0,102.8,118.5,104.4,117.8,105.8,116.9,107.2,116.1,108.6,115.3,110.0,114.3,111.3,113.2,112.5,112.0,113.6,110.7,114.5,109.4,115.4,108.0,116.2,106.5,116.9,105.0,117.4,103.5,117.9,102.0,118.3,100.5,118.7,98.9,118.8,97.3,118.7,95.8,118.5,94.3,118.3,92.8,118.1,91.3,117.8,89.8,117.4,88.4,116.9,87.0,116.4,85.6,115.8,84.2,115.1,83.0,114.2,81.8,113.3,80.6,112.3,79.5,111.3,78.3,110.2,77.3,109.1,76.4,107.8,75.7,106.4,75.0,105.0,74.4,103.6,74.0,102.1,73.7,100.6,73.5,99.0,73.2,97.5,73.0,96.0,73.0,94.4,73.1,92.8,73.3,91.3,73.7,89.7,74.0,88.2,74.4,86.6,74.9,85.1,75.6,83.6,76.3,82.1,77.1,80.7,78.1,79.3,79.2,78.1,80.5,77.0,81.8,76.0,83.2,75.1,84.6,74.2,86.1,73.4,87.7,72.8,89.3,72.4,90.9,72.2],"kreisB":[3.56,3.56,3.57,3.54,3.47,3.42,3.42,3.49,3.6,3.66,3.64,3.55,3.44,3.39,3.39,3.41,3.42,3.4,3.4,3.45,3.54,3.63,3.65,3.59,3.5,3.44,3.46,3.55,3.65,3.71,3.73,3.74,3.78,3.83,3.85,3.81,3.72,3.63,3.61,3.66,3.77,3.84,3.85,3.79,3.73,3.69,3.68,3.67,3.61,3.54,3.51,3.54,3.65,3.75,3.79,3.75,3.65,3.58,3.56,3.59,3.61,3.61,3.6,3.61,3.67,3.74,3.78,3.74,3.62,3.49,3.42,3.43,3.49,3.53,3.53,3.5,3.48,3.49,3.51,3.49,3.41,3.31,3.24,3.27,3.37,3.49,3.56,3.57,3.54,3.51,3.53,3.52,3.38,3.18,3.0,2.95],"r":23.5,"kern":0.44,"kappe":0.55,"strahlen":[[96.0,96.0,96.3,94.1,96.6,92.1,96.9,90.2,97.2,88.3,97.4,86.4,97.7,84.4,98.1,82.5,98.4,80.6,98.8,78.7,99.2,76.8,99.8,74.9,100.2,73.0,100.7,71.1,101.2,69.2,101.8,67.3,102.4,65.5,103.0,63.6,103.7,61.8,104.4,59.9,105.0,58.1,105.5,56.2,105.9,54.2,106.4,52.4,106.9,50.5,107.4,48.6,107.8,46.7,108.2,44.8,108.5,42.9,108.8,40.9,108.9,39.0,109.3,37.0,109.7,35.1,110.1,33.2,110.4,31.3,110.7,29.4,111.0,27.4,111.2,25.5,111.4,23.6,111.6,21.6],[96.0,96.0,97.6,95.3,99.2,94.6,100.8,93.9,102.4,93.2,104.0,92.5,105.6,91.8,107.2,91.2,108.8,90.5,110.4,89.8,112.0,89.0,113.5,88.1,115.0,87.3,116.6,86.4,118.1,85.5,119.5,84.6,121.1,83.7,122.5,82.8,123.9,81.7,125.3,80.5,126.7,79.4,128.2,78.5,129.7,77.5,131.1,76.6,132.6,75.6,134.2,74.8,135.7,73.9,137.1,73.0,138.6,72.0,140.2,71.3,141.9,70.7,143.5,70.1,145.1,69.4,146.7,68.7,148.4,68.2,150.0,67.5,151.6,66.9,153.3,66.3,155.0,65.9,156.8,65.6],[96.0,96.0,97.8,96.9,99.5,97.8,101.3,98.7,103.0,99.7,104.7,100.7,106.4,101.7,108.1,102.6,109.9,103.6,111.6,104.6,113.3,105.6,115.0,106.6,116.7,107.6,118.4,108.6,120.2,109.5,121.9,110.4,123.7,111.3,125.4,112.3,127.0,113.4,128.7,114.5,130.5,115.4,132.3,116.2,134.0,117.2,135.7,118.1,137.5,119.1,139.2,120.0,141.0,120.9,142.7,121.8,144.6,122.5,146.5,123.1,148.4,123.7,150.3,124.4,152.1,125.1,154.0,125.7,156.0,126.1,158.0,126.5,160.0,127.0,161.9,127.4,163.9,127.9,165.9,128.4],[96.0,96.0,95.9,97.7,95.7,99.4,95.5,101.1,95.3,102.7,95.2,104.4,95.0,106.1,94.8,107.8,94.6,109.5,94.4,111.1,94.2,112.8,93.9,114.5,93.6,116.2,93.4,117.8,93.3,119.5,93.2,121.2,93.1,122.9,92.8,124.6,92.5,126.3,92.3,127.9,92.2,129.6,92.1,131.3,92.0,133.0,91.8,134.7,91.6,136.4,91.4,138.1,91.1,139.7,90.8,141.4,90.4,143.1,90.1,144.7,90.0,146.4,89.8,148.1,89.5,149.8,89.1,151.4,88.6,153.1,88.3,154.7,88.1,156.4,87.8,158.1,87.5,159.7,87.2,161.4],[96.0,96.0,94.3,96.9,92.6,97.8,90.9,98.7,89.2,99.6,87.5,100.5,85.8,101.4,84.1,102.3,82.4,103.1,80.6,104.0,78.9,104.8,77.2,105.7,75.4,106.5,73.7,107.4,72.0,108.2,70.2,109.0,68.4,109.6,66.5,110.2,64.7,111.0,63.0,111.9,61.3,112.7,59.5,113.4,57.6,114.0,55.8,114.8,54.2,115.7,52.5,116.8,50.9,117.8,49.2,118.7,47.5,119.6,45.9,120.7,44.4,121.9,42.9,123.1,41.4,124.4,39.8,125.5,38.3,126.7,36.7,127.9,35.2,129.2,33.7,130.4,32.2,131.7,30.7,132.9],[96.0,96.0,94.4,95.1,92.8,94.3,91.3,93.4,89.7,92.6,88.1,91.8,86.5,91.0,84.8,90.2,83.2,89.4,81.6,88.6,80.0,87.8,78.4,87.0,76.8,86.2,75.2,85.4,73.6,84.6,71.9,84.0,70.2,83.3,68.6,82.5,67.0,81.8,65.3,81.1,63.6,80.5,61.9,79.8,60.2,79.2,58.5,78.7,56.7,78.2,55.0,77.6,53.4,76.8,51.7,76.1,50.0,75.5,48.4,74.8,46.7,74.1,45.1,73.4,43.4,72.7,41.8,71.9,40.3,70.9,38.8,69.9,37.3,68.9,35.8,67.9,34.3,66.8,32.9,65.6]],"strahlenB":[[4.47,4.42,4.51,4.6,4.63,4.63,4.66,4.68,4.63,4.54,4.53,4.67,4.84,4.85,4.66,4.44,4.36,4.43,4.5,4.48,4.4,4.34,4.31,4.26,4.19,4.19,4.33,4.5,4.55,4.4,4.23,4.2,4.33,4.46,4.46,4.37,4.29,4.14,3.77,3.53],[4.63,4.64,4.7,4.78,4.8,4.72,4.58,4.53,4.64,4.82,4.93,4.84,4.64,4.47,4.47,4.58,4.66,4.63,4.5,4.38,4.32,4.3,4.29,4.29,4.33,4.41,4.46,4.42,4.3,4.24,4.33,4.53,4.7,4.69,4.54,4.38,4.37,4.38,4.13,3.94],[4.44,4.41,4.32,4.28,4.38,4.58,4.68,4.58,4.41,4.36,4.47,4.6,4.62,4.55,4.48,4.43,4.34,4.22,4.17,4.26,4.36,4.31,4.1,3.93,3.97,4.13,4.25,4.24,4.19,4.18,4.2,4.19,4.17,4.25,4.41,4.48,4.37,4.06,3.65,3.55],[4.59,4.65,4.57,4.44,4.37,4.38,4.43,4.45,4.45,4.48,4.56,4.65,4.64,4.53,4.4,4.38,4.51,4.7,4.82,4.83,4.76,4.71,4.7,4.7,4.65,4.58,4.56,4.63,4.72,4.72,4.58,4.37,4.21,4.19,4.27,4.36,4.37,4.22,3.85,3.65],[4.75,4.68,4.56,4.51,4.57,4.65,4.67,4.66,4.66,4.71,4.73,4.64,4.46,4.31,4.3,4.42,4.55,4.58,4.52,4.45,4.43,4.44,4.4,4.33,4.3,4.37,4.51,4.58,4.5,4.31,4.15,4.11,4.16,4.2,4.19,4.19,4.24,4.19,3.86,3.58],[4.62,4.61,4.52,4.48,4.61,4.72,4.61,4.38,4.27,4.33,4.38,4.38,4.47,4.65,4.7,4.56,4.44,4.53,4.71,4.78,4.78,4.84,4.89,4.77,4.57,4.54,4.71,4.85,4.83,4.79,4.82,4.83,4.73,4.68,4.84,5.07,5.11,4.84,4.34,4.09]]}, KNOPF_LUPE = 1.45;  /* 07.12.26 spät: Kreis kleiner (Christian: „überall zu groß“), vorher 1.8 */
   weltKnopf.innerHTML = '<svg viewBox="0 0 192 192" aria-hidden="true"><path class="etc-z-fuell" fill="currentColor" stroke="none"/>'
     + '<path class="etc-z-strich" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var zeichenPfad = weltKnopf.querySelector('.etc-z-strich'), zeichenFuell = weltKnopf.querySelector('.etc-z-fuell'), zeichenT = 0, zeichenLauf = null, zeichenSicher = 0;
@@ -3356,8 +3356,8 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     if (hinten) for (k = 1; k < 6; k++) { g = Math.PI * k / 6; c = Math.cos(g) * d0[2]; si = Math.sin(g) * d0[2] * KP; hin.push(L[0] - d0[1] * c + d0[0] * si, L[1] + d0[0] * c + d0[1] * si); }
     return hin;
   }
-  function zeichenZiehen(t) {  /* t = 0: der Kreis, t = 1: Strahlen mit kleinem Kern. Erst füllt sich der Kreis, dann wachsen alle Strahlen zugleich heraus, während er zum Kern schrumpft */
-    if (!ZEICHEN) return;
+  function zeichenD(t, ffEnde) {  /* t = 0: der Kreis, t = 1: Strahlen mit kleinem Kern. Erst füllt sich der Kreis, dann wachsen alle Strahlen zugleich heraus, während er zum Kern schrumpft.
+       Gibt den Pfad zurück (d), die Lupe (lu) und den Fortschritt der Strahlen (a); ffEnde: um so viel ist jeder Strich bei t = 1 dicker (Favicon, wie zeichen.py) */
     var Z = ZEICHEN, m = Z.m, k = Z.kreis, nk = k.length / 2, h = nk >> 1, i;
     var f = teil(0, 0.45), a = teil(0.4, 0.6), q = 1 - (1 - (Z.kern || 1)) * a;
     if (q < 1) { k = k.slice(); for (i = 0; i < k.length; i++) k[i] = m + (k[i] - m) * q; }  /* während die Strahlen wachsen, zieht sich der gefüllte Kreis zum kleinen Kern zusammen (Christian, 06.12.26) */
@@ -3365,8 +3365,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     function bei(B, x) { var i0 = Math.max(0, Math.min(B.length - 2, Math.floor(x))), fr = Math.max(0, Math.min(1, x - i0)); return B[i0] + (B[i0 + 1] - B[i0]) * fr; }  /* Breite an einer Stelle; die Breiten stehen Punkt für Punkt in zeichen.json (Druck der Hand) */
     /* der Kreis allein steht im Knopf größer (KNOPF_LUPE), die Strahlen wie bisher: Kreis im Knopf und im Favicon sind jetzt gleich groß im Feld
        (Christian, 07.12.26: „Kreisgröße unterschiedlich, die Mitte bei beiden wäre perfekt“); der Strich wächst dabei nur gedämpft mit (kf) */
-    var lu = KNOPF_LUPE - (KNOPF_LUPE - 1) * a, kf = Math.pow(lu, -.6), vb = 96 - 96 / lu;
-    weltKnopf.firstChild.setAttribute('viewBox', vb.toFixed(2) + ' ' + vb.toFixed(2) + ' ' + (192 / lu).toFixed(2) + ' ' + (192 / lu).toFixed(2));
+    var lu = KNOPF_LUPE - (KNOPF_LUPE - 1) * a, ff = 1 + (ffEnde || 0) * a, kf = Math.pow(lu, -.6) * ff;
     var KB = Z.kreisB;
     var d = flaeche(zBand(k.slice(0, 2 * h + 4), function (u) { return kf * bei(KB, u * (h + 1)); }, false, true))  /* ein Punkt Überlappung: keine Naht */
           + flaeche(zBand(k.slice(2 * h), function (u) { return kf * bei(KB, h + u * (nk - 1 - h)); }, true, false));
@@ -3381,27 +3380,55 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
         var u = g * j, i0 = Math.min(n - 2, Math.floor(u)), fr = u - i0;
         linie.push(L[2 * i0] + (L[2 * i0 + 2] - L[2 * i0]) * fr, L[2 * i0 + 1] + (L[2 * i0 + 3] - L[2 * i0 + 1]) * fr);
       }
-      d += flaeche(zBand(linie, function (v) { return bei(SB, v * (SB.length - 1)); }, true, false));
+      d += flaeche(zBand(linie, function (v) { return ff * bei(SB, v * (SB.length - 1)); }, true, false));
     }
+    return { d: d, lu: lu, a: a };
+  }
+  function zeichenZiehen(t) {
+    if (!ZEICHEN) return;
+    var z = zeichenD(t, 0), vb = 96 - 96 / z.lu;
+    weltKnopf.firstChild.setAttribute('viewBox', vb.toFixed(2) + ' ' + vb.toFixed(2) + ' ' + (192 / z.lu).toFixed(2) + ' ' + (192 / z.lu).toFixed(2));
     zeichenPfad.setAttribute('d', '');
-    zeichenFuell.setAttribute('d', d);
+    zeichenFuell.setAttribute('d', z.d);
   }
   /* während des Wechsels fließt auch das Favicon im Tab mit (Chrome, Firefox; Safari springt am Ende um) */
-  var tabLeinwand = document.createElement('canvas'), tabZuletzt = 0;
+  /* 07.12.26 spät (Christian: „Favicon-Animation bei Chrome nicht flüssig“): die Bilder des Wechsels werden vorab im Leerlauf gezeichnet (TAB_N + 1 Stück),
+     während der Bewegung ruhen die übrigen Favicon-Links (rel etc-icon-ruht) und nur ein eigener Link wechselt sein Bild; Anfang und Ende gleichen den PNGs aus zeichen.py */
+  var tabLeinwand = document.createElement('canvas'), tabZuletzt = 0, TAB_N = 24, tabBilder = null, tabFarbe = '', tabLink = null, tabRuhe = null, tabNr = -1;
   tabLeinwand.width = tabLeinwand.height = 64;
   /* Safari wechselt Favicons nicht während die Seite offen ist und hielt dann den Kreis fest: dort bleiben immer die Strahlen (07.12.26) */
   var safariTab = /^((?!chrome|chromium|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent);
+  function tabFarbeJetzt() { return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? '#fff' : '#000'; }
+  function tabBilderMachen() {
+    if (safariTab || !window.Path2D || !ZEICHEN) return;
+    var f = tabFarbeJetzt(), c = tabLeinwand.getContext('2d'), b = []; if (!c || (tabBilder && tabFarbe === f)) return;
+    for (var i = 0; i <= TAB_N; i++) {
+      var z = zeichenD(i / TAB_N, .1), lupe = (FAV_LUPE - (FAV_LUPE - 1.12) * z.a) * 64 / 192;  /* Lupe und Strich wie favicon-32 (Kreis) bzw. projekte-favicon-32 (Strahlen, Strich 1,1) */
+      c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 64, 64); c.setTransform(lupe, 0, 0, lupe, 32 - 96 * lupe, 32 - 96 * lupe);
+      c.fillStyle = f; c.fill(new Path2D(z.d || 'M0 0'));
+      b.push(tabLeinwand.toDataURL('image/png'));
+    }
+    tabBilder = b; tabFarbe = f;
+  }
   function tabZeichen(jetzt) {
-    if (safariTab || jetzt - tabZuletzt < 40 || !window.Path2D) return;
-    tabZuletzt = jetzt;
-    var c = tabLeinwand.getContext('2d'); if (!c) return;
-    var lupe = (1.95 - .83 * zeichenT) * 64 / 192;  /* 07.12.26: der Kreis kleiner im Feld (vorher 3.05) */  /* der Kreis allein steht im Favicon größer im Feld (zeichen.py) */
-    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 64, 64); c.setTransform(lupe, 0, 0, lupe, 32 - 96 * lupe, 32 - 96 * lupe);
-    c.strokeStyle = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? '#fff' : '#000';
-    c.fillStyle = c.strokeStyle;
-    c.fill(new Path2D(zeichenFuell.getAttribute('d') || 'M0 0'));
-    var url = tabLeinwand.toDataURL('image/png'), ls = document.querySelectorAll('link[rel~="icon"]');
-    for (var i = 0; i < ls.length; i++) ls[i].href = url;
+    if (safariTab || !window.Path2D) return;
+    if (!tabBilder || tabFarbe !== tabFarbeJetzt()) tabBilderMachen();
+    if (!tabBilder) return;
+    var nr = Math.round(zeichenT * TAB_N);
+    if (nr === tabNr || jetzt - tabZuletzt < 30) return;
+    tabZuletzt = jetzt; tabNr = nr;
+    if (!tabLink) {
+      tabRuhe = [].slice.call(document.querySelectorAll('link[rel~="icon"]'));
+      for (var i = 0; i < tabRuhe.length; i++) tabRuhe[i].rel = 'etc-icon-ruht';
+      tabLink = document.createElement('link'); tabLink.rel = 'icon'; tabLink.type = 'image/png'; tabLink.sizes = '64x64';
+      document.head.appendChild(tabLink);
+    }
+    tabLink.href = tabBilder[nr];
+  }
+  function tabRuhig() {  /* nach der Bewegung: der eigene Link geht, die Favicon-Links gelten wieder */
+    if (!tabLink) return;
+    for (var i = 0; i < tabRuhe.length; i++) tabRuhe[i].rel = 'icon';
+    tabLink.parentNode && tabLink.parentNode.removeChild(tabLink); tabLink = null; tabRuhe = null; tabNr = -1;
   }
   function zeichenNach(ziel, ohneTab) {  /* ohneTab: nur das Zeichen, Favicon und Titel bleiben (Wechsel Wolke ⇄ Seite) */
     cancelAnimationFrame(zeichenLauf);
@@ -3416,6 +3443,9 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     })(t0);
   }
   zeichenZiehen(0);
+  if (hatWolke && !hatPr && !safariTab) {  /* Favicon-Bilder vorab im Leerlauf */
+    if (window.requestIdleCallback) requestIdleCallback(tabBilderMachen, { timeout: 4000 }); else setTimeout(tabBilderMachen, 2000);
+  }
   /* sichtbar machen, in welcher Welt man ist: Zeichen in der Kachel, Favicon und Titel im Browser-Tab */
   var ICONS = { etc: { k32: 'favicon-32.png', d32: 'favicon-32-dunkel.png', g: 'favicon-192.png', a: 'apple-touch-icon.png', titel: 'et' },
                 pr: { k32: 'projekte-favicon-32.png', d32: 'projekte-favicon-32-dunkel.png', g: 'projekte-favicon-192.png', a: 'projekte-apple-touch-icon.png', titel: 'et cetera' } };
@@ -3425,10 +3455,11 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     var z = !hatPr ? 'zur Wolke' : welt === 'etc' ? 'zu den Projekten' : 'zum Fundus', ic = ICONS[!hatPr && (zeichenT > .5 || !hatWolke || safariTab) ? 'pr' : welt], grund = ICONS[hatPr ? welt : 'pr'];  /* grund: Lesezeichen und Home-Bildschirm immer mit Strahlen */
     weltKnopf.title = z; weltKnopf.setAttribute('aria-label', z);
     document.title = ICONS[welt].titel;
+    tabRuhig();
     var ls = document.querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"]');
     for (var li = 0; li < ls.length; li++) {
       var l = ls[li], m = l.getAttribute('media') || '', s = l.getAttribute('sizes') || '';
-      l.href = (l.rel === 'apple-touch-icon' ? grund.a : (s === '192x192' ? grund.g : (m.indexOf('dark') >= 0 ? ic.d32 : ic.k32))) + '?v=47adf5db';
+      l.href = (l.rel === 'apple-touch-icon' ? grund.a : (s === '192x192' ? grund.g : (m.indexOf('dark') >= 0 ? ic.d32 : ic.k32))) + '?v=6a1345f7';
     }
   }
   weltTitel();
@@ -5269,7 +5300,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     + '#etc-wolke>button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}'
     + '#etc-wolke .ew-weiter{position:absolute;left:64px;top:9px;height:28px;width:200px;box-sizing:border-box;font:inherit;color:inherit;border:0;outline:0;padding:0 10px;margin:0 0 0 -10px;border-radius:6px;background:rgba(255,255,255,.8);transition:opacity .25s,box-shadow .2s;-webkit-appearance:none;appearance:none}'
     + '#etc-wolke .ew-weiter::placeholder{color:#6f6f6f}#etc-wolke .ew-weiter:focus{box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}'
-    + 'html.nacht #etc-wolke .ew-weiter{background:rgba(0,0,0,.62)}html.nacht #etc-wolke .ew-weiter::placeholder{color:#9a9a9a}html.nacht #etc-wolke .ew-weiter:focus{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}'
+    + 'html.nacht #etc-wolke .ew-weiter{background:rgba(0,0,0,.62)}html.nacht #etc-wolke .ew-weiter::placeholder{color:rgba(255,255,255,.72)}html.nacht #etc-wolke .ew-weiter:focus{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}'
     + '#etc-wolke .ew-treffer{position:absolute;left:0;top:9px;line-height:28px;font-size:12px;color:#6f6f6f;pointer-events:none;white-space:nowrap;transition:opacity .25s;background:rgba(255,255,255,.8);padding:0 10px;border-radius:6px}#etc-wolke .ew-treffer:empty{display:none}'
     + 'html.nacht #etc-wolke .ew-treffer{color:#9a9a9a;background:rgba(0,0,0,.62)}'
     + '#etc-wolke .ew-welt{position:absolute;left:17px;top:9px;width:28px;height:28px;box-sizing:border-box;border:1px solid transparent;border-radius:6px;overflow:hidden}'
@@ -5932,7 +5963,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   /* Christian, 07.12.26: „das Feld Sammlung in der Wolke irgendwohin sinnvoll animieren“: der Zähler oben rechts schwillt kurz an,
      die Karten ziehen aus ihm, er gleitet nach links an den Anfang der Kopfleiste der Sammlung und wird dort zu ihrer Überschrift */
   function sanft(x) { return x * x * x * (x * (x * 6 - 15) + 10); }  /* noch weicher an und aus als weich() */
-  function heller(c) { return wurzel.classList.contains('nacht') ? 'rgba(96,96,96,.9)' : 'rgba(252,252,252,.92)'; }  /* die Suche der Wolke: heller als das Menüfeld und durchsichtig, die Wolke scheint durch (Christian, 07.12.26 abends) */  /* die Suche der Wolke ist noch etwas heller als das Menüfeld (Christian, 07.12.26) */
+  function heller(c) { return wurzel.classList.contains('nacht') ? 'rgba(255,255,255,.2)' : 'rgba(255,255,255,.35)'; }  /* 07.12.26 spät: heller und deutlich durchsichtiger (Christian) */  /* die Suche der Wolke: heller als das Menüfeld und durchsichtig, die Wolke scheint durch (Christian, 07.12.26 abends) */  /* die Suche der Wolke ist noch etwas heller als das Menüfeld (Christian, 07.12.26) */
   function farbwerte(c) { var m = /rgba?\(([^)]+)\)/.exec(c || ''), v = m ? m[1].split(',').map(parseFloat) : [0, 0, 0]; if (v.length < 4) v.push(1); return v; }
   function samWandelStart(tt, kette, nummer) {  /* nummer: die Zahl 01 der ersten Karte (im Abbild der Karte); dann landet der Zähler dort (Christian, 07.12.26) */
     var sr = samK.getBoundingClientRect(), tr = tt.getBoundingClientRect(); if (sr.width < 4 || tr.width < 4) return false;
@@ -6169,7 +6200,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     var t = ev.target; if (t && t.closest && t.closest('input, select, textarea')) return;  /* rechts in der Sammlung wird geschrieben */
     var k = ev.key, fertig = true;
     if (k === 'Escape') { if (sel >= 0) abwahl(); else if (suchWort) sucheLeer(); else ab(); }
-    else if (k === 'Enter') { if (sel >= 0 && tast >= 0 && nachbar[tast]) waehle(tast); else if (sel >= 0) ablegen(sel); else ab(); }
+    else if (k === 'Enter') { if (sel >= 0 && tast >= 0 && nachbar[tast]) waehle(tast); else if (sel >= 0) ablegen(sel); else if (suchWort && trefferL.length) waehle(trefferL[0]); else weiter.focus(); }  /* ohne Auswahl betätigt Enter die Suche (Christian, 07.12.26 spät), vorher ging es zur Seite */
     else if ((k === 'ArrowDown' || k === 'ArrowUp') && sel >= 0) { var l = N[sel].l, p = l.indexOf(tast); if (l.length) tast = k === 'ArrowDown' ? l[(p + 1) % l.length] : l[p <= 0 ? l.length - 1 : p - 1]; }
     else if (k === 'ArrowDown' || k === 'PageDown' || k === ' ') { darfTief = darfDurch = true; fahre(320, MX, H / 2); }
     else if (k === 'ArrowUp' || k === 'PageUp') fahre(-320, MX, H / 2);
