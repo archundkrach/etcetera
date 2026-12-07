@@ -5705,6 +5705,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
         t.el.style.transform = 'translate(' + (-tx * (1 - te) - ty / tl * tb).toFixed(1) + 'px,' + (-ty * (1 - te) + tx / tl * tb).toFixed(1) + 'px) scale(' + s.toFixed(3) + ')';
         t.el.style.opacity = kl((te - .04) / .5, 0, 1).toFixed(3);
       }
+      if (bau.kopf) { var ko = weich(kl((U - .04) / .4, 0, 1)); for (i = 0; i < bau.kopf.length; i++) { bau.kopf[i].style.opacity = ko.toFixed(3); bau.kopf[i].style.transform = 'translateY(' + (-(1 - ko) * 12).toFixed(1) + 'px)'; } }
       if (bau.sam) for (i = 0; i < bau.sam.length; i++) {  /* die Karten der Sammlung aus dem Zähler */
         var sk = bau.sam[i], se = weich(kl((U - .12 - sk.v) / .55, 0, 1)), ss = sk.s0 + (1 - sk.s0) * se, sb = Math.sin(Math.PI * se) * 40;
         sk.el.style.transform = 'translate(' + (-sk.dx * (1 - se) - sb).toFixed(1) + 'px,' + (-sk.dy * (1 - se)).toFixed(1) + 'px) scale(' + ss.toFixed(3) + ')';
@@ -5732,7 +5733,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     N.forEach(function (n) { n.bz = null; n.bv = Math.random() * .3; n.kr = (Math.random() - .5) * 150; });
     var ih = seite && seite.querySelector('.etc-ihalt'), a = api();
     if (schnell || ruhig) return;
-    samStart();
+    samStart(); kopfStart();
     var lg = a ? a.graphLage() : null;
     if (lg) {  /* Ansicht Graph: die Wolke legt sich flach, jeder Punkt geht an seinen Ort im Graph (und hebt sich von dort wieder) */
       bau.flach = true;
@@ -5814,6 +5815,28 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       zahl++;
     }
     for (i = 0; i < bau.sam.length; i++) bau.weg[bau.weg.length - bau.sam.length + i].style.visibility = 'hidden';
+  }
+  /* die Kopfleisten (Menü, Suche, Sammlung) kommen von Anfang an mit, statt am Schluss aufzutauchen (Christian, 07.12.26: „plane die
+     Suche, Menü von vorne rein ein“): je ein Abbild, das früh einblendet und sich von oben an seinen Platz setzt */
+  function kopfStart() {
+    var ks = seite ? seite.querySelectorAll('.etc-kopf') : [], i;
+    bau.kopf = [];
+    for (i = 0; i < ks.length; i++) {
+      var el = ks[i]; if (!el.offsetParent) continue;
+      var r = el.getBoundingClientRect(); if (r.width < 4 || r.top > 80) continue;
+      var innen = null, aussen = null;
+      for (var p = el.parentElement; p; p = p.parentElement) {
+        var c = p.cloneNode(false); c.removeAttribute('id'); c.removeAttribute('hidden'); c.style.cssText = 'display:contents';
+        if (!innen) innen = c; if (aussen) c.appendChild(aussen); aussen = c;
+        if (p === seite) break;
+      }
+      var k = el.cloneNode(true); k.removeAttribute('id');
+      var wk = k.querySelector('.etc-welt-knopf'); if (wk) wk.style.visibility = 'hidden';  /* das Zeichen steht schon als Knopf der Wolke an derselben Stelle */
+      k.style.cssText = 'position:fixed;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;margin:0;box-sizing:border-box;pointer-events:none;will-change:transform,opacity;opacity:0';
+      innen.appendChild(k); bauLage.appendChild(aussen);
+      bau.weg.push(el); el.style.visibility = 'hidden';
+      bau.kopf.push(k);
+    }
   }
   function bauWeg() {
     if (bau) bau.weg.forEach(function (el) { el.style.visibility = ''; });
