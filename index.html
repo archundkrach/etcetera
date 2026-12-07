@@ -5307,8 +5307,8 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     + '#etc-wolke .ew-welt[hidden]{display:none}#etc-wolke .ew-welt svg{display:block;width:100%;height:100%}'
     + '#etc-wolke .ew-hinweis{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);color:#6f6f6f;font-size:12px;white-space:nowrap;pointer-events:none;transition:opacity .6s;background:rgba(255,255,255,.8);padding:3px 12px;border-radius:6px}'
     + 'html.nacht #etc-wolke .ew-hinweis{color:#9a9a9a;background:rgba(0,0,0,.72)}'
-    + '#etc-wolke .ew-sammlung{position:absolute;right:17px;top:9px;line-height:28px;padding:0 12px!important;border-radius:6px;background:#000!important;color:#fff!important;font-variant-numeric:tabular-nums;transition:opacity .25s}'
-    + '#etc-wolke .ew-sammlung[hidden]{display:none}html.nacht #etc-wolke .ew-sammlung{background:#fff!important;color:#000!important}'
+    + '#etc-wolke .ew-sammlung{position:absolute;right:17px;top:9px;line-height:26px;box-sizing:border-box;padding:0 10px!important;border:1px solid #c8c8c8!important;border-radius:6px;background:rgba(255,255,255,.35)!important;color:#000!important;font-variant-numeric:tabular-nums;transition:opacity .25s}'
+    + '#etc-wolke .ew-sammlung[hidden]{display:none}html.nacht #etc-wolke .ew-sammlung{background:rgba(255,255,255,.2)!important;color:#fff!important;border-color:rgba(255,255,255,.38)!important}'
     + '#etc-wolke .ew-sammlung.puls{animation:ew-puls .5s ease-out}@keyframes ew-puls{0%{transform:scale(1)}35%{transform:scale(1.16)}100%{transform:scale(1)}}'
     + '#etc-wolke .ew-abgelegt{position:absolute;right:17px;top:46px;color:#6f6f6f;font-size:12px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .5s;background:rgba(255,255,255,.8);padding:3px 12px;border-radius:6px}'
     + 'html.nacht #etc-wolke .ew-abgelegt{color:#9a9a9a;background:rgba(0,0,0,.72)}#etc-wolke .ew-abgelegt.da{opacity:1}'
@@ -5605,7 +5605,9 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     } else links = 28;
     var wk = seite && seite.querySelector('.etc-links .etc-wahl-knopf');
     if (wk && wk.offsetParent) { var wr = wk.getBoundingClientRect(), wc = getComputedStyle(wk); links = wr.left + 10; weiter.style.borderRadius = trefferK.style.borderRadius = wc.borderTopLeftRadius;
-      weiter.style.background = heller(wc.backgroundColor); weiter.style.border = wc.borderTopWidth + ' solid ' + wc.borderTopColor; weiter.style.color = wc.color;  /* die Suche sieht aus wie das Menüfeld */ weiter.style.top = trefferK.style.top = wr.top + 'px'; weiter.style.height = wr.height + 'px'; trefferK.style.lineHeight = wr.height + 'px'; }
+      weiter.style.background = heller(wc.backgroundColor); weiter.style.border = wc.borderTopWidth + ' solid ' + wc.borderTopColor; weiter.style.color = wc.color;  /* die Suche sieht aus wie das Menüfeld */
+      samK.style.setProperty('background', heller(wc.backgroundColor), 'important'); samK.style.setProperty('border', wc.borderTopWidth + ' solid ' + wc.borderTopColor, 'important'); samK.style.setProperty('color', wc.color, 'important');
+      samK.style.borderRadius = wc.borderTopLeftRadius; samK.style.top = wr.top + 'px'; samK.style.lineHeight = (wr.height - 2 * (parseFloat(wc.borderTopWidth) || 0)) + 'px';  /* die Sammlung wie die Suche: so hoch, durchsichtig, mit Rand (Christian, 07.12.26 spät) */ weiter.style.top = trefferK.style.top = wr.top + 'px'; weiter.style.height = wr.height + 'px'; trefferK.style.lineHeight = wr.height + 'px'; }
     weiter.style.left = links + 'px'; trefferK.style.left = (links - 10 + 200 + 6) + 'px';
   }
   /* ── zeichnen ── */
@@ -5794,14 +5796,15 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
         var sw = bau.samW, sm, sa;
         if (sw.nr) {  /* das Wort geht hinaus (der Zähler schrumpft nach rechts zur Zahl), die Zahl fliegt als Marke auf die Karte, setzt mit einem Ruck auf,
                          bleibt kurz liegen und löst sich dann in die Zahl der Karte (Christian, 07.12.26: „sichtbarer, dass die 03 jetzt dort liegt“) */
-          var wq = weich(kl(U / .18, 0, 1)), pad = 12 - 5 * wq, fz = weich(kl((U - .84) / .14, 0, 1)), lp = kl((U - .72) / .14, 0, 1), c = function (j) { return sw.c0[j] + (sw.c1[j] - sw.c0[j]) * fz; };
+          var wq = weich(kl(U / .18, 0, 1)), pad = sw.pd - 5 * wq, fz = weich(kl((U - .84) / .14, 0, 1)), lp = kl((U - .72) / .14, 0, 1), c = function (j) { return sw.c0[j] + (sw.c1[j] - sw.c0[j]) * fz; };
           sm = sanft(kl((U - .16) / .56, 0, 1)); sa = kl((fz - .75) * 4, 0, 1);  /* länger und weicher (Christian, 07.12.26 abends: „minimal langsamer und smoother“) */
-          var x0 = sw.r - 7 - sw.nw, nx = x0 + (sw.x1 - x0) * sm, ny = sw.y0 + (sw.y1 - sw.y0) * sm;  /* die Zahl fliegt gerade, schräg hinüber (vorher im Bogen nach oben, verworfen) */
+          var x0 = sw.r - (sw.pd - 5) - sw.nw, nx = x0 + (sw.x1 - x0) * sm, ny = sw.y0 + (sw.y1 - sw.y0) * sm;  /* die Zahl fliegt gerade, schräg hinüber (vorher im Bogen nach oben, verworfen) */
           sw.w.style.opacity = (1 - wq).toFixed(3); sw.w.style.maxWidth = (sw.ww * (1 - wq)).toFixed(1) + 'px';
           sw.p.style.padding = '0 ' + pad.toFixed(1) + 'px';
           sw.p.style.left = (sm > 0 ? nx - pad : sw.r - 2 * pad - sw.nw - sw.ww * (1 - wq)).toFixed(1) + 'px'; sw.p.style.top = (ny - sw.h / 2).toFixed(1) + 'px';
           sw.p.style.transform = 'scale(' + (1 + Math.sin(Math.PI * lp) * .16).toFixed(3) + ')';
           sw.p.style.background = 'rgba(' + sw.g0.slice(0, 3).join(',') + ',' + (sw.g0[3] * (1 - fz)).toFixed(3) + ')';
+          sw.p.style.borderColor = 'rgba(' + sw.b0.slice(0, 3).join(',') + ',' + (sw.b0[3] * (1 - fz)).toFixed(3) + ')';
           sw.p.style.color = 'rgba(' + Math.round(c(0)) + ',' + Math.round(c(1)) + ',' + Math.round(c(2)) + ',' + c(3).toFixed(3) + ')';
           sw.p.style.opacity = (1 - sa).toFixed(3); sw.t.style.opacity = sa.toFixed(3);
           so = [nx + sw.nw / 2 - sw.cx, ny - sw.y0];
@@ -5967,10 +5970,10 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   function farbwerte(c) { var m = /rgba?\(([^)]+)\)/.exec(c || ''), v = m ? m[1].split(',').map(parseFloat) : [0, 0, 0]; if (v.length < 4) v.push(1); return v; }
   function samWandelStart(tt, kette, nummer) {  /* nummer: die Zahl 01 der ersten Karte (im Abbild der Karte); dann landet der Zähler dort (Christian, 07.12.26) */
     var sr = samK.getBoundingClientRect(), tr = tt.getBoundingClientRect(); if (sr.width < 4 || tr.width < 4) return false;
-    var cs = getComputedStyle(samK), p = document.createElement('div');
+    var cs = getComputedStyle(samK), p = document.createElement('div'), bw = parseFloat(cs.borderTopWidth) || 0, pd = parseFloat(cs.paddingLeft) || 10;
     p.textContent = samK.textContent;
-    p.style.cssText = 'position:fixed;left:' + sr.left + 'px;top:' + sr.top + 'px;height:' + sr.height + 'px;line-height:' + sr.height + 'px;padding:0 12px;box-sizing:border-box;white-space:nowrap;pointer-events:none;'
-      + 'border-radius:' + cs.borderTopLeftRadius + ';background:' + cs.backgroundColor + ';color:' + cs.color + ';font-variant-numeric:tabular-nums;transform-origin:50% 50%;will-change:transform,opacity';
+    p.style.cssText = 'position:fixed;left:' + sr.left + 'px;top:' + sr.top + 'px;height:' + sr.height + 'px;line-height:' + (sr.height - 2 * bw) + 'px;padding:0 ' + pd + 'px;box-sizing:border-box;white-space:nowrap;pointer-events:none;'
+      + 'border:' + bw + 'px solid ' + cs.borderTopColor + ';border-radius:' + cs.borderTopLeftRadius + ';background:' + cs.backgroundColor + ';color:' + cs.color + ';font-variant-numeric:tabular-nums;transform-origin:50% 50%;will-change:transform,opacity';
     if (nummer) {  /* Zahl zu Zahl (Christian, 07.12.26): erst geht das Wort „sammlung“ hinaus, dann fliegt nur die Zahl auf die Zahl der Karte */
       var ws = document.createElement('span'), zs = document.createElement('span'), m = /^(.*?)(\d+)$/.exec(samK.textContent) || [0, '', samK.textContent];
       ws.textContent = m[1]; zs.textContent = m[2];
@@ -5979,7 +5982,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       var ww = ws.getBoundingClientRect().width, zr = zs.getBoundingClientRect(), nc = getComputedStyle(tt);
       nummer.style.opacity = '0'; p.style.transformOrigin = '50% 50%';
       bau.samW = { p: p, w: ws, t: nummer, nr: true, ww: ww, nw: zr.width, r: sr.right, h: sr.height, cx: sr.left + sr.width / 2, x1: tr.left, y0: sr.top + sr.height / 2, y1: tr.top + tr.height / 2,
-        c0: farbwerte(cs.color), c1: farbwerte(nc.color), g0: farbwerte(cs.backgroundColor) };
+        c0: farbwerte(cs.color), c1: farbwerte(nc.color), g0: farbwerte(cs.backgroundColor), b0: farbwerte(cs.borderTopColor), pd: pd };
       return true;
     }
     var hk = kette.cloneNode(false), innen = kettenEnde(hk, kette), t = tt.cloneNode(true);
