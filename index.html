@@ -5848,7 +5848,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     + '#etc-wolke .ew-welt[hidden]{display:none}#etc-wolke .ew-welt svg{display:block;width:100%;height:100%}'
     + '#etc-wolke .ew-hinweis{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);color:#6f6f6f;font-size:12px;white-space:nowrap;pointer-events:none;transition:opacity .6s;background:rgba(255,255,255,.8);padding:3px 12px;border-radius:6px}'
     + 'html.nacht #etc-wolke .ew-hinweis{color:#9a9a9a;background:rgba(0,0,0,.72)}'
-    + '#etc-wolke .ew-sammlung{position:absolute;right:17px;top:9px;line-height:26px;box-sizing:border-box;padding:0 8px!important;border:1px solid #c8c8c8!important;border-radius:6px;background:rgba(255,255,255,.35)!important;color:#000!important;font-variant-numeric:tabular-nums;transition:opacity .25s}'
+    + '#etc-wolke .ew-sammlung{position:absolute;right:17px;top:9px;line-height:26px;box-sizing:border-box;width:28px;height:28px;display:flex;align-items:center;justify-content:center;padding:0!important;border:1px solid #c8c8c8!important;border-radius:6px;background:rgba(255,255,255,.35)!important;color:#000!important;font-variant-numeric:tabular-nums;transition:opacity .25s}'
     + '#etc-wolke .ew-sammlung svg,.ew-stapel svg{display:inline-block;vertical-align:middle;position:relative;top:-1px}#etc-wolke .ew-sammlung .ew-zahl,.ew-stapel .ew-zahl{display:inline-block;font-size:7.5px;line-height:1;vertical-align:top;margin:2px 0 0 0;letter-spacing:.02em;overflow:hidden;white-space:nowrap}'
     + '#etc-wolke .ew-sammlung[hidden]{display:none}html.nacht #etc-wolke .ew-sammlung{background:rgba(255,255,255,.2)!important;color:#fff!important;border-color:rgba(255,255,255,.38)!important}'
     + '#etc-wolke .ew-sammlung.puls{animation:ew-puls .5s ease-out}@keyframes ew-puls{0%{transform:scale(1)}35%{transform:scale(1.16)}100%{transform:scale(1)}}'
@@ -6050,10 +6050,15 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
      sondern eine animation die zeigt, dass es abgelegt wurde“). Ein weiterer Klick nimmt ihn wieder heraus, wie bei der Zeile in der Liste.
      Zur Seite geht es über den Zähler oben rechts, über das Zeichen, mit Esc oder indem man weiter in den Eintrag hineinfährt (oeffne). */
   var flugBis = 0, abgelegtZeit = 0;
-  function stapel(n) {  /* ein Blatt je Eintrag, höchstens drei; keine Zahl (Christian, 07.12.26 nachts: „keine Nummer … erst mit einem Papier starten, bis zu drei hintereinander, das ist max“) */
-    return '<svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><rect x="1.5" y="5.5" width="8" height="8"/>'
-      + (n > 1 ? '<path class="bl" d="M4 3.5h7.5v7.5"/>' : '') + (n > 2 ? '<path class="bl" d="M6.5 1.5h7v7"/>' : '') + '<\/svg>';
+  function stapel(n) {  /* ein Blatt je Eintrag, höchstens drei; keine Zahl (Christian, 07.12.26 nachts: „keine Nummer … erst mit einem Papier starten, bis zu drei hintereinander, das ist max“).
+                           Größe wie das Zeichen oben links (rund 12 px im Quadrat von 28 px), ohne Platz für fehlende Blätter */
+    n = Math.max(1, Math.min(3, n));
+    var d = 2, a = 7, h = .6, m = a + d * (n - 1) + 2 * h, t = '', k;
+    for (k = n - 1; k > 0; k--) t += '<path class="bl" d="M' + (h + d * k) + ' ' + (h + d * (n - 1 - k)) + 'h' + a + 'v' + a + '"/>';
+    return '<svg width="' + m + '" height="' + m + '" viewBox="0 0 ' + m + ' ' + m + '" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">'
+      + '<rect x="' + h + '" y="' + (h + d * (n - 1)) + '" width="' + a + '" height="' + a + '"/>' + t + '<\/svg>';
   }
+
   function zaehler(puls) {
     var zz = (gesZahl < 10 ? '0' : '') + gesZahl;  /* zweistellig wie die Zahlen der Karten (Christian, 07.12.26) */
     /* statt „sammlung 06“ ein Papierstapel mit kleiner Zahl darüber (Christian, 07.12.26 nachts: „direkt nur das Symbol … es kommt erst das Stapel-Symbol und eine kleine Zahl drüber, wie viel drin ist“) */
@@ -6166,6 +6171,10 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       samK.style.setProperty('background', heller(wc.backgroundColor), 'important'); samK.style.setProperty('border', wc.borderTopWidth + ' solid ' + wc.borderTopColor, 'important'); samK.style.setProperty('color', wc.color, 'important');
       samK.style.borderRadius = wc.borderTopLeftRadius; samK.style.top = wr.top + 'px'; samK.style.lineHeight = (wr.height - 2 * (parseFloat(wc.borderTopWidth) || 0)) + 'px';  /* die Sammlung wie die Suche: so hoch, durchsichtig, mit Rand (Christian, 07.12.26 spät) */ weiter.style.top = trefferK.style.top = wr.top + 'px'; weiter.style.height = wr.height + 'px'; trefferK.style.lineHeight = wr.height + 'px'; }
     weiter.style.left = links + 'px'; trefferK.style.left = (links - 10 + 200 + 6) + 'px';
+    /* die Sammlung oben rechts wie das Zeichen oben links: dasselbe Quadrat, derselbe Rand, gespiegelt (Christian, 07.12.26 nachts: „Maße genau wie oben links“) */
+    var wb = weltK.getBoundingClientRect();
+    if (wb.width > 8) { var wcs = getComputedStyle(weltK); samK.style.width = wb.width + 'px'; samK.style.height = wb.height + 'px'; samK.style.top = wb.top + 'px'; samK.style.right = Math.max(0, wb.left) + 'px'; samK.style.lineHeight = 'normal';
+      samK.style.setProperty('background', wcs.backgroundColor, 'important'); samK.style.setProperty('border', wcs.borderTopWidth + ' solid ' + wcs.borderTopColor, 'important'); samK.style.borderRadius = wcs.borderTopLeftRadius; }
   }
   /* ── zeichnen ── */
   function breite(n) { if (!n.tw) { ctx.font = '12px ' + FONT; n.tk = kurz(n.t, 34); n.tw = ctx.measureText(n.tk).width; } return n.tw; }
@@ -6353,20 +6362,26 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       var so = [0, 0];
       if (bau.samW) {  /* der Zähler gibt die Karten frei, gleitet nach links und wird zur Überschrift der Sammlung */
         var sw = bau.samW, sm, sa;
-        if (sw.nr) {  /* das Wort geht hinaus (der Zähler schrumpft nach rechts zur Zahl), die Zahl fliegt als Marke auf die Karte, setzt mit einem Ruck auf,
-                         bleibt kurz liegen und löst sich dann in die Zahl der Karte (Christian, 07.12.26: „sichtbarer, dass die 03 jetzt dort liegt“) */
-          var wq = weich(kl(U / .18, 0, 1)), pad = sw.pd - 5 * wq, fz = weich(kl((U - .84) / .14, 0, 1)), lp = kl((U - .72) / .14, 0, 1), c = function (j) { return sw.c0[j] + (sw.c1[j] - sw.c0[j]) * fz; };
-          sm = sanft(kl((U - .16) / .56, 0, 1)); sa = kl((fz - .75) * 4, 0, 1);  /* länger und weicher (Christian, 07.12.26 abends: „minimal langsamer und smoother“) */
-          var x0 = sw.r - (sw.pd - 5) - sw.nw, nx = x0 + (sw.x1 - x0) * sm, ny = sw.y0 + (sw.y1 - sw.y0) * sm;  /* die Zahl fliegt gerade, schräg hinüber (vorher im Bogen nach oben, verworfen) */
-          if (sw.w) { sw.w.style.opacity = (1 - wq).toFixed(3); sw.w.style.maxWidth = (sw.ww * (1 - wq)).toFixed(1) + 'px'; }
-          for (var bi = 0; bi < sw.bl.length; bi++) sw.bl[bi].style.opacity = (1 - kl(sm * 2.5, 0, 1)).toFixed(3);  /* im Flug wird der Stapel zu einer Notiz, die auf der Zahl der Karte landet; hinauf wird die Notiz erst oben wieder zum Stapel */
-          sw.p.style.padding = '0 ' + pad.toFixed(1) + 'px';
-          sw.p.style.left = (sm > 0 ? nx - pad : sw.r - 2 * pad - sw.nw - sw.ww * (1 - wq)).toFixed(1) + 'px'; sw.p.style.top = (ny - sw.h / 2).toFixed(1) + 'px';
-          sw.p.style.transform = 'scale(' + (1 + Math.sin(Math.PI * lp) * .16).toFixed(3) + ')';
+        if (sw.nr) {  /* der Stapel fliegt als Notiz hinunter (die Fläche der Pille geht unterwegs), setzt auf der Zahl der Karte auf und zieht sich
+                         dort zu einem feinen Rahmen um die Zahl auf, das Papier aus dem Zeichen; dann erscheint die Zahl darin und der Rahmen geht
+                         (Christian, 07.12.26 nachts: „um die Zahl im Fundus wird ein Rahmen gezogen, welcher das Papier aus dem Symbol ist“) */
+          var fz = weich(kl((U - .16) / .3, 0, 1)), c = function (j) { return sw.c0[j] + (sw.c1[j] - sw.c0[j]) * fz; };
+          sm = sanft(kl((U - .16) / .56, 0, 1));
+          var g = sanft(kl((U - .7) / .2, 0, 1)), fo = 1 - weich(kl((U - .9) / .1, 0, 1)); sa = weich(kl((U - .78) / .14, 0, 1));
+          var rd = (sw.bw - sw.nw) / 2, x0 = sw.l0 + rd, nx = x0 + (sw.x1 - x0) * sm, ny = sw.y0 + (sw.y1 - sw.y0) * sm;
+          for (var bi = 0; bi < sw.bl.length; bi++) sw.bl[bi].style.opacity = (1 - kl(sm * 2.5, 0, 1)).toFixed(3);  /* im Flug wird der Stapel zu einer Notiz; hinauf wird sie erst oben wieder zum Stapel */
+          sw.p.style.left = (nx - rd).toFixed(1) + 'px'; sw.p.style.top = (ny - sw.h / 2).toFixed(1) + 'px';
           sw.p.style.background = 'rgba(' + sw.g0.slice(0, 3).join(',') + ',' + (sw.g0[3] * (1 - fz)).toFixed(3) + ')';
           sw.p.style.borderColor = 'rgba(' + sw.b0.slice(0, 3).join(',') + ',' + (sw.b0[3] * (1 - fz)).toFixed(3) + ')';
           sw.p.style.color = 'rgba(' + Math.round(c(0)) + ',' + Math.round(c(1)) + ',' + Math.round(c(2)) + ',' + c(3).toFixed(3) + ')';
-          sw.p.style.opacity = (1 - sa).toFixed(3); sw.t.style.opacity = sa.toFixed(3);
+          if (g > 0) {
+            if (!sw.st) { var rb = sw.rc.getBoundingClientRect(); sw.st = [rb.left - .6, rb.top - .6, rb.width + 1.2, rb.height + 1.2]; }
+            var a0 = sw.st, tb = sw.tb, z = [tb[0] - 4 - a0[0], tb[1] - 2 - a0[1], tb[2] + 8 - a0[2], tb[3] + 4 - a0[3]];
+            sw.f.style.left = (a0[0] + z[0] * g).toFixed(1) + 'px'; sw.f.style.top = (a0[1] + z[1] * g).toFixed(1) + 'px';
+            sw.f.style.width = (a0[2] + z[2] * g).toFixed(1) + 'px'; sw.f.style.height = (a0[3] + z[3] * g).toFixed(1) + 'px';
+            sw.f.style.opacity = fo.toFixed(3); sw.p.style.opacity = '0';
+          } else { sw.st = null; sw.f.style.opacity = '0'; sw.p.style.opacity = '1'; }
+          sw.t.style.opacity = sa.toFixed(3);
           so = [nx + sw.nw / 2 - sw.cx, ny - sw.y0];
         } else {
           sm = weich(kl((U - .15) / .6, 0, 1)); sa = kl((sm - .55) * 2.6, 0, 1);
@@ -6535,7 +6550,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     var sr = samK.getBoundingClientRect(), tr = tt.getBoundingClientRect(); if (sr.width < 4 || tr.width < 4) return false;
     var cs = getComputedStyle(samK), p = document.createElement('div'), bw = parseFloat(cs.borderTopWidth) || 0, pd = parseFloat(cs.paddingLeft) || 10;
     p.innerHTML = samK.innerHTML; p.className = 'ew-stapel';
-    p.style.cssText = 'position:fixed;left:' + sr.left + 'px;top:' + sr.top + 'px;height:' + sr.height + 'px;line-height:' + (sr.height - 2 * bw) + 'px;padding:0 ' + pd + 'px;box-sizing:border-box;white-space:nowrap;pointer-events:none;'
+    p.style.cssText = 'position:fixed;left:' + sr.left + 'px;top:' + sr.top + 'px;width:' + sr.width + 'px;height:' + sr.height + 'px;display:flex;align-items:center;justify-content:center;line-height:' + (sr.height - 2 * bw) + 'px;padding:0 ' + pd + 'px;box-sizing:border-box;white-space:nowrap;pointer-events:none;'
       + 'border:' + bw + 'px solid ' + cs.borderTopColor + ';border-radius:' + cs.borderTopLeftRadius + ';background:' + cs.backgroundColor + ';color:' + cs.color + ';font-variant-numeric:tabular-nums;transform-origin:50% 50%;will-change:transform,opacity';
     if (nummer) {  /* zur Zahl der Karte: die kleine Zahl über dem Papierstapel geht hinaus, der Stapel fliegt schräg hinunter auf die Zahl der ersten
                       sichtbaren Karte und löst sich in sie. Vorher flog die Zahl selbst, und war die Liste gescrollt, landete 03 auf einer 05 (Christian, 07.12.26 nachts) */
@@ -6543,7 +6558,8 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       bauLage.appendChild(p);
       var ww = 0, nw = zs.getBoundingClientRect().width, nc = getComputedStyle(tt);  /* ww mit dem Abstand vor der Zahl */
       nummer.style.opacity = '0'; p.style.transformOrigin = '50% 50%';
-      bau.samW = { p: p, w: ws, bl: p.querySelectorAll('.bl'), t: nummer, nr: true, ww: ww, nw: nw, r: sr.right, h: sr.height, cx: sr.left + sr.width / 2, x1: tr.left + tr.width / 2 - nw / 2, y0: sr.top + sr.height / 2, y1: tr.top + tr.height / 2,
+      var fr = document.createElement('div'); fr.style.cssText = 'position:fixed;box-sizing:border-box;border:1.2px solid rgba(' + farbwerte(nc.color).join(',') + ');pointer-events:none;opacity:0'; bauLage.appendChild(fr);
+      bau.samW = { p: p, w: ws, bw: sr.width, l0: sr.left, bl: p.querySelectorAll('.bl'), rc: p.querySelector('rect'), f: fr, tb: [tr.left, tr.top, tr.width, tr.height], t: nummer, nr: true, ww: ww, nw: nw, r: sr.right, h: sr.height, cx: sr.left + sr.width / 2, x1: tr.left + tr.width / 2 - nw / 2, y0: sr.top + sr.height / 2, y1: tr.top + tr.height / 2,
         c0: farbwerte(cs.color), c1: farbwerte(nc.color), g0: farbwerte(cs.backgroundColor), b0: farbwerte(cs.borderTopColor), pd: pd };
       return true;
     }
