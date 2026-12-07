@@ -105,6 +105,7 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
 .etc .etc-ihalt, .etc .etc-tafel { scrollbar-width: none; -ms-overflow-style: none; }
 .etc .etc-ihalt::-webkit-scrollbar, .etc .etc-tafel::-webkit-scrollbar { display: none; }
 .etc .etc-ihalt .etc-thema:first-child h2 { padding-top: 18px; }
+.etc .etc-ihalt .etc-thema li[data-id] { content-visibility: auto; contain-intrinsic-size: auto 35.3px; }  /* Zeilen außerhalb des Fensters zeichnet der Browser erst, wenn sie kommen: der Index steht dreimal so schnell (07.12.26) */
 
 /* Menü: Auswahlfeld wie ein Systemfeld; die Liste klappt an seiner Oberkante nach unten auf */
 .etc .etc-wahl-knopf { flex: 1 1 auto; display: block; width: calc(100% + 11px); margin-left: -11px; font: inherit; line-height: 20px; text-align: left; cursor: default;
@@ -3941,7 +3942,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     }
     return (RASTER[k] = aus);
   }
-  var listeTreffer = 0;
+  var listeTreffer = 0, ihaltFuer = '';  /* welche Liste gerade in ihalt steht */
   function zeigeListe(k, worte) {  /* worte: Suchwörter; dann stehen im Index nur die Treffer */
     var vorher = ansicht;
     if (k === 'index' || k === 'graph' || k === 'karte' || k === 'tafel' || k === 'ueber' || k === 'ordner') ansicht = k; else ansicht = 'index';
@@ -3961,6 +3962,12 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       else if (graphen.netz._vor) graphen.netz._vor();  /* im Leerlauf vorgebaut: einen Rest der Anordnung jetzt zu Ende rechnen */
       return;
     }
+    /* zurück aus Graph oder Karte in denselben Index: die Liste steht noch, nur verborgen; sie wird nicht neu gebaut (07.12.26, „flüssiger“) */
+    var stand = k + '|' + welt;
+    if (!worte && k === 'index' && ihaltFuer === stand && ihalt.firstElementChild && (vorher === 'graph' || vorher === 'karte')) {
+      markiereListe(); zurZeile(obersteKarte()); return;
+    }
+    ihaltFuer = worte || k === 'tafel' || k === 'ordner' ? '' : stand;
     ihalt.innerHTML = '';
     ihalt.scrollTop = 0;  /* jetzt, solange die Liste leer ist: später müsste der Browser dafür alles einmal zusätzlich ausmessen */
     if (k === 'tafel') {
@@ -5533,12 +5540,12 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       var pw = gr * m * (1 + .3 * n.hs), ph = pw * n.h / n.w, mh = n.p[4] * m * (1 + .3 * n.hs); if (ph > mh) { pw *= mh / ph; ph = mh; }
       if (!(vorn || nah) && pw > 190) { ph *= 190 / pw; pw = 190; }  /* nie größer, als das Vorschaubild hergibt */
       pw *= klein; ph *= klein;
-      if (pw < 1.2) return;
+      if (pw < 1.2 || (bau && durch * hell < .05)) return;  /* im Übergang: was kaum noch zu sehen ist, wird nicht gezeichnet */
       var x = sx - pw / 2, y = sy - ph / 2; ctx.globalAlpha = durch;
       if (x > W || y > H || x + pw < 0 || y + ph < 0) { n.box = null; n.sicht = 0; ctx.globalAlpha = 1; return; }  /* außerhalb des Fensters: nichts zeichnen */
       if (atlasDa) {
-        var st = stufen[0] || [atlas, 1], dw = Math.max(pw, ph) * dpr; for (var si = stufen.length - 1; si > 0; si--) if (dw <= Z * stufen[si][1] * 1.15) { st = stufen[si]; break; }
-        var gq = st[1] < 1 && dw >= Z * st[1] * .5 ? 'low' : 'high';  /* einfache Glättung, wo die Stufe höchstens auf die Hälfte verkleinert wird */ if (glatt !== gq) { ctx.imageSmoothingQuality = glatt = gq; }
+        var st = stufen[0] || [atlas, 1], dw = Math.max(pw, ph) * dpr, spiel = bau || flink ? 1.7 : 1.15; for (var si = stufen.length - 1; si > 0; si--) if (dw <= Z * stufen[si][1] * spiel) { st = stufen[si]; break; }  /* in Bewegung darf es die kleinere Fassung sein */
+        var gq = st[1] < 1 && dw >= Z * st[1] * .5 ? 'low' : bau || flink ? 'medium' : 'high';  /* in Übergängen und schneller Fahrt reicht die mittlere: die hohe kostete dort jedes sechste Bild (07.12.26) */  /* einfache Glättung, wo die Stufe höchstens auf die Hälfte verkleinert wird */ if (glatt !== gq) { ctx.imageSmoothingQuality = glatt = gq; }
         ctx.drawImage(st[0], (n.a % SP) * Z * st[1], Math.floor(n.a / SP) * Z * st[1], n.w * st[1], n.h * st[1], x, y, pw, ph);
       }  /* kleine Bilder mit einfacher Glättung: die hohe kostete bei 360 Bildern die halbe Zeit (07.12.26) */
       else { ctx.fillStyle = farbe(TINTE, .08); ctx.fillRect(x, y, pw, ph); }
@@ -5585,7 +5592,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       }
     }
   }
-  var ordnung = N.map(function (n) { return n; }), samZeit = 0, buendel = {};
+  var flink = false, ordnung = N.map(function (n) { return n; }), samZeit = 0, buendel = {};
   function linie(w, a, x0, y0, x1, y1) {  /* sammelt eine Linie in ihr Bündel: Deckung auf 1/80 gerundet */
     var q = Math.round(a * 80); if (q < 1) return; var key = w * 100 + q, bl = buendel[key];
     if (!bl) { bl = buendel[key] = []; bl.w = w; bl.a = q / 80; }
@@ -5615,6 +5622,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     if (folge && sel >= 0) { n = N[sel]; ziel.cx = n.p[0]; ziel.cy = n.p[1]; ziel.cz = n.p[2]; }
     if (bau && bau.ri > 0 && phase === 'ab') { var AD = achsen(cam).D, tempo = 7 * dt * (.4 + U); ziel.cx += AD[0] * tempo; ziel.cy += AD[1] * tempo; ziel.cz += AD[2] * tempo; }  /* beim Bauen taucht die Kamera weiter hinunter */
     for (var k in ziel) cam[k] += (ziel[k] - cam[k]) * zu(jetzt < eile ? .22 : .1);
+    flink = Math.abs(ziel.dist - cam.dist) > 30 || Math.abs(ziel.yaw - cam.yaw) > .015 || Math.abs(ziel.pitch - cam.pitch) > .015 || Math.abs(ziel.cx - cam.cx) + Math.abs(ziel.cy - cam.cy) + Math.abs(ziel.cz - cam.cz) > 30;  /* die Kamera ist noch in voller Fahrt */
     var sichtbar = 0, bw = W, eilig = jetzt < eile;
     for (i = 0; i < N.length; i++) {
       n = N[i]; var u = kl((jetzt - n.t0) / n.dau, 0, 1), e = weich(u);
@@ -5928,7 +5936,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   if (orig && !orig.hidden) {
     weltK.innerHTML = '<svg viewBox="0 0 192 192" aria-hidden="true"><path fill="currentColor" stroke="none"/><path fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><\/svg>';
     var op = orig.querySelectorAll('path'), mp = weltK.querySelectorAll('path');
-    var spiegeln = function () { for (var i = 0; i < mp.length && i < op.length; i++) mp[i].setAttribute('d', op[i].getAttribute('d') || ''); var ti = welten() ? orig.title : 'zur Seite'; weltK.title = ti; weltK.setAttribute('aria-label', ti); };
+    var spiegeln = function () { for (var i = 0; i < mp.length && i < op.length; i++) { var dd = op[i].getAttribute('d') || ''; if (mp[i].getAttribute('d') !== dd) mp[i].setAttribute('d', dd); } var ti = welten() ? orig.title : 'zur Seite'; if (weltK.title !== ti) { weltK.title = ti; weltK.setAttribute('aria-label', ti); } };  /* nur schreiben, was sich ändert (07.12.26) */
     spiegeln(); if (window.MutationObserver) new MutationObserver(spiegeln).observe(orig, { attributes: true, subtree: true });
     weltK.addEventListener('click', function () {
       weltK.blur(); if (phase !== 'wolke') return;
