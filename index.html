@@ -4224,7 +4224,8 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       /* wie im Graphen: zwei Finger am Trackpad verschieben die Karte, Aufziehen und das Mausrad zoomen (Claude, 07.12.26) */
       var pad = ev.deltaMode === 0 && (ev.wheelDeltaY === undefined || Math.abs(ev.wheelDeltaY) % 120 !== 0 || !!ev.deltaX);
       if (pad && !ev.ctrlKey) { ox -= ev.deltaX; oy -= ev.deltaY; eigen = true; zeichne(); return; }
-      zoomUm(ev.clientX - r.left, ev.clientY - r.top, z * Math.exp(-ev.deltaY * 0.0015));
+      /* die Karte spannt vom Kontinent bis zur Straße: Aufziehen und Rad zoomen hier gut dreimal so schnell wie im Graphen (Christian, 07.12.26: „viel zu schwer“) */
+      zoomUm(ev.clientX - r.left, ev.clientY - r.top, z * Math.exp(-Math.max(-120, Math.min(120, ev.deltaY)) * 0.005));
     }, { passive: false });
     window.addEventListener('resize', function () { if (document.body.contains(box) && host.style.display !== 'none') groesse(); });
     if (window.ResizeObserver) new ResizeObserver(function () { if (host.style.display !== 'none') groesse(); }).observe(host);
