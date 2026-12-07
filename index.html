@@ -5439,7 +5439,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
      Zur Seite geht es über den Zähler oben rechts, über das Zeichen, mit Esc oder indem man weiter in den Eintrag hineinfährt (oeffne). */
   var flugBis = 0, abgelegtZeit = 0;
   function zaehler(puls) {
-    samK.hidden = !gesZahl; samK.textContent = 'sammlung ' + gesZahl;
+    samK.hidden = !gesZahl; samK.textContent = 'sammlung ' + (gesZahl < 10 ? '0' : '') + gesZahl;  /* zweistellig wie die Zahlen der Karten (Christian, 07.12.26) */
     if (puls && gesZahl) { samK.classList.remove('puls'); void samK.offsetWidth; samK.classList.add('puls'); }
   }
   function gelandet(neu) {
@@ -5727,11 +5727,23 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       }
       var so = [0, 0];
       if (bau.samW) {  /* der Zähler gibt die Karten frei, gleitet nach links und wird zur Überschrift der Sammlung */
-        var sw = bau.samW, sm = weich(kl((U - .15) / .6, 0, 1)), sa = kl((sm - (sw.nr ? .7 : .55)) * (sw.nr ? 3.4 : 2.6), 0, 1);
-        so = [sw.dx * sm, sw.dy * sm + Math.sin(Math.PI * sm) * (sw.nr ? -30 : 14)];  /* zur Zahl in einem Bogen nach oben, zur Überschrift leicht durchhängend */
-        sw.p.style.transform = 'translate(' + so[0].toFixed(1) + 'px,' + so[1].toFixed(1) + 'px) scale(' + ((1 + Math.sin(Math.PI * kl(U / .25, 0, 1)) * .12) * (1 + (sw.s1 - 1) * sm)).toFixed(3) + ')';
-        sw.p.style.opacity = (1 - sa).toFixed(3); sw.t.style.opacity = sa.toFixed(3);
-        if (!sw.nr) sw.t.style.transform = 'translateX(' + ((1 - sa) * 10).toFixed(1) + 'px)';
+        var sw = bau.samW, sm, sa;
+        if (sw.nr) {  /* das Wort geht hinaus (der Zähler schrumpft nach rechts zur Zahl), dann fliegt die Zahl, die Fläche löst sich auf, die Farbe wird die der Karte */
+          var wa = weich(kl(U / .2, 0, 1)), c = function (j) { return sw.c0[j] + (sw.c1[j] - sw.c0[j]) * sm; };
+          sm = weich(kl((U - .14) / .6, 0, 1)); sa = kl((sm - .9) * 10, 0, 1);
+          sw.w.style.opacity = (1 - wa).toFixed(3); sw.w.style.maxWidth = (sw.ww * (1 - wa)).toFixed(1) + 'px'; sw.p.style.left = (sw.l0 + sw.ww * wa).toFixed(1) + 'px';
+          so = [sw.dx * sm, sw.dy * sm + Math.sin(Math.PI * sm) * -30];  /* in einem Bogen nach oben */
+          sw.p.style.transform = 'translate(' + so[0].toFixed(1) + 'px,' + so[1].toFixed(1) + 'px)';
+          sw.p.style.background = 'rgba(' + sw.g0.slice(0, 3).join(',') + ',' + (sw.g0[3] * (1 - kl(sm * 1.4, 0, 1))).toFixed(3) + ')';
+          sw.p.style.color = 'rgba(' + Math.round(c(0)) + ',' + Math.round(c(1)) + ',' + Math.round(c(2)) + ',' + c(3).toFixed(3) + ')';
+          sw.p.style.opacity = (1 - sa).toFixed(3); sw.t.style.opacity = sa.toFixed(3);
+        } else {
+          sm = weich(kl((U - .15) / .6, 0, 1)); sa = kl((sm - .55) * 2.6, 0, 1);
+          so = [sw.dx * sm, sw.dy * sm + Math.sin(Math.PI * sm) * 14];  /* zur Überschrift leicht durchhängend */
+          sw.p.style.transform = 'translate(' + so[0].toFixed(1) + 'px,' + so[1].toFixed(1) + 'px) scale(' + (1 + Math.sin(Math.PI * kl(U / .25, 0, 1)) * .12).toFixed(3) + ')';
+          sw.p.style.opacity = (1 - sa).toFixed(3); sw.t.style.opacity = sa.toFixed(3);
+          sw.t.style.transform = 'translateX(' + ((1 - sa) * 10).toFixed(1) + 'px)';
+        }
       }
       if (bau.sam) for (i = 0; i < bau.sam.length; i++) {  /* die Karten der Sammlung aus dem Zähler, der dabei weiterzieht */
         var sk = bau.sam[i], se = weich(kl((U - .12 - sk.v) / .55, 0, 1)), ss = sk.s0 + (1 - sk.s0) * se, sb = Math.sin(Math.PI * se) * 40;
@@ -5879,15 +5891,22 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   }
   /* Christian, 07.12.26: „das Feld Sammlung in der Wolke irgendwohin sinnvoll animieren“: der Zähler oben rechts schwillt kurz an,
      die Karten ziehen aus ihm, er gleitet nach links an den Anfang der Kopfleiste der Sammlung und wird dort zu ihrer Überschrift */
+  function farbwerte(c) { var m = /rgba?\(([^)]+)\)/.exec(c || ''), v = m ? m[1].split(',').map(parseFloat) : [0, 0, 0]; if (v.length < 4) v.push(1); return v; }
   function samWandelStart(tt, kette, nummer) {  /* nummer: die Zahl 01 der ersten Karte (im Abbild der Karte); dann landet der Zähler dort (Christian, 07.12.26) */
     var sr = samK.getBoundingClientRect(), tr = tt.getBoundingClientRect(); if (sr.width < 4 || tr.width < 4) return false;
     var cs = getComputedStyle(samK), p = document.createElement('div');
     p.textContent = samK.textContent;
     p.style.cssText = 'position:fixed;left:' + sr.left + 'px;top:' + sr.top + 'px;height:' + sr.height + 'px;line-height:' + sr.height + 'px;padding:0 12px;box-sizing:border-box;white-space:nowrap;pointer-events:none;'
       + 'border-radius:' + cs.borderTopLeftRadius + ';background:' + cs.backgroundColor + ';color:' + cs.color + ';font-variant-numeric:tabular-nums;transform-origin:50% 50%;will-change:transform,opacity';
-    if (nummer) {  /* der Zähler schrumpft auf die Zahl und geht in ihr auf */
-      nummer.style.opacity = '0'; bauLage.appendChild(p);
-      bau.samW = { p: p, t: nummer, dx: (tr.left + tr.width / 2) - (sr.left + sr.width / 2), dy: (tr.top + tr.height / 2) - (sr.top + sr.height / 2), s1: kl(tr.height / sr.height, .5, 1), nr: true };
+    if (nummer) {  /* Zahl zu Zahl (Christian, 07.12.26): erst geht das Wort „sammlung“ hinaus, dann fliegt nur die Zahl auf die Zahl der Karte */
+      var ws = document.createElement('span'), zs = document.createElement('span'), m = /^(.*?)(\d+)$/.exec(samK.textContent) || [0, '', samK.textContent];
+      ws.textContent = m[1]; zs.textContent = m[2];
+      ws.style.cssText = 'display:inline-block;overflow:hidden;white-space:pre;vertical-align:top';
+      p.textContent = ''; p.appendChild(ws); p.appendChild(zs); bauLage.appendChild(p);
+      var ww = ws.getBoundingClientRect().width, zr = zs.getBoundingClientRect(), nc = getComputedStyle(tt);
+      nummer.style.opacity = '0';
+      bau.samW = { p: p, w: ws, t: nummer, nr: true, l0: sr.left, ww: ww, dx: tr.left - (zr.left + ww), dy: (tr.top + tr.height / 2) - (sr.top + sr.height / 2),
+        c0: farbwerte(cs.color), c1: farbwerte(nc.color), g0: farbwerte(cs.backgroundColor) };
       return true;
     }
     var hk = kette.cloneNode(false), innen = kettenEnde(hk, kette), t = tt.cloneNode(true);
