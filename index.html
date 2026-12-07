@@ -5694,6 +5694,11 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
         t.el.style.transform = 'translate(' + (-tx * (1 - te) - ty / tl * tb).toFixed(1) + 'px,' + (-ty * (1 - te) + tx / tl * tb).toFixed(1) + 'px) scale(' + s.toFixed(3) + ')';
         t.el.style.opacity = kl((te - .04) / .5, 0, 1).toFixed(3);
       }
+      if (bau.sam) for (i = 0; i < bau.sam.length; i++) {  /* die Karten der Sammlung aus dem Zähler */
+        var sk = bau.sam[i], se = weich(kl((U - .12 - sk.v) / .55, 0, 1)), ss = sk.s0 + (1 - sk.s0) * se, sb = Math.sin(Math.PI * se) * 40;
+        sk.el.style.transform = 'translate(' + (-sk.dx * (1 - se) - sb).toFixed(1) + 'px,' + (-sk.dy * (1 - se)).toFixed(1) + 'px) scale(' + ss.toFixed(3) + ')';
+        sk.el.style.opacity = kl(se * 2.5, 0, 1).toFixed(3);
+      }
       if (jetzt - bau.t0 >= bau.dauer) { if (bau.ri > 0) { schluss(); return; } bauWeg(); phase = 'wolke'; huelle.classList.remove('bau'); letzteRegung = obenHalt ? jetzt + 4000 : jetzt; obenHalt = false; }  /* der oberste Beitrag bleibt eine Weile vorn */
       return;
     }
@@ -5716,6 +5721,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     N.forEach(function (n) { n.bz = null; n.bv = Math.random() * .3; n.kr = (Math.random() - .5) * 150; });
     var ih = seite && seite.querySelector('.etc-ihalt'), a = api();
     if (schnell || ruhig) return;
+    samStart();
     var lg = a ? a.graphLage() : null;
     if (lg) {  /* Ansicht Graph: die Wolke legt sich flach, jeder Punkt geht an seinen Ort im Graph (und hebt sich von dort wieder) */
       bau.flach = true;
@@ -5769,6 +5775,34 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     for (j = 0; j < huellen.length; j++) bauLage.appendChild(huellen[j][2]);
     for (j = 0; j < bau.weg.length; j++) bau.weg[j].style.visibility = 'hidden';
     bau.t0 = performance.now();
+  }
+  /* die Sammlung kommt aus dem Zähler oben rechts: ihre Karten (01, 02 …) ziehen nacheinander aus der Pille an ihren Platz und beim
+     Hinauf wieder in sie zurück (Christian, 07.12.26: „eine kleine Animation, dass die Sammlung aus der Wolke in die Sammlung reinanimiert“) */
+  function samStart() {
+    var tf = seite && seite.querySelector('.etc-tafel'); if (!tf || !tf.offsetParent) return;
+    var ks = tf.querySelectorAll('.etc-karte[data-karte]'), tr = tf.getBoundingClientRect(), px = W - 17 - 52, py = 23, sr = samK.getBoundingClientRect(), hl = null, i, zahl = 0;
+    if (sr.width > 4) { px = sr.left + sr.width / 2; py = sr.top + sr.height / 2; }
+    bau.sam = [];
+    for (i = 0; i < ks.length && zahl < 8; i++) {
+      var el = ks[i]; if (!el.offsetParent) continue;
+      var r = el.getBoundingClientRect(); if (r.top < tr.top - 2 || r.top > Math.min(H, tr.bottom) - 20 || r.width < 4) continue;
+      if (!hl) {  /* dieselben Klassen ringsum wie auf der Seite, damit die Karte genau so gesetzt ist */
+        var innen = null, aussen = null;
+        for (var p = el.parentElement; p; p = p.parentElement) {
+          var c = p.cloneNode(false); c.removeAttribute('id'); c.removeAttribute('hidden'); c.style.cssText = 'display:contents';
+          if (!innen) innen = c; if (aussen) c.appendChild(aussen); aussen = c;
+          if (p === seite) break;
+        }
+        hl = innen; bauLage.appendChild(aussen);
+      }
+      var k = el.cloneNode(true); k.removeAttribute('id');
+      k.style.cssText = 'position:fixed;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + Math.min(r.height, Math.min(H, tr.bottom) - r.top) + 'px;overflow:hidden;margin:0;box-sizing:border-box;'
+        + 'pointer-events:none;transform-origin:0 0;will-change:transform,opacity;opacity:0';
+      hl.appendChild(k); bau.weg.push(el);
+      bau.sam.push({ el: k, dx: r.left - px, dy: r.top - py, s0: kl(40 / r.width, .03, .3), v: zahl * .055 });
+      zahl++;
+    }
+    for (i = 0; i < bau.sam.length; i++) bau.weg[bau.weg.length - bau.sam.length + i].style.visibility = 'hidden';
   }
   function bauWeg() {
     if (bau) bau.weg.forEach(function (el) { el.style.visibility = ''; });
