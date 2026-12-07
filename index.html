@@ -3389,7 +3389,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     if (jetzt - tabZuletzt < 40 || !window.Path2D) return;
     tabZuletzt = jetzt;
     var c = tabLeinwand.getContext('2d'); if (!c) return;
-    var lupe = (3.05 - 1.93 * zeichenT) * 64 / 192;  /* der Kreis allein steht im Favicon größer im Feld (zeichen.py) */
+    var lupe = (2.35 - 1.23 * zeichenT) * 64 / 192;  /* 07.12.26: der Kreis kleiner im Feld (vorher 3.05) */  /* der Kreis allein steht im Favicon größer im Feld (zeichen.py) */
     c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 64, 64); c.setTransform(lupe, 0, 0, lupe, 32 - 96 * lupe, 32 - 96 * lupe);
     c.strokeStyle = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? '#fff' : '#000';
     c.fillStyle = c.strokeStyle;
