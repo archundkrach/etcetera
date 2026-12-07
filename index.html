@@ -5848,7 +5848,8 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     + '#etc-wolke .ew-welt[hidden]{display:none}#etc-wolke .ew-welt svg{display:block;width:100%;height:100%}'
     + '#etc-wolke .ew-hinweis{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);color:#6f6f6f;font-size:12px;white-space:nowrap;pointer-events:none;transition:opacity .6s;background:rgba(255,255,255,.8);padding:3px 12px;border-radius:6px}'
     + 'html.nacht #etc-wolke .ew-hinweis{color:#9a9a9a;background:rgba(0,0,0,.72)}'
-    + '#etc-wolke .ew-sammlung{position:absolute;right:17px;top:9px;line-height:26px;box-sizing:border-box;padding:0 10px!important;border:1px solid #c8c8c8!important;border-radius:6px;background:rgba(255,255,255,.35)!important;color:#000!important;font-variant-numeric:tabular-nums;transition:opacity .25s}'
+    + '#etc-wolke .ew-sammlung{position:absolute;right:17px;top:9px;line-height:26px;box-sizing:border-box;padding:0 8px!important;border:1px solid #c8c8c8!important;border-radius:6px;background:rgba(255,255,255,.35)!important;color:#000!important;font-variant-numeric:tabular-nums;transition:opacity .25s}'
+    + '#etc-wolke .ew-sammlung svg,.ew-stapel svg{display:inline-block;vertical-align:middle;position:relative;top:-1px}#etc-wolke .ew-sammlung .ew-zahl,.ew-stapel .ew-zahl{display:inline-block;font-size:9px;line-height:1;vertical-align:top;margin:3px 0 0 1px;overflow:hidden;white-space:nowrap}'
     + '#etc-wolke .ew-sammlung[hidden]{display:none}html.nacht #etc-wolke .ew-sammlung{background:rgba(255,255,255,.2)!important;color:#fff!important;border-color:rgba(255,255,255,.38)!important}'
     + '#etc-wolke .ew-sammlung.puls{animation:ew-puls .5s ease-out}@keyframes ew-puls{0%{transform:scale(1)}35%{transform:scale(1.16)}100%{transform:scale(1)}}'
     + '#etc-wolke .ew-abgelegt{position:absolute;right:17px;top:46px;color:#6f6f6f;font-size:12px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .5s;background:rgba(255,255,255,.8);padding:3px 12px;border-radius:6px}'
@@ -6049,8 +6050,11 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
      sondern eine animation die zeigt, dass es abgelegt wurde“). Ein weiterer Klick nimmt ihn wieder heraus, wie bei der Zeile in der Liste.
      Zur Seite geht es über den Zähler oben rechts, über das Zeichen, mit Esc oder indem man weiter in den Eintrag hineinfährt (oeffne). */
   var flugBis = 0, abgelegtZeit = 0;
+  var STAPEL = '<svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><rect x="1.5" y="5.5" width="8" height="8"/><path d="M4 3.5h7.5v7.5M6.5 1.5h7v7"/><\/svg>';  /* Blätter, versetzt gestapelt, Strich wie die übrigen Zeichen */
   function zaehler(puls) {
-    samK.hidden = !gesZahl; samK.textContent = 'sammlung ' + (gesZahl < 10 ? '0' : '') + gesZahl;  /* zweistellig wie die Zahlen der Karten (Christian, 07.12.26) */
+    var zz = (gesZahl < 10 ? '0' : '') + gesZahl;  /* zweistellig wie die Zahlen der Karten (Christian, 07.12.26) */
+    /* statt „sammlung 06“ ein Papierstapel mit kleiner Zahl darüber (Christian, 07.12.26 nachts: „direkt nur das Symbol … es kommt erst das Stapel-Symbol und eine kleine Zahl drüber, wie viel drin ist“) */
+    samK.hidden = !gesZahl; samK.innerHTML = STAPEL + '<span class="ew-zahl">' + zz + '<\/span>'; samK.setAttribute('aria-label', 'sammlung ' + zz);
     if (puls && gesZahl) { samK.classList.remove('puls'); void samK.offsetWidth; samK.classList.add('puls'); }
   }
   function gelandet(neu) {
@@ -6526,17 +6530,16 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   function samWandelStart(tt, kette, nummer) {  /* nummer: die Zahl 01 der ersten Karte (im Abbild der Karte); dann landet der Zähler dort (Christian, 07.12.26) */
     var sr = samK.getBoundingClientRect(), tr = tt.getBoundingClientRect(); if (sr.width < 4 || tr.width < 4) return false;
     var cs = getComputedStyle(samK), p = document.createElement('div'), bw = parseFloat(cs.borderTopWidth) || 0, pd = parseFloat(cs.paddingLeft) || 10;
-    p.textContent = samK.textContent;
+    p.innerHTML = samK.innerHTML; p.className = 'ew-stapel';
     p.style.cssText = 'position:fixed;left:' + sr.left + 'px;top:' + sr.top + 'px;height:' + sr.height + 'px;line-height:' + (sr.height - 2 * bw) + 'px;padding:0 ' + pd + 'px;box-sizing:border-box;white-space:nowrap;pointer-events:none;'
       + 'border:' + bw + 'px solid ' + cs.borderTopColor + ';border-radius:' + cs.borderTopLeftRadius + ';background:' + cs.backgroundColor + ';color:' + cs.color + ';font-variant-numeric:tabular-nums;transform-origin:50% 50%;will-change:transform,opacity';
-    if (nummer) {  /* Zahl zu Zahl (Christian, 07.12.26): erst geht das Wort „sammlung“ hinaus, dann fliegt nur die Zahl auf die Zahl der Karte */
-      var ws = document.createElement('span'), zs = document.createElement('span'), m = /^(.*?)(\d+)$/.exec(samK.textContent) || [0, '', samK.textContent];
-      ws.textContent = m[1]; zs.textContent = m[2];
-      ws.style.cssText = 'display:inline-block;overflow:hidden;white-space:pre;vertical-align:top';
-      p.textContent = ''; p.appendChild(ws); p.appendChild(zs); bauLage.appendChild(p);
-      var ww = ws.getBoundingClientRect().width, zr = zs.getBoundingClientRect(), nc = getComputedStyle(tt);
+    if (nummer) {  /* zur Zahl der Karte: die kleine Zahl über dem Papierstapel geht hinaus, der Stapel fliegt schräg hinunter auf die Zahl der ersten
+                      sichtbaren Karte und löst sich in sie. Vorher flog die Zahl selbst, und war die Liste gescrollt, landete 03 auf einer 05 (Christian, 07.12.26 nachts) */
+      var ws = p.querySelector('.ew-zahl'), zs = p.querySelector('svg');
+      bauLage.appendChild(p);
+      var ww = ws.getBoundingClientRect().width + 1, nw = zs.getBoundingClientRect().width, nc = getComputedStyle(tt);  /* ww mit dem Abstand vor der Zahl */
       nummer.style.opacity = '0'; p.style.transformOrigin = '50% 50%';
-      bau.samW = { p: p, w: ws, t: nummer, nr: true, ww: ww, nw: zr.width, r: sr.right, h: sr.height, cx: sr.left + sr.width / 2, x1: tr.left, y0: sr.top + sr.height / 2, y1: tr.top + tr.height / 2,
+      bau.samW = { p: p, w: ws, t: nummer, nr: true, ww: ww, nw: nw, r: sr.right, h: sr.height, cx: sr.left + sr.width / 2, x1: tr.left + tr.width / 2 - nw / 2, y0: sr.top + sr.height / 2, y1: tr.top + tr.height / 2,
         c0: farbwerte(cs.color), c1: farbwerte(nc.color), g0: farbwerte(cs.backgroundColor), b0: farbwerte(cs.borderTopColor), pd: pd };
       return true;
     }
