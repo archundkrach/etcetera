@@ -6050,11 +6050,14 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
      sondern eine animation die zeigt, dass es abgelegt wurde“). Ein weiterer Klick nimmt ihn wieder heraus, wie bei der Zeile in der Liste.
      Zur Seite geht es über den Zähler oben rechts, über das Zeichen, mit Esc oder indem man weiter in den Eintrag hineinfährt (oeffne). */
   var flugBis = 0, abgelegtZeit = 0;
-  var STAPEL = '<svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><rect x="1.5" y="5.5" width="8" height="8"/><path d="M4 3.5h7.5v7.5M6.5 1.5h7v7"/><\/svg>';  /* Blätter, versetzt gestapelt, Strich wie die übrigen Zeichen */
+  function stapel(n) {  /* ein Blatt je Eintrag, höchstens drei; keine Zahl (Christian, 07.12.26 nachts: „keine Nummer … erst mit einem Papier starten, bis zu drei hintereinander, das ist max“) */
+    return '<svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><rect x="1.5" y="5.5" width="8" height="8"/>'
+      + (n > 1 ? '<path class="bl" d="M4 3.5h7.5v7.5"/>' : '') + (n > 2 ? '<path class="bl" d="M6.5 1.5h7v7"/>' : '') + '<\/svg>';
+  }
   function zaehler(puls) {
     var zz = (gesZahl < 10 ? '0' : '') + gesZahl;  /* zweistellig wie die Zahlen der Karten (Christian, 07.12.26) */
     /* statt „sammlung 06“ ein Papierstapel mit kleiner Zahl darüber (Christian, 07.12.26 nachts: „direkt nur das Symbol … es kommt erst das Stapel-Symbol und eine kleine Zahl drüber, wie viel drin ist“) */
-    samK.hidden = !gesZahl; samK.innerHTML = STAPEL + '<span class="ew-zahl">' + zz + '<\/span>'; samK.setAttribute('aria-label', 'sammlung ' + zz);
+    samK.hidden = !gesZahl; samK.innerHTML = stapel(gesZahl);  /* kommt etwas hinzu, schwillt das Zeichen kurz an (puls) */ samK.setAttribute('aria-label', 'sammlung ' + zz);
     if (puls && gesZahl) { samK.classList.remove('puls'); void samK.offsetWidth; samK.classList.add('puls'); }
   }
   function gelandet(neu) {
@@ -6355,7 +6358,8 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
           var wq = weich(kl(U / .18, 0, 1)), pad = sw.pd - 5 * wq, fz = weich(kl((U - .84) / .14, 0, 1)), lp = kl((U - .72) / .14, 0, 1), c = function (j) { return sw.c0[j] + (sw.c1[j] - sw.c0[j]) * fz; };
           sm = sanft(kl((U - .16) / .56, 0, 1)); sa = kl((fz - .75) * 4, 0, 1);  /* länger und weicher (Christian, 07.12.26 abends: „minimal langsamer und smoother“) */
           var x0 = sw.r - (sw.pd - 5) - sw.nw, nx = x0 + (sw.x1 - x0) * sm, ny = sw.y0 + (sw.y1 - sw.y0) * sm;  /* die Zahl fliegt gerade, schräg hinüber (vorher im Bogen nach oben, verworfen) */
-          sw.w.style.opacity = (1 - wq).toFixed(3); sw.w.style.maxWidth = (sw.ww * (1 - wq)).toFixed(1) + 'px';
+          if (sw.w) { sw.w.style.opacity = (1 - wq).toFixed(3); sw.w.style.maxWidth = (sw.ww * (1 - wq)).toFixed(1) + 'px'; }
+          for (var bi = 0; bi < sw.bl.length; bi++) sw.bl[bi].style.opacity = (1 - kl(sm * 2.5, 0, 1)).toFixed(3);  /* im Flug wird der Stapel zu einer Notiz, die auf der Zahl der Karte landet; hinauf wird die Notiz erst oben wieder zum Stapel */
           sw.p.style.padding = '0 ' + pad.toFixed(1) + 'px';
           sw.p.style.left = (sm > 0 ? nx - pad : sw.r - 2 * pad - sw.nw - sw.ww * (1 - wq)).toFixed(1) + 'px'; sw.p.style.top = (ny - sw.h / 2).toFixed(1) + 'px';
           sw.p.style.transform = 'scale(' + (1 + Math.sin(Math.PI * lp) * .16).toFixed(3) + ')';
@@ -6535,11 +6539,11 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       + 'border:' + bw + 'px solid ' + cs.borderTopColor + ';border-radius:' + cs.borderTopLeftRadius + ';background:' + cs.backgroundColor + ';color:' + cs.color + ';font-variant-numeric:tabular-nums;transform-origin:50% 50%;will-change:transform,opacity';
     if (nummer) {  /* zur Zahl der Karte: die kleine Zahl über dem Papierstapel geht hinaus, der Stapel fliegt schräg hinunter auf die Zahl der ersten
                       sichtbaren Karte und löst sich in sie. Vorher flog die Zahl selbst, und war die Liste gescrollt, landete 03 auf einer 05 (Christian, 07.12.26 nachts) */
-      var ws = p.querySelector('.ew-zahl'), zs = p.querySelector('svg');
+      var ws = null, zs = p.querySelector('svg');
       bauLage.appendChild(p);
-      var ww = ws.getBoundingClientRect().width, nw = zs.getBoundingClientRect().width, nc = getComputedStyle(tt);  /* ww mit dem Abstand vor der Zahl */
+      var ww = 0, nw = zs.getBoundingClientRect().width, nc = getComputedStyle(tt);  /* ww mit dem Abstand vor der Zahl */
       nummer.style.opacity = '0'; p.style.transformOrigin = '50% 50%';
-      bau.samW = { p: p, w: ws, t: nummer, nr: true, ww: ww, nw: nw, r: sr.right, h: sr.height, cx: sr.left + sr.width / 2, x1: tr.left + tr.width / 2 - nw / 2, y0: sr.top + sr.height / 2, y1: tr.top + tr.height / 2,
+      bau.samW = { p: p, w: ws, bl: p.querySelectorAll('.bl'), t: nummer, nr: true, ww: ww, nw: nw, r: sr.right, h: sr.height, cx: sr.left + sr.width / 2, x1: tr.left + tr.width / 2 - nw / 2, y0: sr.top + sr.height / 2, y1: tr.top + tr.height / 2,
         c0: farbwerte(cs.color), c1: farbwerte(nc.color), g0: farbwerte(cs.backgroundColor), b0: farbwerte(cs.borderTopColor), pd: pd };
       return true;
     }
