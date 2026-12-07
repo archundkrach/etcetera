@@ -388,9 +388,11 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
 /* am Rechner steht das Zeichen fest oben links vor dem Menü, in beiden Welten und in der Wolke an derselben Stelle (Christian, 05.12.26);
    vorher erschien es im Fundus erst, wenn die Maus links war */
 @media (hover: hover) and (min-width: 801px) {
-  .etc .etc-mit-zeichen .etc-welt-knopf { order: -1; margin-left: -11px; margin-right: -6px; }
+  /* das Zeichen steht bündig mit den Codes, das Menü beginnt mit den Titeln (Christian, 07.12.26: „Favicon mit dem Beginn der Codes bündig,
+     Menüleiste einkürzen und mit dem Titel links bündig“); vorher stand beides 11 px weiter links und das Menü direkt neben dem Zeichen */
+  .etc .etc-mit-zeichen .etc-welt-knopf { order: -1; margin-left: 0; margin-right: calc(var(--spalte) - 28px); font: inherit; }  /* font: ch wie in den Zeilen */
   .etc .etc-mit-zeichen .etc-wahl-knopf, .etc .etc-mit-zeichen .etc-suche-box { margin-left: 0; width: auto; }
-  .etc .etc-mit-zeichen .etc-wahl-liste { left: calc(var(--rand) + 27px); }
+  .etc .etc-mit-zeichen .etc-wahl-liste { left: calc(var(--rand) + var(--spalte) + 16px); }
 }
 
 /* Wechsel der Welt: die linke Seite blendet neu ein */
@@ -5543,7 +5545,8 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       }
     } else links = 28;
     var wk = seite && seite.querySelector('.etc-links .etc-wahl-knopf');
-    if (wk && wk.offsetParent) { var wr = wk.getBoundingClientRect(); links = wr.left + 11; weiter.style.borderRadius = trefferK.style.borderRadius = getComputedStyle(wk).borderTopLeftRadius; weiter.style.top = trefferK.style.top = wr.top + 'px'; weiter.style.height = wr.height + 'px'; trefferK.style.lineHeight = wr.height + 'px'; }
+    if (wk && wk.offsetParent) { var wr = wk.getBoundingClientRect(), wc = getComputedStyle(wk); links = wr.left + 10; weiter.style.borderRadius = trefferK.style.borderRadius = wc.borderTopLeftRadius;
+      weiter.style.background = wc.backgroundColor; weiter.style.border = wc.borderTopWidth + ' solid ' + wc.borderTopColor; weiter.style.color = wc.color;  /* die Suche sieht aus wie das Menüfeld */ weiter.style.top = trefferK.style.top = wr.top + 'px'; weiter.style.height = wr.height + 'px'; trefferK.style.lineHeight = wr.height + 'px'; }
     weiter.style.left = links + 'px'; trefferK.style.left = (links - 10 + 200 + 6) + 'px';
   }
   /* ── zeichnen ── */
@@ -5720,23 +5723,27 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       }
       if (bau.kopf) { var ko = weich(kl((U - .04) / .4, 0, 1)); for (i = 0; i < bau.kopf.length; i++) { bau.kopf[i].style.opacity = ko.toFixed(3); bau.kopf[i].style.transform = 'translateY(' + (-(1 - ko) * 12).toFixed(1) + 'px)'; } }
       if (bau.wandel) {  /* die Suche der Wolke wächst zum Menüfeld (index) und schrumpft rückwärts wieder zur Suche */
-        var wa = bau.wandel, wm = weich(kl((U - .02) / .45, 0, 1)), wb = wa.sw + (wa.ew - wa.sw) * wm, wl = wa.sl + (wa.el - wa.sl) * wm, wx = Math.max(0, wl - wa.el);
-        wa.k.style.clipPath = 'inset(0 ' + Math.max(0, wa.ew - wx - wb).toFixed(1) + 'px 0 ' + wx.toFixed(1) + 'px round ' + wa.r + ')';
-        wa.k.style.opacity = kl(wm * 1.8, 0, 1).toFixed(3); wa.a.style.opacity = (1 - kl(wm * 1.8, 0, 1)).toFixed(3);
-        wa.a.style.left = wl.toFixed(1) + 'px'; wa.a.style.width = wb.toFixed(1) + 'px';
+        var wn = bau.wandel, wm = weich(kl((U - .02) / .45, 0, 1)), wp = kl((wm - .55) / .45, 0, 1);
+        wn.k.style.width = (wn.sw + (wn.ew - wn.sw) * wm).toFixed(1) + 'px';  /* das Feld wächst nach rechts, Rand und Ecken bleiben */
+        wn.a.style.opacity = (1 - kl(wm * 2.5, 0, 1)).toFixed(3); if (wn.t) wn.t.style.opacity = kl((wm - .3) * 2.5, 0, 1).toFixed(3);
+        if (wn.pf) wn.k.style.backgroundSize = (8 * wp).toFixed(2) + 'px ' + (12 * wp).toFixed(2) + 'px';  /* der Pfeil des Menüs erscheint erst am Ende */
       }
       var so = [0, 0];
       if (bau.samW) {  /* der Zähler gibt die Karten frei, gleitet nach links und wird zur Überschrift der Sammlung */
         var sw = bau.samW, sm, sa;
-        if (sw.nr) {  /* das Wort geht hinaus (der Zähler schrumpft nach rechts zur Zahl), dann fliegt die Zahl, die Fläche löst sich auf, die Farbe wird die der Karte */
-          var wa = weich(kl(U / .2, 0, 1)), c = function (j) { return sw.c0[j] + (sw.c1[j] - sw.c0[j]) * sm; };
-          sm = weich(kl((U - .14) / .6, 0, 1)); sa = kl((sm - .9) * 10, 0, 1);
-          sw.w.style.opacity = (1 - wa).toFixed(3); sw.w.style.maxWidth = (sw.ww * (1 - wa)).toFixed(1) + 'px'; sw.p.style.left = (sw.l0 + sw.ww * wa).toFixed(1) + 'px';
-          so = [sw.dx * sm, sw.dy * sm + Math.sin(Math.PI * sm) * -30];  /* in einem Bogen nach oben */
-          sw.p.style.transform = 'translate(' + so[0].toFixed(1) + 'px,' + so[1].toFixed(1) + 'px)';
-          sw.p.style.background = 'rgba(' + sw.g0.slice(0, 3).join(',') + ',' + (sw.g0[3] * (1 - kl(sm * 1.4, 0, 1))).toFixed(3) + ')';
+        if (sw.nr) {  /* das Wort geht hinaus (der Zähler schrumpft nach rechts zur Zahl), die Zahl fliegt als Marke auf die Karte, setzt mit einem Ruck auf,
+                         bleibt kurz liegen und löst sich dann in die Zahl der Karte (Christian, 07.12.26: „sichtbarer, dass die 03 jetzt dort liegt“) */
+          var wq = weich(kl(U / .18, 0, 1)), pad = 12 - 5 * wq, fz = weich(kl((U - .8) / .14, 0, 1)), lp = kl((U - .62) / .16, 0, 1), c = function (j) { return sw.c0[j] + (sw.c1[j] - sw.c0[j]) * fz; };
+          sm = weich(kl((U - .18) / .44, 0, 1)); sa = kl((fz - .75) * 4, 0, 1);
+          var x0 = sw.r - 7 - sw.nw, nx = x0 + (sw.x1 - x0) * sm, ny = sw.y0 + (sw.y1 - sw.y0) * sm - Math.sin(Math.PI * sm) * 30;  /* die Zahl im Bogen nach oben */
+          sw.w.style.opacity = (1 - wq).toFixed(3); sw.w.style.maxWidth = (sw.ww * (1 - wq)).toFixed(1) + 'px';
+          sw.p.style.padding = '0 ' + pad.toFixed(1) + 'px';
+          sw.p.style.left = (sm > 0 ? nx - pad : sw.r - 2 * pad - sw.nw - sw.ww * (1 - wq)).toFixed(1) + 'px'; sw.p.style.top = (ny - sw.h / 2).toFixed(1) + 'px';
+          sw.p.style.transform = 'scale(' + (1 + Math.sin(Math.PI * lp) * .3).toFixed(3) + ')';
+          sw.p.style.background = 'rgba(' + sw.g0.slice(0, 3).join(',') + ',' + (sw.g0[3] * (1 - fz)).toFixed(3) + ')';
           sw.p.style.color = 'rgba(' + Math.round(c(0)) + ',' + Math.round(c(1)) + ',' + Math.round(c(2)) + ',' + c(3).toFixed(3) + ')';
           sw.p.style.opacity = (1 - sa).toFixed(3); sw.t.style.opacity = sa.toFixed(3);
+          so = [nx + sw.nw / 2 - sw.cx, ny - sw.y0];
         } else {
           sm = weich(kl((U - .15) / .6, 0, 1)); sa = kl((sm - .55) * 2.6, 0, 1);
           so = [sw.dx * sm, sw.dy * sm + Math.sin(Math.PI * sm) * 14];  /* zur Überschrift leicht durchhängend */
@@ -5904,8 +5911,8 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       ws.style.cssText = 'display:inline-block;overflow:hidden;white-space:pre;vertical-align:top';
       p.textContent = ''; p.appendChild(ws); p.appendChild(zs); bauLage.appendChild(p);
       var ww = ws.getBoundingClientRect().width, zr = zs.getBoundingClientRect(), nc = getComputedStyle(tt);
-      nummer.style.opacity = '0';
-      bau.samW = { p: p, w: ws, t: nummer, nr: true, l0: sr.left, ww: ww, dx: tr.left - (zr.left + ww), dy: (tr.top + tr.height / 2) - (sr.top + sr.height / 2),
+      nummer.style.opacity = '0'; p.style.transformOrigin = '50% 50%';
+      bau.samW = { p: p, w: ws, t: nummer, nr: true, ww: ww, nw: zr.width, r: sr.right, h: sr.height, cx: sr.left + sr.width / 2, x1: tr.left, y0: sr.top + sr.height / 2, y1: tr.top + tr.height / 2,
         c0: farbwerte(cs.color), c1: farbwerte(nc.color), g0: farbwerte(cs.backgroundColor) };
       return true;
     }
@@ -5917,17 +5924,19 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   }
   function wandelStart(mz, kette) {
     var er = mz.getBoundingClientRect(), sr = weiter.getBoundingClientRect(); if (er.width < 4 || sr.width < 4) return;
+    /* seit 07.12.26 abends sieht die Suche der Wolke aus wie das Menüfeld (Fläche, Rand, Ecken; masse()); im Übergang ist es dasselbe Feld,
+       das nach rechts wächst, „suchen“ blendet in „index“ über und der Pfeil erscheint (Christian: „Animation der Suche zur Menüleiste besser“) */
     var hk = kette.cloneNode(false), innen = kettenEnde(hk, kette);
-    var k = mz.cloneNode(true); k.removeAttribute('id');
-    k.style.cssText = 'position:fixed;left:' + er.left + 'px;top:' + er.top + 'px;width:' + er.width + 'px;height:' + er.height + 'px;margin:0;box-sizing:border-box;pointer-events:none;will-change:clip-path,opacity;opacity:0';
+    var k = mz.cloneNode(true), t = null; k.removeAttribute('id');
+    if (mz.classList.contains('etc-wahl-knopf')) { t = document.createElement('span'); t.textContent = mz.textContent; k.textContent = ''; k.appendChild(t); t.style.opacity = '0'; }
+    k.style.cssText = 'position:fixed;left:' + er.left + 'px;top:' + er.top + 'px;width:' + sr.width + 'px;height:' + er.height + 'px;margin:0;box-sizing:border-box;pointer-events:none;overflow:hidden;white-space:nowrap;will-change:width';
     innen.appendChild(k); bauLage.appendChild(hk);
-    var a = document.createElement('div'), nacht = wurzel.classList.contains('nacht');
+    var a = document.createElement('div'), nacht = wurzel.classList.contains('nacht'), ws = getComputedStyle(weiter);
     a.textContent = weiter.value || weiter.placeholder;
-    a.style.cssText = 'position:fixed;left:' + sr.left + 'px;top:' + sr.top + 'px;width:' + sr.width + 'px;height:' + sr.height + 'px;line-height:' + sr.height + 'px;box-sizing:border-box;padding:0 10px;'
-      + 'white-space:nowrap;overflow:hidden;pointer-events:none;border-radius:' + getComputedStyle(weiter).borderTopLeftRadius + ';background:' + (nacht ? 'rgba(0,0,0,.62)' : 'rgba(255,255,255,.8)')
-      + ';color:' + (weiter.value ? 'inherit' : (nacht ? '#9a9a9a' : '#6f6f6f'));
+    a.style.cssText = 'position:fixed;left:' + (er.left + 11) + 'px;top:' + er.top + 'px;height:' + er.height + 'px;line-height:' + er.height + 'px;white-space:nowrap;pointer-events:none;'
+      + 'color:' + (weiter.value ? ws.color : (nacht ? '#9a9a9a' : '#6f6f6f'));
     bauLage.appendChild(a);
-    bau.wandel = { k: k, a: a, sl: sr.left, sw: sr.width, el: er.left, ew: er.width, r: getComputedStyle(mz).borderTopLeftRadius };
+    bau.wandel = { k: k, a: a, t: t, pf: !!t, sw: sr.width, ew: er.width };
   }
   function bauWeg() {
     if (bau) bau.weg.forEach(function (el) { el.style.visibility = ''; });

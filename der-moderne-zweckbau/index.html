@@ -388,9 +388,11 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
 /* am Rechner steht das Zeichen fest oben links vor dem Menü, in beiden Welten und in der Wolke an derselben Stelle (Christian, 05.12.26);
    vorher erschien es im Fundus erst, wenn die Maus links war */
 @media (hover: hover) and (min-width: 801px) {
-  .etc .etc-mit-zeichen .etc-welt-knopf { order: -1; margin-left: -11px; margin-right: -6px; }
+  /* das Zeichen steht bündig mit den Codes, das Menü beginnt mit den Titeln (Christian, 07.12.26: „Favicon mit dem Beginn der Codes bündig,
+     Menüleiste einkürzen und mit dem Titel links bündig“); vorher stand beides 11 px weiter links und das Menü direkt neben dem Zeichen */
+  .etc .etc-mit-zeichen .etc-welt-knopf { order: -1; margin-left: 0; margin-right: calc(var(--spalte) - 28px); font: inherit; }  /* font: ch wie in den Zeilen */
   .etc .etc-mit-zeichen .etc-wahl-knopf, .etc .etc-mit-zeichen .etc-suche-box { margin-left: 0; width: auto; }
-  .etc .etc-mit-zeichen .etc-wahl-liste { left: calc(var(--rand) + 27px); }
+  .etc .etc-mit-zeichen .etc-wahl-liste { left: calc(var(--rand) + var(--spalte) + 16px); }
 }
 
 /* Wechsel der Welt: die linke Seite blendet neu ein */
