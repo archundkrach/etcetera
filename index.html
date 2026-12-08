@@ -7601,6 +7601,7 @@ schwung = [0, 0];
 var i = unter(ev.clientX, ev.clientY), a = api();
 if (i < 0) { if (sel >= 0) abwahl(); }
 else if (i === sel) ablegen(i);
+else if (sel >= 0 && ev.pointerType === 'touch') abwahl();
 else waehle(i);
 });
 cv.addEventListener('pointerleave', function () { if (!zieht) hov = -1; });
