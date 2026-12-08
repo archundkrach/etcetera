@@ -6380,14 +6380,13 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       if (bau.samW) {  /* der Zähler gibt die Karten frei, gleitet nach links und wird zur Überschrift der Sammlung */
         var sw = bau.samW, sm, sa;
         if (sw.nr) {  /* das vordere Blatt fliegt zur Zahl und hinterlegt sie kurz (Aufbau in samWandelStart) */
-          var fz = weich(kl(U / .2, 0, 1)), fm = sanft(kl((U - .06) / .72, 0, 1)), fv = sanft(kl((U - .66) / .14, 0, 1)), fl = sanft(kl((U - .64) / .16, 0, 1)), fd = Math.sin(Math.PI * kl((U - .78) / .22, 0, 1));
-          /* der Rahmen bleibt den ganzen Flug über sichtbar und wächst auf die Größe der Zahl; angekommen löst er sich, und dieselben Linien zeichnen die Zahl
-             nach; dann steht die Zahl da, kurz etwas kräftiger (Christian, 08.12.26: „den Rahmen doch noch länger sichtbar und dann die Zahl, wenn sie
-             angekommen ist, nochmal nachzeichnen oder doch leicht dicker“) */
-          sm = fm; sa = weich(kl((U - .76) / .12, 0, 1));
+          /* erst fächern sich die Blätter auf, dann fliegt das vordere zur Zahl; kurz vor dem Ziel löst sich der Rahmen, und seine Linien zeichnen die Zahl.
+             Die Betonung der Zahl kommt erst nach dem ganzen Wechsel (bauEnde), damit der Blick am Schluss dort ist (Christian, 08.12.26) */
+          var fs2 = sanft(kl(U / .16, 0, 1)), fz = weich(kl((U - .08) / .16, 0, 1)), fm = sanft(kl((U - .16) / .6, 0, 1)), fv = sanft(kl((U - .56) / .14, 0, 1)), fl = sanft(kl((U - .54) / .16, 0, 1));
+          sm = fm; sa = weich(kl((U - .66) / .14, 0, 1));
           sw.p.style.background = 'rgba(' + sw.g0.slice(0, 3).join(',') + ',' + (sw.g0[3] * (1 - fz)).toFixed(3) + ')';
           sw.p.style.borderColor = 'rgba(' + sw.b0.slice(0, 3).join(',') + ',' + (sw.b0[3] * (1 - fz)).toFixed(3) + ')';
-          if (sw.sv) { var vb2 = sw.sv.querySelector('rect'), hb = sw.sv.querySelectorAll('.bl'), hi; if (vb2) vb2.style.opacity = U > 0 ? '0' : '1'; for (hi = 0; hi < hb.length; hi++) hb[hi].style.opacity = (1 - fz).toFixed(3); }  /* das vordere Blatt übernimmt das eigene Abbild, die hinteren gehen mit dem Quadrat */
+          if (sw.sv) { var vb2 = sw.sv.querySelector('rect'), hb = sw.sv.querySelectorAll('.bl'), hi; if (vb2) vb2.style.opacity = U > 0 ? '0' : '1'; for (hi = 0; hi < hb.length; hi++) { var hk = +hb[hi].getAttribute('data-k') || 1; hb[hi].style.transform = 'translate(' + (2.6 * hk * fs2).toFixed(2) + 'px,' + (-2.6 * hk * fs2).toFixed(2) + 'px)'; hb[hi].style.opacity = (1 - fz).toFixed(3); } }  /* die hinteren Blätter rücken auseinander und gehen */  /* das vordere Blatt übernimmt das eigene Abbild, die hinteren gehen mit dem Quadrat */
           var A = sw.a, B = sw.b, fL = A[0] + (B[0] - A[0]) * fm, fT = A[1] + (B[1] - A[1]) * fm, fW = A[2] + (B[2] - A[2]) * fm, fH = A[3] + (B[3] - A[3]) * fm, fR = A[4] + (B[4] - A[4]) * fm;
           sw.f.style.left = fL.toFixed(1) + 'px'; sw.f.style.top = fT.toFixed(1) + 'px'; sw.f.setAttribute('width', fW.toFixed(1)); sw.f.setAttribute('height', fH.toFixed(1));
           sw.fr.setAttribute('x', '.5'); sw.fr.setAttribute('y', '.5'); sw.fr.setAttribute('width', Math.max(0, fW - 1).toFixed(1)); sw.fr.setAttribute('height', Math.max(0, fH - 1).toFixed(1)); sw.fr.setAttribute('rx', fR.toFixed(1));
@@ -6398,7 +6397,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
           sw.zt.setAttribute('stroke-dasharray', (80 * fl).toFixed(1) + ' 80'); sw.zt.style.opacity = (fl > 0 ? 1 - sa : 0).toFixed(3);  /* … und dieselben Linien zeichnen die Zahl, die dann voll erscheint */
           /* das Blatt geht in der Zahl auf, und die Zahl wird kurz kräftiger, leuchtet auf und kehrt zurück (Christian, 07.12.26 nachts: „eher die Zahl etwas
              dicker aufleuchten lassen, aber nicht so ein weißes Feld erzeugen“) */
-          sw.t.style.opacity = sa.toFixed(3); sw.t.style.fontWeight = fd > .001 ? String(Math.round(sw.fg + 130 * fd)) : '';
+          sw.t.style.opacity = sa.toFixed(3);
           so = [fL + fW / 2 - sw.cx, fT + fH / 2 - sw.y0];
         } else {
           sm = weich(kl((U - .15) / .6, 0, 1)); sa = kl((sm - .55) * 2.6, 0, 1);
@@ -6413,7 +6412,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
         sk.el.style.transform = 'translate(' + (-(sk.dx - so[0]) * (1 - se) - sb).toFixed(1) + 'px,' + (-(sk.dy - so[1]) * (1 - se)).toFixed(1) + 'px) scale(' + ss.toFixed(3) + ')';
         sk.el.style.opacity = kl(se * 2.5, 0, 1).toFixed(3);
       }
-      if (jetzt - bau.t0 >= bau.dauer) { if (bau.ri > 0) { schluss(); return; } if (bau.wandel || bau.samW) { weiter.style.transition = samK.style.transition = 'none'; requestAnimationFrame(function () { requestAnimationFrame(function () { weiter.style.transition = samK.style.transition = ''; }); }); } bauWeg(); phase = 'wolke'; huelle.classList.remove('bau'); letzteRegung = obenHalt ? jetzt + 4000 : jetzt; obenHalt = false; }  /* der oberste Beitrag bleibt eine Weile vorn */
+      if (jetzt - bau.t0 >= bau.dauer) { var bz = bau.samW && bau.samW.nr ? bau.samW : null; if (bau.ri > 0) { schluss(); bauEnde(bz, 1); return; } bauEnde(bz, -1); if (bau.wandel || bau.samW) { weiter.style.transition = samK.style.transition = 'none'; requestAnimationFrame(function () { requestAnimationFrame(function () { weiter.style.transition = samK.style.transition = ''; }); }); } bauWeg(); phase = 'wolke'; huelle.classList.remove('bau'); letzteRegung = obenHalt ? jetzt + 4000 : jetzt; obenHalt = false; }  /* der oberste Beitrag bleibt eine Weile vorn */
       return;
     }
     /* durch die Wolke hindurch, oder seitlich hinausgefahren: dann baut sich die Seite */
@@ -6593,7 +6592,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       nummer.style.opacity = '0';
       bau.samW = { p: p, sv: p.querySelector('svg'), f: fs_, fr: fr, zt: zt, zs: zs, t: nummer, nr: true, cx: sr.left + sr.width / 2, y0: sr.top + sr.height / 2,
         a: [vr.left - .5, vr.top - .5, vr.width + 1, vr.height + 1, 1.6], b: [gb.left - ga, gm - gh / 2 - ga, gb.width + 2 * ga, gh + 2 * ga, 2],
-        k0: farbwerte(cs.color), k1: fw, g0: farbwerte(cs.backgroundColor), b0: farbwerte(cs.borderTopColor), fg: parseInt(nc.fontWeight, 10) || 400 };
+        k0: farbwerte(cs.color), k1: fw, g0: farbwerte(cs.backgroundColor), b0: farbwerte(cs.borderTopColor), fg: parseInt(nc.fontWeight, 10) || 400, o: tt };
       return true;
     }
     var hk = kette.cloneNode(false), innen = kettenEnde(hk, kette), t = tt.cloneNode(true);
@@ -6617,6 +6616,13 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       + 'color:' + (weiter.value ? ws.color : (nacht ? '#9a9a9a' : '#6f6f6f'));
     bauLage.appendChild(a);
     bau.wandel = { k: k, a: a, t: t, pf: !!t, sw: sr.width, ew: er.width, g0: farbwerte(ws.backgroundColor), g1: farbwerte(getComputedStyle(mz).backgroundColor) };
+  }
+  /* am Ende des Wechsels liegt der Blick dort, wo die Sammlung jetzt ist: unten wird die Zahl der Karte kurz kräftiger, oben schwillt der Stapel an
+     (Christian, 08.12.26: „die Zahl des Fundus soll etwas nach dem Ende der restlichen Animation nachgezogen bzw. dicker werden, damit dort am Schluss der Fokus ist“) */
+  function bauEnde(bz, ri) {
+    if (!bz || ruhig) return;
+    if (ri > 0 && bz.o && bz.o.animate) { var g = bz.fg || 400; try { bz.o.animate([{ fontWeight: g }, { fontWeight: g + 160, offset: .35 }, { fontWeight: g }], { duration: 650, delay: 60, easing: 'ease-in-out' }); } catch (e) {} }
+    else if (ri < 0) { samK.classList.remove('puls'); void samK.offsetWidth; samK.classList.add('puls'); }
   }
   function bauWeg() {
     if (bau) bau.weg.forEach(function (el) { el.style.visibility = ''; });
