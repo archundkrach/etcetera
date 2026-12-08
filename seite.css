@@ -191,6 +191,10 @@ grid-auto-flow: row dense; align-content: start; }
 .etc .etc-karte .etc-auf { padding: 2px var(--rand) 26px calc(var(--rand) + var(--pos) + 16px); }
 .etc .etc-karte-bild .etc-auf { padding: 0 var(--rand) var(--rand); }
 .etc .etc-neu-da { animation: etc-da .6s ease-out; }
+.etc .etc-neu-knopf { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.etc .etc-neu-knopf:hover { color: var(--grau); }
+.etc .etc-neu-zeile { margin-top: 1.6em; }
+.etc .etc-neu-mehr { display: block; margin: 18px auto 40px; }
 @keyframes etc-da { from { background: rgba(0,0,0,.06); } to { background: transparent; } }
 
 .etc .etc-tafel-leer { grid-column: 1 / -1; padding: 20px var(--rand) 40px calc(var(--rand) + var(--pos) + 16px); max-width: calc(48ch + 120px); }
