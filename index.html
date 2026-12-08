@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow, noimageindex"><title>et</title><meta property="og:title" content="et"><meta property="og:image" content="https://archundkrach.github.io/etcetera/vorschau.png"><link rel="icon" type="image/png" sizes="32x32" href="projekte-favicon-32.png?v=f1458872" media="(prefers-color-scheme: light)"><link rel="icon" type="image/png" sizes="32x32" href="projekte-favicon-32-dunkel.png?v=f1458872" media="(prefers-color-scheme: dark)"><link rel="icon" type="image/png" sizes="192x192" href="projekte-favicon-192.png?v=f1458872"><link rel="apple-touch-icon" href="projekte-apple-touch-icon.png?v=f1458872"><link rel="preload" href="fonts/commissioner-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin><script>(function(){var m='auto';try{m=localStorage.getItem('etc-modus')||'auto'}catch(e){}var h=new Date().getHours();var n=m==='dunkel'||(m==='auto'&&(h<9||h>=18));document.documentElement.classList.toggle('nacht',n);document.documentElement.classList.add('js');setTimeout(function(){var e=document.getElementById('etc');if(!e||e.className.indexOf('etc-js')<0)document.documentElement.classList.remove('js')},5000);})();(function(){try{var d=document.documentElement,n=performance.getEntriesByType('navigation')[0],s=null;try{s=sessionStorage.getItem('etc-suche-start')}catch(e){}var o=null;try{o=sessionStorage.getItem('etc-oben')}catch(e){}if(((o&&n&&n.type==='reload')||(!location.hash&&!s))&&matchMedia('(min-width: 801px) and (hover: hover)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('etc-wolke-vor');window.etcWolkeStart=1;var l=document.createElement('link');l.rel='preload';l.as='image';l.href='wolke-atlas.jpg?v=bee55d60b4';document.head.appendChild(l);setTimeout(function(){if(!window.etcWolkeDa)d.classList.remove('etc-wolke-vor')},10000);}}catch(e){}})();</script><style>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow, noimageindex"><title>et</title><meta property="og:title" content="et"><meta property="og:image" content="https://archundkrach.github.io/etcetera/vorschau.png"><link rel="icon" type="image/png" sizes="32x32" href="projekte-favicon-32.png?v=f1458872" media="(prefers-color-scheme: light)"><link rel="icon" type="image/png" sizes="32x32" href="projekte-favicon-32-dunkel.png?v=f1458872" media="(prefers-color-scheme: dark)"><link rel="icon" type="image/png" sizes="192x192" href="projekte-favicon-192.png?v=f1458872"><link rel="apple-touch-icon" href="projekte-apple-touch-icon.png?v=f1458872"><link rel="preload" href="fonts/commissioner-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin><script>(function(){var m='auto';try{m=localStorage.getItem('etc-modus')||'auto'}catch(e){}var h=new Date().getHours();var n=m==='dunkel'||(m==='auto'&&(h<9||h>=18));document.documentElement.classList.toggle('nacht',n);document.documentElement.classList.add('js');setTimeout(function(){var e=document.getElementById('etc');if(!e||e.className.indexOf('etc-js')<0)document.documentElement.classList.remove('js')},5000);})();(function(){try{var d=document.documentElement,n=performance.getEntriesByType('navigation')[0],s=null;try{s=sessionStorage.getItem('etc-suche-start')}catch(e){}var o=null;try{o=sessionStorage.getItem('etc-oben')}catch(e){}if(((o&&n&&n.type==='reload')||(!location.hash&&!s))&&matchMedia('(min-width: 801px) and (hover: hover)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('etc-wolke-vor');window.etcWolkeStart=1;var l=document.createElement('link');l.rel='preload';l.as='fetch';l.crossOrigin='anonymous';l.href='wolke-atlas.jpg?v=bee55d60b4';document.head.appendChild(l);setTimeout(function(){if(!window.etcWolkeDa)d.classList.remove('etc-wolke-vor')},10000);}}catch(e){}})();</script><style>
 body { margin: 0; background: #fff; }
 html.nacht body { background: #000; }
 /* Schrift: Commissioner (SIL Open Font License), variabel mit Flare-Achse, selbst gehostet unter fonts/ */
@@ -5866,27 +5866,67 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   var W = 0, H = 0, dpr = 1, GRUND = '255,255,255', TINTE = '0,0,0';
   /* Der Atlas zusätzlich in halber und Viertelgröße (07.12.26, Christian: „der Graph ist lahm“, „ganze Seite muss super flüssig sein“):
      kleine Bilder werden aus der kleinen Fassung gezeichnet. Das ist mehrfach schneller und, weil vorab sauber verkleinert, auch ruhiger. */
-  var atlas = new Image(), atlasDa = false, atlasT = 0, stufen = [];
-  /* 07.12.26 spät (Christian: „Laden der Wolke auf Safari nicht flüssig“): das Bild erst im Hintergrund entpacken (decode), dann zeichnen;
-     die kleineren Stufen entstehen einzeln im Leerlauf statt alle auf einmal mitten im Aufstieg */
-  atlas.onload = function () {
-    var los = function () {
-      if (atlasDa) return;
-      atlasDa = true; stufen = [[atlas, 1]]; atlasT = wurzel.classList.contains('etc-wolke-vor') ? 0 : performance.now();  /* kommt das Bild erst, wenn die Wolke schon sichtbar ist, blenden die Bilder weich ein */
-      var q = atlas, f = 1, k = 0;
-      var stufe = function () {
-        if (k >= 2) return;
-        try {
-          f /= 2; var c = document.createElement('canvas'); c.width = Math.round(atlas.width * f); c.height = Math.round(atlas.height * f);
-          var g = c.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(q, 0, 0, c.width, c.height);
-          stufen.push([c, f]); q = c; k++;
-        } catch (e) { return; }
-        if (window.requestIdleCallback) requestIdleCallback(stufe, { timeout: 800 }); else setTimeout(stufe, 80);
-      };
-      if (window.requestIdleCallback) requestIdleCallback(stufe, { timeout: 800 }); else setTimeout(stufe, 80);
+  var atlas = new Image(), atlasQ = atlas, atlasDa = false, atlasT = 0, stufen = [], atlasLos = false;
+  /* 08.12.26 (Christian: „von 2D zu 3D in die Wolke hakt es“): gemessen stand die Seite beim ersten Wechsel nach 3D 1,2 s still. Das Bild
+     (4096 × 8704) wurde erst dann geholt, und Chrome entpackte es beim ersten Zeichnen trotz decode() noch einmal, im Hauptfaden. Jetzt:
+     als ImageBitmap, im Hintergrund entpackt und dann entpackt gehalten; die kleineren Stufen entstehen ebenso im Hintergrund; und auf der
+     Seite wird das Bild schon im Leerlauf geholt, nicht erst beim Wechsel. Ohne ImageBitmap geht es den alten Weg über das Bild. */
+  function atlasFertig(q) {
+    if (atlasDa || !q || !q.width) return;
+    if (bau) { setTimeout(function () { atlasFertig(q); }, 250); return; }  /* nicht mitten im Übergang: das erste Zeichnen lädt das ganze Bild in die Grafikkarte */
+    atlasQ = q; atlasDa = true; stufen = [[q, 1]]; atlasT = wurzel.classList.contains('etc-wolke-vor') || phase === 'aus' ? 0 : performance.now();  /* kommt das Bild erst, wenn die Wolke schon sichtbar ist, blenden die Bilder weich ein */
+    /* einmal ein Bildpunkt aus jeder Stufe auf die Leinwand der Wolke, solange sie nicht zu sehen ist: so liegt das Bild schon in der
+       Grafikkarte, wenn der erste Wechsel beginnt (sonst kostete das erste Bild des Wechsels bis zu 70 ms) */
+    var vorwaermen = function (b) { if (phase !== 'aus' || bau) return; try { ctx.drawImage(b, 0, 0, 2, 2, 0, 0, 1, 1); ctx.clearRect(0, 0, 2, 2); } catch (e) {} };
+    vorwaermen(q);
+    var vor = q, f = 1, k = 0;
+    var leise = function (fn) { if (window.requestIdleCallback) requestIdleCallback(fn, { timeout: 1500 }); else setTimeout(fn, 120); };
+    var perCanvas = function () {  /* der alte Weg: verkleinern auf einer Leinwand, nie mitten im Übergang */
+      if (k >= 2) return; if (bau) { setTimeout(perCanvas, 300); return; }
+      try {
+        var g2 = f / 2, c = document.createElement('canvas'); c.width = Math.round(q.width * g2); c.height = Math.round(q.height * g2);
+        var g = c.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(vor, 0, 0, c.width, c.height);
+        f = g2; vorwaermen(c); stufen.push([c, f]); vor = c; k++;
+      } catch (e) { return; }
+      leise(perCanvas);
     };
-    if (atlas.decode) atlas.decode().then(los, los); else los();
-  };
+    /* jede Stufe in Streifen von 1024 Bildpunkten Höhe (08.12.26): die Grafikkarte lädt dann nur, was gerade zu sehen ist, je Streifen wenige
+       Millisekunden. Als ein Stück lud sie das ganze Bild (140 MB) auf einmal neu, wenn sie es zwischendurch verworfen hatte; im Wechsel
+       2D → 3D aus dem Graph hakte das bis zu 260 ms */
+    var streifen = function (b, f2) {
+      var R = Math.round(4 / f2), zh = Z * f2 * R, n = Math.ceil(b.height / zh), ps = [], i;
+      for (i = 0; i < n; i++) ps.push(createImageBitmap(b, 0, i * zh, b.width, Math.min(zh, b.height - i * zh)));
+      return Promise.all(ps).then(function (t) { t.forEach(vorwaermen); return [b, f2, t, R]; }, function () { return [b, f2]; });
+    };
+    var perBitmap = function () {  /* im Hintergrund verkleinert; stimmt die Größe nicht (Browser ohne resizeWidth), die Leinwand */
+      if (k >= 2) { streifen(q, 1).then(function (st) { stufen[0] = st; if (st[2] && q.close) q.close(); }); return; }
+      var g2 = f / 2, w = Math.round(q.width * g2), h = Math.round(q.height * g2);
+      createImageBitmap(vor, { resizeWidth: w, resizeHeight: h, resizeQuality: 'high' }).then(function (b) {
+        if (b.width !== w || b.height !== h) { leise(perCanvas); return; }
+        return streifen(b, g2).then(function (st) {
+          f = g2; stufen.push(st);
+          var alt2 = vor; vor = b; k++; if (alt2 !== q && alt2.close && stufen[1] && stufen[1][2]) alt2.close();  /* die halbe Stufe ganz braucht es nur, bis die viertel daraus gemacht ist */
+          perBitmap();
+        });
+      }, function () { leise(perCanvas); });
+    };
+    if (window.createImageBitmap && window.ImageBitmap && q instanceof ImageBitmap) perBitmap(); else leise(perCanvas);
+  }
+  function zelle(st, n) {  /* Quelle und Ort eines Bildes in einer Stufe: [Bild oder Streifen, x, y] */
+    var r = Math.floor(n.a / SP), f = st[1], y = r * Z * f, b = st[0];
+    if (st[2]) { var t = Math.floor(r / st[3]); b = st[2][t]; y = (r - t * st[3]) * Z * f; }
+    return [b, (n.a % SP) * Z * f, y];
+  }
+  function atlasLaden() {
+    if (atlasLos) return; atlasLos = true;
+    var url = 'wolke-atlas.jpg' + (D.v ? '?v=' + D.v : '');  /* mit Version, siehe wolke.py; dieselbe Adresse wie das Vorladen in seite.py */
+    var alt = function () {
+      atlas.onload = function () { if (atlas.decode) atlas.decode().then(function () { atlasFertig(atlas); }, function () { atlasFertig(atlas); }); else atlasFertig(atlas); };
+      atlas.src = url;
+    };
+    if (!window.createImageBitmap || !window.fetch) { alt(); return; }
+    fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) { return createImageBitmap(b); }).then(atlasFertig, alt);
+  }
 
   /*NETZ-AN: von hier bis NETZ-AUS rechnet wolke.py denselben Code beim Bauen mit node vor (D.p); ohne D.p rechnet der Browser wie bisher */
   /* fester Zufall, damit die Wolke bei jedem Laden gleich steht */
@@ -6097,7 +6137,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     if (n.a >= 0 && atlasDa) {
       w = Math.max(24, Math.min(b[2], 260)); h = w * n.h / n.w;
       k = document.createElement('canvas'); k.width = Math.round(w * dpr); k.height = Math.round(h * dpr); k.style.width = w + 'px'; k.style.height = h + 'px';
-      try { k.getContext('2d').drawImage(atlas, (n.a % SP) * Z, Math.floor(n.a / SP) * Z, n.w, n.h, 0, 0, k.width, k.height); } catch (e) {}
+      try { k.getContext('2d').drawImage.apply(k.getContext('2d'), zelle(stufen[0] || [atlasQ, 1], n).concat([n.w, n.h, 0, 0, k.width, k.height])); } catch (e) {}
     } else { k = document.createElement('span'); k.textContent = n.tk || n.t || ''; }
     f.appendChild(k); huelle.appendChild(f);
     if (!w) { w = k.offsetWidth; h = k.offsetHeight; }
@@ -6216,16 +6256,16 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       var x = sx - pw / 2, y = sy - ph / 2; ctx.globalAlpha = durch;
       if (x > W || y > H || x + pw < 0 || y + ph < 0) { n.box = null; n.sicht = 0; ctx.globalAlpha = 1; return; }  /* außerhalb des Fensters: nichts zeichnen */
       if (atlasDa) {
-        var st = stufen[0] || [atlas, 1], dw = Math.max(pw, ph) * dpr, spiel = bau || flink ? 1.7 : 1.15; for (var si = stufen.length - 1; si > 0; si--) if (dw <= Z * stufen[si][1] * spiel) { st = stufen[si]; break; }  /* in Bewegung darf es die kleinere Fassung sein */
+        var st = stufen[0] || [atlasQ, 1], dw = Math.max(pw, ph) * dpr, spiel = bau || flink ? 1.7 : 1.15; for (var si = stufen.length - 1; si > 0; si--) if (dw <= Z * stufen[si][1] * spiel) { st = stufen[si]; break; }  /* in Bewegung darf es die kleinere Fassung sein */
         var gq = st[1] < 1 && dw >= Z * st[1] * .5 ? 'low' : bau || flink ? (SAFARI ? 'low' : 'medium') : (SAFARI ? 'medium' : 'high');  /* in Übergängen und schneller Fahrt reicht die mittlere: die hohe kostete dort jedes sechste Bild (07.12.26) */  /* einfache Glättung, wo die Stufe höchstens auf die Hälfte verkleinert wird */ if (glatt !== gq) { ctx.imageSmoothingQuality = glatt = gq; }
         var af = atlasT ? kl((performance.now() - atlasT) / 450, 0, 1) : 1, ga = ctx.globalAlpha;
         if (af < 1) { ctx.fillStyle = farbe(TINTE, .08); ctx.fillRect(x, y, pw, ph); ctx.globalAlpha = ga * af; }
-        ctx.drawImage(st[0], (n.a % SP) * Z * st[1], Math.floor(n.a / SP) * Z * st[1], n.w * st[1], n.h * st[1], x, y, pw, ph);
+        var qu = zelle(st, n); ctx.drawImage(qu[0], qu[1], qu[2], n.w * st[1], n.h * st[1], x, y, pw, ph);
         if (af < 1) ctx.globalAlpha = ga;
       }  /* kleine Bilder mit einfacher Glättung: die hohe kostete bei 360 Bildern die halbe Zeit (07.12.26) */
       else { ctx.fillStyle = farbe(TINTE, .08); ctx.fillRect(x, y, pw, ph); }
       if (hell < .99) { ctx.fillStyle = farbe(GRUND, 1 - hell); ctx.fillRect(x - .5, y - .5, pw + 1, ph + 1); }
-      if (pw > 34 && !(vorn || liegt)) { ctx.strokeStyle = farbe(GRUND, .7); ctx.lineWidth = 1; ctx.strokeRect(x - .5, y - .5, pw + 1, ph + 1); }  /* ein schmaler Rand in der Farbe des Grunds: Bilder, die sich überdecken, bleiben einzelne Blätter */
+      if (pw > 34 && !(vorn || liegt) && !bau) {  /* im Übergang ohne den hellen Rand (08.12.26, spart Zeit je Bild) */ ctx.strokeStyle = farbe(GRUND, .7); ctx.lineWidth = 1; ctx.strokeRect(x - .5, y - .5, pw + 1, ph + 1); }  /* ein schmaler Rand in der Farbe des Grunds: Bilder, die sich überdecken, bleiben einzelne Blätter */
       if (vorn || liegt) { ctx.strokeStyle = farbe(TINTE, 1); ctx.lineWidth = n.i === sel || liegt ? 2 : 1; ctx.strokeRect(x - 1, y - 1, pw + 2, ph + 2); }
       ctx.globalAlpha = 1;
       n.box = [x, y, pw, ph]; n.sicht = hell * durch;
@@ -6271,7 +6311,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
           ctx.fillStyle = farbe(TINTE, o.la); ctx.fillRect(x0 - 5, (s[6] ? y0 : y0 + 3) - 2, w + 10, h + 3);
           ctx.fillStyle = farbe(GRUND, o.la); ctx.fillText(o.tk, s[1], ty + (s[6] ? .5 : 1));
         } else {  /* ein Hof in der Farbe des Grunds: der Name bleibt lesbar, wo Linien oder ferne Bilder hinter ihm liegen */
-          if (!(SAFARI && (bau || flink))) { ctx.lineWidth = 3.5; ctx.lineJoin = 'round'; ctx.strokeStyle = farbe(GRUND, o.la * .8); ctx.strokeText(o.tk, s[1], s[2]); }
+          if (!bau && !(SAFARI && flink)) { ctx.lineWidth = 3.5;  /* im Übergang ohne Hof, in jedem Browser: der Hof (strokeText) war das Teuerste im Wechsel 2D → 3D aus dem Graph (08.12.26) */ ctx.lineJoin = 'round'; ctx.strokeStyle = farbe(GRUND, o.la * .8); ctx.strokeText(o.tk, s[1], s[2]); }
           ctx.fillStyle = farbe(TINTE, o.la); ctx.fillText(o.tk, s[1], s[2]);
         }
       }
@@ -6656,11 +6696,11 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
   function runde() { lauf = requestAnimationFrame(runde); try { if (phase !== 'aus') zeichne(0); } catch (e) { schluss(); frei(); } }
 
   /* ── hinein ── */
-  function groesse() { dpr = Math.min(window.devicePixelRatio || 1, SAFARI ? 1.5 : 2); W = window.innerWidth; H = window.innerHeight; cv.width = W * dpr; cv.height = H * dpr; masse(); if (phase === 'wolke' && sel < 0 && !weg) ziel.dist = weit(); }
+  function groesse() { dpr = Math.min(window.devicePixelRatio || 1, SAFARI ? 1.5 : 2); W = window.innerWidth; H = window.innerHeight; if (cv.width !== Math.floor(W * dpr) || cv.height !== Math.floor(H * dpr)) { cv.width = W * dpr; cv.height = H * dpr; }  /* gleiche Größe: die Leinwand nicht bei jedem Einstieg neu anlegen */ masse(); if (phase === 'wolke' && sel < 0 && !weg) ziel.dist = weit(); }
   function zeige(vonDerSeite, zuegig) {
     if (phase !== 'aus' || !matchMedia(MQ).matches) { frei(); return; }
     var nacht = wurzel.classList.contains('nacht'); GRUND = nacht ? '0,0,0' : '255,255,255'; TINTE = nacht ? '255,255,255' : '0,0,0';
-    if (!atlas.src) atlas.src = 'wolke-atlas.jpg' + (D.v ? '?v=' + D.v : '');  /* mit Version, siehe wolke.py */
+    atlasLaden();
     try { sessionStorage.setItem('etc-oben', '1'); } catch (e) {}  /* Neuladen in der Wolke führt wieder in die Wolke (WOLKE_KOPF in seite.py) */
     document.body.appendChild(huelle);
     flugBis = 0; gesText = '\n'; phase = 'bereit'; groesse(); sammlungLesen(); MX = W / 2;
@@ -6898,6 +6938,8 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
     if (ev.scale < .76) zeige(true);  /* hineinzoomen gibt es auf der übrigen Seite nicht */
   });
 
+  /* auf der Seite (Desktop) das Bild der Wolke schon im Leerlauf holen, damit der erste Wechsel nach 3D nicht hakt (08.12.26) */
+  if (matchMedia(MQ).matches) { var vorab = function () { if (window.requestIdleCallback) requestIdleCallback(atlasLaden, { timeout: 4000 }); else setTimeout(atlasLaden, 1500); }; if (document.readyState === 'complete') vorab(); else window.addEventListener('load', vorab); }
   if (wurzel.classList.contains('etc-wolke-vor')) zeige(false);
   else if (window.etcWolkeStart) zeige(true);  /* die Seite lud länger als 4 s und war schon frei: die Wolke kommt trotzdem (Christian, 07.12.26: „immer mit Wolke starten“) */
 })();
