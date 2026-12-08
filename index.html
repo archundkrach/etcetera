@@ -251,7 +251,7 @@ border: 1px solid var(--feldrand); border-radius: 6px; padding: 3px 8px; }
 .etc .etc-hinweis-zu svg { display: block; }
 .etc .etc-gen.etc-laeuft { opacity: .45; }
 @keyframes etc-puls { 0% { background: var(--ink); color: var(--grund); } 100% { background: var(--feld); color: var(--ink); } }
-@keyframes etc-puls-mobil { 0% { transform: translateX(-50%) scale(1); background: var(--grund); } 28% { transform: translateX(-50%) scale(1.28); background: var(--feld); } 100% { transform: translateX(-50%) scale(1); background: var(--grund); } }
+@keyframes etc-puls-mobil { 0% { transform: translateX(-50%) scale(1); } 22% { transform: translateX(-50%) scale(1.14); } 55% { transform: translateX(-50%) scale(1.14); } 100% { transform: translateX(-50%) scale(1); } }
 .etc .etc-sammel-knopf.etc-puls { animation: etc-puls .7s ease-out; }
 
 @media (max-width: 800px) {
@@ -273,7 +273,7 @@ border: 1px solid var(--ink); border-radius: 50%; transition: background-color .
 .etc .etc-punkt.etc-an::after { background: var(--ink); }
 .etc .etc-seiten-zahl { min-width: 0; padding-right: 3px; font-size: 14px; color: var(--ink); }
 .etc .etc-seiten-zahl:empty { display: none; }
-.etc .etc-seiten.etc-puls { animation: etc-puls-mobil .75s cubic-bezier(.3,.7,.2,1); }
+.etc .etc-seiten.etc-puls { animation: etc-puls-mobil 1.3s ease-in-out; }
 .etc .etc-graph-info { bottom: calc(58px + env(safe-area-inset-bottom)); }
 @keyframes etc-rein-r { from { transform: translateX(35%); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes etc-rein-l { from { transform: translateX(-35%); opacity: 0; } to { transform: none; opacity: 1; } }
@@ -7554,7 +7554,7 @@ best = -1; nah = HANDY ? 34 * 34 : 26 * 26;
 for (i = 0; i < N.length; i++) { n = N[i]; if (!n.q || !n.box || (n.hl <= .1 && !ges[n.i]) || (n.p[3] > .5 && !HANDY)) continue; var d = (n.q[0] - x) * (n.q[0] - x) + (n.q[1] - y) * (n.q[1] - y); if (d < nah) { nah = d; best = i; } }
 return best;
 }
-var finger = {}, fingerZahl = 0, kneif = null, KNEIF_GANG = 2300;
+var finger = {}, fingerZahl = 0, kneif = null, KNEIF_GANG = 1500, KNEIF_TOT = .07, KNEIF_DURCH = .4;
 function fingerWeg() { finger = {}; fingerZahl = 0; kneif = null; }
 function kneifMass() {
 var p = [], k; for (k in finger) p.push(finger[k]); if (p.length < 2) return null;
@@ -7564,7 +7564,7 @@ function fingerAn(ev) {
 if (!finger[ev.pointerId]) fingerZahl++;
 finger[ev.pointerId] = { x: ev.clientX, y: ev.clientY }; hov = -1;
 if (fingerZahl === 2) {
-var m = kneifMass(); kneif = { d: m.d, w: 0 }; zieht = null; schwung = [0, 0]; tief = 0;
+var m = kneifMass(); kneif = { d: m.d, w: 0, frei: false }; zieht = null; schwung = [0, 0]; tief = 0;
 darfTief = sel < 0 || ziel.dist <= NAH + 40; darfDurch = vorStand > ende() - 380;
 try { cv.setPointerCapture(ev.pointerId); } catch (e) {} regung(); return true;
 }
@@ -7576,7 +7576,8 @@ finger[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
 if (!kneif) return false;
 var m = kneifMass(); if (!m) return true;
 var z = Math.log(m.d / kneif.d); kneif.d = m.d; kneif.w += z;
-if (kneif.w > .12) darfDurch = true;
+if (!kneif.frei) { if (Math.abs(kneif.w) < KNEIF_TOT) return true; kneif.frei = true; z = kneif.w - (kneif.w > 0 ? KNEIF_TOT : -KNEIF_TOT); }
+if (kneif.w > KNEIF_DURCH) darfDurch = true;
 if (z) { fahre(kl(z * KNEIF_GANG, -400, 400), m.x, m.y); regung(); }
 return true;
 }
