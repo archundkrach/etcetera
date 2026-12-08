@@ -355,12 +355,12 @@ transition: width .2s, margin .2s, opacity .2s, border-color .2s; }
 html, body { overflow-x: hidden; overscroll-behavior-x: none; }
 .etc .etc-karte-filter { gap: 2px 7px; }
 .etc { overflow-x: clip; }
-html, .etc, .etc .etc-raster, .etc .etc-tafel { touch-action: pan-y pinch-zoom; }
+html, .etc, .etc .etc-raster, .etc .etc-tafel { touch-action: pan-y; }
 .etc img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
 .etc .etc-raster img { -webkit-touch-callout: none; }
 .etc .etc-text .tw table { width: 100%; table-layout: fixed; }
 .etc .etc-text .tw td, .etc .etc-text .tw th { overflow-wrap: anywhere; }
-.etc .etc-ihalt, .etc .etc-tafel { overflow-x: hidden; overflow-y: auto; overscroll-behavior-x: none; touch-action: pan-y pinch-zoom; }
+.etc .etc-ihalt, .etc .etc-tafel { overflow-x: hidden; overflow-y: auto; overscroll-behavior-x: none; touch-action: pan-y; }
 .etc input, .etc .etc-suche-kopf, .etc select, .etc textarea { font-size: 16px; }
 }
 @media (hover: hover) and (min-width: 801px) {
@@ -4222,6 +4222,9 @@ var l = w.querySelectorAll('img[data-src]'); for (var i = 0; i < l.length; i++) 
 if (window.MutationObserver) new MutationObserver(function (ms) { for (var i = 0; i < ms.length; i++) for (var j = 0; j < ms[i].addedNodes.length; j++) bilderAn(ms[i].addedNodes[j]); }).observe(document.body, { childList: true, subtree: true });
 else { var alle = document.querySelectorAll('img[data-src]'); for (var ai = 0; ai < alle.length; ai++) bildAn(alle[ai]); }
 window.etcBilderAn = bilderAn;
+if (window.matchMedia && matchMedia('(pointer: coarse)').matches) ['gesturestart', 'gesturechange'].forEach(function (n) {
+document.addEventListener(n, function (ev) { if (!(ev.target && ev.target.closest && ev.target.closest('.etc-graph'))) ev.preventDefault(); }, { passive: false });
+});
 var root = document.getElementById('etc');
 var ADR = {}, ZU = {};
 try { ADR = JSON.parse(document.getElementById('etc-adressen').textContent); } catch (e) { ADR = {}; }
