@@ -6925,9 +6925,10 @@ if (l > 1) { var d = Math.atan2(-p[0], -p[2]) - yaw0; d -= Math.round(d / 6.2832
 return { yaw: y, c: [p[0] * .45, p[1] * .45, p[2] * .45], dist: weit() * .75 };
 }
 var obenHalt = false;
-function abwahl() {
+function abwahl(nah) {
 N.forEach(function (o) { if (o.nach !== NETZ[o.i]) stelle(o.i, NETZ[o.i]); });
-sel = -1; tast = -1; folge = false; nachbar = {}; uebersicht();
+sel = -1; tast = -1; folge = false; nachbar = {};
+if (nah) { ziel.dist = Math.min(weit(), Math.max(ziel.dist * 1.6, 1400)); weg = 0; tief = 0; } else uebersicht();
 }
 
 function grund(t) { return (t || '').toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
@@ -7613,9 +7614,9 @@ if (ev.pointerType === 'touch' && fingerAb(ev)) return;
 var z = zieht; zieht = null; cv.classList.remove('zieht'); if (phase !== 'wolke' || !z || z.weg > (ev.pointerType === 'touch' ? 12 : 6)) return;
 schwung = [0, 0];
 var i = unter(ev.clientX, ev.clientY), a = api();
-if (i < 0) { if (sel >= 0) abwahl(); }
+if (i < 0) { if (sel >= 0) abwahl(ev.pointerType === 'touch'); }
 else if (i === sel) ablegen(i);
-else if (sel >= 0 && ev.pointerType === 'touch') abwahl();
+else if (sel >= 0 && ev.pointerType === 'touch') abwahl(true);
 else waehle(i);
 });
 cv.addEventListener('pointerleave', function () { if (!zieht) hov = -1; });
