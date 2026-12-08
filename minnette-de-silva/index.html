@@ -301,6 +301,15 @@ html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--lin
   @keyframes etc-rein-l { from { transform: translateX(-35%); opacity: 0; } to { transform: none; opacity: 1; } }
   .etc.etc-rein-r .etc-tafel-bereich { animation: etc-rein-r .28s ease-out; }
   .etc.etc-rein-l .etc-links { animation: etc-rein-l .28s ease-out; }
+  /* aus der Wolke über den Stapel (zweiSeiten): beide Seiten nebeneinander, die Sammlung eine Breite rechts vom Fundus; die Bühne gleitet
+     hinüber, der volle Punkt der Pille wandert mit, die Punkte selbst bleiben so lange leer (Christian, 08.12.26) */
+  .etc.etc-zwei-gleit .etc-buehne { position: relative; will-change: transform; }
+  .etc.etc-zwei-gleit.etc-zeige-sammlung .etc-links { display: block; }
+  .etc.etc-zwei-gleit .etc-tafel-bereich { position: absolute; top: 0; left: 100%; width: 100%; }
+  .etc .etc-seiten.etc-zwei .etc-punkt::after { background: none; transition: none; }
+  .etc .etc-punkt-wandert { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); pointer-events: none; }
+  /* der Hinweis oben in der gefüllten Sammlung: ein Satz, bündig mit dem Text der Karten */
+  .etc .etc-hinweis-zwei { padding: 16px calc(var(--rand) + 34px) 4px var(--rand); }
   /* Suche: Feld so breit wie das Auswahlfeld, daneben ein × mit Rahmen statt „Fertig“ */
   .etc .etc-suche-box { height: 32px; }
   .etc .etc-suche-fertig { display: flex; align-items: center; justify-content: center; width: 52px; height: 32px; padding: 0; border-radius: 6px; }
