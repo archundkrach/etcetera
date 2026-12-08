@@ -5042,7 +5042,7 @@ var ruhig = !schmal() || !buehne.animate || (window.matchMedia && matchMedia('(p
 var schon = root.classList.contains('etc-zeige-sammlung');
 zeigeSammlung(true); root.classList.remove('etc-rein-r', 'etc-rein-l');
 if (ruhig || schon) return;
-var VOR = 550, DAUER = 1300, LAUF = 'cubic-bezier(.45,0,.2,1)';
+var VOR = 200, DAUER = 800, LAUF = 'cubic-bezier(.6,0,.12,1)';
 root.classList.add('etc-zwei-gleit'); seiten.classList.add('etc-zwei');
 var g = buehne.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-100%)' }], { duration: DAUER, delay: VOR, easing: LAUF, fill: 'both' });
 var p = el('span', 'etc-punkt-wandert');
@@ -5052,6 +5052,10 @@ var rand = getComputedStyle(seiten).borderTopColor, ink = getComputedStyle(seite
 seiten.animate([{ transform: 'translateX(-50%) scale(1)', borderColor: rand }, { transform: 'translateX(-50%) scale(1.22)', borderColor: ink, offset: .25 },
 { transform: 'translateX(-50%) scale(1.22)', borderColor: ink, offset: .7 }, { transform: 'translateX(-50%) scale(1)', borderColor: rand }],
 { duration: VOR + DAUER + 380, easing: 'ease-in-out' });
+var ks = tafelEl.querySelectorAll('.etc-karte, .etc-hinweis-karte');
+for (var q = 0; q < ks.length && q < 6; q++) {
+ks[q].animate([{ transform: 'translateY(18px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 520, delay: VOR + DAUER * .4 + q * 70, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'backwards' });
+}
 var fertig = false;
 function ende() {
 if (fertig) return; fertig = true;
