@@ -158,6 +158,7 @@ padding: 3px 10px 3px 10px; text-align: left; cursor: default; }
 .etc .etc-graph { position: relative; }
 .etc .etc-graph canvas { display: block; touch-action: none; cursor: grab; }
 .etc .etc-graph-info { position: absolute; left: var(--rand); right: var(--rand); bottom: 14px; color: var(--grau); pointer-events: none; }
+.etc .etc-karte .etc-graph-info { font-size: .82em; }
 .etc .etc-graph-info, .etc .etc-karte-filter button, .etc .etc-karte-zeit-text { text-shadow: 0 0 2px var(--grund), 0 0 4px var(--grund), 0 0 6px var(--grund); }
 
 .etc .etc-raster { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; padding: 18px var(--rand) 0; }
@@ -250,7 +251,7 @@ border: 1px solid var(--feldrand); border-radius: 6px; padding: 3px 8px; }
 .etc .etc-hinweis-zu svg { display: block; }
 .etc .etc-gen.etc-laeuft { opacity: .45; }
 @keyframes etc-puls { 0% { background: var(--ink); color: var(--grund); } 100% { background: var(--feld); color: var(--ink); } }
-@keyframes etc-puls-mobil { 0% { opacity: .25; } 100% { opacity: 1; } }
+@keyframes etc-puls-mobil { 0% { transform: translateX(-50%) scale(1); background: var(--grund); } 28% { transform: translateX(-50%) scale(1.28); background: var(--feld); } 100% { transform: translateX(-50%) scale(1); background: var(--grund); } }
 .etc .etc-sammel-knopf.etc-puls { animation: etc-puls .7s ease-out; }
 
 @media (max-width: 800px) {
@@ -272,7 +273,7 @@ border: 1px solid var(--ink); border-radius: 50%; transition: background-color .
 .etc .etc-punkt.etc-an::after { background: var(--ink); }
 .etc .etc-seiten-zahl { min-width: 0; padding-right: 3px; font-size: 14px; color: var(--ink); }
 .etc .etc-seiten-zahl:empty { display: none; }
-.etc .etc-seiten.etc-puls { animation: etc-puls-mobil .7s ease-out; }
+.etc .etc-seiten.etc-puls { animation: etc-puls-mobil .75s cubic-bezier(.3,.7,.2,1); }
 .etc .etc-graph-info { bottom: calc(58px + env(safe-area-inset-bottom)); }
 @keyframes etc-rein-r { from { transform: translateX(35%); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes etc-rein-l { from { transform: translateX(-35%); opacity: 0; } to { transform: none; opacity: 1; } }
@@ -5186,6 +5187,14 @@ var stand = KD.punkte.length + ' Orte · ' + (touch
 : 'Klick legt in die Sammlung · ziehen, zoomen, Doppelklick setzt zurück');
 info.textContent = stand; box.appendChild(cv); box.appendChild(info);
 var standGrund = stand, nachweisAn = '';
+var hinweisWeg = false, hinweisUhr = 0;
+function hinweisAus() {
+if (hinweisWeg) return; hinweisWeg = true; clearTimeout(hinweisUhr);
+standGrund = KD.punkte.length + ' Orte'; stand = standGrund + nachweisAn;
+if (hover < 0 && hoverC < 0) info.textContent = stand;
+}
+cv.addEventListener('pointerdown', function () { setTimeout(hinweisAus, 1200); });
+cv.addEventListener('wheel', function () { setTimeout(hinweisAus, 1200); }, { passive: true });
 var prNah = {};
 if (GD_NETZ) {
 var istPr = {}; GD_NETZ.nodes.forEach(function (n) { if (n[2] === 'projekt') { istPr[n[0]] = 1; prNah[n[0]] = 1; } });
@@ -5269,6 +5278,7 @@ z = Math.min(W / (B[0] - A[0]), H / (B[1] - A[1])); zFit = z;
 ox = W / 2 - (A[0] + B[0]) / 2 * z; oy = H / 2 - (A[1] + B[1]) / 2 * z;
 }
 function groesse() {
+if (!hinweisUhr && !hinweisWeg && host.offsetParent !== null) hinweisUhr = setTimeout(hinweisAus, 5000);
 W = host.clientWidth || 300; H = host.clientHeight || 300; box.style.height = H + 'px';
 cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
 if (!eigen) einpassen(); zeichne();
@@ -5557,7 +5567,7 @@ cv.addEventListener('pointerdown', function (ev) {
 finger[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
 var f = fl();
 if (f.length >= 2) { pinch = { d: Math.hypot(f[0].x - f[1].x, f[0].y - f[1].y) || 1, z: z }; pan = null; moved = true; return; }
-moved = false; druck = treffer(ev); druckC = druck <= -2 && CL[-2 - druck] ? CL[-2 - druck].m.slice() : null; pan = { x: ev.clientX - ox, y: ev.clientY - oy };
+moved = false; druck = treffer(ev); druckC = druck <= -2 && CL[-2 - druck] ? CL[-2 - druck].m.slice() : null; pan = { sx: ev.clientX, sy: ev.clientY, ox: ox, oy: oy, f: ev.pointerType === 'touch' ? 1.6 : 1 };
 if (cv.setPointerCapture) cv.setPointerCapture(ev.pointerId);
 });
 cv.addEventListener('pointermove', function (ev) {
@@ -5565,10 +5575,10 @@ if (finger[ev.pointerId]) finger[ev.pointerId] = { x: ev.clientX, y: ev.clientY 
 if (pinch) {
 var f = fl(); if (f.length < 2) return;
 var r = cv.getBoundingClientRect(), d = Math.hypot(f[0].x - f[1].x, f[0].y - f[1].y) || 1;
-zoomUm((f[0].x + f[1].x) / 2 - r.left, (f[0].y + f[1].y) / 2 - r.top, pinch.z * d / pinch.d); return;
+zoomUm((f[0].x + f[1].x) / 2 - r.left, (f[0].y + f[1].y) / 2 - r.top, pinch.z * Math.pow(d / pinch.d, 1.6)); return;
 }
 if (pan && (ev.buttons || ev.pointerType === 'touch')) {
-var nx = ev.clientX - pan.x, ny = ev.clientY - pan.y;
+var nx = pan.ox + (ev.clientX - pan.sx) * pan.f, ny = pan.oy + (ev.clientY - pan.sy) * pan.f;
 if (moved || Math.abs(nx - ox) + Math.abs(ny - oy) > 3) { fahrt++; ox = nx; oy = ny; moved = true; eigen = true; zeichneBald(); }
 return;
 }

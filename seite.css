@@ -154,6 +154,7 @@ padding: 3px 10px 3px 10px; text-align: left; cursor: default; }
 .etc .etc-graph { position: relative; }
 .etc .etc-graph canvas { display: block; touch-action: none; cursor: grab; }
 .etc .etc-graph-info { position: absolute; left: var(--rand); right: var(--rand); bottom: 14px; color: var(--grau); pointer-events: none; }
+.etc .etc-karte .etc-graph-info { font-size: .82em; }
 .etc .etc-graph-info, .etc .etc-karte-filter button, .etc .etc-karte-zeit-text { text-shadow: 0 0 2px var(--grund), 0 0 4px var(--grund), 0 0 6px var(--grund); }
 
 .etc .etc-raster { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; padding: 18px var(--rand) 0; }
@@ -246,7 +247,7 @@ border: 1px solid var(--feldrand); border-radius: 6px; padding: 3px 8px; }
 .etc .etc-hinweis-zu svg { display: block; }
 .etc .etc-gen.etc-laeuft { opacity: .45; }
 @keyframes etc-puls { 0% { background: var(--ink); color: var(--grund); } 100% { background: var(--feld); color: var(--ink); } }
-@keyframes etc-puls-mobil { 0% { opacity: .25; } 100% { opacity: 1; } }
+@keyframes etc-puls-mobil { 0% { transform: translateX(-50%) scale(1); background: var(--grund); } 28% { transform: translateX(-50%) scale(1.28); background: var(--feld); } 100% { transform: translateX(-50%) scale(1); background: var(--grund); } }
 .etc .etc-sammel-knopf.etc-puls { animation: etc-puls .7s ease-out; }
 
 @media (max-width: 800px) {
@@ -268,7 +269,7 @@ border: 1px solid var(--ink); border-radius: 50%; transition: background-color .
 .etc .etc-punkt.etc-an::after { background: var(--ink); }
 .etc .etc-seiten-zahl { min-width: 0; padding-right: 3px; font-size: 14px; color: var(--ink); }
 .etc .etc-seiten-zahl:empty { display: none; }
-.etc .etc-seiten.etc-puls { animation: etc-puls-mobil .7s ease-out; }
+.etc .etc-seiten.etc-puls { animation: etc-puls-mobil .75s cubic-bezier(.3,.7,.2,1); }
 .etc .etc-graph-info { bottom: calc(58px + env(safe-area-inset-bottom)); }
 @keyframes etc-rein-r { from { transform: translateX(35%); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes etc-rein-l { from { transform: translateX(-35%); opacity: 0; } to { transform: none; opacity: 1; } }
