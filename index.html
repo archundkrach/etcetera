@@ -6380,8 +6380,11 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       if (bau.samW) {  /* der Zähler gibt die Karten frei, gleitet nach links und wird zur Überschrift der Sammlung */
         var sw = bau.samW, sm, sa;
         if (sw.nr) {  /* das vordere Blatt fliegt zur Zahl und hinterlegt sie kurz (Aufbau in samWandelStart) */
-          var fz = weich(kl(U / .2, 0, 1)), fm = sanft(kl((U - .06) / .72, 0, 1)), fv = sanft(kl((U - .08) / .26, 0, 1)), fl = sanft(kl((U - .14) / .42, 0, 1));  /* die Verwandlung geschieht unterwegs, das Blatt ist nur kurz zu sehen (Christian, 07.12.26 nachts) */
-          sm = fm; sa = weich(kl((U - .74) / .2, 0, 1));
+          var fz = weich(kl(U / .2, 0, 1)), fm = sanft(kl((U - .06) / .72, 0, 1)), fv = sanft(kl((U - .66) / .14, 0, 1)), fl = sanft(kl((U - .64) / .16, 0, 1)), fd = Math.sin(Math.PI * kl((U - .78) / .22, 0, 1));
+          /* der Rahmen bleibt den ganzen Flug über sichtbar und wächst auf die Größe der Zahl; angekommen löst er sich, und dieselben Linien zeichnen die Zahl
+             nach; dann steht die Zahl da, kurz etwas kräftiger (Christian, 08.12.26: „den Rahmen doch noch länger sichtbar und dann die Zahl, wenn sie
+             angekommen ist, nochmal nachzeichnen oder doch leicht dicker“) */
+          sm = fm; sa = weich(kl((U - .76) / .12, 0, 1));
           sw.p.style.background = 'rgba(' + sw.g0.slice(0, 3).join(',') + ',' + (sw.g0[3] * (1 - fz)).toFixed(3) + ')';
           sw.p.style.borderColor = 'rgba(' + sw.b0.slice(0, 3).join(',') + ',' + (sw.b0[3] * (1 - fz)).toFixed(3) + ')';
           if (sw.sv) { var vb2 = sw.sv.querySelector('rect'), hb = sw.sv.querySelectorAll('.bl'), hi; if (vb2) vb2.style.opacity = U > 0 ? '0' : '1'; for (hi = 0; hi < hb.length; hi++) hb[hi].style.opacity = (1 - fz).toFixed(3); }  /* das vordere Blatt übernimmt das eigene Abbild, die hinteren gehen mit dem Quadrat */
@@ -6391,11 +6394,11 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
           var kf = function (j) { return sw.k0[j] + (sw.k1[j] - sw.k0[j]) * fm; };
           sw.fr.setAttribute('fill', 'none'); sw.fr.setAttribute('stroke', 'rgba(' + Math.round(kf(0)) + ',' + Math.round(kf(1)) + ',' + Math.round(kf(2)) + ',' + (kf(3) * (1 - .4 * fm)).toFixed(3) + ')');
           var um = 2 * (fW + fH); sw.fr.setAttribute('stroke-dasharray', um.toFixed(1) + ' ' + um.toFixed(1)); sw.fr.setAttribute('stroke-dashoffset', (um * fv).toFixed(1));  /* das Blatt löst sich Strich um Strich … */
-          sw.zs.style.transform = 'translate(' + (fL + fW / 2 - (B[0] + B[2] / 2)).toFixed(1) + 'px,' + (fT + fH / 2 - (B[1] + B[3] / 2)).toFixed(1) + 'px)';  /* der Umriss der Zahl fliegt mit */
+          sw.zs.style.transform = 'translate(' + (fL + fW / 2 - (B[0] + B[2] / 2)).toFixed(1) + 'px,' + (fT + fH / 2 - (B[1] + B[3] / 2)).toFixed(1) + 'px)';  /* der Umriss der Zahl steht dort, wo der Rahmen ist */
           sw.zt.setAttribute('stroke-dasharray', (80 * fl).toFixed(1) + ' 80'); sw.zt.style.opacity = (fl > 0 ? 1 - sa : 0).toFixed(3);  /* … und dieselben Linien zeichnen die Zahl, die dann voll erscheint */
           /* das Blatt geht in der Zahl auf, und die Zahl wird kurz kräftiger, leuchtet auf und kehrt zurück (Christian, 07.12.26 nachts: „eher die Zahl etwas
              dicker aufleuchten lassen, aber nicht so ein weißes Feld erzeugen“) */
-          sw.t.style.opacity = sa.toFixed(3);
+          sw.t.style.opacity = sa.toFixed(3); sw.t.style.fontWeight = fd > .001 ? String(Math.round(sw.fg + 130 * fd)) : '';
           so = [fL + fW / 2 - sw.cx, fT + fH / 2 - sw.y0];
         } else {
           sm = weich(kl((U - .15) / .6, 0, 1)); sa = kl((sm - .55) * 2.6, 0, 1);
@@ -6582,9 +6585,9 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
       var gl = document.createElement('span'); gl.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'; tt.appendChild(gl);
       var bl0 = gl.getBoundingClientRect().top; tt.removeChild(gl);
       var zs = document.createElementNS(NS, 'svg'), zt = document.createElementNS(NS, 'text');
-      zs.setAttribute('style', 'position:fixed;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none');
-      zt.textContent = tt.textContent; zt.setAttribute('x', gb.left.toFixed(1)); zt.setAttribute('y', bl0.toFixed(1)); zt.setAttribute('fill', 'none'); zt.setAttribute('stroke-width', '.6');
-      zt.setAttribute('stroke', 'rgba(' + fw.slice(0, 3).join(',') + ',' + (fw[3] * .6).toFixed(2) + ')');  /* dezent, die Zahl soll nicht aufleuchten */ zt.setAttribute('stroke-dasharray', '0 80');
+      zs.setAttribute('style', 'position:fixed;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none;transform-origin:' + (gb.left + gb.width / 2).toFixed(1) + 'px ' + (gm).toFixed(1) + 'px');
+      zt.textContent = tt.textContent; zt.setAttribute('x', gb.left.toFixed(1)); zt.setAttribute('y', bl0.toFixed(1)); zt.setAttribute('fill', 'none'); zt.setAttribute('stroke-width', '.9');
+      zt.setAttribute('stroke', 'rgba(' + fw.slice(0, 3).join(',') + ',' + (fw[3] * .9).toFixed(2) + ')');  /* deutlich, aber nur als Linie, die Zahl leuchtet nicht auf */ zt.setAttribute('stroke-dasharray', '0 80');
       zt.style.cssText = 'font-family:' + nc.fontFamily + ';font-size:' + nc.fontSize + ';font-weight:' + nc.fontWeight + ';letter-spacing:' + nc.letterSpacing + ';font-variant-numeric:' + nc.fontVariantNumeric + ';opacity:0';
       zs.appendChild(zt); bauLage.appendChild(zs);
       nummer.style.opacity = '0';
