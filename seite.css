@@ -155,6 +155,9 @@ padding: 3px 10px 3px 10px; text-align: left; cursor: default; }
 .etc .etc-graph canvas { display: block; touch-action: none; cursor: grab; }
 .etc .etc-graph-info { position: absolute; left: var(--rand); right: var(--rand); bottom: 14px; color: var(--grau); pointer-events: none; }
 .etc .etc-karte .etc-graph-info { font-size: .82em; }
+@media (max-height: 500px) and (pointer: coarse) and (hover: none) {
+.etc .etc-karte .etc-graph-info { font-size: 11px; line-height: 1.25; bottom: 6px; }
+}
 .etc .etc-graph-info, .etc .etc-karte-filter button, .etc .etc-karte-zeit-text { text-shadow: 0 0 2px var(--grund), 0 0 4px var(--grund), 0 0 6px var(--grund); }
 
 .etc .etc-raster { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; padding: 18px var(--rand) 0; }
@@ -195,6 +198,10 @@ grid-auto-flow: row dense; align-content: start; }
 .etc .etc-neu-knopf { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .etc .etc-neu-knopf:hover { color: var(--grau); }
 .etc .etc-neu-zeile { margin-top: 1.6em; }
+.etc .etc-neu-start { font-size: 12px; font-weight: 250; color: var(--grau); text-decoration: none; transition: color .15s; }
+.etc .etc-neu-start::after { content: " \2192"; display: inline-block; margin-left: .25em; transition: transform .15s; }
+.etc .etc-neu-start:hover, .etc .etc-neu-start:focus-visible { color: var(--ink); text-decoration: underline; text-decoration-color: var(--grau); }
+.etc .etc-neu-start:hover::after { transform: translateX(2px); }
 .etc .etc-neu-mehr { display: block; margin: 18px auto 40px; }
 @keyframes etc-da { from { background: rgba(0,0,0,.06); } to { background: transparent; } }
 
@@ -234,6 +241,11 @@ border: 1px solid #c6c6c6; border-radius: 6px; padding: 2px 8px; outline: none; 
 .etc .etc-ordner-sammlung { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px var(--rand) 7px; color: var(--grau); font-weight: 250;
 border-bottom: 1px solid var(--linie); font-variant-numeric: tabular-nums; }
 .etc .etc-leeren.etc-frage { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+.etc .etc-leer-frage { display: inline-flex; align-items: baseline; gap: 12px; font-size: 14px; font-weight: 250; color: var(--grau); white-space: nowrap; }
+.etc .etc-leer-frage[hidden] { display: none; }
+.etc .etc-leer-frage .etc-leer-ja { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+.etc .etc-leer-frage .etc-leeren:focus-visible { outline: 1px solid var(--grau); outline-offset: 3px; border-radius: 2px; }
+.etc .etc-fragt .etc-gen, .etc .etc-fragt .etc-ordner-plus { display: none; }
 .etc .etc-ordner-notiz { padding: 7px var(--rand); color: var(--grau); font-weight: 250; }
 .etc .etc-ordner-link { display: block; width: calc(100% - 2 * var(--rand)); margin: 8px var(--rand); box-sizing: border-box; font: inherit; font-size: 13px; color: var(--ink); background: var(--feld);
 border: 1px solid var(--feldrand); border-radius: 6px; padding: 3px 8px; }
@@ -270,7 +282,7 @@ border: 1px solid var(--ink); border-radius: 50%; transition: background-color .
 .etc .etc-seiten-zahl { min-width: 0; padding-right: 3px; font-size: 14px; color: var(--ink); }
 .etc .etc-seiten-zahl:empty { display: none; }
 .etc .etc-seiten.etc-puls { animation: etc-puls-mobil 1.3s ease-in-out; }
-.etc .etc-graph-info { bottom: calc(58px + env(safe-area-inset-bottom)); }
+.etc .etc-graph-info { bottom: calc(64px + env(safe-area-inset-bottom)); line-height: 1.3; }
 @keyframes etc-rein-r { from { transform: translateX(35%); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes etc-rein-l { from { transform: translateX(-35%); opacity: 0; } to { transform: none; opacity: 1; } }
 .etc.etc-rein-r .etc-tafel-bereich { animation: etc-rein-r .28s ease-out; }
@@ -342,7 +354,7 @@ transition: width .2s, margin .2s, opacity .2s, border-color .2s; }
 .etc .etc-welt-knopf svg { display: block; width: 100%; height: 100%; flex: 0 0 auto; }
 .etc .etc-kopf .etc-welt-knopf svg * { vector-effect: none; stroke-width: 7px; }
 @media (max-width: 800px) { .etc .etc-welt-knopf { width: 32px; height: 32px; } }
-@media (max-width: 800px) {
+@media (max-width: 800px), (max-height: 500px) and (pointer: coarse) and (hover: none) {
 .etc .etc-mit-zeichen .etc-welt-knopf { order: -1; margin-left: 0; margin-right: -6px; }
 .etc .etc-mit-zeichen .etc-wahl-knopf, .etc .etc-mit-zeichen .etc-suche-box { margin-left: 0; width: auto; }
 .etc .etc-mit-zeichen .etc-wahl-liste { left: calc(var(--rand) + 42px); }
