@@ -7212,7 +7212,7 @@ function api() { return window.etcSeite || null; }
 function welten() { var a = api(); return !!(a && a.welten); }
 function zeichen(t) { var a = api(); if (a && !a.welten && a.zeichen) a.zeichen(t, bau && bau.dauer > 300 ? bau.dauer : 0); }
 function halb() { return Math.min(H, W) / 2; }
-function weit() { return kl(F * RAUM / Math.max(240, halb() - 60) * (W < H ? 1 : .8), 1000, 3800); }
+function weit() { var hoch = W < H; return kl(F * RAUM / Math.max(hoch ? 120 : 240, halb() - (hoch ? 24 : 60)) * (hoch ? 1 : .8), 1000, 8000); }
 function achsen(k) { var cy = Math.cos(k.yaw), sy = Math.sin(k.yaw), cp = Math.cos(k.pitch), sp = Math.sin(k.pitch); return { R: [cy, 0, -sy], U: [-sy * sp, cp, -cy * sp], D: [sy * cp, sp, cy * cp] }; }
 function kamera(x, y, z) {
 x -= cam.cx; y -= cam.cy; z -= cam.cz;
