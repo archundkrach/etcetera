@@ -202,10 +202,10 @@ grid-auto-flow: row dense; align-content: start; }
 .etc .etc-neu-knopf { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .etc .etc-neu-knopf:hover { color: var(--grau); }
 .etc .etc-neu-zeile { margin-top: 1.6em; }
-.etc .etc-neu-start { font-size: 12px; font-weight: 250; color: var(--grau); text-decoration: none; transition: color .15s; }
-.etc .etc-neu-start::after { content: " \2192"; display: inline-block; margin-left: .25em; transition: transform .15s; }
+.etc .etc-neu-start { color: var(--grau); text-decoration: none; transition: color .15s; }
+.etc .etc-neu-start::after { content: "+"; display: inline-block; margin-left: .3em; transition: transform .15s; }
 .etc .etc-neu-start:hover, .etc .etc-neu-start:focus-visible { color: var(--ink); text-decoration: underline; text-decoration-color: var(--grau); }
-.etc .etc-neu-start:hover::after { transform: translateX(2px); }
+.etc .etc-neu-start:hover::after { transform: scale(1.15); }
 .etc .etc-neu-mehr { display: block; margin: 18px auto 40px; }
 @keyframes etc-da { from { background: rgba(0,0,0,.06); } to { background: transparent; } }
 
@@ -6139,7 +6139,7 @@ if (!aufTafel.length) {
 tafelEl.innerHTML = '';
 var leer = el('div', 'etc-tafel-leer');
 var intro = quelle.querySelector('.etc-intro'); leer.innerHTML = intro ? intro.innerHTML : '';
-if (NEU.length) { var nk = el('button', 'etc-neu-knopf etc-neu-start', 'neueste Einträge'); nk.type = 'button'; nk.addEventListener('click', function () { neuAb = 0; neuLegen(); }); var np = el('p', 'etc-neu-zeile'); np.appendChild(nk); leer.appendChild(np); }
+if (NEU.length) { var nk = el('button', 'etc-neu-knopf etc-neu-start', 'Neueste Einträge'); nk.type = 'button'; nk.addEventListener('click', function () { neuAb = 0; neuLegen(); }); var np = el('p', 'etc-neu-zeile'); np.appendChild(nk); leer.appendChild(np); }
 tafelEl.appendChild(leer);
 }
 markiereListe();
