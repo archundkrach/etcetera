@@ -6291,6 +6291,7 @@ leerJa.type = leerNein.type = 'button'; leerFrage.appendChild(leerText); leerFra
 tknoepfe.insertBefore(leerFrage, tknoepfe.firstChild);
 function leerFrageZu(fokus) { if (leerFrage.hidden) return; leerFrage.hidden = true; tknoepfe.classList.remove('etc-fragt'); if (fokus) tleer.focus(); }
 leerJa.addEventListener('click', sammlungLeeren);
+leerFrage.addEventListener('mousedown', function (e) { e.preventDefault(); });
 leerNein.addEventListener('click', function () { leerFrageZu(true); });
 leerFrage.addEventListener('keydown', function (e) {
 if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); leerFrageZu(true); }
