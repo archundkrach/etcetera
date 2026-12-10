@@ -240,7 +240,14 @@ border: 1px solid #c6c6c6; border-radius: 6px; padding: 2px 8px; outline: none; 
 .etc .etc-ordner-neu::placeholder { color: #9a9a9a; }
 .etc .etc-thema h2.etc-ordner-kopf { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; color: var(--ink); font-weight: inherit; border-bottom: 1px solid var(--linie); }
 .etc .etc-ordner-teil + .etc-ordner-teil { margin-top: 26px; }
-.etc .etc-ordner-name { min-width: 0; overflow-wrap: anywhere; }
+.etc .etc-ordner-name { min-width: 0; overflow-wrap: anywhere; display: block; position: relative; padding: 12px 0 12px 17px; margin: -12px 0; font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
+.etc .etc-ordner-name svg { position: absolute; left: 0; top: calc(12px + .7em - 5px); top: calc(12px + .5lh - 5px); opacity: .5; transition: transform .15s; }
+.etc .etc-ordner-name.etc-offen svg { transform: rotate(90deg); }
+.etc .etc-ordner-name:hover svg, .etc .etc-ordner-name:focus-visible svg { opacity: 1; }
+.etc .etc-ordner-name:focus-visible { outline: 1px solid var(--grau); outline-offset: 3px; border-radius: 2px; }
+.etc .etc-ordner-name .etc-ordner-zahl { color: var(--grau); opacity: 1; font-weight: 250; font-size: 14px; white-space: nowrap; margin-left: 9px; }
+.etc .etc-ordner-name.etc-offen .etc-ordner-zahl { display: none; }
+.etc .etc-ordner-inhalt[hidden] { display: none; }
 .etc .etc-ordner-knoepfe { flex: 0 0 auto; display: flex; gap: 16px; white-space: nowrap; }
 .etc .etc-ordner-sammlung { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px var(--rand) 7px; color: var(--grau); font-weight: 250;
 border-bottom: 1px solid var(--linie); font-variant-numeric: tabular-nums; }
@@ -2783,7 +2790,7 @@ html.nacht.etc-wolke-vor body::before { background: #000; }
 <p>Der Grundriss besteht aus zwei Teilen. Ein langer, niedriger Flügel mit überdachtem Gang an der Gartenseite nimmt Küche, ein Mädchenzimmer, drei Schlafzimmer, ein Gästezimmer und die Garage auf. An seinem Ende schwingt sich der Wohnraum („Opholdsstue“) in einem Kreisbogen aus, daneben liegt der Essplatz. Der Wohnraum ist über zwei Geschosse hoch und die Wand zum Meer gebogen; eine Außentreppe führt an der Rundung zu einer Tür im Obergeschoss. Nach ArchEyes sind die Außenwände weiß gekalkter Ziegel, die Loggia ist von entrindeten Baumstämmen gerahmt.</p>
 <p>Innen dominiert weiß gestrichenes Holz, der Boden ist Terrazzo; um den Kamin schwingt eine abgesenkte Terrazzoplatte, daneben steht eine gepolsterte Bank. In den Schlafzimmern sind Schreibtische, Schränke und Betten eingebaut. Realdania nennt das Haus eines von drei Häusern, die Jacobsen für sich selbst entwarf, und beschreibt den zweigeschossigen Wohnraum als Wohnzimmer, Esszimmer und Dorfplatz in einem. Realdania Byg erwarb es 2011 und ließ es 2012 bis 2013 wiederherstellen; Kjeld Vindum hat das in einer Publikation dokumentiert. Heute wird es als Ferienhaus vermietet.</p>
 <h3>Quellen</h3>
-<ul><li><a href="https://ofhouses.com/post/705128436250853376/1013-arne-jacobsen-jacobsen-summer-house" target="_blank" rel="noopener">OfHouses, Nr. 1013, Jacobsen Summer House (Højby, 1936): Fotos von Kira Krøis Ursem aus der Realdania-Publikation von Kjeld Vindum, 2013</a></li><li><a href="https://arnejacobsen.com/life/timeline/" target="_blank" rel="noopener">Arne Jacobsen Design, Timeline: Sommerhaus „Knarken“, Gudmindrup Lyng, erhöhtes Wohnzimmer zur Sejerøbugt, drei geschützte Höfe (Eintrag 1938)</a></li><li><a href="https://archeyes.com/arne-jacobsens-summerhouse-a-nordic-modernist-icon-by-the-danish-coast/" target="_blank" rel="noopener">ArchEyes, Arne Jacobsen's Summerhouse: Fertigstellung 1937, Düne, Materialien, Räume, Grundriss mit Ansichten</a></li><li><a href="https://www.realdaniabyogbyg.org/projects/arne-jacobsen-s-private-holiday-cottage" target="_blank" rel="noopener">Realdania By &amp; Byg, Arne Jacobsens private holiday cottage: Adresse Gudmindrup Skovsti 15, zweigeschossiger Wohnraum, Vermietung</a></li><li>Bilder: Fotos von Kira Krøis Ursem via OfHouses, Grundriss (Gavl, Façade, Snit, Plan) von Arne Jacobsen via ArchEyes</li></ul></div><div class="etc-bilder"><figure data-bild="b1932"><img data-src="img/fundus-knarken-gudmindrup-arne-jacobsen-1.jpg" data-srcset="img/fundus-knarken-gudmindrup-arne-jacobsen-1-k.jpg 800w, img/fundus-knarken-gudmindrup-arne-jacobsen-1.jpg 893w" width="893" height="629" alt="Knarken, Gudmindrup – Arne Jacobsen 1"></figure><figure data-bild="b1933"><img data-src="img/fundus-knarken-gudmindrup-arne-jacobsen-2.jpg" data-srcset="img/fundus-knarken-gudmindrup-arne-jacobsen-2-k.jpg 800w, img/fundus-knarken-gudmindrup-arne-jacobsen-2.jpg 893w" width="893" height="629" alt="Knarken, Gudmindrup – Arne Jacobsen 2"></figure><figure data-bild="b1934"><img data-src="img/fundus-knarken-gudmindrup-arne-jacobsen-3.jpg" data-srcset="img/fundus-knarken-gudmindrup-arne-jacobsen-3-k.jpg 800w, img/fundus-knarken-gudmindrup-arne-jacobsen-3.jpg 893w" width="893" height="629" alt="Knarken, Gudmindrup – Arne Jacobsen 3"></figure><figure data-bild="b1935"><img data-src="img/fundus-knarken-gudmindrup-arne-jacobsen-grundriss.jpg" data-srcset="img/fundus-knarken-gudmindrup-arne-jacobsen-grundriss-k.jpg 800w, img/fundus-knarken-gudmindrup-arne-jacobsen-grundriss.jpg 1600w" width="1600" height="1143" alt="Knarken, Gudmindrup – Arne Jacobsen – Grundriss"></figure></div></div></details></li><li id="e250" data-id="e250" data-such="haus taut, dahlewitz – bruno taut b-w-1560 2026-12-10 wohnen bauwerke autor bruno taut fotograf 1, 2: historische aufnahmen aus den 1920er jahren via ofhouses (dort genannt: schlemmer/ullstein bild zuordnung zum einzelnen bild offen) 3: winfried brenne via ofhouses grundriss, obergeschoss: bruno taut, ein wohnhaus (1927), abb. 20 und 28 nutzung wohnhaus des architekten, heute in privatbesitz jahr 1926–1927 ort dahlewitz, blankenfelde-mahlow, brandenburg quelle ofhouses.com thema/wohnen farbe/schwarz farbe/weiß farbe/rot wohnen schwarz weiß rot" data-f="wohnen|thema/wohnen farbe/schwarz farbe/weiß farbe/rot|"><details><summary><span class="etc-nr">b-w-1560</span><span class="etc-ti">Haus Taut, Dahlewitz</span><span class="etc-typ">wohnen</span></summary><div class="etc-auf"><dl class="etc-dl"><dt>autor</dt><dd><a href="#e79" data-ziel="e79">Bruno Taut</a></dd><dt>fotograf</dt><dd>1, 2: historische Aufnahmen aus den 1920er Jahren via OfHouses (dort genannt: Schlemmer/ullstein bild<br>Zuordnung zum einzelnen Bild offen)<br>3: Winfried Brenne via OfHouses<br>Grundriss, Obergeschoss: Bruno Taut, Ein Wohnhaus (1927), Abb. 20 und 28</dd><dt>nutzung</dt><dd>Wohnhaus des Architekten, heute in Privatbesitz</dd><dt>jahr</dt><dd>1926–1927</dd><dt>ort</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Haus%20Taut%2C%20Dahlewitz%2C%20Dahlewitz%2C%20Blankenfelde-Mahlow%2C%20Brandenburg" target="_blank" rel="noopener">Dahlewitz, Blankenfelde-Mahlow, Brandenburg</a> <span class="etc-grau">·</span> <a href="#" class="etc-zur-karte" data-zur-karte="e250">auf der Karte</a></dd><dt>quelle</dt><dd><a href="https://ofhouses.com/post/711651414976462848/1031-bruno-taut-taut-house-dahlewitz" target="_blank" rel="noopener">ofhouses.com</a></dd><dt>themen</dt><dd>wohnen · schwarz · weiß · rot</dd></dl><div class="etc-text"><p>Das eigene Wohnhaus von <a href="#e79" data-ziel="e79">Bruno Taut</a> am Rand von Dahlewitz südlich von Berlin: ein zweigeschossiger Putzbau mit Flachdach auf dem Grundriss eines Viertelkreises. Die gewölbte Seite liegt im Osten an der Straße und ist schwarz gestrichen, die beiden geraden Wände nach Westen zum Garten sind weiß. An der Spitze dieser Seite öffnet sich im Obergeschoss ein überdeckter Balkon, von dem drei Schlafzimmer aus zugänglich sind. Taut schreibt, das Haus schiebe sich wie ein Schiff mit dem Bug in die Wiese. Im Norden schließt ein niedriger Klinkertrakt mit Garage an.</p>
+<ul><li><a href="https://ofhouses.com/post/705128436250853376/1013-arne-jacobsen-jacobsen-summer-house" target="_blank" rel="noopener">OfHouses, Nr. 1013, Jacobsen Summer House (Højby, 1936): Fotos von Kira Krøis Ursem aus der Realdania-Publikation von Kjeld Vindum, 2013</a></li><li><a href="https://arnejacobsen.com/life/timeline/" target="_blank" rel="noopener">Arne Jacobsen Design, Timeline: Sommerhaus „Knarken“, Gudmindrup Lyng, erhöhtes Wohnzimmer zur Sejerøbugt, drei geschützte Höfe (Eintrag 1938)</a></li><li><a href="https://archeyes.com/arne-jacobsens-summerhouse-a-nordic-modernist-icon-by-the-danish-coast/" target="_blank" rel="noopener">ArchEyes, Arne Jacobsen's Summerhouse: Fertigstellung 1937, Düne, Materialien, Räume, Grundriss mit Ansichten</a></li><li><a href="https://www.realdaniabyogbyg.org/projects/arne-jacobsen-s-private-holiday-cottage" target="_blank" rel="noopener">Realdania By &amp; Byg, Arne Jacobsens private holiday cottage: Adresse Gudmindrup Skovsti 15, zweigeschossiger Wohnraum, Vermietung</a></li><li>Bilder: Fotos von Kira Krøis Ursem via OfHouses, Grundriss (Gavl, Façade, Snit, Plan) von Arne Jacobsen via ArchEyes</li></ul></div><div class="etc-bilder"><figure data-bild="b1932"><img data-src="img/fundus-knarken-gudmindrup-arne-jacobsen-1.jpg" data-srcset="img/fundus-knarken-gudmindrup-arne-jacobsen-1-k.jpg 800w, img/fundus-knarken-gudmindrup-arne-jacobsen-1.jpg 893w" width="893" height="629" alt="Knarken, Gudmindrup – Arne Jacobsen 1"></figure><figure data-bild="b1933"><img data-src="img/fundus-knarken-gudmindrup-arne-jacobsen-2.jpg" data-srcset="img/fundus-knarken-gudmindrup-arne-jacobsen-2-k.jpg 800w, img/fundus-knarken-gudmindrup-arne-jacobsen-2.jpg 893w" width="893" height="629" alt="Knarken, Gudmindrup – Arne Jacobsen 2"></figure><figure data-bild="b1934"><img data-src="img/fundus-knarken-gudmindrup-arne-jacobsen-3.jpg" data-srcset="img/fundus-knarken-gudmindrup-arne-jacobsen-3-k.jpg 800w, img/fundus-knarken-gudmindrup-arne-jacobsen-3.jpg 893w" width="893" height="629" alt="Knarken, Gudmindrup – Arne Jacobsen 3"></figure><figure data-bild="b1935"><img data-src="img/fundus-knarken-gudmindrup-arne-jacobsen-grundriss.jpg" data-srcset="img/fundus-knarken-gudmindrup-arne-jacobsen-grundriss-k.jpg 800w, img/fundus-knarken-gudmindrup-arne-jacobsen-grundriss.jpg 1600w" width="1600" height="1143" alt="Knarken, Gudmindrup – Arne Jacobsen – Grundriss"></figure></div></div></details></li><li id="e250" data-id="e250" data-such="haus taut, dahlewitz – bruno taut b-w-1560 2026-12-10 wohnen bauwerke autor bruno taut fotograf 1, 2: historische aufnahmen aus den 1920er jahren via ofhouses (dort genannt: schlemmer/ullstein bild, zuordnung zum einzelnen bild offen) 3: winfried brenne via ofhouses grundriss, obergeschoss: bruno taut, ein wohnhaus (1927), abb. 20 und 28 nutzung wohnhaus des architekten, heute in privatbesitz jahr 1926–1927 ort dahlewitz, blankenfelde-mahlow, brandenburg quelle ofhouses.com thema/wohnen farbe/schwarz farbe/weiß farbe/rot wohnen schwarz weiß rot" data-f="wohnen|thema/wohnen farbe/schwarz farbe/weiß farbe/rot|"><details><summary><span class="etc-nr">b-w-1560</span><span class="etc-ti">Haus Taut, Dahlewitz</span><span class="etc-typ">wohnen</span></summary><div class="etc-auf"><dl class="etc-dl"><dt>autor</dt><dd><a href="#e79" data-ziel="e79">Bruno Taut</a></dd><dt>fotograf</dt><dd>1, 2: historische Aufnahmen aus den 1920er Jahren via OfHouses (dort genannt: Schlemmer/ullstein bild, Zuordnung zum einzelnen Bild offen)<br>3: Winfried Brenne via OfHouses<br>Grundriss, Obergeschoss: Bruno Taut, Ein Wohnhaus (1927), Abb. 20 und 28</dd><dt>nutzung</dt><dd>Wohnhaus des Architekten, heute in Privatbesitz</dd><dt>jahr</dt><dd>1926–1927</dd><dt>ort</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Haus%20Taut%2C%20Dahlewitz%2C%20Dahlewitz%2C%20Blankenfelde-Mahlow%2C%20Brandenburg" target="_blank" rel="noopener">Dahlewitz, Blankenfelde-Mahlow, Brandenburg</a> <span class="etc-grau">·</span> <a href="#" class="etc-zur-karte" data-zur-karte="e250">auf der Karte</a></dd><dt>quelle</dt><dd><a href="https://ofhouses.com/post/711651414976462848/1031-bruno-taut-taut-house-dahlewitz" target="_blank" rel="noopener">ofhouses.com</a></dd><dt>themen</dt><dd>wohnen · schwarz · weiß · rot</dd></dl><div class="etc-text"><p>Das eigene Wohnhaus von <a href="#e79" data-ziel="e79">Bruno Taut</a> am Rand von Dahlewitz südlich von Berlin: ein zweigeschossiger Putzbau mit Flachdach auf dem Grundriss eines Viertelkreises. Die gewölbte Seite liegt im Osten an der Straße und ist schwarz gestrichen, die beiden geraden Wände nach Westen zum Garten sind weiß. An der Spitze dieser Seite öffnet sich im Obergeschoss ein überdeckter Balkon, von dem drei Schlafzimmer aus zugänglich sind. Taut schreibt, das Haus schiebe sich wie ein Schiff mit dem Bug in die Wiese. Im Norden schließt ein niedriger Klinkertrakt mit Garage an.</p>
 <p>Die Form begründet er mit Lage und Sonne. Das Haus steht an der Nordgrenze, damit der Garten im Westen frei bleibt, und durch die Schrägstellung hat kein Fenster ein Gegenüber. Das Schwarz der Straßenseite soll die Wärme der Morgensonne sammeln. Im Erdgeschoss liegen ein sechseckiger Wohnraum mit Ausgang zum Garten, die Küche und die Wirtschaftsräume, im Obergeschoss Schlafzimmer, Arbeitsraum und Bad. In der Treppe fängt eine große Glaswand das Vormittagslicht.</p>
 <p>Innen ist jeder Raum anders gefasst. Im Wohnraum tragen drei Wände Sandgrau, die drei übrigen Weinrot, die Decke ist das leuchtendste Rot, das Leimfarbe hergibt, als Gegenstück zum Grün der Wiese. Das Blaue Zimmer im Obergeschoss, sein Arbeitsraum, hat eine tiefblaue Decke und eine chromgelbe Stirnwand; Heizkörper und Rohre sind farbig abgesetzt. Taut beschrieb das Haus 1927 in „Ein Wohnhaus“.</p>
 <p>Seit 1989 ist das Haus Baudenkmal, Garage und Garten sind mit eingetragen. Es gehört einer Privatbesitzerin, die die ursprüngliche Farbfassung rekonstruieren ließ; 1994 förderte das auch die Deutsche Stiftung Denkmalschutz. Nach der Heimatseite Historisches Dorf Dahlewitz sind inzwischen wieder Instandsetzungsarbeiten nötig.</p>
@@ -5394,6 +5401,7 @@ document.addEventListener('keydown', function (ev) {
 if (ev.key !== 'Enter' || ev.metaKey || ev.ctrlKey || ev.altKey || sucheAn || !wahlListe.hidden) return;
 var z = ev.target, tag = z && z.tagName ? z.tagName.toLowerCase() : '';
 if (/^(input|textarea|select)$/.test(tag) || (z && z.isContentEditable)) return;
+if (z && z.closest && z.closest('[data-ordner-tat]')) return;
 if (suchWahl && suchWahl.offsetParent !== null) { ev.preventDefault(); if (z && z.blur && z !== document.body) z.blur(); legeOderNimm(suchWahl); return; }
 if (/^(button|a|summary)$/.test(tag)) return;
 ev.preventDefault();
@@ -6832,6 +6840,7 @@ if (!f) { f = { n: name, s: [] }; o.unshift(f); }
 var e = aufTafel.map(function (id) { return ADR[id] || id; });
 f.s = f.s.filter(function (x) { return !gleicheListe(x.e || [], e); });
 f.s.unshift({ t: stempel().kurz.slice(0, 16), e: e });
+delete f.z;
 ordnerSchreiben(o);
 return f.n;
 }
@@ -6888,23 +6897,28 @@ leer.appendChild(el('p', 'etc-grau', 'Ordner bleiben in diesem Browser gespeiche
 alles.appendChild(leer);
 }
 o.forEach(function (f, fi) {
-var sec = el('section', 'etc-thema etc-ordner-teil'), h = el('h2', 'etc-ordner-kopf');
-h.appendChild(el('span', 'etc-ordner-name', f.n));
+var sec = el('section', 'etc-thema etc-ordner-teil'), h = el('h2', 'etc-ordner-kopf'), zu = !!f.z, innen = el('div', 'etc-ordner-inhalt');
+var nb = el('button', 'etc-ordner-name' + (zu ? '' : ' etc-offen')); nb.type = 'button'; nb.setAttribute('data-ordner-tat', 'klapp'); nb.setAttribute('data-f', fi);
+nb.setAttribute('aria-expanded', String(!zu)); nb.title = zu ? 'Ordner aufklappen' : 'Ordner zuklappen';
+nb.innerHTML = '<svg viewBox="0 0 8 12" width="7" height="10" aria-hidden="true"><path d="M1.5 1.5 6 6 1.5 10.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
+nb.appendChild(document.createTextNode(f.n));
+nb.appendChild(el('span', 'etc-ordner-zahl', f.s.length === 1 ? '1 Sammlung' : f.s.length + ' Sammlungen'));
+h.appendChild(nb);
 var kn = el('span', 'etc-ordner-knoepfe'); kn.appendChild(ordnerKnopf('link', 'link', fi)); kn.appendChild(ordnerKnopf('löschen', 'weg', fi));
-h.appendChild(kn); sec.appendChild(h);
+h.appendChild(kn); sec.appendChild(h); innen.hidden = zu; sec.appendChild(innen);
 f.s.forEach(function (sm, si) {
 var z = el('div', 'etc-ordner-sammlung'), zk = el('span', 'etc-ordner-knoepfe'), ol = el('ol'), fehlt = 0;
 z.appendChild(el('span', null, 'Sammlung ' + (sm.t || '')));
 zk.appendChild(ordnerKnopf('alle öffnen', 'alle', fi, si)); zk.appendChild(ordnerKnopf('löschen', 'raus', fi, si));
-z.appendChild(zk); sec.appendChild(z);
+z.appendChild(zk); innen.appendChild(z);
 (sm.e || []).forEach(function (a) {
 var id = ordnerId(a), e = id && EIN[id], li = e && e.k && themen[e.k] ? leicht(e.k).querySelector('li[data-id="' + id + '"]') : null;
 if (li) ol.appendChild(li.cloneNode(true)); else fehlt++;
 });
-sec.appendChild(ol);
-if (fehlt) sec.appendChild(el('p', 'etc-ordner-notiz', fehlt === 1 ? '1 Eintrag gibt es im Fundus nicht mehr' : fehlt + ' Einträge gibt es im Fundus nicht mehr'));
+innen.appendChild(ol);
+if (fehlt) innen.appendChild(el('p', 'etc-ordner-notiz', fehlt === 1 ? '1 Eintrag gibt es im Fundus nicht mehr' : fehlt + ' Einträge gibt es im Fundus nicht mehr'));
 });
-if (!f.s.length) sec.appendChild(el('p', 'etc-ordner-notiz', 'leer'));
+if (!f.s.length) innen.appendChild(el('p', 'etc-ordner-notiz', 'leer'));
 alles.appendChild(sec);
 });
 ihalt.appendChild(alles);
@@ -6916,6 +6930,14 @@ return location.origin + location.pathname + '#ordner/' + encodeURIComponent(f.n
 }
 function ordnerTat(b) {
 var tat = b.getAttribute('data-ordner-tat'), fi = +b.getAttribute('data-f'), si = +b.getAttribute('data-s'), o = ordnerLesen(), f = o[fi]; if (!f) return;
+if (tat === 'klapp') {
+var zu = !f.z, inh = b.closest('section').querySelector('.etc-ordner-inhalt');
+if (zu) f.z = 1; else delete f.z;
+ordnerSchreiben(o);
+if (inh) inh.hidden = zu;
+b.classList.toggle('etc-offen', !zu); b.setAttribute('aria-expanded', String(!zu)); b.title = zu ? 'Ordner aufklappen' : 'Ordner zuklappen';
+return;
+}
 if (tat === 'alle') {
 var sm = f.s[si]; if (!sm) return;
 (sm.e || []).forEach(function (a) { var id = ordnerId(a); if (id && EIN[id] && aufTafel.indexOf(wer(id)) < 0) tafel(id); });
@@ -6954,6 +6976,7 @@ if (!name || !neu.length) return false;
 var o = ordnerLesen(), f = ordnerMit(o, name);
 if (!f) { f = { n: name, s: [] }; o.unshift(f); }
 neu.forEach(function (sm) { if (!f.s.some(function (x) { return gleicheListe(x.e || [], sm.e); })) f.s.push(sm); });
+delete f.z;
 ordnerSchreiben(o);
 return true;
 }
@@ -6990,7 +7013,7 @@ var dts = n.querySelectorAll('dt');
 for (var i = 0; i < dts.length; i++) {
 var teile = (dts[i].nextElementSibling ? dts[i].nextElementSibling.innerHTML : '').split(/<br\s*\/?>/i).map(function (h) {
 var d = document.createElement('div'); d.innerHTML = h; return (d.textContent || '').replace(/\s+/g, ' ').trim(); }).filter(Boolean);
-teile.forEach(function (t, j) { b.push({ t: (j ? '      ' : txt(dts[i]) + '   ') + t, eng: 1 }); });
+teile.forEach(function (t, j) { b.push({ lab: j ? '' : txt(dts[i]), t: t, eng: 1, dl: 1 }); });
 }
 b.push({ abstand: 1 });
 } else if (n.tagName === 'FIGURE') { var im = n.querySelector('img'); if (im) b.push({ bild: im }); }
@@ -6998,7 +7021,7 @@ else if (n.classList.contains('etc-bilder')) {   }
 else if (n.classList.contains('etc-text')) {
 Array.prototype.forEach.call(n.children, function (m) {
 if (/^H[1-6]$/.test(m.tagName)) b.push({ t: txt(m), fett: 1, vor: 1 });
-else if (m.tagName === 'UL' || m.tagName === 'OL') Array.prototype.forEach.call(m.children, function (li) { b.push({ t: '\u2013 ' + txt(li), einzug: 1, eng: 1 }); });
+else if (m.tagName === 'UL' || m.tagName === 'OL') Array.prototype.forEach.call(m.children, function (li) { b.push({ t: txt(li), einzug: 1, eng: 1 }); });
 else if (m.classList.contains('tw')) Array.prototype.forEach.call(m.querySelectorAll('tr'), function (tr) { b.push({ t: Array.prototype.map.call(tr.children, txt).join('   '), klein: 1, eng: 1 }); });
 else { var s = txt(m); if (s) b.push({ t: s }); }
 });
@@ -7030,14 +7053,18 @@ function eintrag(k) {
 var id = k.getAttribute('data-karte'), th = themaVon(id);
 var meta = txt(k.querySelector('.etc-typ')).split(' · ');
 var tags = '', dts = k.querySelectorAll('.etc-dl dt');
-for (var i = 0; i < dts.length; i++) if (txt(dts[i]) === 'themen' || txt(dts[i]) === 'tags') tags = txt(dts[i].nextElementSibling);
-return { k: k, titel: txt(k.querySelector('.etc-ti')), nr: meta[0] || '', typ: meta.slice(1).join(' · '), art: ARTNAME[th] || (th.indexOf('pr-art-') === 0 ? 'projekt' : th), tags: tags,
+var autor = '', buero = '';
+for (var i = 0; i < dts.length; i++) {
+var dn = txt(dts[i]), dd = dts[i].nextElementSibling ? txt(dts[i].nextElementSibling) : '';
+if (dn === 'themen' || dn === 'tags') tags = dd; else if (dn === 'autor') autor = dd; else if (dn === 'büro') buero = dd;
+}
+return { k: k, titel: txt(k.querySelector('.etc-ti')), nr: meta[0] || '', typ: meta.slice(1).join(' · '), art: ARTNAME[th] || (th.indexOf('pr-art-') === 0 ? 'projekt' : th), tags: tags, autor: autor || buero,
 imgs: Array.prototype.slice.call(k.querySelectorAll('figure img')), nurBild: k.classList.contains('etc-karte-bild') };
 }
 function machePDF(JsPDF, st) {
 var doc = new JsPDF({ unit: 'pt', format: 'a4' });
 var PW = 595.28, PH = 841.89, CM = 28.3465;
-var X1 = 2.4 * CM, X2 = 8.55 * CM, X3 = 11.0 * CM, FUSS = PH - 0.85 * CM, LH = 0.36 * CM;
+var X1 = 2.4 * CM, X2 = 9.2 * CM, X3 = 11.6 * CM, FUSS = PH - 0.85 * CM, LH = 0.5 * CM;
 function schrift(gr, stil, grau) { doc.setFont('helvetica', stil || 'normal'); doc.setFontSize(gr); doc.setTextColor(grau ? 110 : 0); }
 function zeile(s, x, base) {
 var xx = x, pt = doc.getFontSize();
@@ -7064,17 +7091,17 @@ zeile(passe(a, X2 - X1 - 10), X1, FUSS);
 zeile(passe(b, X3 - X2 - 8), X2, FUSS);
 zeile(passe(c, PW - X3 - 1.6 * CM), X3, FUSS);
 }
-function drittes(e) { return e.tags || (e.typ && e.typ !== e.art ? e.art + ' · ' + e.typ : e.art); }
+function drittes(e) { return e.autor || ''; }
 var liste = aufTafel.map(function (id) { return tafelEl.querySelector('[data-karte="' + id + '"]'); }).filter(Boolean).map(eintrag);
 
 loecher(); schrift(9.5);
-var y = 1.4 * CM + 9.5 * 0.8;
+var y = 1.4 * CM + 9.5 * 0.8, dlh = Math.max(0.36 * CM, Math.min(LH, (PH - 3 * CM - y) / Math.max(1, liste.length)));
 liste.forEach(function (e) {
 if (y > PH - 3 * CM) return;
 zeile(passe(e.titel, X2 - X1 - 10), X1, y);
 zeile(passe(e.nr, X3 - X2 - 8), X2, y);
 zeile(passe(drittes(e), PW - X3 - 1.6 * CM), X3, y);
-y += LH;
+y += dlh;
 });
 schrift(9.5); doc.text('etcetera', X1, FUSS);
 schrift(9.5); doc.text(st.text, X3, FUSS);
@@ -7090,15 +7117,24 @@ doc.addImage(d.url, 'JPEG', (PW - w) / 2, 1 * CM, w, h);
 }
 loecher(); fuss(e.titel, e.nr, drittes(e));
 }
+var LW = 2.0 * CM, EZ = 0.45 * CM;
 function zeilenVon(k) {
 var L = [];
 schrift(GR);
 bloecke(k).forEach(function (bl) {
 if (bl.bild) return;
-if (bl.abstand) { L.push({ gap: 7 }); return; }
-if (bl.vor) L.push({ gap: 6 });
+if (bl.abstand) { L.push({ gap: 14 }); return; }
+if (bl.vor) L.push({ gap: 10 });
+if (bl.dl) {
+doc.splitTextToSize(bl.t, B - LW).forEach(function (l, j) { L.push({ s: l, x: X1 + LW, lab: j ? '' : bl.lab }); });
+L.push({ gap: 1.5 }); return;
+}
+if (bl.einzug) {
+doc.splitTextToSize(bl.t, B - EZ).forEach(function (l, j) { L.push({ s: l, x: X1 + EZ, lab: j ? '' : '\u2013' }); });
+L.push({ gap: 3 }); return;
+}
 doc.splitTextToSize(bl.t, B).forEach(function (l) { L.push({ s: l }); });
-L.push({ gap: bl.eng ? 1.5 : 5 });
+L.push({ gap: bl.eng ? 1.5 : 6 });
 });
 while (L.length && L[L.length - 1].gap != null) L.pop();
 return L;
@@ -7106,7 +7142,11 @@ return L;
 function hoehe(L) { return L.reduce(function (s, z) { return s + (z.gap != null ? z.gap : ZH); }, 0); }
 function setze(L, y0) {
 var yy = y0; schrift(GR);
-L.forEach(function (z) { if (z.gap != null) { yy += z.gap; return; } zeile(z.s, X1, yy + GR * 0.95); yy += ZH; });
+L.forEach(function (z) {
+if (z.gap != null) { yy += z.gap; return; }
+if (z.lab) zeile(z.lab, X1, yy + GR * 0.95);
+zeile(z.s, z.x || X1, yy + GR * 0.95); yy += ZH;
+});
 }
 liste.forEach(function (e) {
 var L = (e.nurBild || e.k.classList.contains('etc-ohne-text')) ? [] : zeilenVon(e.k);

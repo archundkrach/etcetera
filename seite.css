@@ -236,7 +236,14 @@ border: 1px solid #c6c6c6; border-radius: 6px; padding: 2px 8px; outline: none; 
 .etc .etc-ordner-neu::placeholder { color: #9a9a9a; }
 .etc .etc-thema h2.etc-ordner-kopf { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; color: var(--ink); font-weight: inherit; border-bottom: 1px solid var(--linie); }
 .etc .etc-ordner-teil + .etc-ordner-teil { margin-top: 26px; }
-.etc .etc-ordner-name { min-width: 0; overflow-wrap: anywhere; }
+.etc .etc-ordner-name { min-width: 0; overflow-wrap: anywhere; display: block; position: relative; padding: 12px 0 12px 17px; margin: -12px 0; font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
+.etc .etc-ordner-name svg { position: absolute; left: 0; top: calc(12px + .7em - 5px); top: calc(12px + .5lh - 5px); opacity: .5; transition: transform .15s; }
+.etc .etc-ordner-name.etc-offen svg { transform: rotate(90deg); }
+.etc .etc-ordner-name:hover svg, .etc .etc-ordner-name:focus-visible svg { opacity: 1; }
+.etc .etc-ordner-name:focus-visible { outline: 1px solid var(--grau); outline-offset: 3px; border-radius: 2px; }
+.etc .etc-ordner-name .etc-ordner-zahl { color: var(--grau); opacity: 1; font-weight: 250; font-size: 14px; white-space: nowrap; margin-left: 9px; }
+.etc .etc-ordner-name.etc-offen .etc-ordner-zahl { display: none; }
+.etc .etc-ordner-inhalt[hidden] { display: none; }
 .etc .etc-ordner-knoepfe { flex: 0 0 auto; display: flex; gap: 16px; white-space: nowrap; }
 .etc .etc-ordner-sammlung { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px var(--rand) 7px; color: var(--grau); font-weight: 250;
 border-bottom: 1px solid var(--linie); font-variant-numeric: tabular-nums; }
