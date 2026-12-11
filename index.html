@@ -652,7 +652,6 @@ function css() {
 if (stil) return; stil = true;
 var s = document.createElement('style');
 s.textContent = '.etc-aw-knopf{position:relative}.etc-aw-knopf svg{width:15px;height:15px;display:block}.etc-aw-knopf svg *{vector-effect:non-scaling-stroke}'
-+ '.etc-aw-knopf.etc-aw-an:after{content:"";position:absolute;right:3px;top:3px;width:5px;height:5px;border-radius:50%;background:currentColor}'
 + '.etc-aw-zeile{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12.5px}.etc-aw-zeile:empty{display:none}'
 + '.etc-aw-chip{font:inherit;font-size:12.5px;cursor:pointer;border:1px solid transparent;border-radius:11px;padding:1px 9px;background:rgba(0,0,0,.075);color:#000;line-height:17px;white-space:nowrap;animation:etcAwRein .3s cubic-bezier(.3,1.25,.5,1) both}'
 + '.etc-aw-chip i{font-style:normal;opacity:.4;margin-left:6px}.etc-aw-chip:hover i{opacity:1}.etc-aw-chip.etc-aw-o{background:none;border-color:rgba(0,0,0,.2)}'
@@ -719,11 +718,16 @@ return { knopf: knopf, zeile: zeile, fach: fach, zeichne: zeichne, auf: auf, off
 return A;
 })();
 window.etcAuswahl = AW;
-var awSeite = AW.ui({ knopfKlasse: 'etc-aw-knopf-s', zeileKlasse: 'etc-aw-seite', lage: function (f) {
+var awSeite = AW.ui({ knopfKlasse: 'etc-aw-knopf-s', zeileKlasse: 'etc-aw-seite', nachher: function () {
+var kr = kopf.getBoundingClientRect(), an = (sucheAn ? sucheBox : wahlKnopf).getBoundingClientRect(); if (an.width < 8) return;
+awSeite.zeile.style.paddingLeft = Math.max(0, an.left - kr.left - (parseFloat(getComputedStyle(kopf).paddingLeft) || 0)) + 'px';
+}, lage: function (f) {
 var kr = kopf.getBoundingClientRect(), an = (sucheAn ? sucheBox : wahlKnopf).getBoundingClientRect();
 f.style.left = Math.max(8, Math.min(an.left - kr.left, kr.width - f.offsetWidth - 8)) + 'px'; f.style.top = (kopf.offsetHeight + 4) + 'px';
 } });
 kopf.appendChild(awSeite.knopf); kopf.appendChild(awSeite.zeile); kopf.appendChild(awSeite.fach);
+window.addEventListener('resize', function () { awSeite.zeichne(false); });
+setTimeout(function () { awSeite.zeichne(false); }, 0);
 function bildEigner(id) { var e = EIN[id], o = e && eigner(e); return o ? o.id : null; }
 function schnittAW(m, am) {
 var r = {}, n = 0, ne = 0;
@@ -1374,10 +1378,12 @@ waehle('__suche');
 document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') { wahlListe.hidden = true; fokus(null); } });
 document.addEventListener('keydown', function (ev) {
 if (ev.key !== 'Escape' || ev.repeat || ev.metaKey || ev.ctrlKey || ev.altKey || ev.shiftKey) return;
-var W = window.etcWolke; if (!W || schmal() || W.stand().phase !== 'aus') return;
+var W = window.etcWolke; if (W && W.stand().phase !== 'aus') return;
 var z = ev.target, tag = z && z.tagName ? z.tagName.toLowerCase() : '';
 if (/^(input|textarea|select)$/.test(tag) || (z && z.isContentEditable)) return;
 if (sucheAn || !wahlListe.hidden || !owahl.hidden || suchWahl || samWahl || bildWahl || (leerFrage && !leerFrage.hidden)) return;
+if (AW.an()) { ev.preventDefault(); AW.schritt(); return; }
+if (!W || schmal()) return;
 ev.preventDefault(); W.zeige(true, true);
 }, true);
 var ihalt = el('div', 'etc-ihalt');
@@ -3625,6 +3631,16 @@ function kugel(k, j, c, r) {
 var y = 1 - 2 * (j + .5) / k, ra = Math.sqrt(1 - y * y), w = j * 2.39996, s = r * Math.cbrt((j + .5) / k);
 return [c[0] + Math.cos(w) * ra * s, c[1] + y * s, c[2] + Math.sin(w) * ra * s];
 }
+function wolkig(m, c, r) {
+var k = m.length; if (k < 4) return m.map(function (n, j) { return kugel(k, j, c, r); });
+var s = [0, 0, 0]; m.forEach(function (n) { var p = NETZ[n.i]; s[0] += p[0] / k; s[1] += p[1] / k; s[2] += p[2] / k; });
+var d = m.map(function (n) { var p = NETZ[n.i]; return Math.sqrt(Math.pow((p[0] - s[0]) / BREIT, 2) + Math.pow(p[1] - s[1], 2) + Math.pow((p[2] - s[2]) / TIEF, 2)); }).sort(function (a, b) { return a - b; });
+var f = r * 1.1 / (d[Math.floor(k * .85)] || 1);
+return m.map(function (n) {
+var p = NETZ[n.i], x = (p[0] - s[0]) / BREIT * f, y = (p[1] - s[1]) * f, z = (p[2] - s[2]) / TIEF * f, l = Math.sqrt(x * x + y * y + z * z), g = l > r * 1.45 ? r * 1.45 / l : 1;
+return [c[0] + x * g, c[1] + y * g, c[2] + z * g];
+});
+}
 function ordne() {
 if (AW) { PFAD = AW.pfad(); ORD = AW.ord(); }
 filterAn = PFAD.length > 0 || !!ORD; drin = {}; INSELN = [];
@@ -3638,7 +3654,7 @@ if (gr.ohne) { gr.ids.forEach(function (id) { delete drin[proId[id].i]; }); retu
 return true;
 }).map(function (gr) { var m = gr.ids.map(function (id) { return proId[id]; }); return { v: gr.v, n: m.length, m: m, rest: gr.rest }; });
 var A = achsen(ziel), sum = 0;
-var GAP = 120;
+var GAP = 170;
 liste.forEach(function (ins) { ins.r = 22 * Math.sqrt(ins.m.length) + 34; sum += Math.pow(2 * ins.r + GAP, 2); });
 var mass = Math.min(1, RAUM * 1.15 / Math.sqrt(sum / Math.max(1.2, W / H)));
 if (mass < 1) { sum = 0; GAP *= mass; liste.forEach(function (ins) { ins.r *= mass; sum += Math.pow(2 * ins.r + GAP, 2); }); }
@@ -3650,14 +3666,14 @@ var bsum = rh.reduce(function (a, x) { return a + 2 * x.r + GAP; }, 0), ox = -bs
 rh.forEach(function (ins) {
 var mx = ox + ins.r + GAP / 2; ox += 2 * ins.r + GAP;
 var c = [A.R[0] * mx + A.U[0] * my, A.R[1] * mx + A.U[1] * my, A.R[2] * mx + A.U[2] * my]; ins.c = c;
-ins.m.forEach(function (n, q) { var p = kugel(ins.m.length, q, c, ins.r); H2[n.i] = [p[0], p[1], p[2], NETZ[n.i][3], NETZ[n.i][4]]; });
+var lage = wolkig(ins.m, c, ins.r); ins.m.forEach(function (n, q) { var p = lage[q]; H2[n.i] = [p[0], p[1], p[2], NETZ[n.i][3], NETZ[n.i][4]]; });
 INSELN.push(ins);
 });
 oy += hoehen[ri];
 });
 } else {
 var r = Math.min(34 * Math.sqrt(dabei.length) + 60, RAUM * .8);
-dabei.forEach(function (n, q) { var p = kugel(dabei.length, q, [0, 0, 0], r); H2[n.i] = [p[0], p[1], p[2], NETZ[n.i][3], NETZ[n.i][4]]; });
+var lage0 = wolkig(dabei, [0, 0, 0], r); dabei.forEach(function (n, q) { var p = lage0[q]; H2[n.i] = [p[0], p[1], p[2], NETZ[n.i][3], NETZ[n.i][4]]; });
 }
 HEIM = H2;
 if (sel >= 0) { sel = -1; folge = false; nachbar = {}; }
@@ -3673,7 +3689,7 @@ ziel.dist = kl(Math.max(F * (ex + 80) / Math.max(200, W / 2 - 60), F * (ey + 120
 if (AW) {
 awW = AW.ui({ knopfKlasse: 'ew-awk', zeileKlasse: 'ew-awz', nachher: function () { awLage(); }, lage: function (f) {
 var wr = weiter.getBoundingClientRect(), zr = awW.zeile.getBoundingClientRect(), unten = awW.zeile.childNodes.length ? zr.bottom : wr.bottom;
-f.style.left = Math.max(8, Math.min(wr.left - 10, W - f.offsetWidth - 8)) + 'px'; f.style.top = (unten + 7) + 'px';
+f.style.left = Math.max(8, Math.min(wr.left, W - f.offsetWidth - 8)) + 'px'; f.style.top = (unten + 7) + 'px';
 } });
 huelle.appendChild(awW.knopf); huelle.appendChild(awW.zeile); huelle.appendChild(awW.fach);
 AW.hoere(function () { if (phase === 'wolke') ordne(); else if (phase !== 'aus') inselnBald(); });
@@ -3690,7 +3706,7 @@ awW.knopf.hidden = awW.zeile.hidden = !!weltPr;
 var s = Math.round(wr.height); awW.knopf.style.width = awW.knopf.style.height = s + 'px';
 awW.knopf.style.left = (wr.right + 6) + 'px'; awW.knopf.style.top = wr.top + 'px';
 var cs = getComputedStyle(weiter); awW.knopf.style.borderRadius = cs.borderTopLeftRadius; awW.knopf.style.background = cs.backgroundColor; awW.knopf.style.setProperty('--aw-grund', cs.backgroundColor);
-awW.zeile.style.left = (wr.left - 10 + (parseFloat(cs.borderLeftWidth) || 0)) + 'px'; awW.zeile.style.top = (wr.bottom + 7) + 'px';
+awW.zeile.style.left = wr.left + 'px';    awW.zeile.style.top = (wr.bottom + 7) + 'px';
 if (HANDY) { var zr = awW.zeile.getBoundingClientRect(); trefferK.style.top = ((awW.zeile.childNodes.length ? zr.bottom : wr.bottom) + 6) + 'px'; }
 else trefferK.style.left = (wr.right + 6 + s + 6) + 'px';
 }
@@ -3700,7 +3716,7 @@ inselBoxen = []; if (!ORD || bau || sel >= 0) return;
 ctx.textAlign = 'center'; ctx.textBaseline = 'top';
 INSELN.forEach(function (ins) {
 var s = proj(ins.c[0], ins.c[1], ins.c[2]); if (!s) return;
-var y = s[1] + ins.r * s[2] * .95 + 10, gr = kl(13 * Math.sqrt(s[2] * 1.6), 12, 17), t = ins.v, z = String(ins.n);
+var y = s[1] + ins.r * s[2] * 1.3 + 12,    gr = kl(13 * Math.sqrt(s[2] * 1.6), 12, 17), t = ins.v, z = String(ins.n);
 ctx.font = gr + 'px ' + FONT; var tw = ctx.measureText(t).width; ctx.font = (gr * .72) + 'px ' + FONT; var zw = ctx.measureText(z).width;
 var x0 = s[0] - (tw + zw + 4) / 2;
 ctx.fillStyle = farbe(GRUND, .75); ctx.fillRect(x0 - 6, y - 3, tw + zw + 16, gr + 6);
@@ -4465,7 +4481,7 @@ if (phase !== 'wolke') return;
 if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
 var t = ev.target; if (t && t.closest && t.closest('input, select, textarea')) return;
 var k = ev.key, fertig = true;
-if (k === 'Escape') { if (sel >= 0) abwahl(); else if (suchWort) sucheLeer(); else hinab(); }
+if (k === 'Escape') { if (sel >= 0) abwahl(); else if (suchWort) sucheLeer(); else if (AW && AW.an()) AW.schritt(); else hinab(); }
 else if (k === 'Enter') { if (sel >= 0 && tast >= 0 && nachbar[tast]) waehle(tast); else if (sel >= 0) ablegen(sel); else if (suchWort && trefferL.length) waehle(trefferL[0]); else weiter.focus(); }
 else if ((k === 'ArrowDown' || k === 'ArrowUp') && sel >= 0) { var l = N[sel].l, p = l.indexOf(tast); if (l.length) tast = k === 'ArrowDown' ? l[(p + 1) % l.length] : l[p <= 0 ? l.length - 1 : p - 1]; }
 else if (k === 'ArrowDown' || k === 'PageDown' || k === ' ') { darfTief = darfDurch = true; fahre(320, MX, H / 2); }
