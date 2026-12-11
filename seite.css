@@ -362,6 +362,12 @@ transition: width .2s, margin .2s, opacity .2s, border-color .2s; }
 color: var(--ink); background: var(--grund); border: 1px solid var(--feldrand); border-radius: 6px; cursor: pointer; --aw-grund: var(--grund); }
 .etc .etc-aw-knopf-s:hover, .etc .etc-aw-knopf-s.etc-aw-offen { border-color: var(--ink); }
 .etc .etc-aw-seite { flex: 0 0 100%; order: 9; margin: 0 0 10px; }
+.etc .etc-aw-fach.etc-aw-fach-in { position: static; order: 10; flex: 0 0 auto; width: auto; margin: 0 calc(-1 * var(--rand)); flex-basis: calc(100% + 2 * var(--rand)); padding: 8px 0 10px; max-height: 55vh;
+background: none; border: 0; border-top: 1px solid var(--haar); border-radius: 0; box-shadow: none; font-size: inherit; color: inherit; }
+.etc .etc-aw-fach-in .etc-aw-reihe { display: grid; grid-template-columns: var(--spalte) minmax(0, 1fr); gap: 0 16px; padding: 4px var(--rand); }
+.etc .etc-aw-fach-in .etc-aw-lab { font-size: inherit; color: var(--grau, #888); line-height: 21px; }
+.etc .etc-aw-fach-in .etc-aw-lab:hover, .etc .etc-aw-fach-in .etc-aw-lab.etc-aw-o { color: var(--ink); }
+.etc .etc-aw-fach-in .etc-aw-ws { gap: 5px; }
 .etc .etc-kopf.etc-aw-mit { align-content: flex-start; row-gap: 7px; padding-top: 9px; }
 .etc .etc-kopf .etc-wahl-knopf, .etc .etc-kopf .etc-suche-box { flex-basis: 0; min-width: 0; }
 .etc .etc-aw-tafelkopf { font: inherit; color: var(--grau); padding: 20px var(--rand) 8px; }
