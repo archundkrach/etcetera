@@ -366,27 +366,44 @@ transition: width .2s, margin .2s, opacity .2s, border-color .2s; }
 color: var(--ink); background: var(--grund); border: 1px solid var(--feldrand); border-radius: 6px; cursor: pointer; --aw-grund: var(--grund); }
 .etc .etc-aw-knopf-s:hover, .etc .etc-aw-knopf-s.etc-aw-offen { border-color: var(--ink); }
 .etc .etc-aw-seite { flex: 0 0 auto; flex-basis: calc(100% + 2 * var(--rand)); order: 9; margin: 0 calc(-1 * var(--rand)); padding: 0 var(--rand) !important; box-sizing: border-box;
-min-height: 35px; border-top: 1px solid var(--haar); gap: 0 20px; font-size: inherit; }
+min-height: 35px; border-top: 1px solid var(--haar); gap: 0 6px; font-size: inherit; }
 .etc .etc-kopf.etc-aw-mit .etc-aw-fach-in { margin-top: -9px; }
 @media (max-width: 800px) { .etc .etc-kopf.etc-aw-mit .etc-aw-fach-in { margin-top: -14px; } }
-.etc .etc-aw-seite::before { content: 'auswahl'; color: var(--grau); width: var(--spalte); margin-right: -4px; line-height: 35px; }
-.etc .etc-aw-seite .etc-aw-chip { background: none; border: 0; border-radius: 0; padding: 0; font-size: inherit; line-height: 35px; color: var(--ink); }
+.etc .etc-aw-seite::before { content: 'auswahl'; color: var(--grau); width: var(--spalte); margin-right: 10px; line-height: 35px; }
+.etc .etc-aw-seite .etc-aw-chip { box-sizing: border-box; height: 24px; margin: 5.5px 0; border: 1px solid transparent; border-radius: 12px; padding: 0 9px 0 10px; font-size: inherit; line-height: 22px; color: var(--ink); }
 .etc .etc-aw-seite .etc-aw-chip small { font-size: 11px; color: var(--grau); opacity: 1; }
 .etc .etc-aw-seite .etc-aw-chip i { margin-left: 8px; font-size: 17px; line-height: 1; opacity: .75; vertical-align: -1px; }
 .etc .etc-aw-seite .etc-aw-chip:hover i { opacity: 1; }
-.etc .etc-aw-seite .etc-aw-chip:hover { text-decoration: line-through; text-decoration-thickness: 1px; }
-.etc .etc-aw-seite .etc-aw-chip.etc-aw-o { color: var(--grau); }
+.etc .etc-aw-seite .etc-aw-chip:hover { border-color: var(--ink); }
+.etc .etc-aw-seite .etc-aw-chip.etc-aw-o { color: var(--grau); background: none; border-color: var(--haar); }
+.etc .etc-kopf:has(> .etc-aw-fach-in:not([hidden])) { align-content: flex-start; row-gap: 9px; padding-top: 9px; }
+@media (max-width: 800px) { .etc .etc-kopf:has(> .etc-aw-fach-in:not([hidden])) { padding-top: 14px; row-gap: 14px; } }
+html .etc .etc-kopf .etc-suche-box { background: var(--feld); border: 1px solid var(--feldrand); border-radius: 6px; box-shadow: none; padding: 0 8px 0 10px; }
+html .etc .etc-kopf .etc-suche-box:focus-within { border-color: var(--ink); box-shadow: none; }
+html .etc .etc-kopf .etc-suche-kopf { color: var(--ink); }
+html .etc .etc-kopf .etc-lupe { color: var(--grau); }
+html .etc .etc-kopf .etc-suche-zahl { color: var(--grau); font-size: 12.5px; font-weight: 400; }
+html .etc .etc-kopf .etc-suche-loesch { width: auto; height: auto; background: none; color: var(--grau); font-size: 17px; padding: 0 0 2px; }
+html .etc .etc-kopf .etc-suche-loesch:hover { color: var(--ink); background: none; }
+html .etc .etc-kopf .etc-suche-fertig { display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 28px; height: 28px; padding: 0; margin-left: -8px;
+color: var(--ink); background: var(--grund); border: 1px solid var(--feldrand); border-radius: 6px; box-shadow: none; }
+html .etc .etc-kopf .etc-suche-fertig:hover { border-color: var(--ink); }
+html .etc .etc-kopf .etc-suche-fertig[hidden], html .etc .etc-kopf .etc-suche-loesch[hidden] { display: none; }
+html .etc .etc-kopf .etc-fertig-text { display: none; }
+html .etc .etc-kopf .etc-fertig-x { display: flex; }
+html .etc .etc-kopf .etc-fertig-x svg { width: 13px; height: 13px; }
+@media (max-width: 800px) { html .etc .etc-kopf .etc-suche-fertig { width: 32px; height: 32px; } }
 .etc .etc-aw-fach.etc-aw-fach-in { position: static; order: 10; flex: 0 0 auto; width: auto; margin: 0 calc(-1 * var(--rand)); flex-basis: calc(100% + 2 * var(--rand)); padding: 0; max-height: 55vh;
 background: none; border: 0; border-radius: 0; box-shadow: none; font-size: inherit; color: inherit; }
 .etc .etc-aw-fach-in .etc-aw-reihe { --zh: 35px; display: grid; grid-template-columns: var(--spalte) minmax(0, 1fr); gap: 0 16px; padding: 0 var(--rand); border: 0;
 background: repeating-linear-gradient(to bottom, var(--haar) 0 1px, transparent 1px var(--zh)); }
 .etc .etc-aw-fach-in .etc-aw-lab { font-size: inherit; color: var(--grau); height: var(--zh); line-height: var(--zh); padding: 0; align-self: start; }
 .etc .etc-aw-fach-in .etc-aw-lab:hover, .etc .etc-aw-fach-in .etc-aw-lab.etc-aw-o { color: var(--ink); }
-.etc .etc-aw-fach-in .etc-aw-ws { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0 20px; }
-.etc .etc-aw-fach-in .etc-aw-w { display: inline-block; vertical-align: top; font-size: inherit; height: var(--zh); line-height: var(--zh); padding: 0; margin: 0; border: 0; border-radius: 0; background: none; color: var(--ink); }
+.etc .etc-aw-fach-in .etc-aw-ws { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0 6px; }
+.etc .etc-aw-fach-in .etc-aw-w { display: inline-block; box-sizing: border-box; font-size: inherit; height: 24px; line-height: 22px; margin: 5.5px 0; padding: 0 10px; border-radius: 12px; color: var(--ink); }
 .etc .etc-aw-fach-in .etc-aw-w small { font-size: 11px; color: var(--grau); margin-left: 4px; }
-.etc .etc-aw-fach-in .etc-aw-w:hover { text-decoration: underline; text-underline-offset: 3px; }
-.etc .etc-aw-fach-in .etc-aw-mehr { color: var(--grau); }
+.etc .etc-aw-fach-in .etc-aw-w:hover { border-color: var(--ink); }
+.etc .etc-aw-fach-in .etc-aw-mehr { color: var(--grau); border-style: dashed; }
 .etc .etc-kopf.etc-aw-mit { align-content: flex-start; row-gap: 9px; padding-top: 9px; }
 .etc .etc-kopf .etc-wahl-knopf, .etc .etc-kopf .etc-suche-box { flex-basis: 0; min-width: 0; }
 .etc .etc-aw-tafelkopf { font: inherit; color: var(--grau); padding: 20px var(--rand) 8px; }
