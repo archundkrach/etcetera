@@ -86,7 +86,7 @@ linear-gradient(var(--linie), var(--linie)) 0 45px / 100% 1px no-repeat var(--gr
 .etc .etc-buehne { display: grid; grid-template-columns: 1fr 1fr; height: 100vh; }
 .etc .etc-links { min-height: 0; border-right: 1px solid var(--linie); background: var(--grund); color: var(--ink); transition: background-color .25s, color .25s; }
 .etc .etc-liste-bereich { height: 100%; display: flex; flex-direction: column; min-height: 0; }
-.etc .etc-kopf { position: relative; display: flex; align-items: center; gap: 16px; min-height: 46px; padding: 0 var(--rand); flex: 0 0 auto; border-bottom: 1px solid var(--linie); }
+.etc .etc-kopf { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; min-height: 46px; padding: 0 var(--rand); flex: 0 0 auto; border-bottom: 1px solid var(--linie); }
 .etc .etc-ihalt { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-bottom: 80px; }
 .etc .etc-ihalt, .etc .etc-tafel { scrollbar-width: none; -ms-overflow-style: none; }
 .etc .etc-ihalt::-webkit-scrollbar, .etc .etc-tafel::-webkit-scrollbar { display: none; }
@@ -358,6 +358,12 @@ opacity: 0; transition: opacity .15s; }
 color: var(--ink); background: var(--grund); border: 1px solid var(--feldrand); border-radius: 6px; cursor: pointer; overflow: hidden;
 transition: width .2s, margin .2s, opacity .2s, border-color .2s; }
 .etc .etc-welt-knopf[hidden] { display: none; }
+.etc .etc-aw-knopf-s { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 28px; height: 28px; padding: 0; margin-left: -8px;
+color: var(--ink); background: var(--grund); border: 1px solid var(--feldrand); border-radius: 6px; cursor: pointer; --aw-grund: var(--grund); }
+.etc .etc-aw-knopf-s:hover, .etc .etc-aw-knopf-s.etc-aw-offen { border-color: var(--ink); }
+.etc .etc-aw-seite { flex: 0 0 100%; order: 9; margin: -6px 0 10px; }
+.etc .etc-aw-tafelkopf { font: inherit; color: var(--grau); padding: 20px var(--rand) 8px; }
+@media (max-width: 800px) { .etc .etc-aw-knopf-s { width: 32px; height: 32px; } }
 .etc .etc-welt-knopf svg { display: block; width: 100%; height: 100%; flex: 0 0 auto; }
 .etc .etc-kopf .etc-welt-knopf svg * { vector-effect: none; stroke-width: 7px; }
 @media (max-width: 800px) { .etc .etc-welt-knopf { width: 32px; height: 32px; } }
