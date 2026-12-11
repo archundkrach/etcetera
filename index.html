@@ -1300,7 +1300,7 @@ root.classList.add(an ? 'etc-rein-r' : 'etc-rein-l');
 }
 window.scrollTo(0, 0);
 if (an && sammlungNachOben) { sammlungNachOben = false; tafelEl.scrollTop = 0; }
-if (!an && zeileOffen) { var zo = zeileOffen; zeileOffen = null; if (ansicht === 'tafel') tafelVorn(zo); else zurZeile(zo); }
+if (!an && zeileOffen) { var zo = zeileOffen; zeileOffen = null; if (ansicht !== 'tafel') zurZeile(zo); }
 }
 sammelKnopf.addEventListener('click', function () { zeigeSammlung(true); });
 zurueck.addEventListener('click', function () { zeigeSammlung(false); });
@@ -2390,20 +2390,6 @@ var ruhig = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').
 if (sanft && !ruhig && ihalt.scrollTo && Math.abs(ziel - st) < 2400) ihalt.scrollTo({ top: ziel, behavior: 'smooth' }); else ihalt.scrollTop = ziel;
 }
 var zeileOffen = null;
-function tafelVorn(id) {
-var raster = ihalt.querySelector('.etc-raster'); if (!raster) { zeigeListe('tafel'); return; }
-if (tafelRest) tafelWeiter(true);
-id = wer(id);
-var seine = Array.prototype.filter.call(raster.children, function (b) { return wer(b.getAttribute('data-id')) === id; });
-markiereListe();
-if (!seine.length) return;
-var ir = ihalt.getBoundingClientRect(), vor = null;
-if (!ir.height) { zeileOffen = id; return; }
-for (var b = raster.firstElementChild; b; b = b.nextElementSibling) { if (b.style.display === 'none' || seine.indexOf(b) >= 0) continue; if (b.getBoundingClientRect().bottom > ir.top + 20) { vor = b; break; } }
-seine.forEach(function (x) { raster.insertBefore(x, vor);    var im = x.querySelector('img'); if (im) im.loading = 'eager'; });
-var t0 = seine[0].getBoundingClientRect().top - ir.top; if (seine[0].style.display === 'none') return;
-if (t0 < 10) ihalt.scrollTop = Math.max(0, ihalt.scrollTop + t0 - 18);
-}
 function obersteKarte() { var k = tafelEl.querySelector('.etc-karte'); return k ? k.getAttribute('data-karte') : null; }
 function markiereListe(nur) {
 var rows = nur || ihalt.querySelectorAll('[data-id]');
@@ -2528,7 +2514,7 @@ var a = zuK.closest('[data-karte]'), id = a.getAttribute('data-karte');
 tafelEl.removeChild(a); aufTafel = aufTafel.filter(function (x) { return x !== id; }); aktualisiere(); return;
 }
 var l = t.closest('a[data-ziel]');
-if (l) { ev.preventDefault(); tafel(l.getAttribute('data-ziel')); if (ansicht === 'tafel') tafelVorn(l.getAttribute('data-ziel')); else zurZeile(l.getAttribute('data-ziel'), true); }
+if (l) { ev.preventDefault(); tafel(l.getAttribute('data-ziel')); if (ansicht === 'tafel') markiereListe(); else zurZeile(l.getAttribute('data-ziel'), true); }
 });
 function sammlungLeeren() { leerFrageZu(); tafelEl.innerHTML = ''; aufTafel = []; aktualisiere(); adresseWeg(null); }
 var leerFrage = el('span', 'etc-leer-frage'); leerFrage.hidden = true; leerFrage.setAttribute('role', 'group');
@@ -2995,7 +2981,7 @@ if (location.hash.indexOf('#ordner/') === 0) { if (ordnerVonAdresse()) { if (sch
 var h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
 if (ZU[h]) {
 tafel(ZU[h]);
-if (ansicht === 'tafel') tafelVorn(ZU[h]); else zurZeile(ZU[h], beimLaden !== true);
+if (ansicht === 'tafel') { if (beimLaden === true) zeigeListe('tafel'); else markiereListe(); } else zurZeile(ZU[h], beimLaden !== true);
 var mobil = window.matchMedia && window.matchMedia('(max-width: 800px)').matches;
 if (mobil && !(beimLaden === true && wieder)) zeigeSammlung(true);
 }
@@ -3200,11 +3186,15 @@ if (typeof document !== 'undefined') {
 var wa = Math.random() * 6.2832, wb = (Math.random() - .5) * .7, ca = Math.cos(wa), sa = Math.sin(wa), cb = Math.cos(wb), sb = Math.sin(wb), sp = Math.random() < .5 ? -1 : 1;
 P = P.map(function (q) { var x = (q[0] * ca - q[2] * sa) * sp, z = q[0] * sa + q[2] * ca, y = q[1]; return [x, y * cb - z * sb, y * sb + z * cb]; });
 
-if (!HANDY) { BREIT = kl((window.innerWidth || 1440) / (window.innerHeight || 900) * 1.02, 1.2, 2.2); TIEF = 1 + (BREIT - 1) * .4; }
-if (!HANDY) [0, 1, 2].forEach(function (ax) {
-var q = P.map(function (v) { return Math.abs(v[ax]); }).sort(function (a, b) { return a - b; }), c = q[Math.floor(q.length * .8)] || 1;
-P.forEach(function (v, k) { var b = Math.abs(v[ax]); if (b > c) v[ax] = (v[ax] < 0 ? -1 : 1) * (c + (b - c) * (.28 + .1 * ((k * 37 + ax * 11) % 10) / 10)); });
-});
+if (!HANDY) { BREIT = kl((window.innerWidth || 1440) / (window.innerHeight || 900) * 1.02, 1.2, 2.2); TIEF = BREIT; }
+
+if (!HANDY) {
+var stauch = function (wert, k, s0) { return wert * (.28 + .1 * ((k * 37 + s0) % 10) / 10); };
+var rq = P.map(function (v) { return Math.sqrt(v[0] * v[0] + v[2] * v[2]); }).sort(function (a, b) { return a - b; }), rc = rq[Math.floor(rq.length * .8)] || 1;
+P.forEach(function (v, k) { var rx = Math.sqrt(v[0] * v[0] + v[2] * v[2]); if (rx > rc) { var f = (rc + stauch(rx - rc, k, 0)) / rx; v[0] *= f; v[2] *= f; } });
+var yq = P.map(function (v) { return Math.abs(v[1]); }).sort(function (a, b) { return a - b; }), yc = yq[Math.floor(yq.length * .8)] || 1;
+P.forEach(function (v, k) { var b = Math.abs(v[1]); if (b > yc) v[1] = (v[1] < 0 ? -1 : 1) * (yc + stauch(b - yc, k, 11)); });
+}
 var FORM = HANDY ? [.96, 1.12, .96] : [BREIT, .95, TIEF];
 P = P.map(function (v) { return [v[0] * FORM[0], v[1] * FORM[1], v[2] * FORM[2]]; });
 }
