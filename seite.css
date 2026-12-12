@@ -361,11 +361,13 @@ transition: width .2s, margin .2s, opacity .2s, border-color .2s; }
 .etc .etc-aw-knopf-s { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 28px; height: 28px; padding: 0; margin-left: -8px;
 color: var(--ink); background: var(--grund); border: 1px solid var(--feldrand); border-radius: 6px; cursor: pointer; --aw-grund: var(--grund); }
 .etc .etc-aw-knopf-s:hover, .etc .etc-aw-knopf-s.etc-aw-offen { border-color: var(--ink); }
-.etc .etc-aw-seite { flex: 0 0 auto; flex-basis: calc(100% + 2 * var(--rand)); order: 9; margin: 0 calc(-1 * var(--rand)); padding: 0 var(--rand) !important; box-sizing: border-box;
-min-height: 35px; border-top: 1px solid var(--haar); gap: 0 6px; font-size: inherit; }
+.etc .etc-aw-seite { position: relative; flex: 0 0 auto; flex-basis: calc(100% + 2 * var(--rand)); order: 9; margin: 0 calc(-1 * var(--rand)); padding: 0 var(--rand) 0 calc(var(--rand) + var(--spalte) + 16px) !important; box-sizing: border-box;
+min-height: 35px; gap: 0 6px; font-size: inherit; background: repeating-linear-gradient(to bottom, var(--haar) 0 1px, transparent 1px 35px); }
+.etc .etc-aw-seite::before { content: 'auswahl'; position: absolute; left: var(--rand); top: 0; color: var(--grau); line-height: 35px; }
 .etc .etc-kopf.etc-aw-mit .etc-aw-fach-in { margin-top: -9px; }
-@media (max-width: 800px) { .etc .etc-kopf.etc-aw-mit .etc-aw-fach-in { margin-top: -14px; } }
-.etc .etc-aw-seite::before { content: 'auswahl'; color: var(--grau); width: var(--spalte); margin-right: 10px; line-height: 35px; }
+@media (max-width: 800px) { .etc .etc-kopf.etc-aw-mit .etc-aw-fach-in { margin-top: -14px; } .etc .etc-aw-fach.etc-aw-fach-in { max-height: 38vh; } }
+html, body { overscroll-behavior: none; }
+@media (pointer: coarse) { .etc .etc-kopf { touch-action: none; } .etc .etc-kopf .etc-aw-fach-in { touch-action: pan-y; } }
 .etc .etc-aw-seite .etc-aw-chip { box-sizing: border-box; height: 24px; margin: 5.5px 0; border: 1px solid transparent; border-radius: 12px; padding: 0 9px 0 10px; font-size: inherit; line-height: 22px; color: var(--ink); }
 .etc .etc-aw-seite .etc-aw-chip small { font-size: 11px; color: var(--grau); opacity: 1; }
 .etc .etc-aw-seite .etc-aw-chip i { margin-left: 8px; font-size: 17px; line-height: 1; opacity: .75; vertical-align: -1px; }

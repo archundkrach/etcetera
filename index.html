@@ -365,11 +365,13 @@ transition: width .2s, margin .2s, opacity .2s, border-color .2s; }
 .etc .etc-aw-knopf-s { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 28px; height: 28px; padding: 0; margin-left: -8px;
 color: var(--ink); background: var(--grund); border: 1px solid var(--feldrand); border-radius: 6px; cursor: pointer; --aw-grund: var(--grund); }
 .etc .etc-aw-knopf-s:hover, .etc .etc-aw-knopf-s.etc-aw-offen { border-color: var(--ink); }
-.etc .etc-aw-seite { flex: 0 0 auto; flex-basis: calc(100% + 2 * var(--rand)); order: 9; margin: 0 calc(-1 * var(--rand)); padding: 0 var(--rand) !important; box-sizing: border-box;
-min-height: 35px; border-top: 1px solid var(--haar); gap: 0 6px; font-size: inherit; }
+.etc .etc-aw-seite { position: relative; flex: 0 0 auto; flex-basis: calc(100% + 2 * var(--rand)); order: 9; margin: 0 calc(-1 * var(--rand)); padding: 0 var(--rand) 0 calc(var(--rand) + var(--spalte) + 16px) !important; box-sizing: border-box;
+min-height: 35px; gap: 0 6px; font-size: inherit; background: repeating-linear-gradient(to bottom, var(--haar) 0 1px, transparent 1px 35px); }
+.etc .etc-aw-seite::before { content: 'auswahl'; position: absolute; left: var(--rand); top: 0; color: var(--grau); line-height: 35px; }
 .etc .etc-kopf.etc-aw-mit .etc-aw-fach-in { margin-top: -9px; }
-@media (max-width: 800px) { .etc .etc-kopf.etc-aw-mit .etc-aw-fach-in { margin-top: -14px; } }
-.etc .etc-aw-seite::before { content: 'auswahl'; color: var(--grau); width: var(--spalte); margin-right: 10px; line-height: 35px; }
+@media (max-width: 800px) { .etc .etc-kopf.etc-aw-mit .etc-aw-fach-in { margin-top: -14px; } .etc .etc-aw-fach.etc-aw-fach-in { max-height: 38vh; } }
+html, body { overscroll-behavior: none; }
+@media (pointer: coarse) { .etc .etc-kopf { touch-action: none; } .etc .etc-kopf .etc-aw-fach-in { touch-action: pan-y; } }
 .etc .etc-aw-seite .etc-aw-chip { box-sizing: border-box; height: 24px; margin: 5.5px 0; border: 1px solid transparent; border-radius: 12px; padding: 0 9px 0 10px; font-size: inherit; line-height: 22px; color: var(--ink); }
 .etc .etc-aw-seite .etc-aw-chip small { font-size: 11px; color: var(--grau); opacity: 1; }
 .etc .etc-aw-seite .etc-aw-chip i { margin-left: 8px; font-size: 17px; line-height: 1; opacity: .75; vertical-align: -1px; }
@@ -684,7 +686,7 @@ pfad: function () { return pfad.slice(); }, ord: function () { return ord; }, an
 hoere: function (f) { hoerer.push(f); },
 dazu: function (g, v) { setze(pfad.concat([[g, v]]), ord === g ? null : ord); },
 hinein: function (v) { if (ord) setze(pfad.concat([[ord, v]]), null); },
-zurueck: function (k) { var f = pfad[k]; setze(pfad.slice(0, k), f ? f[0] : ord); },
+zurueck: function (k) { setze(pfad.slice(0, k).concat(pfad.slice(k + 1)), ord); },
 ordne: function (g) { setze(pfad, ord === g ? null : g); },
 schritt: function () { if (ord) setze(pfad, null); else if (pfad.length) setze(pfad.slice(0, -1), null); },
 leer: function () { if (pfad.length || ord) setze([], null); }
@@ -721,7 +723,8 @@ knopf.title = 'eingrenzen und ordnen: bereich, typ, material, stadt, thema'; kno
 knopf.innerHTML = knopfSvg();
 var zeile = document.createElement('div'); zeile.className = (o.zeileKlasse || '') + ' etc-aw-zeile';
 var fach = document.createElement('div'); fach.className = 'etc-aw-fach' + (o.drin ? ' etc-aw-fach-in' : ''); fach.hidden = true;
-function chip(text, o2, tat, titel, zahl) { var b = document.createElement('button'); b.type = 'button'; b.className = 'etc-aw-chip' + (o2 ? ' etc-aw-o' : ''); b.textContent = text; if (zahl != null) { var sm = document.createElement('small'); sm.textContent = zahl; b.appendChild(sm); }    var x = document.createElement('i'); x.textContent = '×'; b.appendChild(x); b.title = titel; b.addEventListener('click', function (ev) { ev.stopPropagation(); tat(); }); zeile.appendChild(b); }
+function chip(text, o2, tat, titel, zahl, lab) { var b = document.createElement('button'); b.type = 'button'; b.className = 'etc-aw-chip' + (o2 ? ' etc-aw-o' : ''); b.textContent = text; if (zahl != null) { var sm = document.createElement('small'); sm.textContent = zahl; b.appendChild(sm); }    var x = document.createElement('i'); x.textContent = '×'; b.appendChild(x); b.title = titel; b.addEventListener('click', function (ev) { ev.stopPropagation(); tat(); });
+zeile.appendChild(b); }
 function fachBauen(neu) {
 fach.textContent = ''; fach.classList.toggle('etc-aw-neu', !!neu); var r = 0;
 DIM.forEach(function (d) {
@@ -743,8 +746,8 @@ reihe.appendChild(lab); reihe.appendChild(ws); fach.appendChild(reihe);
 }
 function zeichne(neu) {
 zeile.textContent = '';
-pfad.forEach(function (f, k) { var bis = pfad.slice(0, k + 1), n = 0; for (var id in daten()) { var ok = true; for (var i = 0; i < bis.length && ok; i++) ok = werte(id, bis[i][0]).indexOf(bis[i][1]) >= 0; if (ok) n++; } chip(f[1], false, function () { A.zurueck(k); }, 'zurück bis hier: ' + f[1] + ' fällt weg', n); });
-if (ord) chip('nach ' + ord, true, function () { A.ordne(ord); }, 'nicht mehr ordnen');
+pfad.forEach(function (f, k) { var bis = pfad.slice(0, k + 1), n = 0; for (var id in daten()) { var ok = true; for (var i = 0; i < bis.length && ok; i++) ok = werte(id, bis[i][0]).indexOf(bis[i][1]) >= 0; if (ok) n++; } chip(f[1], false, function () { A.zurueck(k); }, f[1] + ' herausnehmen, die übrigen bleiben', n, k ? '' : 'auswahl'); });
+if (ord) chip('nach ' + ord, true, function () { A.ordne(ord); }, 'nicht mehr ordnen', null, pfad.length ? '' : 'auswahl');
 knopf.classList.toggle('etc-aw-an', A.an());
 if (!fach.hidden) fachBauen(neu);
 if (o.nachher) o.nachher();
@@ -766,7 +769,7 @@ return { knopf: knopf, zeile: zeile, fach: fach, zeichne: zeichne, auf: auf, off
 return A;
 })();
 window.etcAuswahl = AW;
-var awSeite = AW.ui({ knopfKlasse: 'etc-aw-knopf-s', zeileKlasse: 'etc-aw-seite', beimAuf: function () { wahlListe.hidden = true; wahlKnopf.setAttribute('aria-expanded', 'false'); if (!sucheAn) waehle('__suche'); }   , nachher: function () {
+var awSeite = AW.ui({ knopfKlasse: 'etc-aw-knopf-s', zeileKlasse: 'etc-aw-seite', beimAuf: function () { wahlListe.hidden = true; wahlKnopf.setAttribute('aria-expanded', 'false'); if (!sucheAn) { ohneTastatur = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches); try { waehle('__suche'); } finally { ohneTastatur = false; } } }      , nachher: function () {
 if (!awSeite) return;
 kopf.classList.toggle('etc-aw-mit', !!awSeite.zeile.childNodes.length);
 var kr = kopf.getBoundingClientRect(), an = (sucheAn ? sucheBox : wahlKnopf).getBoundingClientRect(); if (an.width < 8) return;
@@ -1169,10 +1172,11 @@ for (var i = 0; i < rb.length; i++) { var an = !m || m[rb[i].getAttribute('data-
 var n = !m ? 0 : (ansicht === 'tafel' ? sicht : (ansicht === 'karte' && karteBox ? karteBox._zahl(m) : m.__e));
 if (!m || !q) zahl.textContent = ''; else zahlHinweis(hinweisText(q.split(/\s+/), n), n);
 }
+var ohneTastatur = false;
 function sucheModus(an) {
 sucheAn = an;
 wahlKnopf.hidden = an; sucheBox.hidden = !an; fertig.hidden = !an; wahlListe.hidden = true; sammelKnopf.hidden = an; weltKnopf.hidden = an || !zeichenDa;
-if (an) { sucheFeld.focus(); sucheFeld.select(); }
+if (an && !ohneTastatur) { sucheFeld.focus(); sucheFeld.select(); }
 else if (document.activeElement === sucheFeld) sucheFeld.blur();
 if (!an) { trefferMarken(); AW.wort(''); }
 }
@@ -3740,8 +3744,8 @@ ziel.dist = kl(Math.max(F * (ex + 80) / Math.max(200, W / 2 - 60), F * (ey + 120
 if (AW) {
 awW = AW.ui({ knopfKlasse: 'ew-awk', zeileKlasse: 'ew-awz', beimAuf: function () { if (!HANDY) setTimeout(function () { weiter.focus(); }, 0); },    schluckt: function (z) { return z === cv; },    nachher: function () { awLage(); }, lage: function (f) {
 var wr = weiter.getBoundingClientRect(), zr = awW.zeile.getBoundingClientRect(), unten = awW.zeile.childNodes.length ? zr.bottom : wr.bottom;
-f.style.width = Math.min(wr.width, W - 16) + 'px';
-f.style.left = Math.max(8, Math.min(wr.left, W - f.offsetWidth - 8)) + 'px'; f.style.top = (unten + 7) + 'px';
+f.style.width = (HANDY ? W - 2 * Math.max(8, (weltK.getBoundingClientRect().left || 18)) : Math.min(wr.width, W - 16)) + 'px';
+f.style.left = (HANDY ? Math.max(8, weltK.getBoundingClientRect().left || 18) : Math.max(8, Math.min(wr.left, W - f.offsetWidth - 8))) + 'px'; f.style.top = (unten + 7) + 'px';
 } });
 huelle.appendChild(awW.knopf); huelle.appendChild(awW.zeile); huelle.appendChild(awW.fach);
 AW.hoere(function () { if (phase === 'wolke') ordne(); else if (phase !== 'aus') inselnBald(); });
@@ -3756,7 +3760,7 @@ function awLage() {
 if (!awW) return; var wr = weiter.getBoundingClientRect(); if (wr.width < 8) return;
 awW.knopf.hidden = awW.zeile.hidden = !!weltPr;
 var s = Math.round(wr.height); awW.knopf.style.width = awW.knopf.style.height = s + 'px';
-awW.knopf.style.left = (wr.right + 6) + 'px'; awW.knopf.style.top = wr.top + 'px';
+awW.knopf.style.left = (wr.right + (HANDY ? 10 : 6)) + 'px'; awW.knopf.style.top = wr.top + 'px';
 var cs = getComputedStyle(weltK);    awW.knopf.style.borderRadius = cs.borderTopLeftRadius; awW.knopf.style.background = cs.backgroundColor; awW.knopf.style.border = cs.borderTopWidth + ' solid ' + cs.borderTopColor; awW.knopf.style.setProperty('--aw-grund', /rgba\(.*, 0\)|transparent/.test(cs.backgroundColor) ? (document.documentElement.classList.contains('nacht') ? '#000' : '#fff') : cs.backgroundColor);
 awW.zeile.style.left = wr.left + 'px';    awW.zeile.style.top = (wr.bottom + 7) + 'px';
 if (HANDY) { var zr = awW.zeile.getBoundingClientRect(); trefferK.style.top = ((awW.zeile.childNodes.length ? zr.bottom : wr.bottom) + 6) + 'px'; }
@@ -3821,9 +3825,10 @@ if (typeof awLage === 'function') awLage();
 }
 function suchBreite() {
 var wb = weltK.getBoundingClientRect(), l = parseFloat(weiter.style.left) || 64, rand = wb.width > 8 ? Math.max(0, wb.left) : 18, platz = samK.hidden ? 0 : (wb.width > 8 ? wb.width : 32) + 10;
-weiter.style.width = Math.max(120, W - rand - platz - (l - 10) - (AW && !weltPr ? 42 : 0)) + 'px';
+var kn = AW && !weltPr ? (weiter.offsetHeight || 32) + 10 : 0; weiter.style.width = Math.max(120, W - rand - platz - (l - 10) - kn) + 'px';
 var wr = weiter.getBoundingClientRect();
 trefferK.style.left = (l - 10) + 'px'; trefferK.style.top = abgelegt.style.top = (wr.bottom + 6) + 'px'; trefferK.style.lineHeight = '24px';
+if (typeof awLage === 'function') awLage();
 }
 function breite(n) { if (!n.tw) { ctx.font = '12px ' + FONT; n.tk = kurz(n.t, 34); n.tw = ctx.measureText(n.tk).width; } return n.tw; }
 function farbe(f, a) { return 'rgba(' + f + ',' + kl(a, 0, 1).toFixed(3) + ')'; }
