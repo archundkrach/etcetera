@@ -376,13 +376,14 @@ min-height: 35px; gap: 0 6px; font-size: inherit; background: repeating-linear-g
 .etc .etc-ihalt > .etc-aw-seite, .etc .etc-ihalt > .etc-aw-fach-in { width: auto; max-width: 100%; box-sizing: border-box; }
 .etc .etc-ihalt { overflow-x: hidden; }
 .etc .etc-ihalt > .etc-aw-seite:not(:empty) + .etc-aw-fach-in:not([hidden]) { margin-top: -1px; }
-.etc .etc-zieh-tipp.etc-zieh-leer svg { display: none; }
+.etc .etc-zieh-tipp svg { display: none !important; }
 .etc .etc-zieh-tipp svg { flex: 0 0 auto; transition: transform .2s; }
 .etc .etc-zieh-tipp.etc-zieh-voll { color: var(--ink); }
 .etc .etc-zieh-tipp.etc-zieh-voll svg { transform: scale(1.12); }
 .etc .etc-zieh-tipp { flex-direction: column; gap: 6px; height: 0; overflow: hidden; opacity: 0; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; color: var(--grau); font-size: 12.5px; line-height: 30px; margin-bottom: 0; pointer-events: none; }
-.etc .etc-aw-zkopf .etc-aw-alle { color: var(--ink); font-size: 18px; margin-left: 0; padding: 0 1px; }
-.etc .etc-aw-zkopf { gap: 2px !important; }
+.etc .etc-aw-zkopf { left: calc(var(--rand) - 11px) !important; top: 5.5px !important;    height: 24px; line-height: 22px !important; box-sizing: border-box; border: 1px solid var(--haar); border-radius: 12px; padding: 0 10px; gap: 3px !important; cursor: pointer; font-size: 13px; }
+.etc .etc-aw-zkopf:hover { border-color: var(--ink); color: var(--ink); }
+.etc .etc-aw-zkopf .etc-aw-alle { color: inherit; font-size: 15px; margin-left: 0; padding: 0; opacity: .8; }
 .etc .etc-aw-zkopf { position: absolute; left: var(--rand); top: 0; color: var(--grau); line-height: 35px; display: flex; align-items: center; gap: 6px; }
 .etc .etc-kopf.etc-aw-mit .etc-aw-fach-in { margin-top: -9px; }
 @media (max-width: 800px) { .etc .etc-kopf.etc-aw-mit .etc-aw-fach-in { margin-top: -14px; } .etc .etc-aw-fach.etc-aw-fach-in { max-height: 38vh; } }
@@ -722,7 +723,7 @@ s.textContent = '.etc-aw-knopf{position:relative}.etc-aw-knopf svg{width:15px;he
 + '.etc-aw-neu .etc-aw-reihe{animation:etcAwRein .36s cubic-bezier(.3,1.25,.5,1) both}'
 + '@keyframes etcAwRein{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}'
 + '.etc-aw-lab{flex:0 0 64px;text-align:left;font:inherit;font-size:12.5px;border:0;background:none;padding:2px 0;cursor:pointer;color:#000;line-height:17px}'
-+ '.etc-aw-lab:hover{text-decoration:underline;text-underline-offset:3px}.etc-aw-alle{font:inherit;font-size:16px;line-height:1;border:0;background:none;color:inherit;cursor:pointer;padding:0 2px;margin-left:5px;opacity:.8}.etc-aw-alle:hover{opacity:1;color:currentColor}.etc-aw-lab-fest .etc-aw-alle{opacity:1}.etc-aw-lab-fest{cursor:default;color:inherit;opacity:.55}.etc-aw-lab-fest:hover{text-decoration:none}.etc-aw-fach .etc-aw-chip{animation:none}.etc-aw-lab.etc-aw-o{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}'
++ '.etc-aw-lab:hover{text-decoration:underline;text-underline-offset:3px}.etc-aw-lab.etc-aw-lab-fest{align-self:start;height:24px;line-height:22px;margin-top:5.5px;box-sizing:border-box;border:1px solid currentColor;border-color:rgba(127,127,127,.45);border-radius:12px;padding:0 10px;margin-left:-11px;width:max-content;display:inline-flex;align-items:center;gap:3px;cursor:pointer;font-size:13px}.etc-aw-lab.etc-aw-lab-fest .etc-aw-alle{margin-left:0;padding:0;font-size:15px}.etc-aw-alle{font:inherit;font-size:16px;line-height:1;border:0;background:none;color:inherit;cursor:pointer;padding:0 2px;margin-left:5px;opacity:.8}.etc-aw-alle:hover{opacity:1;color:currentColor}.etc-aw-lab-fest .etc-aw-alle{opacity:1}.etc-aw-lab-fest{cursor:default;color:inherit;opacity:.55}.etc-aw-lab-fest:hover{text-decoration:none}.etc-aw-fach .etc-aw-chip{animation:none}.etc-aw-lab.etc-aw-o{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}'
 + '.etc-aw-ws{display:flex;flex-wrap:wrap;gap:4px;min-width:0}'
 + '.etc-aw-w{font:inherit;font-size:12.5px;cursor:pointer;border:1px solid rgba(0,0,0,.12);background:none;border-radius:11px;padding:1px 8px;color:#444;line-height:17px;white-space:nowrap}'
 + '.etc-aw-tr{text-decoration:underline;text-underline-offset:3px}.etc-aw-w:hover{border-color:rgba(0,0,0,.4);color:#000}.etc-aw-w small{font-size:10.5px;color:#9a9a9a;margin-left:4px}.etc-aw-mehr{border-style:dashed;color:#888}'
@@ -744,7 +745,7 @@ function chip(text, o2, tat, titel, zahl, lab, ziel) { var b = document.createEl
 function fachBauen(neu) {
 fach.textContent = ''; fach.classList.toggle('etc-aw-neu', !!neu); var r = 0;
 if (o.auswahlImFach && A.an()) {
-var ra = document.createElement('div'); ra.className = 'etc-aw-reihe'; var la = document.createElement('span'); la.className = 'etc-aw-lab etc-aw-lab-fest'; la.textContent = 'auswahl'; la.appendChild(alleWeg());
+var ra = document.createElement('div'); ra.className = 'etc-aw-reihe'; var la = document.createElement('span'); la.className = 'etc-aw-lab etc-aw-lab-fest'; la.textContent = 'leeren'; la.title = 'alle Filter löschen'; la.addEventListener('click', function (ev) { ev.stopPropagation(); A.leer(); });
 var wa = document.createElement('div'); wa.className = 'etc-aw-ws'; chipsIn(wa); ra.appendChild(la); ra.appendChild(wa); fach.appendChild(ra);
 }
 DIM.forEach(function (d) {
@@ -772,7 +773,7 @@ function alleWeg() { var b = document.createElement('button'); b.type = 'button'
 b.addEventListener('click', function (ev) { ev.stopPropagation(); A.leer(); }); return b; }
 function zeichne(neu) {
 zeile.textContent = '';
-if (o.drin && A.an()) { var la = document.createElement('span'); la.className = 'etc-aw-zkopf'; la.textContent = 'auswahl'; la.appendChild(alleWeg()); zeile.appendChild(la); }
+if (o.drin && A.an()) { var la = document.createElement('span'); la.className = 'etc-aw-zkopf'; la.textContent = 'leeren';    la.title = 'alle Filter löschen'; la.addEventListener('click', function (ev) { ev.stopPropagation(); A.leer(); }); zeile.appendChild(la); }
 pfad.forEach(function (f, k) { var bis = pfad.slice(0, k + 1), n = 0; for (var id in daten()) { var ok = true; for (var i = 0; i < bis.length && ok; i++) ok = werte(id, bis[i][0]).indexOf(bis[i][1]) >= 0; if (ok) n++; } chip(f[1], false, function () { A.zurueck(k); }, f[1] + ' herausnehmen, die übrigen bleiben', n, k ? '' : 'auswahl'); });
 if (ord) chip('nach ' + ord, true, function () { A.ordne(ord); }, 'nicht mehr ordnen', null, pfad.length ? '' : 'auswahl');
 knopf.classList.toggle('etc-aw-an', A.an());
@@ -1489,23 +1490,23 @@ var ring = tipp.querySelector('.etc-zieh-ring'), tippText = tipp.querySelector('
 
 function ruckIOS() { try { var l = document.createElement('label'), i = document.createElement('input'); i.type = 'checkbox'; i.setAttribute('switch', ''); l.appendChild(i);
 l.style.display = 'none'; l.setAttribute('aria-hidden', 'true'); document.body.appendChild(l); l.click(); document.body.removeChild(l); } catch (e) {} }
-function ruck() { try { if (navigator.vibrate) navigator.vibrate(15); } catch (e) {} }
+function ruck() { try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {} }
 function zuruecksetzbar() { return AW.an() || sucheAn; }
 function setze(d, weich) { tipp.style.transition = weich ? 'height .3s cubic-bezier(.3,1.3,.5,1), opacity .2s' : 'none';
-tipp.style.height = d + 'px'; tipp.style.opacity = d > 20 ? 1 : 0; var was = mitText === 'z' ? 'alles zurücksetzen' : mitText === 'i' ? 'anderer bereich oben' : 'neu mischen'; tippText.textContent = !mitText ? '' : d >= GRENZE ? 'loslassen: ' + was : 'zum ' + (mitText === 'z' ? 'Zurücksetzen' : mitText === 'i' ? 'Wechseln' : 'Mischen') + ' weiter ziehen';
+tipp.style.height = d + 'px'; tipp.style.opacity = d > 20 ? 1 : 0; var was = mitText === 'z' ? 'alles zurücksetzen' : mitText === 'i' ? 'anderer bereich oben' : 'neu mischen'; tippText.textContent = !mitText ? '' : (d >= GRENZE ? 'loslassen: ' : 'weiter ziehen: ') + was;
 tipp.classList.toggle('etc-zieh-leer', !mitText); ring.setAttribute('stroke-dashoffset', (59.7 * (1 - Math.min(1, d / GRENZE))).toFixed(1)); tipp.classList.toggle('etc-zieh-voll', d >= GRENZE); }
 ihalt.addEventListener('touchstart', function (ev) { y0 =  ihalt.scrollTop <= 0 && ev.touches.length === 1 ? ev.touches[0].clientY : null; dy = 0; mitText = zuruecksetzbar() ? 'z' : ansicht === 'tafel' ? 'm' : ansicht === 'index' && ihalt.querySelectorAll(':scope > .etc-thema').length > 1 ? 'i' : '';    }, { passive: true });
 ihalt.addEventListener('touchmove', function (ev) {
 if (y0 == null) return; var d = ev.touches[0].clientY - y0; if (d <= 0 || ihalt.scrollTop > 0) { if (dy) setze(0, false); dy = 0; return; }
-ev.preventDefault(); dy = Math.min(140, d * .45); if ((dy >= GRENZE) !== ueber) { ueber = dy >= GRENZE; if (ueber && mitText) ruck(); } setze(dy, false);
+ev.preventDefault(); dy = Math.min(140, d * .45); if ((dy >= GRENZE) !== ueber) { ueber = dy >= GRENZE; if (ueber && mitText) { if (navigator.vibrate) ruck(); else ruckIOS(); } }    setze(dy, false);
 }, { passive: false });
 ihalt.addEventListener('touchend', function () {
-if (y0 == null) return; y0 = null; if (dy >= GRENZE && mitText && !navigator.vibrate) ruckIOS();
+if (y0 == null) return; y0 = null;
 ueber = false; if (dy >= GRENZE && mitText === 'm') zeigeListe('tafel');
 else if (dy >= GRENZE && mitText === 'i') {
 var se = Array.prototype.slice.call(ihalt.querySelectorAll(':scope > .etc-thema')), k = 1 + Math.floor(Math.random() * (se.length - 1));
 se.slice(0, k).forEach(function (x) { ihalt.appendChild(x); });
-} else if (dy >= GRENZE && mitText) { AW.leer(); if (sucheAn) { sucheFeld.value = ''; AW.wort(''); if (typeof trefferMarken === 'function') trefferMarken(); } }
+} else if (dy >= GRENZE && mitText) { AW.leer(); if (awSeite && awSeite.offen()) awSeite.auf(false); if (sucheAn) { sucheFeld.value = ''; AW.wort(''); sucheZu(); } }
 dy = 0; setze(0, true);
 });
 var dyW = 0, tW = 0, sperre = 0;
@@ -1517,7 +1518,7 @@ if (dyW === 0 && (d >= 0 || ihalt.scrollTop > 0)) return;
 ev.preventDefault(); mitText = 'z';
 dyW = Math.max(0, Math.min(140, dyW - d * .35)); if ((dyW >= GRENZE) !== ueber) { ueber = dyW >= GRENZE; if (ueber) ruck(); } setze(dyW, false);
 clearTimeout(tW); tW = setTimeout(function () {
-if (dyW >= GRENZE) { AW.leer(); if (sucheAn) { sucheFeld.value = ''; AW.wort(''); if (typeof trefferMarken === 'function') trefferMarken(); } sperre = Date.now() + 900; }
+if (dyW >= GRENZE) { AW.leer(); if (awSeite && awSeite.offen()) awSeite.auf(false); if (sucheAn) { sucheFeld.value = ''; AW.wort(''); sucheZu(); } sperre = Date.now() + 900; }
 dyW = 0; ueber = false; setze(0, true);
 }, 220);
 }, { passive: false });
