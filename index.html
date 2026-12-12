@@ -865,7 +865,7 @@ return { knopf: knopf, zeile: zeile, fach: fach, zeichne: zeichne, auf: auf, off
 return A;
 })();
 window.etcAuswahl = AW;
-var awSeite = AW.ui({ knopfKlasse: 'etc-aw-knopf-s', zeileKlasse: 'etc-aw-seite', beimAuf: function () { if (typeof awOrt === 'function') awOrt(); if (schmal() && ihalt.scrollTop > 0) ihalt.scrollTo({ top: 0, behavior: 'smooth' });    wahlListe.hidden = true; wahlKnopf.setAttribute('aria-expanded', 'false'); if (!sucheAn) { ohneTastatur = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches); try { waehle('__suche'); } finally { ohneTastatur = false; } } }      , nachher: function () {
+var awSeite = AW.ui({ knopfKlasse: 'etc-aw-knopf-s', zeileKlasse: 'etc-aw-seite', beimAuf: function () { if (typeof awOrt === 'function') awOrt(); wahlListe.hidden = true; wahlKnopf.setAttribute('aria-expanded', 'false'); if (!sucheAn) { var st = ihalt.scrollTop; ohneTastatur = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches); try { waehle('__suche'); } finally { ohneTastatur = false; } if (st) { ihalt.scrollTop = st; setTimeout(function () { ihalt.scrollTop = st; }, 60); } } }         , nachher: function () {
 if (!awSeite) return;
 kopf.classList.toggle('etc-aw-mit', !!awSeite.zeile.childNodes.length && awSeite.zeile.parentNode === kopf); if (typeof awOrt === 'function') awOrt();
 var kr = kopf.getBoundingClientRect(), an = (sucheAn ? sucheBox : wahlKnopf).getBoundingClientRect(); if (an.width < 8) return;
@@ -1541,7 +1541,7 @@ var awOrtLauf = false;
 function awOrt() {
 if (awOrtLauf || !awSeite) return; awOrtLauf = true;
 try {
-var z = awSeite.zeile, f = awSeite.fach, inListe = schmal() && getComputedStyle(ihalt).display !== 'none';
+var z = awSeite.zeile, f = awSeite.fach, inListe = false;
 if (inListe) { if (ihalt.firstChild !== z) ihalt.insertBefore(z, ihalt.firstChild); if (z.nextSibling !== f) ihalt.insertBefore(f, z.nextSibling); }
 else if (f.parentNode !== kopf) { kopf.appendChild(z); kopf.appendChild(f); }
 kopf.classList.toggle('etc-aw-mit', !!z.childNodes.length && z.parentNode === kopf);
@@ -3929,7 +3929,7 @@ if (ORD || !weiter.value.trim()) inselBlick(); else if (trefferL.length) aufTref
 function inselBlick() {
 var A = achsen(ziel), ex = 0, ey = 0; N.forEach(function (n) { if (drin[n.i]) { var p = HEIM[n.i], x = Math.abs(p[0] * A.R[0] + p[1] * A.R[1] + p[2] * A.R[2]), y = Math.abs(p[0] * A.U[0] + p[1] * A.U[1] + p[2] * A.U[2]); if (x > ex) ex = x; if (y > ey) ey = y; } });
 ziel.cx = ziel.cy = ziel.cz = 0; weg = 0; tief = 0; aufT = false;
-ziel.dist = kl(Math.max(F * (ex + 80) / Math.max(200, W / 2 - 60), F * (ey + 120) / Math.max(160, H / 2 - 90)), 600, 9000);
+ziel.dist = kl(Math.max(F * (ex + (HANDY ? 130 : 80)) / (HANDY ? Math.max(110, W / 2 - 22) : Math.max(200, W / 2 - 60)), F * (ey + 120) / Math.max(160, H / 2 - 90)), 600, 12000);
 }
 if (AW) {
 awW = AW.ui({ knopfKlasse: 'ew-awk', zeileKlasse: 'ew-awz', auswahlImFach: true, zeileWeg: function () { return !!weltPr; }, beimAuf: function () { if (!HANDY) setTimeout(function () { weiter.focus(); }, 0); },    schluckt: function (z) { return z === cv; },    nachher: function () { awLage(); }, lage: function (f) {

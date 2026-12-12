@@ -1,4 +1,4 @@
-// ETC-Widget für Scriptable (iPhone). Zeigt einen Eintrag aus dem Fundus mit einem seiner Bilder (Foto oder Plan) und Titel; er wechselt etwa alle 15 Minuten.
+// ETC-Widget für Scriptable (iPhone). Zeigt einen Eintrag aus dem Fundus mit einem seiner Fotos und Titel; er wechselt etwa alle 15 Minuten.
 // Einrichten: Scriptable öffnen, „+“, diesen Text einfügen, als „etc“ sichern. Dann auf dem Home-Bildschirm ein
 // Scriptable-Widget in der großen Fassung (vier Apps breit, vier hoch) anlegen, lange drücken, „Widget bearbeiten“,
 // bei „Script“ „etc“ wählen. Die kleineren Größen gehen auch.
@@ -23,7 +23,7 @@ w.backgroundColor = Color.black();
 if (alle.length) {
   const TAKT = 900000, stunde = Math.floor(Date.now() / TAKT);   // alle 15 Minuten ein anderer Eintrag (wann das iPhone neu lädt, bestimmt iOS)
   const e = alle[(stunde * 2654435761) % alle.length];                    // [Titel, Zeile darunter, Adresse, Bilder]
-  const bilder = [].concat(e[3]), bild = bilder[(stunde * 40503) % bilder.length];        // irgendeines seiner Bilder: Foto oder Plan
+  const bilder = [].concat(e[3]), bild = bilder[(stunde * 40503) % bilder.length];        // irgendeines seiner Fotos
   try { w.backgroundImage = await new Request(BASIS + bild).loadImage(); } catch (err) {}
   const g = new LinearGradient();                                         // unten dunkel, damit die Schrift lesbar bleibt
   g.locations = [gross ? 0.6 : 0.45, 1]; g.colors = [new Color("#000000", 0), new Color("#000000", 0.75)];
