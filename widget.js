@@ -1,4 +1,4 @@
-// ETC-Widget für Scriptable (iPhone). Zeigt einen Eintrag aus dem Fundus mit einem seiner Bilder (Foto oder Plan) und Titel; er wechselt jede Stunde.
+// ETC-Widget für Scriptable (iPhone). Zeigt einen Eintrag aus dem Fundus mit einem seiner Bilder (Foto oder Plan) und Titel; er wechselt etwa alle 15 Minuten.
 // Einrichten: Scriptable öffnen, „+“, diesen Text einfügen, als „etc“ sichern. Dann auf dem Home-Bildschirm ein
 // Scriptable-Widget in der großen Fassung (vier Apps breit, vier hoch) anlegen, lange drücken, „Widget bearbeiten“,
 // bei „Script“ „etc“ wählen. Die kleineren Größen gehen auch.
@@ -21,7 +21,7 @@ async function liste() {
 const alle = await liste(), w = new ListWidget(), gross = config.widgetFamily === "large" || !config.runsInWidget;
 w.backgroundColor = Color.black();
 if (alle.length) {
-  const stunde = Math.floor(Date.now() / 3600000);
+  const TAKT = 900000, stunde = Math.floor(Date.now() / TAKT);   // alle 15 Minuten ein anderer Eintrag (wann das iPhone neu lädt, bestimmt iOS)
   const e = alle[(stunde * 2654435761) % alle.length];                    // [Titel, Zeile darunter, Adresse, Bilder]
   const bilder = [].concat(e[3]), bild = bilder[(stunde * 40503) % bilder.length];        // irgendeines seiner Bilder: Foto oder Plan
   try { w.backgroundImage = await new Request(BASIS + bild).loadImage(); } catch (err) {}
@@ -33,7 +33,7 @@ if (alle.length) {
   w.addSpacer();
   const t = w.addText(e[0]); t.font = Font.mediumSystemFont(config.widgetFamily === "small" ? 13 : gross ? 20 : 15); t.textColor = Color.white(); t.lineLimit = 2;
   const u = w.addText(e[1]); u.font = Font.systemFont(gross ? 13 : 11); u.textColor = new Color("#ffffff", 0.75); u.lineLimit = 1;
-  w.refreshAfterDate = new Date((stunde + 1) * 3600000);
+  w.refreshAfterDate = new Date((stunde + 1) * TAKT);
 } else {
   const t = w.addText("et"); t.textColor = Color.white(); t.font = Font.mediumSystemFont(20); w.url = BASIS;
 }
