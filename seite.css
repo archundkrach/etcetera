@@ -483,9 +483,10 @@ html.etc-angemeldet .etc .etc-karte:not(.etc-karte-bild) .etc-fundus-weg { displ
 .etc .etc-fundus-weg:hover { color: var(--ink); }
 .etc .etc-konto-wartet { margin: 0 0 0.9em; }
 .etc .etc-konto-wartet p { display: flex; gap: 10px; margin: 0; padding: 5px 0; border-bottom: 1px solid var(--haar); }
-.etc .etc-konto-wartet p span:first-child { color: var(--grau); flex: 0 0 9ch; }
+.etc .etc-konto-wartet p span:first-child { color: var(--grau); flex: 0 0 13ch; }
 .etc .etc-konto-wartet p span:nth-child(2) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .etc .etc-konto-wartet button { margin: 0; color: var(--grau); }
+.etc .etc-konto-wartet button[data-konto=ja] { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .etc .etc-blatt { position: fixed; inset: 0; z-index: 3000; background: var(--grund); color: var(--ink); overflow-y: auto; -webkit-overflow-scrolling: touch;
   padding: calc(20px + env(safe-area-inset-top)) var(--rand) calc(40px + env(safe-area-inset-bottom)); }
 .etc .etc-blatt form { max-width: 560px; margin: 0 auto; display: grid; gap: 6px; }
