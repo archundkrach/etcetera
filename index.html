@@ -760,7 +760,7 @@ s.textContent = '.etc-aw-knopf{position:relative}.etc-aw-knopf svg{width:15px;he
 + '.etc-aw-neu .etc-aw-reihe{animation:etcAwRein .36s cubic-bezier(.3,1.25,.5,1) both}'
 + '@keyframes etcAwRein{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}'
 + '.etc-aw-lab{flex:0 0 64px;text-align:left;font:inherit;font-size:12.5px;border:0;background:none;padding:5px 0;cursor:pointer;color:#000;line-height:17px}'
-+ '.etc-aw-lab:hover{text-decoration:underline;text-underline-offset:3px}.etc-aw-lab.etc-aw-lab-fest{display:flex;align-items:center;height:27px;padding:0;cursor:default}.etc-aw-lab-fest:hover{text-decoration:none}.etc-aw-alle{border-color:transparent!important;position:relative;flex:0 0 auto;box-sizing:border-box;width:27px;height:27px;padding:0;margin:0;display:flex;align-items:center;justify-content:center;border:1px solid rgba(127,127,127,.45);border-radius:50%;background:rgba(0,0,0,.075);color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}.etc-aw-alle::before{content:"";position:absolute;inset:-7px}.etc-aw-alle svg{display:block;width:8px;height:8px;flex:0 0 auto;opacity:.75}.etc-aw-alle:hover{background:rgba(0,0,0,.16)}.etc-aw-alle:hover svg{opacity:1}html.nacht .etc-aw-alle{background:rgba(255,255,255,.14)}html.nacht .etc-aw-alle:hover{background:rgba(255,255,255,.26)}.etc-aw-fach .etc-aw-chip{animation:none}.etc-aw-lab.etc-aw-o{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}'
++ '.etc-aw-lab:hover{text-decoration:underline;text-underline-offset:3px}.etc-aw-lab.etc-aw-lab-fest{display:flex;align-items:center;height:27px;padding:0;cursor:default}.etc-aw-lab-fest:hover{text-decoration:none}.etc-aw-allet2{font:inherit;font-size:12.5px;background:none;border:0;padding:4px 2px;color:#888;cursor:pointer;align-self:center}.etc-aw-allet2:hover{color:inherit;text-decoration:underline;text-underline-offset:3px}.etc-aw-alle{border-color:transparent!important;position:relative;flex:0 0 auto;box-sizing:border-box;width:27px;height:27px;padding:0;margin:0;display:flex;align-items:center;justify-content:center;border:1px solid rgba(127,127,127,.45);border-radius:50%;background:rgba(0,0,0,.075);color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}.etc-aw-alle::before{content:"";position:absolute;inset:-7px}.etc-aw-alle svg{display:block;width:8px;height:8px;flex:0 0 auto;opacity:.75}.etc-aw-alle:hover{background:rgba(0,0,0,.16)}.etc-aw-alle:hover svg{opacity:1}html.nacht .etc-aw-alle{background:rgba(255,255,255,.14)}html.nacht .etc-aw-alle:hover{background:rgba(255,255,255,.26)}.etc-aw-fach .etc-aw-chip{animation:none}.etc-aw-lab.etc-aw-o{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}'
 + '.etc-aw-ws{display:flex;flex-wrap:wrap;gap:6px;min-width:0}'
 + '.etc-aw-w{font:inherit;font-size:12.5px;cursor:pointer;border:1px solid rgba(0,0,0,.12);background:none;border-radius:13px;padding:4px 12px;color:#444;line-height:17px;white-space:nowrap}'
 + '.etc-aw-tr{text-decoration:underline;text-underline-offset:3px}.etc-aw-w:hover{border-color:rgba(0,0,0,.4);color:#000}.etc-aw-w small{font-size:10.5px;color:#9a9a9a;margin-left:4px}.etc-aw-mehr{border-style:dashed;color:#888}'
@@ -782,8 +782,9 @@ function chip(text, o2, tat, titel, zahl, lab, ziel) { var b = document.createEl
 function fachBauen(neu) {
 fach.textContent = ''; fach.classList.toggle('etc-aw-neu', !!neu); var r = 0;
 if (o.auswahlImFach && A.an()) {
-var ra = document.createElement('div'); ra.className = 'etc-aw-reihe'; var la = document.createElement('span'); la.className = 'etc-aw-lab etc-aw-lab-fest'; la.appendChild(alleWeg());
-var wa = document.createElement('div'); wa.className = 'etc-aw-ws'; chipsIn(wa); ra.appendChild(la); ra.appendChild(wa); fach.appendChild(ra);
+var ra = document.createElement('div'); ra.className = 'etc-aw-reihe'; var la = document.createElement('span'); la.className = 'etc-aw-lab etc-aw-lab-fest'; la.textContent = 'auswahl';
+var wa = document.createElement('div'); wa.className = 'etc-aw-ws'; chipsIn(wa);
+var al = document.createElement('button'); al.type = 'button'; al.className = 'etc-aw-allet2'; al.textContent = 'alle löschen'; al.addEventListener('click', function (ev) { ev.stopPropagation(); A.leer(); }); wa.appendChild(al); ra.appendChild(la); ra.appendChild(wa); fach.appendChild(ra);
 }
 DIM.forEach(function (d) {
 var g = d[0]; if (pfad.some(function (f) { return f[0] === g; })) return;
@@ -836,7 +837,7 @@ return { knopf: knopf, zeile: zeile, fach: fach, zeichne: zeichne, auf: auf, off
 return A;
 })();
 window.etcAuswahl = AW;
-var awSeite = AW.ui({ knopfKlasse: 'etc-aw-knopf-s', zeileKlasse: 'etc-aw-seite', beimAuf: function () { if (typeof awOrt === 'function') awOrt(); wahlListe.hidden = true; wahlKnopf.setAttribute('aria-expanded', 'false'); if (!sucheAn) { ohneTastatur = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches); try { waehle('__suche'); } finally { ohneTastatur = false; } } }      , nachher: function () {
+var awSeite = AW.ui({ knopfKlasse: 'etc-aw-knopf-s', zeileKlasse: 'etc-aw-seite', beimAuf: function () { if (typeof awOrt === 'function') awOrt(); if (schmal() && ihalt.scrollTop > 0) ihalt.scrollTo({ top: 0, behavior: 'smooth' });    wahlListe.hidden = true; wahlKnopf.setAttribute('aria-expanded', 'false'); if (!sucheAn) { ohneTastatur = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches); try { waehle('__suche'); } finally { ohneTastatur = false; } } }      , nachher: function () {
 if (!awSeite) return;
 kopf.classList.toggle('etc-aw-mit', !!awSeite.zeile.childNodes.length && awSeite.zeile.parentNode === kopf); if (typeof awOrt === 'function') awOrt();
 var kr = kopf.getBoundingClientRect(), an = (sucheAn ? sucheBox : wahlKnopf).getBoundingClientRect(); if (an.width < 8) return;
@@ -1512,7 +1513,7 @@ var awOrtLauf = false;
 function awOrt() {
 if (awOrtLauf || !awSeite) return; awOrtLauf = true;
 try {
-var z = awSeite.zeile, f = awSeite.fach, inListe = getComputedStyle(ihalt).display !== 'none';
+var z = awSeite.zeile, f = awSeite.fach, inListe = schmal() && getComputedStyle(ihalt).display !== 'none';
 if (inListe) { if (ihalt.firstChild !== z) ihalt.insertBefore(z, ihalt.firstChild); if (z.nextSibling !== f) ihalt.insertBefore(f, z.nextSibling); }
 else if (f.parentNode !== kopf) { kopf.appendChild(z); kopf.appendChild(f); }
 kopf.classList.toggle('etc-aw-mit', !!z.childNodes.length && z.parentNode === kopf);
@@ -4613,7 +4614,9 @@ else waehle(i);
 cv.addEventListener('pointerleave', function () { if (!zieht) hov = -1; });
 cv.addEventListener('pointercancel', function () { zieht = null; fingerWeg(); cv.classList.remove('zieht'); });
 if (HANDY) huelle.addEventListener('touchmove', function (ev) { if (ev.target !== weiter) ev.preventDefault(); }, { passive: false });
-cv.addEventListener('dblclick', function (ev) { if (phase === 'wolke' && unter(ev.clientX, ev.clientY) < 0) uebersicht(); });
+cv.addEventListener('dblclick', function (ev) { if (phase !== 'wolke' || unter(ev.clientX, ev.clientY) >= 0) return;
+if (!weltPr && (filterAn || weiter.value || (AW && AW.an()))) { if (AW && AW.an()) AW.leer(); sucheLeer(); setTimeout(ganz, 0); return; }
+uebersicht(); });
 var geste = { t: 0, achse: '', sx: 0, sy: 0 }, padBis = 0;
 var zg = { r: 0, s: 0, g: 0, w: 0 };
 huelle.addEventListener('wheel', function (ev) {
