@@ -433,7 +433,7 @@ background: repeating-linear-gradient(to bottom, var(--haar) 0 1px, transparent 
 .etc .etc-kopf.etc-aw-mit { align-content: flex-start; row-gap: 9px; padding-top: 9px; }
 .etc .etc-kopf .etc-wahl-knopf, .etc .etc-kopf .etc-suche-box { flex-basis: 0; min-width: 0; }
 .etc .etc-aw-tafelkopf { font: inherit; color: var(--grau); padding: 20px var(--rand) 8px; }
-@media (min-width: 801px) { .etc .etc-kopf > .etc-aw-fach-in:not([hidden]) { padding-top: 14px !important; padding-bottom: 14px !important; } }
+@media (min-width: 801px) { .etc .etc-kopf > .etc-aw-fach-in:not([hidden]) { padding-top: 14px !important; padding-bottom: 14px !important; margin-right: -12px !important; flex-basis: calc(100% + var(--rand) + 12px) !important; width: calc(100% + var(--rand) + 12px) !important; } }
 @media (min-width: 801px) { .etc .etc-liste-bereich > .etc-kopf { padding-right: 12px !important; } .etc .etc-liste-bereich > .etc-kopf .etc-welt-knopf { margin-right: -8px !important; } }
 @media (max-width: 800px) { .etc .etc-aw-knopf-s { width: 32px; height: 32px; } .etc .etc-kopf.etc-aw-mit { padding-top: 14px; row-gap: 14px; } }
 .etc .etc-welt-knopf svg { display: block; width: 100%; height: 100%; flex: 0 0 auto; }
