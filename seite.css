@@ -132,6 +132,7 @@ linear-gradient(var(--linie), var(--linie)) 0 45px / 100% 1px no-repeat var(--gr
 .etc-aw-bj-text { white-space: nowrap; font-variant-numeric: tabular-nums; }
 @media (pointer: coarse) { .etc .etc-ihalt .etc-thema li[data-id] summary, .etc .etc-ihalt .etc-thema li[data-id] summary * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; } }
 .etc-aw-seite[hidden] { display: none !important; }
+.etc .etc-rueck { margin: 0 !important; } .etc .etc-rueck h3 { margin: 0 !important; } .etc :not(.etc-rueck) + .etc-rueck { margin-top: 2.8em !important; }
 .etc-rueck > summary { list-style: none; cursor: pointer; padding: 0 !important; margin: 0 !important; display: block; } .etc-rueck > summary::-webkit-details-marker { display: none; }
 .etc-rueck > summary h3 { display: inline; } .etc-rueck-z::before { content: "+"; } .etc-rueck[open] .etc-rueck-z::before { content: "–"; }
 .etc .etc-ihalt .etc-thema li[data-id] { content-visibility: auto; contain-intrinsic-size: auto 35.3px; }
