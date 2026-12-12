@@ -484,6 +484,12 @@ html, .etc, .etc .etc-raster, .etc .etc-tafel { touch-action: pan-y; }
 .nacht .etc .etc-suche-loesch { background: #666; color: #000; }
 @keyframes etc-da-nacht { from { background: rgba(255,255,255,.08); } to { background: transparent; } }
 .nacht .etc .etc-neu-da { animation-name: etc-da-nacht; }
+/* Als App am iPhone (Christian, 12.12.26: „oben verschwommen und nichts anklickbar, die Pille sitzt zu tief; in der Wolke nicht, nur im 2D,
+   nur als App“): Dort ist 100dvh höher als das Fenster, die Seite ragt hinaus und rutscht mit dem Kopf unter die Statusleiste. Die Wolke
+   sitzt mit position: fixed im Fenster und stimmt; die Bühne der Seite jetzt genauso. Ein erster Versuch (viewport-fit=cover als App
+   weglassen) half nicht und schob die Pille nach unten, er ist wieder heraus. */
+html.etc-app, html.etc-app body { height: 100%; }
+html.etc-app .etc .etc-buehne { position: fixed; left: 0; top: 0; right: 0; bottom: 0; height: auto; }
 .etc .etc-konto-an, .etc .etc-fundus-weg { display: none; }
 html.etc-angemeldet .etc .etc-konto-an { display: block; }
 html.etc-angemeldet .etc .etc-konto-aus { display: none; }
