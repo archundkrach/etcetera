@@ -436,6 +436,12 @@ background: repeating-linear-gradient(to bottom, var(--haar) 0 1px, transparent 
 @media (min-width: 801px) { .etc .etc-kopf > .etc-aw-fach-in:not([hidden]) { padding-top: 14px !important; padding-bottom: 14px !important; margin-right: -12px !important; flex-basis: calc(100% + var(--rand) + 12px) !important; width: calc(100% + var(--rand) + 12px) !important; } }
 @media (min-width: 801px) { .etc .etc-liste-bereich > .etc-kopf { padding-right: 12px !important; } .etc .etc-liste-bereich > .etc-kopf .etc-welt-knopf { margin-right: -8px !important; } }
 @media (max-width: 800px) { .etc .etc-aw-knopf-s { width: 32px; height: 32px; } .etc .etc-kopf.etc-aw-mit { padding-top: 14px; row-gap: 14px; } }
+@media (min-width: 801px) {
+.etc .etc-liste-bereich > .etc-kopf:has(> .etc-aw-fach-in:not([hidden])), .etc .etc-liste-bereich > .etc-kopf.etc-aw-mit {
+background: linear-gradient(var(--linie), var(--linie)) 0 45px / 100% 1px no-repeat; }
+.etc .etc-liste-bereich > .etc-kopf:not(.etc-aw-mit) > .etc-aw-fach-in:not([hidden]) { padding-top: 35px !important; }
+.etc .etc-liste-bereich > .etc-kopf.etc-aw-mit > .etc-aw-fach-in:not([hidden]) { padding-top: 0 !important; }
+}
 .etc .etc-welt-knopf svg { display: block; width: 100%; height: 100%; flex: 0 0 auto; }
 .etc .etc-kopf .etc-welt-knopf svg * { vector-effect: none; stroke-width: 7px; }
 @media (max-width: 800px) { .etc .etc-welt-knopf { width: 32px; height: 32px; } }

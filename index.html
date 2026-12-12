@@ -440,6 +440,12 @@ background: repeating-linear-gradient(to bottom, var(--haar) 0 1px, transparent 
 @media (min-width: 801px) { .etc .etc-kopf > .etc-aw-fach-in:not([hidden]) { padding-top: 14px !important; padding-bottom: 14px !important; margin-right: -12px !important; flex-basis: calc(100% + var(--rand) + 12px) !important; width: calc(100% + var(--rand) + 12px) !important; } }
 @media (min-width: 801px) { .etc .etc-liste-bereich > .etc-kopf { padding-right: 12px !important; } .etc .etc-liste-bereich > .etc-kopf .etc-welt-knopf { margin-right: -8px !important; } }
 @media (max-width: 800px) { .etc .etc-aw-knopf-s { width: 32px; height: 32px; } .etc .etc-kopf.etc-aw-mit { padding-top: 14px; row-gap: 14px; } }
+@media (min-width: 801px) {
+.etc .etc-liste-bereich > .etc-kopf:has(> .etc-aw-fach-in:not([hidden])), .etc .etc-liste-bereich > .etc-kopf.etc-aw-mit {
+background: linear-gradient(var(--linie), var(--linie)) 0 45px / 100% 1px no-repeat; }
+.etc .etc-liste-bereich > .etc-kopf:not(.etc-aw-mit) > .etc-aw-fach-in:not([hidden]) { padding-top: 35px !important; }
+.etc .etc-liste-bereich > .etc-kopf.etc-aw-mit > .etc-aw-fach-in:not([hidden]) { padding-top: 0 !important; }
+}
 .etc .etc-welt-knopf svg { display: block; width: 100%; height: 100%; flex: 0 0 auto; }
 .etc .etc-kopf .etc-welt-knopf svg * { vector-effect: none; stroke-width: 7px; }
 @media (max-width: 800px) { .etc .etc-welt-knopf { width: 32px; height: 32px; } }
@@ -3709,8 +3715,22 @@ function stelle(i, z) { var n = N[i]; n.von = n.p.slice(); n.nach = z; n.dau = 8
 function sternbild(i) {
 var n = N[i], c = HEIM[i], K = n.l.length, r = kl(K * 26, 210, 380), gr = K > 12 ? 84 : 104, A = achsen(ziel);
 N.forEach(function (o) { if (o.i !== i && !nachbar[o.i] && o.nach !== HEIM[o.i]) stelle(o.i, HEIM[o.i]); });
-n.l.forEach(function (j, k) {
-var w = k / K * 6.2832 - 1.5708, rk = r * (K > 9 && k % 2 ? .7 : 1), a = Math.cos(w) * rk * 1.15, b = Math.sin(w) * rk;
+var ringe = [[r, K]];
+if (K > 24) {
+var PLATZ = gr + 66, SCHRITT = gr + 44, voll = function (rr) { return Math.floor(6.2832 * rr * 1.07 / PLATZ); }, rest = K, rr = 236, summe = 0;
+ringe = [];
+while (rest > 0) { var f = voll(rr); ringe.push([rr, f]); summe += f; rest -= f; rr += SCHRITT; }
+var uebrig = K;
+ringe.forEach(function (g, m) { g[1] = m === ringe.length - 1 ? uebrig : Math.min(uebrig, Math.round(K * g[1] / summe)); uebrig -= g[1]; });
+r = ringe[ringe.length - 1][0];
+}
+var m = 0, imRing = 0;
+n.l.forEach(function (j) {
+while (m < ringe.length - 1 && imRing >= ringe[m][1]) { m++; imRing = 0; }
+var rk = ringe[m][0], w = (imRing + (m % 2 ? .5 : 0)) / Math.max(1, ringe[m][1]) * 6.2832 - 1.5708;
+if (ringe.length === 1 && K > 9 && imRing % 2) rk *= .7;
+var a = Math.cos(w) * rk * (ringe.length > 1 ? 1.5 : 1.15), b = Math.sin(w) * rk;
+imRing++;
 stelle(j, [c[0] + A.R[0] * a + A.U[0] * b, c[1] + A.R[1] * a + A.U[1] * b, c[2] + A.R[2] * a + A.U[2] * b, N[j].a >= 0 ? gr : 0, 140]);
 });
 ziel.dist = Math.max(800, F * (r * 1.15 + 120) / Math.max(200, halb() - 70));
@@ -4162,7 +4182,7 @@ ctx.lineWidth = 1.2; ctx.strokeStyle = farbe(TINTE, .9 * kf);
 starke.forEach(function (e) { var a = N[e[0]], b = N[e[1]], c = bogenK(e, a, b); ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.quadraticCurveTo(c[0], c[1], b.sx, b.sy); ctx.stroke(); });
 if (sel >= 0 && N[sel].q && !bau) {
 var s0 = N[sel].q; ctx.fillStyle = farbe(TINTE, 1);
-N[sel].l.forEach(function (j, k) { var a = N[sel], b = N[j]; if (!b.q) return; var t = (jetzt / 1700 + k * .37) % 1, ek = sel < j ? [sel, j] : [j, sel], c = bogenK(ek, N[ek[0]], N[ek[1]]), pt = bogenPunkt(N[ek[0]].sx, N[ek[0]].sy, c[0], c[1], N[ek[1]].sx, N[ek[1]].sy, sel < j ? t : 1 - t); ctx.beginPath(); ctx.arc(pt[0], pt[1], 1.9, 0, 6.2832); ctx.fill(); });
+N[sel].l.forEach(function (j, k) { var a = N[sel], b = N[j]; if (!b.q) return; var t = (jetzt / 3600 + k * .37) % 1,    ek = sel < j ? [sel, j] : [j, sel], c = bogenK(ek, N[ek[0]], N[ek[1]]), pt = bogenPunkt(N[ek[0]].sx, N[ek[0]].sy, c[0], c[1], N[ek[1]].sx, N[ek[1]].sy, sel < j ? t : 1 - t); ctx.beginPath(); ctx.arc(pt[0], pt[1], 1.9, 0, 6.2832); ctx.fill(); });
 }
 }
 nahe.forEach(bild); vorne.sort(function (a, b) { return (a.i === sel) - (b.i === sel); }); vorne.forEach(bild);
