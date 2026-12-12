@@ -443,8 +443,10 @@ background: repeating-linear-gradient(to bottom, var(--haar) 0 1px, transparent 
 @media (min-width: 801px) {
 .etc .etc-liste-bereich > .etc-kopf:has(> .etc-aw-fach-in:not([hidden])), .etc .etc-liste-bereich > .etc-kopf.etc-aw-mit {
 background: linear-gradient(var(--linie), var(--linie)) 0 45px / 100% 1px no-repeat; }
-.etc .etc-liste-bereich > .etc-kopf:not(.etc-aw-mit) > .etc-aw-fach-in:not([hidden]) { padding-top: 35px !important; }
+.etc .etc-liste-bereich > .etc-kopf.etc-aw-mit > .etc-aw-seite { margin-top: 14px !important; margin-bottom: 14px !important; clip-path: inset(1px 0 0 0); }
+.etc .etc-liste-bereich > .etc-kopf.etc-aw-mit:has(> .etc-aw-fach-in:not([hidden])) > .etc-aw-seite { margin-bottom: 0 !important; }
 .etc .etc-liste-bereich > .etc-kopf.etc-aw-mit > .etc-aw-fach-in:not([hidden]) { padding-top: 0 !important; }
+.etc .etc-liste-bereich > .etc-kopf:not(.etc-aw-mit) > .etc-aw-fach-in .etc-aw-reihe:first-child { clip-path: inset(1px 0 0 0); }
 }
 .etc .etc-welt-knopf svg { display: block; width: 100%; height: 100%; flex: 0 0 auto; }
 .etc .etc-kopf .etc-welt-knopf svg * { vector-effect: none; stroke-width: 7px; }
@@ -4648,6 +4650,11 @@ var z = zieht; zieht = null; cv.classList.remove('zieht'); if (phase !== 'wolke'
 schwung = [0, 0];
 if (sel < 0 && inselKlick(ev.clientX, ev.clientY)) return;
 var i = unter(ev.clientX, ev.clientY), a = api();
+if (i < 0 && ev.pointerType === 'touch') {
+var jt = performance.now(), dop = tippLeer && jt - tippLeer.t < 380 && Math.abs(ev.clientX - tippLeer.x) < 40 && Math.abs(ev.clientY - tippLeer.y) < 40;
+tippLeer = dop ? null : { t: jt, x: ev.clientX, y: ev.clientY };
+if (dop) { doppelLeer(ev.clientX, ev.clientY); return; }
+} else tippLeer = null;
 if (i < 0) { if (sel >= 0) abwahl(ev.pointerType === 'touch'); }
 else if (i === sel) ablegen(i);
 else if (sel >= 0 && ev.pointerType === 'touch' && !nachbar[i]) abwahl(true);
@@ -4656,9 +4663,12 @@ else waehle(i);
 cv.addEventListener('pointerleave', function () { if (!zieht) hov = -1; });
 cv.addEventListener('pointercancel', function () { zieht = null; fingerWeg(); cv.classList.remove('zieht'); });
 if (HANDY) huelle.addEventListener('touchmove', function (ev) { if (ev.target !== weiter) ev.preventDefault(); }, { passive: false });
-cv.addEventListener('dblclick', function (ev) { if (phase !== 'wolke' || unter(ev.clientX, ev.clientY) >= 0) return;
+var doppelZuletzt = 0, tippLeer = null;
+function doppelLeer(x, y) { if (phase !== 'wolke' || unter(x, y) >= 0) return;
+var jetzt = performance.now(); if (jetzt - doppelZuletzt < 500) return; doppelZuletzt = jetzt;
 if (!weltPr && (filterAn || weiter.value || (AW && AW.an()))) { if (AW && AW.an()) AW.leer(); sucheLeer(); setTimeout(ganz, 0); return; }
-uebersicht(); });
+uebersicht(); }
+cv.addEventListener('dblclick', function (ev) { doppelLeer(ev.clientX, ev.clientY); });
 var geste = { t: 0, achse: '', sx: 0, sy: 0 }, padBis = 0;
 var zg = { r: 0, s: 0, g: 0, w: 0 };
 huelle.addEventListener('wheel', function (ev) {
