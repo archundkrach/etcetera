@@ -1,4 +1,4 @@
-// ETC-Widget für Scriptable (iPhone). Zeigt einen Eintrag aus dem Fundus mit Bild und Titel; er wechselt jede Stunde.
+// ETC-Widget für Scriptable (iPhone). Zeigt einen Eintrag aus dem Fundus mit einem seiner Bilder (Foto oder Plan) und Titel; er wechselt jede Stunde.
 // Einrichten: Scriptable öffnen, „+“, diesen Text einfügen, als „etc“ sichern. Dann auf dem Home-Bildschirm ein
 // Scriptable-Widget in der großen Fassung (vier Apps breit, vier hoch) anlegen, lange drücken, „Widget bearbeiten“,
 // bei „Script“ „etc“ wählen. Die kleineren Größen gehen auch.
@@ -22,8 +22,9 @@ const alle = await liste(), w = new ListWidget(), gross = config.widgetFamily ==
 w.backgroundColor = Color.black();
 if (alle.length) {
   const stunde = Math.floor(Date.now() / 3600000);
-  const e = alle[(stunde * 2654435761) % alle.length];                    // [Titel, Zeile darunter, Adresse, Bild]
-  try { w.backgroundImage = await new Request(BASIS + e[3]).loadImage(); } catch (err) {}
+  const e = alle[(stunde * 2654435761) % alle.length];                    // [Titel, Zeile darunter, Adresse, Bilder]
+  const bilder = [].concat(e[3]), bild = bilder[(stunde * 40503) % bilder.length];        // irgendeines seiner Bilder: Foto oder Plan
+  try { w.backgroundImage = await new Request(BASIS + bild).loadImage(); } catch (err) {}
   const g = new LinearGradient();                                         // unten dunkel, damit die Schrift lesbar bleibt
   g.locations = [gross ? 0.6 : 0.45, 1]; g.colors = [new Color("#000000", 0), new Color("#000000", 0.75)];
   w.backgroundGradient = g;
