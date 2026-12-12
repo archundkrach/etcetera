@@ -369,7 +369,7 @@ min-height: 35px; gap: 0 6px; font-size: inherit; background: repeating-linear-g
 .etc .etc-ihalt > .etc-aw-seite, .etc .etc-ihalt > .etc-aw-fach-in .etc-aw-reihe { background: repeating-linear-gradient(to bottom, transparent 0 34px, var(--haar) 34px 35px); }
 .etc .etc-ihalt > .etc-aw-fach-in .etc-aw-reihe:last-child { margin-bottom: -1px; clip-path: inset(0 0 1px 0); }
 .etc .etc-aw-fach-in .etc-aw-ws { margin-left: -11px; }
-.etc .etc-aw-seite { padding-left: calc(var(--awx, calc(var(--rand) + var(--spalte) + 16px)) - 11px) !important; }
+.etc .etc-aw-seite { padding-left: var(--awx, calc(var(--rand) + var(--spalte) + 16px)) !important; }
 .etc .etc-aw-fach.etc-aw-fach-in .etc-aw-reihe { grid-template-columns: calc(var(--awx, calc(var(--rand) + var(--spalte) + 16px)) - var(--rand) - 16px) minmax(0, 1fr); }
 .etc .etc-ihalt > .etc-aw-seite, .etc .etc-ihalt > .etc-aw-fach-in { width: auto; max-width: 100%; box-sizing: border-box; }
 .etc .etc-ihalt { overflow-x: hidden; }
@@ -410,6 +410,16 @@ html .etc .etc-kopf .etc-fertig-x svg { width: 13px; height: 13px; }
 @media (max-width: 800px) { html .etc .etc-kopf .etc-suche-fertig { width: 32px; height: 32px; } }
 .etc .etc-aw-fach.etc-aw-fach-in { position: static; order: 10; flex: 0 0 auto; width: auto; margin: 0 calc(-1 * var(--rand)); flex-basis: calc(100% + 2 * var(--rand)); padding: 0; max-height: 55vh;
 background: none; border: 0; border-radius: 0; box-shadow: none; font-size: inherit; color: inherit; }
+.etc .etc-aw-zkopf { position: absolute; left: var(--rand) !important; top: 0 !important; width: auto !important; height: auto !important; color: var(--grau) !important; line-height: 35px !important; border: 0 !important; background: none !important; font-size: inherit !important; }
+.etc .etc-aw-allet { font: inherit; color: var(--grau); background: none; border: 0; padding: 0; height: 35px; line-height: 35px; cursor: pointer; margin-left: 4px; }
+.etc .etc-aw-allet:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.etc .etc-aw-seite .etc-aw-chip, .etc .etc-aw-seite .etc-aw-chip.etc-aw-o { height: 35px !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; line-height: 35px !important; color: var(--ink) !important; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.etc .etc-aw-seite .etc-aw-chip i { font-size: 15px !important; margin-left: 5px !important; color: var(--grau); display: inline-block; text-decoration: none; }
+.etc .etc-aw-seite { column-gap: 16px !important; }
+.etc .etc-aw-fach-in .etc-aw-w { height: 35px !important; line-height: 35px !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; }
+.etc .etc-aw-fach-in .etc-aw-w:hover { text-decoration: underline; text-underline-offset: 4px; }
+.etc .etc-aw-fach-in .etc-aw-ws { column-gap: 16px !important; margin-left: 0 !important; }
+.etc .etc-aw-fach-in .etc-aw-mehr { color: var(--grau) !important; }
 .etc .etc-aw-fach-in .etc-aw-reihe { --zh: 35px; display: grid; grid-template-columns: var(--spalte) minmax(0, 1fr); gap: 0 16px; padding: 0 var(--rand); border: 0;
 background: repeating-linear-gradient(to bottom, var(--haar) 0 1px, transparent 1px var(--zh)); }
 .etc .etc-aw-fach-in .etc-aw-lab { font-size: inherit; color: var(--grau); height: var(--zh); line-height: var(--zh); padding: 0; align-self: start; }
