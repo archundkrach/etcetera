@@ -865,7 +865,7 @@ return { knopf: knopf, zeile: zeile, fach: fach, zeichne: zeichne, auf: auf, off
 return A;
 })();
 window.etcAuswahl = AW;
-var awSeite = AW.ui({ knopfKlasse: 'etc-aw-knopf-s', zeileKlasse: 'etc-aw-seite', beimAuf: function () { if (typeof awOrt === 'function') awOrt(); wahlListe.hidden = true; wahlKnopf.setAttribute('aria-expanded', 'false'); if (!sucheAn) { var st = ihalt.scrollTop; ohneTastatur = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches); try { waehle('__suche'); } finally { ohneTastatur = false; } if (st) { ihalt.scrollTop = st; setTimeout(function () { ihalt.scrollTop = st; }, 60); } } }         , nachher: function () {
+var awSeite = AW.ui({ knopfKlasse: 'etc-aw-knopf-s', zeileKlasse: 'etc-aw-seite', beimAuf: function () { if (typeof awOrt === 'function') awOrt(); wahlListe.hidden = true; wahlKnopf.setAttribute('aria-expanded', 'false'); if (!sucheAn) { ohneTastatur = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches); try { waehle('__suche'); } finally { ohneTastatur = false; } } ihalt.scrollTop = 0; }         , nachher: function () {
 if (!awSeite) return;
 kopf.classList.toggle('etc-aw-mit', !!awSeite.zeile.childNodes.length && awSeite.zeile.parentNode === kopf); if (typeof awOrt === 'function') awOrt();
 var kr = kopf.getBoundingClientRect(), an = (sucheAn ? sucheBox : wahlKnopf).getBoundingClientRect(); if (an.width < 8) return;
@@ -3401,7 +3401,7 @@ if (mobil && !(beimLaden === true && wieder)) zeigeSammlung(true);
 }
 if (beimLaden === true && wieder && altSam === '1' && !root.classList.contains('etc-zeige-sammlung') && aufTafel.length) zeigeSammlung(true);
 }
-window.etcSeite = { lege: tafel, nimm: function (id) { nimmKarte(wer(id)); }, liegt: function () { return aufTafel.slice(); }, oben: function () { var k = tafelEl.querySelector('[data-karte]'); return k ? k.getAttribute('data-karte') : null; }, wer: wer, ansicht: function () { return ansicht; }, zeige: waehle, welten: hatPr, zeichen: function (t, ms) { zeichenNach(t, hatPr || wolkeHandy, ms); }, unten: hinweisKarte,
+window.etcSeite = { ordner: ordnerLesen, ordnerSetze: ordnerSchreiben, adr: function (id) { return ADR[id] || id; }, idVon: ordnerId, lege: tafel, nimm: function (id) { nimmKarte(wer(id)); }, liegt: function () { return aufTafel.slice(); }, oben: function () { var k = tafelEl.querySelector('[data-karte]'); return k ? k.getAttribute('data-karte') : null; }, wer: wer, ansicht: function () { return ansicht; }, zeige: waehle, welten: hatPr, zeichen: function (t, ms) { zeichenNach(t, hatPr || wolkeHandy, ms); }, unten: hinweisKarte,
 sammlung: function (an, still) { zeigeSammlung(!!an); if (still) root.classList.remove('etc-rein-r', 'etc-rein-l'); },
 zweiSeiten: zweiSeiten,
 graphLage: function () { return ansicht === 'graph' && graphen.netz && graphen.netz._lage ? graphen.netz._lage() : null; },
@@ -4818,7 +4818,7 @@ else if (window.etcWolkeStart) zeige(true);
 })();</script>
 <script>(function(){try{if(!('serviceWorker' in navigator))return;var los=function(){navigator.serviceWorker.register('sw.js').catch(function(){})};if(document.readyState==='complete')los();else window.addEventListener('load',los);if(!document.documentElement.classList.contains('etc-app'))return;try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}var weg=0;document.addEventListener('visibilitychange',function(){if(document.hidden){weg=Date.now()}else if(weg&&Date.now()-weg>3*3600*1000){weg=0;location.reload()}});}catch(e){}})();</script>
 <script>(function () {
-  var API = 'https://api.github.com/repos/archundkrach/etcetera-eingang', K = 'etc-schluessel', KD = 'etc-darf', BEST = ["archundkrach"];
+  var API = 'https://api.github.com/repos/archundkrach/etcetera-eingang', K = 'etc-schluessel', KD = 'etc-darf', KN = 'etc-name', KB = 'etc-stand-basis', BEST = ["archundkrach"];
   function darf() { try { return localStorage.getItem(KD) === '1'; } catch (e) { return false; } }
   /* wer bestätigen darf, bestätigt den eigenen Wunsch gleich mit */
   function mitJa(name, was) { return darf() ? lege('bestaetigt/' + name, b64('{}'), 'App: bestätigt ' + was) : null; }
@@ -4894,14 +4894,14 @@ else if (window.etcWolkeStart) zeige(true);
             .then(function (a) { return a.ok ? a.json() : {}; }, function () { return {}; })
             .then(function (u) {
               var ja = chef || (u && u.login && BEST.indexOf(String(u.login).toLowerCase()) >= 0);
-              try { localStorage.setItem(KD, ja ? '1' : '0'); } catch (e) {}
-              d.classList.add('etc-angemeldet'); liste(true);
+              try { localStorage.setItem(KD, ja ? '1' : '0'); if (u && u.login) localStorage.setItem(KN, String(u.login).toLowerCase()); } catch (e) {}
+              d.classList.add('etc-angemeldet'); liste(true); abgleich(true);
             });
         });
       };
     });
   }
-  function abmelden() { try { localStorage.removeItem(K); localStorage.removeItem(KD); } catch (e) {} d.classList.remove('etc-angemeldet'); wartet = []; zeig(); }
+  function abmelden() { try { localStorage.removeItem(K); localStorage.removeItem(KD); localStorage.removeItem(KN); localStorage.removeItem(KB); } catch (e) {} d.classList.remove('etc-angemeldet'); wartet = []; zeig(); }
 
   function bild64(datei) {  /* verkleinert auf höchstens 2000 px, JPEG */
     return new Promise(function (ok, nein) {
@@ -5008,5 +5008,77 @@ else if (window.etcWolkeStart) zeige(true);
     if (schl()) setTimeout(function () { if (document.querySelector('.etc-konto-wartet')) liste(false); }, 80);  /* „über“ wird bei jedem Öffnen neu gebaut */
   }, true);
   if (schl()) { d.classList.add('etc-angemeldet'); }
+
+  /* Abgleich (Christian, 12.12.26: „das muss synchron laufen, sonst ist alles doppelt: Ordner, Anmeldung …“, „auch die Sammlung“):
+     Safari und die Home-Bildschirm-App haben am iPhone getrennte Speicher, dazu kommen Rechner und andere Geräte. Wer angemeldet ist,
+     dessen Ordner und laufende Sammlung liegen darum zusätzlich im Eingang, je Person in stand/<name>.json. Beim Öffnen, beim
+     Zurückkommen und nach Änderungen wird abgeglichen. „Basis“ ist der zuletzt abgeglichene Stand (im Browser gemerkt): Was seitdem
+     hier oder dort dazukam, kommt zusammen; was hier oder dort herausgenommen wurde, ist überall heraus. Ohne Anmeldung bleibt alles lokal. */
+  var S = function () { return window.etcSeite; }, laeuft = false, nochmal = false, erster = true, zuletztLokal = '';
+  function name() {
+    var n = ''; try { n = localStorage.getItem(KN) || ''; } catch (e) {}
+    if (n) return Promise.resolve(n);
+    return fetch('https://api.github.com/user', { cache: 'no-store', headers: { Authorization: 'Bearer ' + schl(), Accept: 'application/vnd.github+json' } })
+      .then(function (a) { return a.ok ? a.json() : {}; }).then(function (u) {
+        n = u && u.login ? String(u.login).toLowerCase() : ''; if (!n) throw new Error('kein name');
+        try { localStorage.setItem(KN, n); } catch (e) {} return n;
+      });
+  }
+  function hier() { var s = S(); return { o: s.ordner().map(function (f) { return { n: f.n, s: f.s }; }), s: s.liegt().map(s.adr) }; }
+  function basis() { try { return JSON.parse(localStorage.getItem(KB) || 'null'); } catch (e) { return null; } }
+  function drei(b, h, d) {  /* Liste aus Basis, hier und dort: beides Neue zusammen, beides Entfernte weg; Reihenfolge wie hier, Neues von dort davor */
+    b = b || []; var aus = d.filter(function (x) { return h.indexOf(x) < 0 && b.indexOf(x) < 0; });
+    return aus.concat(h.filter(function (x) { return d.indexOf(x) >= 0 || b.indexOf(x) < 0; }));
+  }
+  function ordnerDrei(b, h, d) {  /* Ordner nach Namen, ihre Sammlungen nach Inhalt */
+    b = b || []; var kennung = function (sm) { return (sm.e || []).join('\n'); }, mit = function (l, n) { for (var i = 0; i < l.length; i++) if (l[i].n.toLowerCase() === n.toLowerCase()) return l[i]; return null; };
+    var namen = drei(b.map(function (f) { return f.n.toLowerCase(); }), h.map(function (f) { return f.n.toLowerCase(); }), d.map(function (f) { return f.n.toLowerCase(); }));
+    return namen.map(function (n) {
+      var fb = mit(b, n), fh = mit(h, n), fd = mit(d, n), alle = {};
+      [fb, fh, fd].forEach(function (f) { if (f) f.s.forEach(function (sm) { if (!alle[kennung(sm)]) alle[kennung(sm)] = sm; }); });
+      var ks = drei(fb ? fb.s.map(kennung) : [], fh ? fh.s.map(kennung) : [], fd ? fd.s.map(kennung) : []);
+      return { n: (fh || fd).n, s: ks.map(function (k) { return alle[k]; }) };
+    });
+  }
+  function setze(z) {  /* den abgeglichenen Stand auf die Seite bringen */
+    var s = S(), zu = {}; s.ordner().forEach(function (f) { if (f.z) zu[f.n] = 1; });
+    s.ordnerSetze(z.o.map(function (f) { var g = { n: f.n, s: f.s }; if (zu[f.n]) g.z = 1; return g; }));
+    var liegt = s.liegt().map(s.adr);
+    liegt.forEach(function (a) { if (z.s.indexOf(a) < 0) { var id = s.idVon(a); if (id) s.nimm(id); } });
+    z.s.forEach(function (a) { if (liegt.indexOf(a) < 0) { var id = s.idVon(a); if (id && s.liegt().indexOf(s.wer(id)) < 0) s.lege(id); } });
+  }
+  function abgleich(sofort) {
+    if (!schl() || !S() || !S().ordner) return;
+    if (laeuft) { nochmal = true; return; }
+    laeuft = true;
+    var pfad;
+    name().then(function (n) { pfad = '/contents/stand/' + n + '.json'; return api(pfad); }).then(function (a) {
+      if (a.status === 404) return { dort: null, sha: null };
+      if (!a.ok) throw new Error('abgleich ' + a.status);
+      return a.json().then(function (j) { var dort = null; try { dort = JSON.parse(decodeURIComponent(escape(atob(String(j.content || '').replace(/\s/g, ''))))); } catch (e) {} return { dort: dort, sha: j.sha }; });
+    }).then(function (r) {
+      var h = hier(), b = basis(), dort = r.dort && Array.isArray(r.dort.o) && Array.isArray(r.dort.s) ? r.dort : null, z;
+      if (erster && b) b = { o: b.o, s: h.s.length ? [] : null };  /* beim Öffnen ist die Sammlung leer, weil der Browser sie nicht aufhebt: das ist kein Herausnehmen. Was schon liegt (ein geöffneter Link), kommt dazu. */
+      if (!dort) z = h;
+      else z = { o: ordnerDrei(b && b.o, h.o, dort.o), s: erster && b && b.s === null ? dort.s : drei(b && b.s, h.s, dort.s) };
+      erster = false;
+      var zt = JSON.stringify(z);
+      if (zt !== JSON.stringify(h)) setze(z);
+      try { localStorage.setItem(KB, zt); } catch (e) {}
+      zuletztLokal = JSON.stringify(hier());
+      if (dort && zt === JSON.stringify({ o: dort.o, s: dort.s })) return;
+      var body = { message: 'App: Stand', content: b64(zt) }; if (r.sha) body.sha = r.sha;
+      return api(pfad, { method: 'PUT', body: JSON.stringify(body) }).then(function (a) { if (a.status === 409 || a.status === 422) nochmal = true; });  /* inzwischen hat ein anderes Gerät geschrieben: noch einmal */
+    }).catch(function (f) { window.etcAbgleichFehler = String(f && f.stack || f); }).then(function () { laeuft = false; if (nochmal) { nochmal = false; setTimeout(abgleich, 1500); } });
+  }
+  window.etcAbgleich = abgleich;
+  var spaeter = 0;
+  setInterval(function () {  /* Änderungen an Ordnern und Sammlung bemerken (alle 2 s nachsehen), 3 s später abgleichen */
+    if (!schl() || !S() || !S().ordner || laeuft || erster) return;
+    var jetzt = JSON.stringify(hier());
+    if (jetzt !== zuletztLokal) { zuletztLokal = jetzt; clearTimeout(spaeter); spaeter = setTimeout(abgleich, 3000); }
+  }, 2000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) abgleich(); });
+  setTimeout(abgleich, 2500);
 })();</script>
 </body></html>
