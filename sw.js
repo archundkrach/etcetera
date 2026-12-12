@@ -1,4 +1,4 @@
-/* Service Worker der Seite (aus .website/app.py, nicht von Hand ändern). Fassung: 3b4c3618cf */
+/* Service Worker der Seite (aus .website/app.py, nicht von Hand ändern). Fassung: 9e91b744c7 */
 var LAGER = 'etc-app-1', BILDER = 'etc-bilder-1', GRUND = ["./", "fonts/commissioner-latin-full-normal.woff2", "fonts/jspdf.umd.min.js", "texte-e7e298a3f5.json", "projekte-apple-touch-icon.png?v=f1458872", "projekte-favicon-192.png?v=f1458872"], TEXTE = "texte-e7e298a3f5.json";
 var BILDER_MAX = 800, WARTEN = 4000, ALT = 14 * 864e5;
 var WURZEL = new URL('./', self.location).href;

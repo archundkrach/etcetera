@@ -369,6 +369,7 @@ color: var(--ink); background: var(--grund); border: 1px solid var(--feldrand); 
 min-height: 35px; gap: 0 6px; font-size: inherit; background: repeating-linear-gradient(to bottom, var(--haar) 0 1px, transparent 1px 35px); }
 .etc .etc-ihalt > .etc-aw-seite, .etc .etc-ihalt > .etc-aw-fach.etc-aw-fach-in { margin: 0; max-height: none; overflow: visible; }
 .etc .etc-ihalt > .etc-aw-fach.etc-aw-fach-in:not([hidden]) { border-bottom: 1px solid var(--linie); }
+.etc .etc-aw-fach.etc-aw-fach-in:empty { display: none; }
 .etc .etc-ihalt > .etc-aw-seite, .etc .etc-ihalt > .etc-aw-fach-in .etc-aw-reihe { background: repeating-linear-gradient(to bottom, transparent 0 34px, var(--haar) 34px 35px); }
 .etc .etc-ihalt > .etc-aw-fach-in .etc-aw-reihe:last-child { margin-bottom: -1px; clip-path: inset(0 0 1px 0); }
 .etc .etc-aw-fach-in .etc-aw-ws { margin-left: -11px; }
@@ -381,7 +382,7 @@ min-height: 35px; gap: 0 6px; font-size: inherit; background: repeating-linear-g
 .etc .etc-zieh-tipp.etc-zieh-voll { color: var(--ink); }
 .etc .etc-zieh-tipp.etc-zieh-voll svg { transform: scale(1.12); }
 .etc .etc-zieh-tipp { flex-direction: column; gap: 6px; height: 0; overflow: hidden; opacity: 0; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; color: var(--grau); font-size: 12.5px; line-height: 30px; margin-bottom: 0; pointer-events: none; }
-.etc .etc-aw-zkopf { position: absolute; left: calc(var(--rand) - 7px); top: 5.5px; width: 24px; height: 24px; margin: 0; border-color: var(--haar); color: var(--ink); }
+.etc .etc-aw-zkopf { position: absolute; left: calc(var(--rand) - 7px); top: 5.5px; width: 24px; height: 24px; margin: 0; border-color: transparent !important; color: var(--ink); }
 .etc .etc-aw-zkopf svg { width: 10px; height: 10px; }
 .etc .etc-aw-zkopf:hover { border-color: var(--ink); }
 .etc .etc-kopf.etc-aw-mit .etc-aw-fach-in { margin-top: -9px; }
@@ -747,7 +748,7 @@ s.textContent = '.etc-aw-knopf{position:relative}.etc-aw-knopf svg{width:15px;he
 + '.etc-aw-neu .etc-aw-reihe{animation:etcAwRein .36s cubic-bezier(.3,1.25,.5,1) both}'
 + '@keyframes etcAwRein{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}'
 + '.etc-aw-lab{flex:0 0 64px;text-align:left;font:inherit;font-size:12.5px;border:0;background:none;padding:2px 0;cursor:pointer;color:#000;line-height:17px}'
-+ '.etc-aw-lab:hover{text-decoration:underline;text-underline-offset:3px}.etc-aw-lab.etc-aw-lab-fest{display:flex;align-items:center;height:21px;padding:0;cursor:default}.etc-aw-lab-fest:hover{text-decoration:none}.etc-aw-alle{position:relative;flex:0 0 auto;box-sizing:border-box;width:21px;height:21px;padding:0;margin:0 0 0 -6px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(127,127,127,.45);border-radius:50%;background:none;color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}.etc-aw-alle::before{content:"";position:absolute;inset:-7px}.etc-aw-alle svg{display:block;width:9px;height:9px;flex:0 0 auto}.etc-aw-alle:hover{border-color:currentColor}.etc-aw-fach .etc-aw-chip{animation:none}.etc-aw-lab.etc-aw-o{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}'
++ '.etc-aw-lab:hover{text-decoration:underline;text-underline-offset:3px}.etc-aw-lab.etc-aw-lab-fest{display:flex;align-items:center;height:21px;padding:0;cursor:default}.etc-aw-lab-fest:hover{text-decoration:none}.etc-aw-alle{border-color:transparent!important;position:relative;flex:0 0 auto;box-sizing:border-box;width:21px;height:21px;padding:0;margin:0 0 0 -6px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(127,127,127,.45);border-radius:50%;background:none;color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}.etc-aw-alle::before{content:"";position:absolute;inset:-7px}.etc-aw-alle svg{display:block;width:9px;height:9px;flex:0 0 auto}.etc-aw-alle:hover{border-color:currentColor}.etc-aw-fach .etc-aw-chip{animation:none}.etc-aw-lab.etc-aw-o{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}'
 + '.etc-aw-ws{display:flex;flex-wrap:wrap;gap:4px;min-width:0}'
 + '.etc-aw-w{font:inherit;font-size:12.5px;cursor:pointer;border:1px solid rgba(0,0,0,.12);background:none;border-radius:11px;padding:1px 8px;color:#444;line-height:17px;white-space:nowrap}'
 + '.etc-aw-tr{text-decoration:underline;text-underline-offset:3px}.etc-aw-w:hover{border-color:rgba(0,0,0,.4);color:#000}.etc-aw-w small{font-size:10.5px;color:#9a9a9a;margin-left:4px}.etc-aw-mehr{border-style:dashed;color:#888}'
@@ -1534,11 +1535,14 @@ se.slice(0, k).forEach(function (x) { ihalt.appendChild(x); });
 } else if (dy >= GRENZE && mitText) { AW.leer(); if (awSeite && awSeite.offen()) awSeite.auf(false); if (sucheAn) { sucheFeld.value = ''; AW.wort(''); sucheZu(); } }
 dy = 0; setze(0, true);
 });
-var dyW = 0, tW = 0, sperre = 0;
+var dyW = 0, tW = 0, sperre = 0, tRad = 0, zug = false;
 window.etcZiehtGerade = function () { return dyW > 0 || Date.now() < sperre; };
 ihalt.addEventListener('wheel', function (ev) {
+var jetzt = Date.now(), frisch = jetzt - tRad > 180; tRad = jetzt;
 if (schmal() || ev.ctrlKey || !zuruecksetzbar()) return;
 var d = ev.deltaY * (ev.deltaMode === 1 ? 32 : 1);
+if (frisch) zug = ihalt.scrollTop <= 0 && d < 0;
+if (!zug && dyW === 0) return;
 if (dyW === 0 && (d >= 0 || ihalt.scrollTop > 0)) return;
 ev.preventDefault(); mitText = 'z';
 dyW = Math.max(0, Math.min(140, dyW - d * .35)); if ((dyW >= GRENZE) !== ueber) { ueber = dyW >= GRENZE; if (ueber) ruck(); } setze(dyW, false);
@@ -3885,6 +3889,7 @@ var s = Math.round(wr.height); awW.knopf.style.width = awW.knopf.style.height = 
 awW.knopf.style.left = (wr.right + (HANDY ? 10 : 6)) + 'px'; awW.knopf.style.top = wr.top + 'px';
 var cs = getComputedStyle(weltK);    awW.knopf.style.borderRadius = cs.borderTopLeftRadius; awW.knopf.style.background = cs.backgroundColor; awW.knopf.style.border = cs.borderTopWidth + ' solid ' + cs.borderTopColor; awW.knopf.style.setProperty('--aw-grund', /rgba\(.*, 0\)|transparent/.test(cs.backgroundColor) ? (document.documentElement.classList.contains('nacht') ? '#000' : '#fff') : cs.backgroundColor);
 awW.zeile.style.left = wr.left + 'px';    awW.zeile.style.top = (wr.bottom + 7) + 'px';
+awW.zeile.style.maxWidth = Math.max(120, wr.right + (HANDY ? 10 : 6) + s - wr.left) + 'px';
 if (HANDY) { var zr = awW.zeile.getBoundingClientRect(); trefferK.style.top = ((awW.zeile.childNodes.length ? zr.bottom : wr.bottom) + 6) + 'px'; }
 else trefferK.style.left = (wr.right + 6 + s + 6) + 'px';
 }

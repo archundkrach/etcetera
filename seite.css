@@ -365,6 +365,7 @@ color: var(--ink); background: var(--grund); border: 1px solid var(--feldrand); 
 min-height: 35px; gap: 0 6px; font-size: inherit; background: repeating-linear-gradient(to bottom, var(--haar) 0 1px, transparent 1px 35px); }
 .etc .etc-ihalt > .etc-aw-seite, .etc .etc-ihalt > .etc-aw-fach.etc-aw-fach-in { margin: 0; max-height: none; overflow: visible; }
 .etc .etc-ihalt > .etc-aw-fach.etc-aw-fach-in:not([hidden]) { border-bottom: 1px solid var(--linie); }
+.etc .etc-aw-fach.etc-aw-fach-in:empty { display: none; }
 .etc .etc-ihalt > .etc-aw-seite, .etc .etc-ihalt > .etc-aw-fach-in .etc-aw-reihe { background: repeating-linear-gradient(to bottom, transparent 0 34px, var(--haar) 34px 35px); }
 .etc .etc-ihalt > .etc-aw-fach-in .etc-aw-reihe:last-child { margin-bottom: -1px; clip-path: inset(0 0 1px 0); }
 .etc .etc-aw-fach-in .etc-aw-ws { margin-left: -11px; }
@@ -377,7 +378,7 @@ min-height: 35px; gap: 0 6px; font-size: inherit; background: repeating-linear-g
 .etc .etc-zieh-tipp.etc-zieh-voll { color: var(--ink); }
 .etc .etc-zieh-tipp.etc-zieh-voll svg { transform: scale(1.12); }
 .etc .etc-zieh-tipp { flex-direction: column; gap: 6px; height: 0; overflow: hidden; opacity: 0; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; color: var(--grau); font-size: 12.5px; line-height: 30px; margin-bottom: 0; pointer-events: none; }
-.etc .etc-aw-zkopf { position: absolute; left: calc(var(--rand) - 7px); top: 5.5px; width: 24px; height: 24px; margin: 0; border-color: var(--haar); color: var(--ink); }
+.etc .etc-aw-zkopf { position: absolute; left: calc(var(--rand) - 7px); top: 5.5px; width: 24px; height: 24px; margin: 0; border-color: transparent !important; color: var(--ink); }
 .etc .etc-aw-zkopf svg { width: 10px; height: 10px; }
 .etc .etc-aw-zkopf:hover { border-color: var(--ink); }
 .etc .etc-kopf.etc-aw-mit .etc-aw-fach-in { margin-top: -9px; }
