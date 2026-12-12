@@ -4593,7 +4593,7 @@ function fingerAn(ev) {
 if (!finger[ev.pointerId]) fingerZahl++;
 finger[ev.pointerId] = { x: ev.clientX, y: ev.clientY }; hov = -1;
 if (fingerZahl === 2) {
-var m = kneifMass(); kneif = { d: m.d, w: 0, frei: false }; zieht = null; schwung = [0, 0]; tief = 0;
+var m = kneifMass(); kneif = { d: m.d, w: 0, frei: false, x: m.x, y: m.y }; zieht = null; schwung = [0, 0]; tief = 0;
 darfTief = sel < 0 || ziel.dist <= NAH + 40; darfDurch = vorStand > ende() - 380;
 try { cv.setPointerCapture(ev.pointerId); } catch (e) {} regung(); return true;
 }
@@ -4604,6 +4604,8 @@ if (!finger[ev.pointerId]) return false;
 finger[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
 if (!kneif) return false;
 var m = kneifMass(); if (!m) return true;
+var wx = m.x - kneif.x, wy = m.y - kneif.y; kneif.x = m.x; kneif.y = m.y;
+if (wx || wy) { schiebe(-wx * 1.5); hebe(-wy * 1.5); regung(); }
 var z = Math.log(m.d / kneif.d); kneif.d = m.d; kneif.w += z;
 if (!kneif.frei) { if (Math.abs(kneif.w) < KNEIF_TOT) return true; kneif.frei = true; z = kneif.w - (kneif.w > 0 ? KNEIF_TOT : -KNEIF_TOT); }
 if (kneif.w > KNEIF_DURCH) darfDurch = true;
