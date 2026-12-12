@@ -365,23 +365,21 @@ color: var(--ink); background: var(--grund); border: 1px solid var(--feldrand); 
 min-height: 35px; gap: 0 6px; font-size: inherit; background: repeating-linear-gradient(to bottom, var(--haar) 0 1px, transparent 1px 35px); }
 .etc .etc-ihalt > .etc-aw-seite, .etc .etc-ihalt > .etc-aw-fach.etc-aw-fach-in { margin: 0; max-height: none; overflow: visible; }
 .etc .etc-ihalt > .etc-aw-fach.etc-aw-fach-in:not([hidden]) { border-bottom: 1px solid var(--linie); }
-.etc .etc-ihalt > .etc-aw-seite:not(:empty) { border-bottom: 1px solid var(--haar); }
+.etc .etc-ihalt > .etc-aw-seite, .etc .etc-ihalt > .etc-aw-fach-in .etc-aw-reihe { background: repeating-linear-gradient(to bottom, transparent 0 34px, var(--haar) 34px 35px); }
+.etc .etc-ihalt > .etc-aw-fach-in .etc-aw-reihe:last-child { margin-bottom: -1px; clip-path: inset(0 0 1px 0); }
 .etc .etc-aw-fach-in .etc-aw-ws { margin-left: -11px; }
 .etc .etc-aw-seite { padding-left: calc(var(--awx, calc(var(--rand) + var(--spalte) + 16px)) - 11px) !important; }
-.etc .etc-ihalt > .etc-aw-fach-in .etc-aw-reihe { grid-template-columns: calc(var(--awx, calc(var(--rand) + var(--spalte) + 16px)) - var(--rand) - 16px) minmax(0, 1fr); }
+.etc .etc-aw-fach.etc-aw-fach-in .etc-aw-reihe { grid-template-columns: calc(var(--awx, calc(var(--rand) + var(--spalte) + 16px)) - var(--rand) - 16px) minmax(0, 1fr); }
 .etc .etc-ihalt > .etc-aw-seite, .etc .etc-ihalt > .etc-aw-fach-in { width: auto; max-width: 100%; box-sizing: border-box; }
 .etc .etc-ihalt { overflow-x: hidden; }
-.etc .etc-ihalt > .etc-aw-seite:not(:empty) + .etc-aw-fach-in:not([hidden]) { margin-top: -1px; }
 .etc .etc-zieh-tipp svg { display: none !important; }
 .etc .etc-zieh-tipp svg { flex: 0 0 auto; transition: transform .2s; }
 .etc .etc-zieh-tipp.etc-zieh-voll { color: var(--ink); }
 .etc .etc-zieh-tipp.etc-zieh-voll svg { transform: scale(1.12); }
 .etc .etc-zieh-tipp { flex-direction: column; gap: 6px; height: 0; overflow: hidden; opacity: 0; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; color: var(--grau); font-size: 12.5px; line-height: 30px; margin-bottom: 0; pointer-events: none; }
-.etc .etc-aw-zkopf { left: calc(var(--rand) - 11px) !important; top: 5.5px !important;    height: 24px; line-height: 22px !important; box-sizing: border-box; border: 1px solid var(--haar); border-radius: 12px; padding: 0 10px; gap: 3px !important; cursor: pointer; font-size: 13px; }
-.etc .etc-aw-zkopf { color: var(--ink) !important; font-size: 18px !important; }
-.etc .etc-aw-zkopf:hover { border-color: var(--ink); color: var(--ink); }
-.etc .etc-aw-zkopf .etc-aw-alle { color: inherit; font-size: 15px; margin-left: 0; padding: 0; opacity: .8; }
-.etc .etc-aw-zkopf { position: absolute; left: var(--rand); top: 0; color: var(--grau); line-height: 35px; display: flex; align-items: center; gap: 6px; }
+.etc .etc-aw-zkopf { position: absolute; left: calc(var(--rand) - 7px); top: 5.5px; width: 24px; height: 24px; margin: 0; border-color: var(--haar); color: var(--ink); }
+.etc .etc-aw-zkopf svg { width: 10px; height: 10px; }
+.etc .etc-aw-zkopf:hover { border-color: var(--ink); }
 .etc .etc-kopf.etc-aw-mit .etc-aw-fach-in { margin-top: -9px; }
 @media (max-width: 800px) { .etc .etc-kopf.etc-aw-mit .etc-aw-fach-in { margin-top: -14px; } .etc .etc-aw-fach.etc-aw-fach-in { max-height: 38vh; } }
 html, body { overscroll-behavior: none; }
@@ -466,6 +464,31 @@ html, .etc, .etc .etc-raster, .etc .etc-tafel { touch-action: pan-y; }
 .nacht .etc .etc-suche-loesch { background: #666; color: #000; }
 @keyframes etc-da-nacht { from { background: rgba(255,255,255,.08); } to { background: transparent; } }
 .nacht .etc .etc-neu-da { animation-name: etc-da-nacht; }
+.etc .etc-konto-an, .etc .etc-fundus-weg { display: none; }
+html.etc-angemeldet .etc .etc-konto-an { display: block; }
+html.etc-angemeldet .etc .etc-konto-aus { display: none; }
+html.etc-angemeldet .etc .etc-karte:not(.etc-karte-bild) .etc-fundus-weg { display: block; }
+.etc .etc-fundus-weg { font: inherit; color: var(--grau); background: none; border: 0; padding: 0; margin: 14px 0 0; cursor: pointer; }
+.etc .etc-fundus-weg:hover { color: var(--ink); }
+.etc .etc-konto-wartet { margin: 0 0 0.9em; }
+.etc .etc-konto-wartet p { display: flex; gap: 10px; margin: 0; padding: 5px 0; border-bottom: 1px solid var(--haar); }
+.etc .etc-konto-wartet p span:first-child { color: var(--grau); flex: 0 0 9ch; }
+.etc .etc-konto-wartet p span:nth-child(2) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.etc .etc-konto-wartet button { margin: 0; color: var(--grau); }
+.etc .etc-blatt { position: fixed; inset: 0; z-index: 3000; background: var(--grund); color: var(--ink); overflow-y: auto; -webkit-overflow-scrolling: touch;
+  padding: calc(20px + env(safe-area-inset-top)) var(--rand) calc(40px + env(safe-area-inset-bottom)); }
+.etc .etc-blatt form { max-width: 560px; margin: 0 auto; display: grid; gap: 6px; }
+.etc .etc-blatt label { color: var(--grau); margin-top: 12px; }
+.etc .etc-blatt input[type=text], .etc .etc-blatt input[type=url], .etc .etc-blatt input[type=password], .etc .etc-blatt select, .etc .etc-blatt textarea {
+  font: inherit; font-size: 16px; color: var(--ink); background: var(--feld); border: 1px solid var(--feldrand); border-radius: 0; padding: 8px 10px; width: 100%; margin: 0; -webkit-appearance: none; appearance: none; }
+.etc .etc-blatt textarea { min-height: 9em; resize: vertical; line-height: 1.45; }
+.etc .etc-blatt input[type=file] { font: inherit; color: var(--grau); }
+.etc .etc-blatt .etc-blatt-knoepfe { display: flex; gap: 18px; margin-top: 20px; }
+.etc .etc-blatt button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.etc .etc-blatt button[type=submit] { text-decoration: underline; text-underline-offset: 3px; }
+.etc .etc-blatt button:disabled { color: var(--grau); cursor: default; }
+.etc .etc-blatt .etc-blatt-stand { color: var(--grau); min-height: 1.45em; margin-top: 10px; }
+.etc .etc-blatt p { margin: 0 0 .6em; }
 
 .etc.etc-einzel { display: block; max-width: 760px; margin: 0 auto; padding: 18px var(--rand, 16px) 60px; height: auto; overflow: visible; }
 .etc-einzel-kopf { display: flex; gap: 16px; align-items: baseline; padding: 6px 0 28px; }
