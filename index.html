@@ -492,6 +492,15 @@ background: none; border: 0; border-radius: 0; box-shadow: none; font-size: inhe
 .etc .etc-aw-seite .etc-aw-chip, .etc .etc-aw-seite .etc-aw-chip.etc-aw-o { height: 35px !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; line-height: 35px !important; color: var(--ink) !important; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .etc .etc-aw-seite .etc-aw-chip i { font-size: 15px !important; margin-left: 5px !important; color: var(--grau); display: inline-block; text-decoration: none; }
 .etc .etc-aw-seite { column-gap: 16px !important; }
+.etc .etc-aw-seite .etc-aw-chip, .etc .etc-aw-seite .etc-aw-chip.etc-aw-o { height: 27px !important; line-height: 25px !important; margin: 4px 0 !important; padding: 0 10px 0 12px !important; border: 1px solid rgba(0,0,0,.28) !important; border-radius: 13.5px !important; text-decoration: none !important; box-sizing: border-box; }
+.etc .etc-aw-seite .etc-aw-chip:hover { border-color: var(--ink) !important; }
+.etc .etc-aw-seite .etc-aw-chip.etc-aw-rein { border-style: dashed !important; padding: 0 12px !important; }
+html.nacht .etc .etc-aw-seite .etc-aw-chip { border-color: rgba(255,255,255,.32) !important; }
+html.nacht .etc .etc-aw-seite .etc-aw-chip:hover { border-color: #fff !important; }
+.etc .etc-aw-seite { column-gap: 8px !important; }
+.etc .etc-aw-seite .etc-aw-allet { margin-left: 8px; }
+.etc a.etc-filt { color: inherit; text-decoration: underline; text-decoration-color: var(--haar, rgba(128,128,128,.5)); text-underline-offset: 4px; cursor: pointer; }
+.etc a.etc-filt:hover { text-decoration-color: currentColor; }
 .etc .etc-aw-fach-in .etc-aw-w[hidden] { display: none !important; }
 .etc .etc-aw-fach-in .etc-aw-w { height: 35px !important; line-height: 35px !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; }
 .etc .etc-aw-fach-in .etc-aw-w:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -679,9 +688,40 @@ for (var i = 0; i < ts.length; i++) if (!ts[i].firstChild) ts[i].innerHTML = TEX
 }
 var AUFD = null, AUFX = document.createElement('div');
 function aufDaten() { if (!AUFD) { var sd = document.getElementById('etc-auf-daten'); try { AUFD = sd ? JSON.parse(sd.textContent) : {}; } catch (e) { AUFD = {}; } if (sd) sd.textContent = ''; } return AUFD; }
+function filterWoerter(a, id) {
+if (typeof AW === 'undefined' || !AW) return;
+var map = {}; AW.DIM.forEach(function (d) { if (d[0] === 'baujahr') return; AW.werte(id, d[0]).forEach(function (v) { var k = String(v).toLowerCase(); if (!map[k]) map[k] = [d[0], v]; }); });
+if (!Object.keys(map).length) return;
+function filtA(x, m) { var l = document.createElement('a'); l.href = '#'; l.className = 'etc-filt'; l.setAttribute('data-g', m[0]); l.setAttribute('data-v', m[1]); l.textContent = x; l.title = m[0] + ': ' + m[1] + ' – im Fundus zeigen'; return l; }
+var typ = AW.werte(id, 'typ'), stadt = AW.werte(id, 'stadt');
+Array.prototype.forEach.call(a.querySelectorAll('.etc-dl dt'), function (dt) {
+var dd = dt.nextElementSibling, n = (dt.textContent || '').trim(); if (!dd) return;
+if (n === 'nutzung' && typ.length === 1 && !dd.querySelector('a')) { var tx = dd.textContent; dd.textContent = ''; tx.split(/(\s*[,·;]\s*)/).forEach(function (x) { dd.appendChild(/^\s*[,·;]\s*$/.test(x) || !x.trim() ? document.createTextNode(x) : filtA(x, ['typ', typ[0]])); }); }
+if (n === 'ort' && stadt.length) { var oa = dd.querySelector('a[href*="google.com/maps"]'); if (oa && dd.querySelector('.etc-zur-karte')) oa.parentNode.replaceChild(filtA(oa.textContent, ['stadt', stadt[0]]), oa); }
+});
+Array.prototype.forEach.call(a.querySelectorAll('.etc-dl dd'), function (dd) {
+var tw = document.createTreeWalker(dd, NodeFilter.SHOW_TEXT, null), ts = [], t;
+while ((t = tw.nextNode())) if (!(t.parentNode.closest && t.parentNode.closest('a'))) ts.push(t);
+ts.forEach(function (tn) {
+var teile = tn.nodeValue.split(/(\s*[·,;\/]\s*)/); if (!teile.some(function (x) { return map[x.trim().toLowerCase()]; })) return;
+var f = document.createDocumentFragment();
+teile.forEach(function (x) { var m = map[x.trim().toLowerCase()];
+if (m && x.trim()) { var l = document.createElement('a'); l.href = '#'; l.className = 'etc-filt'; l.setAttribute('data-g', m[0]); l.setAttribute('data-v', m[1]); l.textContent = x; l.title = m[0] + ': ' + m[1] + ' – im Fundus zeigen'; f.appendChild(l); }
+else f.appendChild(document.createTextNode(x)); });
+tn.parentNode.replaceChild(f, tn);
+});
+});
+}
+document.addEventListener('click', function (ev) {
+var l = ev.target.closest && ev.target.closest('a.etc-filt'); if (!l) return;
+ev.preventDefault(); ev.stopPropagation();
+AW.leer(); AW.dazu(l.getAttribute('data-g'), l.getAttribute('data-v'));
+if (typeof zeigeSammlung === 'function' && root.classList.contains('etc-zeige-sammlung')) zeigeSammlung(false);
+if (ihalt) ihalt.scrollTop = 0;
+}, true);
 function aufHolen(li) {
 if (!li || !li.querySelector) return null; var a = li.querySelector('.etc-auf'); if (!a) return null;
-if (!a.firstChild && !a.hasAttribute('data-da')) { a.setAttribute('data-da', ''); var h = aufDaten()[li.getAttribute('data-id')]; if (h) { a.innerHTML = h; texteSetzen(a); } }
+if (!a.firstChild && !a.hasAttribute('data-da')) { a.setAttribute('data-da', ''); var h = aufDaten()[li.getAttribute('data-id')]; if (h) { a.innerHTML = h; texteSetzen(a); try { filterWoerter(a, li.getAttribute('data-id')); } catch (e) {} } }
 return a;
 }
 function ersteBild(li) {
@@ -3666,7 +3706,7 @@ e.imgs.forEach(function (im) { bildSeite(e, im); });
 });
 if (zielTab && !zielTab.closed) { try { zielTab.location.href = doc.output('bloburl'); return; } catch (e) {} }
 
-if (alsApp && navigator.canShare && window.File) {
+if (alsApp && navigator.maxTouchPoints > 0 && navigator.canShare && window.File) {
 try {
 var datei = new File([doc.output('blob')], st.datei, { type: 'application/pdf' });
 if (navigator.canShare({ files: [datei] })) {
