@@ -122,17 +122,18 @@ linear-gradient(var(--linie), var(--linie)) 0 45px / 100% 1px no-repeat var(--gr
 @keyframes etc-lang { from { background-size: 0 100%; background-color: transparent; } to { background-size: 100% 100%; } }
 .etc-aw-nichts { color: #8a8a8a; align-self: center; line-height: 35px; }
 .etc-aw-w.etc-aw-bj { display: flex !important; align-items: center; gap: 12px; flex: 1 1 auto; min-width: 220px; max-width: 420px; cursor: default; }
-.etc-aw-bj-spur { position: relative; flex: 1 1 auto; height: 16px; min-width: 90px; }
+.etc-aw-bj-spur { position: relative; flex: 1 1 auto; height: 16px; min-width: 90px; touch-action: none; cursor: pointer; }
 .etc-aw-bj-spur::before { content: ""; position: absolute; left: 6px; right: 6px; top: 7.5px; height: 1px; background: rgba(128,128,128,.4); }
 .etc-aw-bj-fuell { position: absolute; top: 7px; height: 2px; background: rgba(150,150,150,.85); }
 .etc-aw-bj-spur input { position: absolute; left: 0; width: 100%; top: 0; height: 16px; margin: 0; background: none; pointer-events: none; -webkit-appearance: none; appearance: none; }
-.etc-aw-bj-spur input::-webkit-slider-thumb { -webkit-appearance: none; pointer-events: auto; width: 12px; height: 12px; border-radius: 50%; background: #9a9a9a; border: 0; cursor: pointer; }
-.etc-aw-bj-spur input::-moz-range-thumb { pointer-events: auto; width: 12px; height: 12px; border-radius: 50%; background: #9a9a9a; border: 0; cursor: pointer; }
+.etc-aw-bj-spur input::-webkit-slider-thumb { -webkit-appearance: none; pointer-events: none; width: 12px; height: 12px; border-radius: 50%; background: #9a9a9a; border: 0; cursor: pointer; }
+.etc-aw-bj-spur input::-moz-range-thumb { pointer-events: none; width: 12px; height: 12px; border-radius: 50%; background: #9a9a9a; border: 0; cursor: pointer; }
 .etc-aw-bj-spur input::-webkit-slider-runnable-track { background: none; } .etc-aw-bj-spur input::-moz-range-track { background: none; }
 .etc-aw-bj-text { white-space: nowrap; font-variant-numeric: tabular-nums; }
 @media (pointer: coarse) { .etc .etc-ihalt .etc-thema li[data-id] summary, .etc .etc-ihalt .etc-thema li[data-id] summary * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; } }
 .etc-aw-seite[hidden] { display: none !important; }
 .etc .etc-rueck { margin: 0 !important; } .etc .etc-rueck h3 { margin: 0 !important; } .etc :not(.etc-rueck) + .etc-rueck { margin-top: 1.4em !important; } .etc .etc-rueck + .etc-rueck { margin-top: .55em !important; } .etc .etc-rueck > summary h3 { font-weight: inherit !important; }
+.etc .etc-rueck[open] > summary { margin-bottom: .45em !important; }
 .etc-rueck > summary { list-style: none; cursor: pointer; padding: 0 !important; margin: 0 !important; display: block; } .etc-rueck > summary::-webkit-details-marker { display: none; }
 .etc-rueck > summary h3 { display: inline; } .etc-rueck-z::before { content: "+"; } .etc-rueck[open] .etc-rueck-z::before { content: "–"; }
 .etc .etc-ihalt .etc-thema li[data-id] { content-visibility: auto; contain-intrinsic-size: auto 35.3px; }
@@ -251,6 +252,7 @@ grid-auto-flow: row dense; align-content: start; }
 .etc .etc-neu-satz { margin-top: 1.2em; } .etc .etc-neu-satz + .etc-neu-satz { margin-top: .6em; }
 .etc .etc-neu-titel { text-decoration-color: var(--grau); text-align: left; }
 .etc .etc-neu-misch { text-decoration: none; color: var(--grau); }
+.etc-aw-chip.etc-aw-rein { background: none !important; border: 1px dashed rgba(128,128,128,.6) !important; color: inherit; }
 .etc .etc-neu-zwei { display: flex; gap: 1.4em; margin-top: 1.6em; }
 @keyframes etc-da { from { background: rgba(0,0,0,.06); } to { background: transparent; } }
 
