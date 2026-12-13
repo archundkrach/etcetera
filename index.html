@@ -972,19 +972,19 @@ var lab = document.createElement('button'); lab.type = 'button'; lab.className =
 lab.addEventListener('click', function (ev) { ev.stopPropagation(); auf(false); A.ordne(g); });
 var ws = document.createElement('div'), max = offenAlle[g] ? zl.length : (!o.drin && window.innerWidth <= 800 ? 4 : 8); ws.className = 'etc-aw-ws';
 var teile = wort.length >= 2 ? wort.split(/\s+/) : [], trifft = function (x) { var v = wf(x[0]); return teile.some(function (t) { return t.length >= 2 && v.indexOf(t) >= 0; }); };
-var zeig = zl.slice(0, max), ext = teile.length ? zl.slice(max).filter(trifft) : []; zeig = zeig.concat(ext);
+var zeig = teile.length ? zl.filter(trifft) : zl.slice(0, max); if (teile.length && !zeig.length) return;
 zeig.forEach(function (x) {
 var b = document.createElement('button'); b.type = 'button'; b.className = 'etc-aw-w' + (teile.length && trifft(x) ? ' etc-aw-tr' : ''); b.textContent = x[0]; var sm = document.createElement('small'); sm.textContent = x[1]; b.appendChild(sm);
 b.addEventListener('click', function (ev) { ev.stopPropagation(); A.dazu(g, x[0]); }); ws.appendChild(b);
 });
-if (zl.length > zeig.length || (o.drin && !offenAlle[g])) { var m = document.createElement('button'); m.type = 'button'; m.className = 'etc-aw-w etc-aw-mehr'; m.textContent = '+' + (zl.length - zeig.length); m.hidden = zl.length === zeig.length; ws.setAttribute('data-eins', '1'); m.addEventListener('click', function (ev) { ev.stopPropagation(); offenAlle[g] = 1; fachBauen(false); if (o.lage) o.lage(fach); hoehe(); }); ws.appendChild(m); }
+if (!teile.length && (zl.length > zeig.length || (o.drin && !offenAlle[g]))) { var m = document.createElement('button'); m.type = 'button'; m.className = 'etc-aw-w etc-aw-mehr'; m.textContent = '+' + (zl.length - zeig.length); m.hidden = zl.length === zeig.length; ws.setAttribute('data-eins', '1'); m.addEventListener('click', function (ev) { ev.stopPropagation(); offenAlle[g] = 1; fachBauen(false); if (o.lage) o.lage(fach); hoehe(); }); ws.appendChild(m); }
 reihe.appendChild(lab); reihe.appendChild(ws); fach.appendChild(reihe);
 });
 }
 function jahrReihe(nr) {
 var D0 = daten(), alle = [], pf = pfad.filter(function (f) { return f[0] !== 'baujahr'; });
 for (var id in D0) { var j = A.jahr(id); if (!j) continue; var ok = true; for (var i = 0; i < pf.length && ok; i++) ok = trifft(id, pf[i][0], pf[i][1]); if (ok) alle.push(j); }
-if (!alle.length) return;
+if (!alle.length || wort.length >= 2) return;
 var J0 = 1800, J1 = new Date().getFullYear();
 var jetzt = pfad.filter(function (f) { return f[0] === 'baujahr'; })[0], sp0 = jetzt && spanne(jetzt[1]);
 var von = sp0 ? Math.max(J0, sp0[0]) : J0, bis = sp0 ? Math.min(J1, sp0[1]) : J1;
@@ -1055,7 +1055,7 @@ function hoehe() { if (o.drin) return; var r = fach.getBoundingClientRect(); fac
 function auf(an) {
 geleert = false;
 fach.hidden = !an; if (o.auswahlImFach) zeile.hidden = an || !!o.zeileWeg && o.zeileWeg(); knopf.setAttribute('aria-expanded', an ? 'true' : 'false'); knopf.classList.toggle('etc-aw-offen', an);
-if (an) { if (o.beimAuf) o.beimAuf(); offenAlle = {}; fachBauen(true); if (o.lage) o.lage(fach); hoehe(); } else { if (!A.an()) { zeile.textContent = ''; if (o.nachher) o.nachher(); }    if (o.beimZu) o.beimZu(); }
+if (an) { if (o.beimAuf) o.beimAuf(); if (o.nachAuf) o.nachAuf(); offenAlle = {}; fachBauen(true); if (o.lage) o.lage(fach); hoehe(); } else { if (!A.an()) { zeile.textContent = ''; if (o.nachher) o.nachher(); }    if (o.beimZu) o.beimZu(); }
 }
 knopf.addEventListener('click', function (ev) { ev.stopPropagation(); auf(fach.hidden); });
 document.addEventListener('pointerdown', function (ev) {
@@ -1076,7 +1076,9 @@ if (!awSeite) return;
 kopf.classList.toggle('etc-aw-mit', !!awSeite.zeile.childNodes.length && awSeite.zeile.parentNode === kopf); if (typeof awOrt === 'function') awOrt();
 var kr = kopf.getBoundingClientRect(), an = (sucheAn ? sucheBox : wahlKnopf).getBoundingClientRect(); if (an.width < 8) return;
 awSeite.zeile.style.paddingLeft = Math.max(0, an.left - kr.left - (parseFloat(getComputedStyle(kopf).paddingLeft) || 0)) + 'px';
-}, beimZu: function () { if (sucheAn && !sucheFeld.value.trim()) { if (document.activeElement === sucheFeld) sucheFeld.blur(); sucheZu(); } }   , drin: false, mitKopf: true, auswahlImFach: true,
+}, nachAuf: function () { if (sucheAn) { clearTimeout(sucheZeit); if (sucheFeld.value.trim()) sucheJetzt(''); AW.wort(sucheFeld.value); } },
+beimZu: function () { AW.wort(''); if (sucheAn && sucheFeld.value.trim()) suche(sucheFeld.value);
+if (sucheAn && !sucheFeld.value.trim()) { if (document.activeElement === sucheFeld) sucheFeld.blur(); sucheZu(); } }   , drin: false, mitKopf: true, auswahlImFach: true,
 lage: function (f) {    var kr = kopf.getBoundingClientRect(), b = awSeite.knopf.getBoundingClientRect(), a = { left: b.right };
 Array.prototype.forEach.call(kopf.children, function (x) { if (x === f || x === awSeite.zeile) return; var r = x.getBoundingClientRect(); if (r.width && r.height && r.top < b.bottom && r.left < a.left) a = r; });
 f.style.position = 'relative'; f.style.left = 'auto'; f.style.top = 'auto'; f.style.flex = '0 0 100%'; f.style.boxSizing = 'border-box';
@@ -1243,7 +1245,8 @@ sammelKnopf.innerHTML = '<svg viewBox="0 0 18 16" width="17" height="15" aria-hi
 var sammelZahl = el('span', 'etc-sammel-zahl', '0'); sammelKnopf.appendChild(sammelZahl);
 kopf.appendChild(sammelKnopf);
 var sucheDauer = 0, markenZeit = null;
-function suche(q) { var t0 = Date.now(); sucheJetzt(q); sucheDauer = Date.now() - t0; }
+function suche(q) { if (awSeite && awSeite.offen()) q = '';
+var t0 = Date.now(); sucheJetzt(q); sucheDauer = Date.now() - t0; }
 function sucheBald() {
 clearTimeout(sucheZeit);
 if (sucheDauer <= 24) suche(sucheFeld.value); else sucheZeit = setTimeout(function () { suche(sucheFeld.value); }, 90);
@@ -1487,7 +1490,7 @@ else if (document.activeElement === sucheFeld) sucheFeld.blur();
 if (!an) { trefferMarken(); AW.wort(''); }
 }
 sucheFeld.addEventListener('input', function () {
-loesch.hidden = !sucheFeld.value; AW.wort(sucheFeld.value);
+loesch.hidden = !sucheFeld.value; AW.wort(awSeite && awSeite.offen() ? sucheFeld.value : '');
 sucheBald();
 });
 var suchWahl = null, letzteSuche = '';
@@ -1793,18 +1796,31 @@ dy = 0; setze(0, true);
 });
 
 (function () {
-var losY = null, rollt = false, gestY = 0, tG = 0;
-ihalt.addEventListener('touchstart', function () { losY = null; }, { passive: true });
-ihalt.addEventListener('touchend', function () { losY = ihalt.scrollTop; }, { passive: true });
-ihalt.addEventListener('scroll', function () {
-if (losY == null || rollt) return;
-if (Math.abs(ihalt.scrollTop - losY) > 2 * ihalt.clientHeight) { rollt = true; var st = ihalt.scrollTop; ihalt.style.overflowY = 'hidden'; ihalt.scrollTop = st; requestAnimationFrame(function () { ihalt.style.overflowY = ''; ihalt.scrollTop = st; rollt = false; losY = null; }); }
+var losY = null, rollt = false, gestY = 0, tG = 0, spur = [], fahrtOben = false, radOben = false;
+function nachOben() {
+if (fahrtOben) return; fahrtOben = rollt = true;
+var st = ihalt.scrollTop; ihalt.style.overflowY = 'hidden'; ihalt.scrollTop = st;
+var t0 = performance.now(), dau = Math.min(900, 420 + st / 40);
+(function schritt(t) {
+var u = Math.min(1, (t - t0) / dau), e = 1 - Math.pow(1 - u, 4);
+ihalt.scrollTop = st * (1 - e);
+if (u < 1) requestAnimationFrame(schritt); else { ihalt.style.overflowY = ''; ihalt.scrollTop = 0; fahrtOben = rollt = false; losY = null; }
+})(t0);
+}
+ihalt.addEventListener('touchstart', function (ev) { losY = null; spur = [[ev.touches[0].clientY, performance.now()]]; }, { passive: true });
+ihalt.addEventListener('touchmove', function (ev) { spur.push([ev.touches[0].clientY, performance.now()]); if (spur.length > 6) spur.shift(); }, { passive: true });
+ihalt.addEventListener('touchend', function () {
+losY = ihalt.scrollTop;
+if (spur.length >= 2) { var a = spur[0], b = spur[spur.length - 1], v = (b[0] - a[0]) / Math.max(1, b[1] - a[1]);
+if (v > 2.4 && b[0] - a[0] > 70 && ihalt.scrollTop > ihalt.clientHeight) nachOben(); }
 }, { passive: true });
 ihalt.addEventListener('wheel', function (ev) {
 if (schmal() || ev.ctrlKey || ev.deltaMode !== 0) return;
 var t = Date.now(); if (t - tG > 160) gestY = 0; tG = t;
+if (fahrtOben) { ev.preventDefault(); return; }
+if (t - tG > 400 || gestY === 0) radOben = false;
 gestY += ev.deltaY;
-if (Math.abs(gestY) > 2 * ihalt.clientHeight && Math.abs(ev.deltaY) < 60) ev.preventDefault();
+if (!radOben && gestY < 0 && ev.deltaY < -140 && ihalt.scrollTop > ihalt.clientHeight) { radOben = true; ev.preventDefault(); nachOben(); return; }
 }, { passive: false });
 })();
 var dyW = 0, tW = 0, sperre = 0, tRad = 0, zug = false, mehr = 0, frei = false;
@@ -4373,7 +4389,7 @@ ziel.cx = ziel.cy = ziel.cz = 0; weg = 0; tief = 0; aufT = false;
 ziel.dist = kl(Math.max(F * (ex + (HANDY ? 130 : 80)) / (HANDY ? Math.max(110, W / 2 - 22) : Math.max(200, W / 2 - 60)), F * (ey + 120) / Math.max(160, H / 2 - 90)), 600, 12000);
 }
 if (AW) {
-awW = AW.ui({ knopfKlasse: 'ew-awk', zeileKlasse: 'ew-awz', auswahlImFach: true, zeileWeg: function () { return !!weltPr; }, beimAuf: function () { if (!HANDY) setTimeout(function () { weiter.focus(); }, 0); },    schluckt: function (z) { return z === cv; },    nachher: function () { awLage(); }, lage: function (f) {
+awW = AW.ui({ knopfKlasse: 'ew-awk', zeileKlasse: 'ew-awz', auswahlImFach: true, zeileWeg: function () { return !!weltPr; }, beimAuf: function () { if (!HANDY) setTimeout(function () { weiter.focus(); }, 0); }, nachAuf: function () { if (weiter.value.trim()) { suche(''); if (AW && AW.wort) AW.wort(weiter.value); } }, beimZu: function () { if (AW && AW.wort) AW.wort(''); if (weiter.value.trim()) suche(weiter.value); },    schluckt: function (z) { return z === cv; },    nachher: function () { awLage(); }, lage: function (f) {
 var wr = weiter.getBoundingClientRect(), zr = awW.zeile.getBoundingClientRect(), unten = awW.zeile.childNodes.length && !awW.zeile.hidden ? zr.bottom : wr.bottom;
 var kl = weltK.getBoundingClientRect(), kr = awW.knopf.getBoundingClientRect(), L = kl.width ? kl.left : wr.left, R = kr.width ? kr.right : wr.right;
 f.style.width = (HANDY ? W - 2 * Math.max(8, (kl.left || 18)) : Math.min(R - L, W - 16)) + 'px';
@@ -5207,7 +5223,8 @@ if (!gFrei) { if (Math.abs(s - 1) < .035) return; gFrei = true; gMass = s > 1 ? 
 if (s > gMass && s > 1.15) { darfDurch = true; zoomBis = performance.now() + 1200; }
 fahre(kl((s - gMass) * 1060, -400, 400), ev.clientX || MX, ev.clientY || H / 2); gMass = s; regung();
 });
-weiter.addEventListener('input', function () { suche(weiter.value); if (AW && AW.wort) AW.wort(weiter.value); });
+function fachSucht() { return !!(awW && awW.offen && awW.offen()); }
+weiter.addEventListener('input', function () { if (fachSucht()) { if (AW && AW.wort) AW.wort(weiter.value); } else { suche(weiter.value); if (AW && AW.wort) AW.wort(''); } });
 weiter.addEventListener('keydown', function (ev) { if (phase === 'wolke') sucheTaste(ev); ev.stopPropagation(); });
 weiter.addEventListener('pointerdown', function (ev) { ev.stopPropagation(); });
 samK.addEventListener('click', function () {
