@@ -350,6 +350,7 @@ border: 1px solid var(--ink); border-radius: 50%; transition: background-color .
 .etc.etc-zwei-gleit .etc-buehne { position: relative; will-change: transform; }
 .etc.etc-zwei-gleit.etc-zeige-sammlung .etc-links { display: block; }
 .etc.etc-zwei-gleit .etc-tafel-bereich { position: absolute; top: 0; left: 100%; width: 100%; }
+.etc.etc-wischt .etc-tafel-bereich { display: flex; height: 100%; } .etc.etc-wischt .etc-links { display: block; }
 .etc .etc-seiten.etc-zwei .etc-punkt::after { background: none; transition: none; }
 .etc .etc-punkt-wandert { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); pointer-events: none; }
 .etc .etc-hinweis-zwei { padding: 16px calc(var(--rand) + 34px) 4px var(--rand); }
