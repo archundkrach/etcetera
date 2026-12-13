@@ -252,6 +252,9 @@ grid-auto-flow: row dense; align-content: start; }
 .etc .etc-neu-start:hover, .etc .etc-neu-start:focus-visible { color: var(--ink); text-decoration: underline; text-decoration-color: var(--grau); }
 .etc .etc-neu-start:hover::after { transform: scale(1.15); }
 .etc .etc-neu-mehr { display: block; margin: 18px auto 40px; }
+.etc .etc-neu-satz { margin-top: 1.2em; } .etc .etc-neu-satz + .etc-neu-satz { margin-top: .6em; }
+.etc .etc-neu-titel { text-decoration-color: var(--grau); text-align: left; }
+.etc .etc-neu-misch { text-decoration: none; color: var(--grau); }
 @keyframes etc-da { from { background: rgba(0,0,0,.06); } to { background: transparent; } }
 
 .etc .etc-tafel-leer { grid-column: 1 / -1; padding: 20px var(--rand) 40px calc(var(--rand) + var(--pos) + 16px); max-width: calc(48ch + 120px); }
@@ -2951,8 +2954,20 @@ if (!aufTafel.length) {
 tafelEl.innerHTML = '';
 var leer = el('div', 'etc-tafel-leer');
 var intro = quelle.querySelector('.etc-intro'); leer.innerHTML = intro ? intro.innerHTML : '';
-if (NEU.length) { var nk = el('button', 'etc-neu-knopf etc-neu-start', 'Neueste Einträge'); nk.type = 'button'; nk.addEventListener('click', function () { LISTE = NEU; neuAb = 0; neuLegen(); }); var np = el('p', 'etc-neu-zeile'); np.appendChild(nk); leer.appendChild(np);
-var zk = el('button', 'etc-neu-knopf etc-neu-start', 'Zufällige Einträge'); zk.type = 'button'; zk.addEventListener('click', function () { LISTE = NEU.slice(); for (var i = LISTE.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = LISTE[i]; LISTE[i] = LISTE[j]; LISTE[j] = t; } neuAb = 0; neuLegen(); }); var zp = el('p', 'etc-neu-zeile'); zp.appendChild(zk); leer.appendChild(zp); }
+if (NEU.length) {
+var tiVon = function (id) { var t = EIN[id] && EIN[id].li.querySelector('.etc-ti'); return t ? t.textContent : ''; };
+var gut = NEU.filter(function (id) { return EIN[id] && themaVon(id); });
+var satz = function (wort, liste, alle, neuMisch) {
+var p = el('p', 'etc-neu-zeile etc-neu-satz'), k = el('button', 'etc-neu-knopf etc-neu-start', wort); k.type = 'button';
+k.addEventListener('click', alle); p.appendChild(k); p.appendChild(document.createTextNode(' '));
+liste.forEach(function (id, n) { var b = el('button', 'etc-neu-knopf etc-neu-titel', tiVon(id)); b.type = 'button'; b.addEventListener('click', function () { tafel(id); }); p.appendChild(b); if (n < liste.length - 1) p.appendChild(document.createTextNode(' · ')); });
+if (neuMisch) { var m = el('button', 'etc-neu-knopf etc-neu-misch', '↻'); m.type = 'button'; m.setAttribute('aria-label', 'neu mischen'); m.addEventListener('click', neuMisch); p.appendChild(document.createTextNode(' ')); p.appendChild(m); }
+return p;
+};
+leer.appendChild(satz('Neu', gut.slice(0, 4), function () { LISTE = NEU; neuAb = 0; neuLegen(); }));
+if (!window.__etcMisch || window.__etcMisch.length !== gut.length) { var mm = gut.slice(); for (var i = mm.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = mm[i]; mm[i] = mm[j]; mm[j] = t; } window.__etcMisch = mm; }
+leer.appendChild(satz('Zufällig', window.__etcMisch.slice(0, 3), function () { LISTE = window.__etcMisch.slice(); neuAb = 0; neuLegen(); }, function () { window.__etcMisch = null; aktualisiere(); }));
+}
 tafelEl.appendChild(leer);
 }
 vergleichPruefen();
