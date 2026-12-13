@@ -3717,8 +3717,8 @@ var a = f.animate([
 { duration: T, delay: (Q.length - 1 - i) * ST * .4 + i * ST * .6, easing: 'cubic-bezier(.4,0,.3,1)', fill: 'both' });
 a.onfinish = function () { f.remove(); };
 });
-T = T * .96 + Q.length * ST * .6;
-setTimeout(function () { zielEl.classList.remove('etc-puls', 'puls'); void zielEl.offsetWidth; var wz = zielEl.classList.contains('ew-sammlung'); zielEl.classList.remove('blitz'); void zielEl.offsetWidth; zielEl.classList.add(wz ? 'blitz' : 'etc-puls'); if (wz) setTimeout(function () { zielEl.classList.remove('blitz'); }, 950); }, T);
+var d0 = (Q.length - 1) * ST * .4, d1 = (Q.length - 1) * ST * .6; T = T * .9 + (Math.min(d0, d1) + Math.max(d0, d1)) / 2;
+setTimeout(function () { zielEl.classList.remove('etc-puls', 'puls'); void zielEl.offsetWidth; var wz = zielEl.classList.contains('ew-sammlung'); if (wz && window.etcWolke.frisch) { window.etcWolke.frisch(); zielEl = window.etcWolke.ziel() || zielEl; } zielEl.classList.remove('blitz'); void zielEl.offsetWidth; zielEl.classList.add(wz ? 'blitz' : 'etc-puls'); if (wz) { var ze = zielEl; setTimeout(function () { ze.classList.remove('blitz'); }, 1700); } }, T);
 }
 window.etcSeite = { legeAlle: function (ids, von) { if (von) flug(ids, von); LISTE = ids.map(wer).filter(function (id, i, l) { return EIN[id] && l.indexOf(id) === i; }); neuAb = 0; var k = 0; do neuLegen(); while (neuAb < LISTE.length && ++k < 60);    tafelEl.scrollTop = 0; if (schmal() && !(window.etcWolke && window.etcWolke.sichtbar && window.etcWolke.sichtbar())) setTimeout(function () { zeigeSammlung(true); }, 1500); },
 ordner: ordnerLesen, ordnerSetze: ordnerSchreiben, adr: function (id) { return ADR[id] || id; }, idVon: ordnerId, lege: tafel, nimm: function (id) { nimmKarte(wer(id)); }, liegt: function () { return aufTafel.slice(); }, oben: function () { var k = tafelEl.querySelector('[data-karte]'); return k ? k.getAttribute('data-karte') : null; }, wer: wer, ansicht: function () { return ansicht; }, zeige: waehle, welten: hatPr, zeichen: function (t, ms) { zeichenNach(t, hatPr || wolkeHandy, ms); }, unten: hinweisKarte,
@@ -3811,7 +3811,7 @@ stil.textContent = '#etc-wolke{position:fixed;inset:0;z-index:950;font:14px/1.45
 + '#etc-wolke .ew-sammlung{position:absolute;right:17px;top:9px;line-height:26px;box-sizing:border-box;width:28px;height:28px;display:flex;align-items:center;justify-content:center;padding:0!important;border:1px solid #c8c8c8!important;border-radius:6px;background:rgba(255,255,255,.35)!important;color:#000!important;font-variant-numeric:tabular-nums;transition:opacity .25s}'
 + '#etc-wolke .ew-sammlung svg,.ew-stapel svg{display:block;flex:0 0 auto}#etc-wolke .ew-sammlung .ew-zahl,.ew-stapel .ew-zahl{display:inline-block;font-size:7.5px;line-height:1;vertical-align:top;margin:2px 0 0 0;letter-spacing:.02em;overflow:hidden;white-space:nowrap}'
 + '#etc-wolke .ew-sammlung[hidden]{display:none}html.nacht #etc-wolke .ew-sammlung{background:rgba(255,255,255,.2)!important;color:#fff!important;border-color:rgba(255,255,255,.38)!important}'
-+ '#etc-wolke .ew-sammlung.blitz{animation:ew-blitz .9s ease-out}@keyframes ew-blitz{0%{background:#000;color:#fff;border-color:#000;transform:scale(1.22)}45%{background:#000;color:#fff;border-color:#000;transform:scale(1)}100%{transform:scale(1)}}html.nacht #etc-wolke .ew-sammlung.blitz{animation-name:ew-blitz-n}@keyframes ew-blitz-n{0%,45%{background:#fff;color:#000;border-color:#fff}}'
++ '#etc-wolke .ew-sammlung.blitz{animation:ew-puls .5s ease-out}#etc-wolke .ew-sammlung.blitz svg rect{fill:currentColor;animation:ew-blatt 1.6s ease-in forwards}@keyframes ew-blatt{0%,18%{fill-opacity:1}28%,36%{fill-opacity:0}46%,72%{fill-opacity:1}100%{fill-opacity:0}}'
 + '#etc-wolke .ew-sammlung.puls{animation:ew-puls .5s ease-out}@keyframes ew-puls{0%{transform:scale(1)}35%{transform:scale(1.16)}100%{transform:scale(1)}}'
 + '#etc-wolke .ew-abgelegt{position:absolute;right:17px;top:46px;color:#6f6f6f;font-size:12px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .5s;background:rgba(255,255,255,.8);padding:3px 12px;border-radius:6px}'
 + '#etc-wolke .ew-spur{position:absolute;left:17px;bottom:14px;color:#6f6f6f;font-size:12px;white-space:nowrap;pointer-events:none;background:rgba(255,255,255,.8);padding:3px 12px 3px 0;border-radius:6px;transition:opacity .25s}#etc-wolke .ew-spur:empty{display:none}html.nacht #etc-wolke .ew-spur{color:#9a9a9a;background:rgba(0,0,0,.72)}#etc-wolke.bau .ew-spur{opacity:0}@media (max-width:1300px){#etc-wolke .ew-spur{bottom:44px}}'
@@ -5095,6 +5095,7 @@ var m = {}, r = cv.getBoundingClientRect(), o = []; ids.forEach(function (i) { m
 for (var i = 0; i < N.length && o.length < 40; i++) { var n = N[i]; if (m[n.id] && n.q && n.sx > 0 && n.sy > 0 && n.sx < W && n.sy < H) o.push({ id: n.id, x: r.left + n.sx, y: r.top + n.sy }); }
 return o;
 },
+frisch: function () { gesText = '\u0001'; sammlungLesen(); },
 sichtbar: function () { return !huelle.hidden && phase !== 'aus' && getComputedStyle(huelle).display !== 'none'; },
 ziel: function () { if (huelle.hidden || phase === 'aus') return null; var b = samK; if (b && b.hidden) b.hidden = false;
 return b && b.getBoundingClientRect().width ? b : null; },
