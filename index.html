@@ -512,6 +512,7 @@ background: repeating-linear-gradient(to bottom, var(--haar) 0 1px, transparent 
 @media (min-width: 801px) { .etc .etc-kopf > .etc-aw-fach-in:not([hidden]) { padding-top: 14px !important; padding-bottom: 14px !important; margin-right: -12px !important; flex-basis: calc(100% + var(--rand) + 12px) !important; width: calc(100% + var(--rand) + 12px) !important; } }
 @media (min-width: 801px) { .etc .etc-liste-bereich > .etc-kopf { padding-right: var(--rand) !important; } .etc .etc-liste-bereich > .etc-kopf .etc-welt-knopf { margin-right: -8px !important; } }
 @media (max-width: 800px) { .etc .etc-aw-knopf-s { width: 32px; height: 32px; } .etc .etc-kopf.etc-aw-mit { padding-top: 14px; row-gap: 14px; } }
+@media (max-width: 800px) { .etc .etc-liste-bereich > .etc-kopf:has(> .etc-aw-fach:not([hidden])) { align-content: flex-start; padding-top: 14px; } }
 @media (min-width: 801px) {
 .etc .etc-liste-bereich > .etc-kopf:has(> .etc-aw-fach-in:not([hidden])), .etc .etc-liste-bereich > .etc-kopf.etc-aw-mit {
 background: linear-gradient(var(--linie), var(--linie)) 0 45px / 100% 1px no-repeat; }
@@ -3492,7 +3493,7 @@ for (var i = 0; i < xs.length; i++) xs[i].textContent = new Array(Math.max(3, Ma
 return sauber(c.textContent);
 }
 function bloecke(k) {
-var b = [], auf = k.querySelector('.etc-auf');
+var b = [], auf = k.querySelector('.etc-auf'), istLit = themaVon(k.getAttribute('data-karte')) === 'literatur';
 Array.prototype.forEach.call(auf.children, function (n) {
 if (n.classList.contains('etc-textblock')) n = n.querySelector('.etc-text') || n;
 if (n.classList.contains('etc-dl')) {
@@ -3507,6 +3508,11 @@ b.push({ abstand: 1 });
 else if (n.classList.contains('etc-bilder')) {   }
 else if (n.classList.contains('etc-text')) {
 Array.prototype.forEach.call(n.children, function (m) {
+if (m.tagName === 'DETAILS' && m.classList.contains('etc-rueck')) {
+var h = m.querySelector('summary h3'), ht = h ? (h.firstChild ? h.firstChild.textContent : txt(h)).trim() : '';
+if (!(istLit && /^quellen/i.test(ht))) return;
+b.push({ t: ht, fett: 1, vor: 2 }); Array.prototype.forEach.call(m.querySelectorAll('li'), function (li) { b.push({ t: txt(li), einzug: 1, eng: 1 }); }); return;
+}
 if (/^H[1-6]$/.test(m.tagName)) b.push({ t: txt(m), fett: 1, vor: /^quellen/i.test(txt(m)) ? 2 : 1 });
 else if (m.tagName === 'UL' || m.tagName === 'OL') Array.prototype.forEach.call(m.children, function (li) { b.push({ t: txt(li), einzug: 1, eng: 1 }); });
 else if (m.classList.contains('tw')) Array.prototype.forEach.call(m.querySelectorAll('tr'), function (tr) { b.push({ t: Array.prototype.map.call(tr.children, txt).join('   '), klein: 1, eng: 1 }); });
