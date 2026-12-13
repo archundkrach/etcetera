@@ -130,6 +130,7 @@ linear-gradient(var(--linie), var(--linie)) 0 45px / 100% 1px no-repeat var(--gr
 .etc-aw-bj-spur input::-moz-range-thumb { pointer-events: none; width: 12px; height: 12px; border-radius: 50%; background: #9a9a9a; border: 0; cursor: pointer; }
 .etc-aw-bj-spur input::-webkit-slider-runnable-track { background: none; } .etc-aw-bj-spur input::-moz-range-track { background: none; }
 .etc-aw-bj-text { white-space: nowrap; font-variant-numeric: tabular-nums; display: inline-block; min-width: 12.5ch; }
+@media (pointer: coarse) { .etc .etc-raster-bild, .etc .etc-raster-bild *, .etc .etc-karte-box canvas, .etc canvas { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; } .etc .etc-raster-bild.etc-lang { transition: opacity .7s; opacity: .55; } }
 @media (pointer: coarse) { .etc .etc-ihalt .etc-thema li[data-id] summary, .etc .etc-ihalt .etc-thema li[data-id] summary * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; } }
 .etc-aw-seite[hidden] { display: none !important; }
 .etc .etc-rueck { margin: 0 !important; } .etc .etc-rueck h3 { margin: 0 !important; } .etc :not(.etc-rueck) + .etc-rueck { margin-top: 1.4em !important; } .etc .etc-rueck + .etc-rueck { margin-top: .55em !important; } .etc .etc-rueck > summary h3 { font-weight: inherit !important; }
@@ -351,6 +352,8 @@ border: 1px solid var(--ink); border-radius: 50%; transition: background-color .
 .etc.etc-zwei-gleit.etc-zeige-sammlung .etc-links { display: block; }
 .etc.etc-zwei-gleit .etc-tafel-bereich { position: absolute; top: 0; left: 100%; width: 100%; }
 .etc.etc-wischt .etc-tafel-bereich { display: flex; height: 100%; } .etc.etc-wischt .etc-links { display: block; }
+.etc.etc-wischt .etc-ihalt, .etc.etc-wischt .etc-tafel { overflow: hidden !important; }
+.etc.etc-zwei-gleit .etc-tafel-bereich { box-shadow: -1px 0 0 var(--linie); }
 .etc .etc-seiten.etc-zwei .etc-punkt::after { background: none; transition: none; }
 .etc .etc-punkt-wandert { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); pointer-events: none; }
 .etc .etc-hinweis-zwei { padding: 16px calc(var(--rand) + 34px) 4px var(--rand); }
