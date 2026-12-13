@@ -219,12 +219,12 @@ background: none; border: 0; cursor: pointer; }
 .etc .etc-raster-bild:nth-child(4n+2) { max-width: 72%; }
 .etc .etc-raster-bild:nth-child(4n+3) { max-width: 86%; }
 .etc .etc-raster-bild:nth-child(4n) { max-width: 58%; }
-.etc .etc-raster-bild:hover img { opacity: .82; }
+@media (hover: hover) { .etc .etc-raster-bild:hover img { opacity: .82; } }
 .etc .etc-raster-nr { position: absolute; top: 0; left: 0; padding: 1px 6px; background: var(--ink); color: var(--grund); font-variant-numeric: tabular-nums; }
 .etc .etc-raster-nr:empty { display: none; }
 .etc .etc-raster-bild.etc-auf-tafel img { outline: 1px solid var(--ink); outline-offset: -1px; }
 .etc .etc-raster-ti { display: block; width: 0; min-width: 100%; padding-top: 3px; color: var(--grau); font-weight: 250; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; }
-.etc .etc-raster-bild:hover .etc-raster-ti { opacity: 1; }
+@media (hover: hover) { .etc .etc-raster-bild:hover .etc-raster-ti { opacity: 1; } }
 
 .etc .etc-tafel-bereich { min-height: 0; display: flex; flex-direction: column; }
 .etc .etc-tafel-kopf { justify-content: space-between; }
@@ -2675,7 +2675,7 @@ cv.addEventListener('pointerdown', function (ev) {
 finger[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
 var f = fl();
 if (f.length >= 2) { kRingWeg(); pinch = { d: Math.hypot(f[0].x - f[1].x, f[0].y - f[1].y) || 1, z: z }; pan = null; moved = true; return; }
-moved = false; druck = treffer(ev); clearTimeout(kLang); if (kRing) { kRing.weg(); kRing = null; } if (ev.pointerType === 'touch' && druck >= 0) { var kd = druck; kRing = ring(ev.clientX, ev.clientY, 700); kLang = setTimeout(function () { if (!moved && druck === kd && !pinch) { druck = -1; if (kRing) { kRing.weg(true); kRing = null; } langOeffne(P[kd].id); } }, 700); }    druckC = druck <= -2 && CL[-2 - druck] ? CL[-2 - druck].m.slice() : null; pan = { sx: ev.clientX, sy: ev.clientY, ox: ox, oy: oy, f: ev.pointerType === 'touch' ? 1.6 : 1 };
+moved = false; druck = treffer(ev); clearTimeout(kLang);     druckC = druck <= -2 && CL[-2 - druck] ? CL[-2 - druck].m.slice() : null; pan = { sx: ev.clientX, sy: ev.clientY, ox: ox, oy: oy, f: ev.pointerType === 'touch' ? 1.6 : 1 };
 if (cv.setPointerCapture) cv.setPointerCapture(ev.pointerId);
 });
 cv.addEventListener('pointermove', function (ev) {
@@ -3277,9 +3277,6 @@ var langRing = null;
 function langAus(fertig) { clearTimeout(langT); langT = null; if (langZ) langZ.classList.remove('etc-lang'); langZ = null; if (langRing) { langRing.weg(fertig === true); langRing = null; } }
 ihalt.addEventListener('touchstart', function (ev) {
 if (!schmal() || ev.touches.length !== 1) return;
-var rb = ev.target.closest && ev.target.closest('.etc-raster-bild');
-if (rb) { var bid = rb.getAttribute('data-id'); langAus(); langZ = rb; langP = [ev.touches[0].clientX, ev.touches[0].clientY]; rb.classList.add('etc-lang'); langRing = ring(langP[0], langP[1], 700);
-langT = setTimeout(function () { langAus(true); langOeffne(bid); }, 700); return; }
 var s = ev.target.closest && ev.target.closest('summary'); if (!s) return;
 var zeile = s.parentNode.parentNode, zid = zeile.getAttribute('data-id'); if (!zid) return;
 langAus(); langZ = zeile; langP = [ev.touches[0].clientX, ev.touches[0].clientY]; zeile.classList.add('etc-lang');
