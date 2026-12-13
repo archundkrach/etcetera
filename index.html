@@ -3869,7 +3869,8 @@ if (HANDY) stil.textContent += '#etc-wolke{touch-action:none;-webkit-user-select
 + '#etc-wolke .ew-hinweis{white-space:normal;width:max-content;max-width:calc(100% - 36px);box-sizing:border-box;text-align:center;bottom:calc(14px + env(safe-area-inset-bottom))}'
 + '#etc-wolke .ew-abgelegt{white-space:normal;max-width:calc(100% - 36px);box-sizing:border-box}'
 + '#etc-wolke .ew-spur{left:50%;transform:translateX(-50%);padding:3px 12px;bottom:calc(18px + env(safe-area-inset-bottom));transition:opacity .25s,bottom .4s}'
-+ '#etc-wolke:has(.ew-hinweis:not(.weg)) .ew-spur{bottom:calc(64px + env(safe-area-inset-bottom))}';
++ '#etc-wolke:has(.ew-hinweis:not(.weg)) .ew-spur{bottom:calc(64px + env(safe-area-inset-bottom))}'
++ '#etc-wolke .ew-ganz{bottom:calc(52px + env(safe-area-inset-bottom))}#etc-wolke:has(.ew-hinweis:not(.weg)) .ew-ganz{bottom:calc(98px + env(safe-area-inset-bottom))}';
 document.head.appendChild(stil);
 var cv = huelle.querySelector('canvas'), ctx = cv.getContext('2d');
 var W = 0, H = 0, dpr = 1, GRUND = '255,255,255', TINTE = '0,0,0';
@@ -4030,13 +4031,18 @@ weitCy = mitteY * hi / F / cp;
 weitMerk = [key, hi, weitCy]; return hi;
 }
 function achsen(k) { var cy = Math.cos(k.yaw), sy = Math.sin(k.yaw), cp = Math.cos(k.pitch), sp = Math.sin(k.pitch); return { R: [cy, 0, -sy], U: [-sy * sp, cp, -cy * sp], D: [sy * cp, sp, cy * cp] }; }
+var kY = NaN, kP = NaN, kcy = 1, ksy = 0, kcp = 1, ksp = 0;
+function kWinkel() { if (cam.yaw !== kY) { kY = cam.yaw; kcy = Math.cos(kY); ksy = Math.sin(kY); } if (cam.pitch !== kP) { kP = cam.pitch; kcp = Math.cos(kP); ksp = Math.sin(kP); } }
 function kamera(x, y, z) {
-x -= cam.cx; y -= cam.cy; z -= cam.cz;
-var c = Math.cos(cam.yaw), s = Math.sin(cam.yaw), x1 = x * c - z * s, z1 = x * s + z * c;
-c = Math.cos(cam.pitch); s = Math.sin(cam.pitch);
-return [x1, y * c - z1 * s, y * s + z1 * c + cam.dist];
+x -= cam.cx; y -= cam.cy; z -= cam.cz; kWinkel();
+var x1 = x * kcy - z * ksy, z1 = x * ksy + z * kcy;
+return [x1, y * kcp - z1 * ksp, y * ksp + z1 * kcp + cam.dist];
 }
-function proj(x, y, z) { var k = kamera(x, y, z); if (k[2] < 60) return null; var m = F / k[2]; return [MX + k[0] * m, H / 2 + k[1] * m, m, k[2]]; }
+function proj(x, y, z) {
+x -= cam.cx; y -= cam.cy; z -= cam.cz; kWinkel();
+var x1 = x * kcy - z * ksy, z1 = x * ksy + z * kcy, y2 = y * kcp - z1 * ksp, z2 = y * ksp + z1 * kcp + cam.dist;
+if (z2 < 60) return null; var m = F / z2; return [MX + x1 * m, H / 2 + y2 * m, m, z2];
+}
 function ganz() { ziel.dist = weit(); ziel.pitch = -.12; ziel.cx = ziel.cz = 0; ziel.cy = weitCy; weg = 0; tief = 0; }
 function zuDenProjekten() {
 var s = [0, 0, 0], z = 0; N.forEach(function (n) { if (n.pr) { s[0] += NETZ[n.i][0]; s[1] += NETZ[n.i][1]; s[2] += NETZ[n.i][2]; z++; } });
@@ -4505,7 +4511,7 @@ for (var k in ziel) cam[k] += (ziel[k] - cam[k]) * zu(jetzt < eile ? .22 : .1);
 flink = Math.abs(ziel.dist - cam.dist) > 30 || Math.abs(ziel.yaw - cam.yaw) > .015 || Math.abs(ziel.pitch - cam.pitch) > .015 || Math.abs(ziel.cx - cam.cx) + Math.abs(ziel.cy - cam.cy) + Math.abs(ziel.cz - cam.cz) > 30;
 var sichtbar = 0, bw = W, eilig = jetzt < eile; lSicht = 0;
 for (i = 0; i < N.length; i++) {
-n = N[i]; var u = kl((jetzt - n.t0) / n.dau, 0, 1), e = weich(u);
+n = N[i]; var u = kl((jetzt - n.t0) / n.dau, 0, 1), e = weich(u); if (u < 1) bewegtBis = jetzt + 300;
 for (var j = 0; j < 5; j++) n.p[j] = n.von[j] + (n.nach[j] - n.von[j]) * e;
 if (u > 0 && u < 1) n.p[2] += Math.sin(Math.PI * e) * n.bogen * .18;
 if (!ruhig) { var sw = (sel >= 0 && (n.i === sel || nachbar[n.i]) ? 2 : n.a >= 0 ? 7 : 3.5) * (1 - n.hs), sph = jetzt / 1000 * n.sf + n.sp; n.p[0] += Math.sin(sph) * sw; n.p[1] += Math.cos(sph * .83 + 1) * sw; n.p[2] += Math.sin(sph * .61 + 2) * sw; }
@@ -4538,10 +4544,10 @@ var lx = b.sx - a.sx, ly = b.sy - a.sy, lang = kl(1 - (Math.sqrt(lx * lx + ly * 
 if (aa < .012 && ab < .012) return;
 if ((aa > .03 || ab > .03) && Math.max(a.sx, b.sx) > 0 && Math.min(a.sx, b.sx) < W && Math.max(a.sy, b.sy) > 0 && Math.min(a.sy, b.sy) < H) lSicht++;
 var lw = Math.round(kl(F * 2 / (a.q[3] + b.q[3]), .5, 1.25) * 4);
-var c = bogenK(e, a, b);
-if (Math.abs(aa - ab) < .035) linie(lw, (aa + ab) / 2, a.sx, a.sy, c[0], c[1], b.sx, b.sy);
+var c0 = (a.sx + b.sx) / 2, c1 = (a.sy + b.sy) / 2;
+if (Math.abs(aa - ab) < .035) linie(lw, (aa + ab) / 2, a.sx, a.sy, c0, c1, b.sx, b.sy);
 else {
-var c1x = (a.sx + c[0]) / 2, c1y = (a.sy + c[1]) / 2, c2x = (c[0] + b.sx) / 2, c2y = (c[1] + b.sy) / 2, mx = (c1x + c2x) / 2, my = (c1y + c2y) / 2;
+var c1x = (a.sx + c0) / 2, c1y = (a.sy + c1) / 2, c2x = (c0 + b.sx) / 2, c2y = (c1 + b.sy) / 2, mx = (c1x + c2x) / 2, my = (c1y + c2y) / 2;
 linie(lw, aa * .8 + ab * .2, a.sx, a.sy, c1x, c1y, mx, my); linie(lw, ab * .8 + aa * .2, mx, my, c2x, c2y, b.sx, b.sy);
 }
 });
@@ -4908,7 +4914,12 @@ if (huelle.parentNode) huelle.parentNode.removeChild(huelle);
 huelle.classList.remove('bau'); cv.classList.remove('zieht', 'zeigt');
 sel = -1; folge = false; nachbar = {};
 }
-function runde() { lauf = requestAnimationFrame(runde); try { if (phase !== 'aus') zeichne(0); } catch (e) { schluss(); frei(); } }
+var halbBild = false, bewegtBis = 0;
+function leerlauf(t) {
+return phase === 'wolke' && !bau && !zieht && !flink && sel < 0 && hov < 0 && tast < 0 && fingerZahl === 0 && t - letzteRegung > 2600 && t > bewegtBis && t > eile && t > flugBis
+&& Math.abs(schwung[0]) + Math.abs(schwung[1]) < .08;
+}
+function runde() { lauf = requestAnimationFrame(runde); try { if (phase !== 'aus') { var t = performance.now(); if (leerlauf(t) && (halbBild = !halbBild)) return; zeichne(0); } } catch (e) { schluss(); frei(); } }
 
 function groesse() { dpr = Math.min(window.devicePixelRatio || 1, SAFARI ? 1.5 : 2); W = window.innerWidth; H = window.innerHeight; if (cv.width !== Math.floor(W * dpr) || cv.height !== Math.floor(H * dpr)) { cv.width = W * dpr; cv.height = H * dpr; }    masse(); if (phase === 'wolke' && sel < 0 && !weg) ziel.dist = weit(); }
 function zeige(vonDerSeite, zuegig) {
@@ -4944,11 +4955,13 @@ if (AW && AW.an()) inselnBald();
 
 var angefasst = false, EINST = '', ganzK = document.createElement('button');
 ganzK.type = 'button'; ganzK.className = 'ew-ganz'; ganzK.textContent = 'ganze wolke'; ganzK.hidden = true; huelle.appendChild(ganzK);
-ganzK.addEventListener('click', function (ev) { ev.stopPropagation(); if (sel >= 0) abwahl(); uebersicht(); ganzK.hidden = true; });
+ganzK.addEventListener('click', function (ev) { ev.stopPropagation(); if (sel >= 0) abwahl();
+if (filterAn || weiter.value || (AW && AW.an())) { if (AW && AW.an()) AW.leer(); sucheLeer(); ganzK.hidden = true; setTimeout(ganz, 0); return; }
+uebersicht(); ganzK.hidden = true; });
 ['pointerdown', 'wheel', 'keydown', 'touchstart'].forEach(function (t) { huelle.addEventListener(t, function () { if (!angefasst) { angefasst = true; if (trefferK.textContent === EINST) trefferK.textContent = ''; } }, { passive: true }); });
 setInterval(function () {
 if (phase !== 'wolke') return;
-if (HANDY) ganzK.hidden = !(sel >= 0 || ziel.dist < weit() * .55);
+if (HANDY) ganzK.hidden = !(sel >= 0 || ziel.dist < weit() * .55 || filterAn || (AW && AW.an()));
 }, 400);
 function regung() { letzteRegung = performance.now(); if (!hinweisZeit) hinweisZeit = setTimeout(function () { hinweis.classList.add('weg'); }, 7000); }
 function trifft(n, x, y) { var b = n.box; return b && x >= b[0] && x <= b[0] + b[2] && y >= b[1] && y <= b[1] + b[3]; }
