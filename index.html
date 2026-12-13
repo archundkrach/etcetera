@@ -3721,7 +3721,7 @@ var a = f.animate([
 { duration: T, delay: (Q.length - 1 - i) * ST * .4 + i * ST * .6, easing: 'cubic-bezier(.4,0,.3,1)', fill: 'both' });
 a.onfinish = function () { f.remove(); };
 });
-var d0 = (Q.length - 1) * ST * .4, d1 = (Q.length - 1) * ST * .6; T = T * .9 + (Math.min(d0, d1) + Math.max(d0, d1)) / 2;
+T = T * .96 + (Q.length - 1) * ST * .6;
 setTimeout(function () { zielEl.classList.remove('etc-puls', 'puls'); void zielEl.offsetWidth; var wz = zielEl.classList.contains('ew-sammlung'); if (wz && window.etcWolke.frisch) { window.etcWolke.frisch(); zielEl = window.etcWolke.ziel() || zielEl; } zielEl.classList.remove('blitz'); void zielEl.offsetWidth; zielEl.classList.add(wz ? 'blitz' : 'etc-puls'); if (wz) { var ze = zielEl; setTimeout(function () { ze.classList.remove('blitz'); }, 1700); } }, T);
 }
 window.etcSeite = { legeAlle: function (ids, von) { if (von) flug(ids, von); LISTE = ids.map(wer).filter(function (id, i, l) { return EIN[id] && l.indexOf(id) === i; }); neuAb = 0; var k = 0; do neuLegen(); while (neuAb < LISTE.length && ++k < 60);    tafelEl.scrollTop = 0; if (schmal() && !(window.etcWolke && window.etcWolke.sichtbar && window.etcWolke.sichtbar())) setTimeout(function () { zeigeSammlung(true); }, 1500); },
@@ -3816,8 +3816,8 @@ stil.textContent = '#etc-wolke{position:fixed;inset:0;z-index:950;font:14px/1.45
 + '#etc-wolke .ew-sammlung{position:absolute;right:17px;top:9px;line-height:26px;box-sizing:border-box;width:28px;height:28px;display:flex;align-items:center;justify-content:center;padding:0!important;border:1px solid #c8c8c8!important;border-radius:6px;background:rgba(255,255,255,.35)!important;color:#000!important;font-variant-numeric:tabular-nums;transition:opacity .25s}'
 + '#etc-wolke .ew-sammlung svg,.ew-stapel svg{display:block;flex:0 0 auto}#etc-wolke .ew-sammlung .ew-zahl,.ew-stapel .ew-zahl{display:inline-block;font-size:7.5px;line-height:1;vertical-align:top;margin:2px 0 0 0;letter-spacing:.02em;overflow:hidden;white-space:nowrap}'
 + '#etc-wolke .ew-sammlung[hidden]{display:none}html.nacht #etc-wolke .ew-sammlung{background:rgba(255,255,255,.2)!important;color:#fff!important;border-color:rgba(255,255,255,.38)!important}'
-+ '#etc-wolke .ew-geleert{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:70;padding:6px 14px;border-radius:999px;background:rgba(0,0,0,.82);color:#fff;font-size:13px;pointer-events:none;transition:opacity .5s}#etc-wolke .ew-geleert.weg{opacity:0}html.nacht #etc-wolke .ew-geleert{background:rgba(255,255,255,.9);color:#000}'
-+ '#etc-wolke .ew-sammlung.blitz{animation:ew-puls .5s ease-out}#etc-wolke .ew-sammlung.blitz svg rect{fill:currentColor;animation:ew-blatt 1.6s ease-in forwards}@keyframes ew-blatt{0%,18%{fill-opacity:1}28%,36%{fill-opacity:0}46%,72%{fill-opacity:1}100%{fill-opacity:0}}'
++ '#etc-wolke .ew-geleert{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:70;padding:6px 14px;border-radius:999px;background:rgba(0,0,0,.82);color:#fff;font-size:13px;pointer-events:none;transition:opacity .5s}#etc-wolke .ew-geleert.weg{opacity:0}#etc-wolke .ew-geleert.fragt{pointer-events:auto}#etc-wolke .ew-geleert button{font:inherit;color:inherit;background:none;border:0;padding:2px 4px;text-decoration:underline;text-underline-offset:2px;cursor:pointer}html.nacht #etc-wolke .ew-geleert{background:rgba(255,255,255,.9);color:#000}'
++ '#etc-wolke .ew-sammlung.blitz{animation:ew-puls .5s ease-out}#etc-wolke .ew-sammlung.blitz svg rect{fill:currentColor;animation:ew-blatt 1.1s ease-in forwards}@keyframes ew-blatt{0%,55%{fill-opacity:1}100%{fill-opacity:0}}'
 + '#etc-wolke .ew-sammlung.puls{animation:ew-puls .5s ease-out}@keyframes ew-puls{0%{transform:scale(1)}35%{transform:scale(1.16)}100%{transform:scale(1)}}'
 + '#etc-wolke .ew-abgelegt{position:absolute;right:17px;top:46px;color:#6f6f6f;font-size:12px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .5s;background:rgba(255,255,255,.8);padding:3px 12px;border-radius:6px}'
 + '#etc-wolke .ew-spur{position:absolute;left:17px;bottom:14px;color:#6f6f6f;font-size:12px;white-space:nowrap;pointer-events:none;background:rgba(255,255,255,.8);padding:3px 12px 3px 0;border-radius:6px;transition:opacity .25s}#etc-wolke .ew-spur:empty{display:none}html.nacht #etc-wolke .ew-spur{color:#9a9a9a;background:rgba(0,0,0,.72)}#etc-wolke.bau .ew-spur{opacity:0}@media (max-width:1300px){#etc-wolke .ew-spur{bottom:44px}}'
@@ -4972,12 +4972,23 @@ clearTimeout(langZeit); if (unter(ev.clientX, ev.clientY) < 0) { var zz = zieht;
 });
 var langZeit = 0;
 function allesLeer() {
-if (AW && AW.an()) AW.leer(); sucheLeer();
-var a = api(); if (a && a.leeren) a.leeren();
 try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {}
-var t = document.createElement('div'); t.className = 'ew-geleert'; t.textContent = 'auswahl und sammlung geleert'; huelle.appendChild(t);
-setTimeout(function () { t.classList.add('weg'); }, 1300); setTimeout(function () { t.remove(); }, 1800);
+var a = api(), n = a && a.liegt ? a.liegt().length : 0, alt = huelle.querySelector('.ew-geleert'); if (alt) alt.remove();
+var t = document.createElement('div'); t.className = 'ew-geleert'; huelle.appendChild(t);
+function weg(ms) { setTimeout(function () { t.classList.add('weg'); }, ms); setTimeout(function () { t.remove(); }, ms + 500); }
+function tun() {
+if (AW && AW.an()) AW.leer(); sucheLeer(); if (a && a.leeren) a.leeren();
+t.textContent = 'auswahl und sammlung geleert'; t.classList.remove('fragt'); weg(1300);
 setTimeout(function () { gesText = '\u0001'; sammlungLesen(); ganz(); }, 0);
+}
+if (n <= 20) { tun(); return; }
+t.classList.add('fragt'); t.innerHTML = 'alle ' + n + ' leeren? ';
+var ja = document.createElement('button'), nein = document.createElement('button'); ja.type = nein.type = 'button'; ja.textContent = 'ja'; nein.textContent = 'nein';
+t.appendChild(ja); t.appendChild(document.createTextNode(' · ')); t.appendChild(nein);
+function zu(ev) { if (t.contains(ev.target)) return; document.removeEventListener('pointerdown', zu, true); t.remove(); }
+setTimeout(function () { document.addEventListener('pointerdown', zu, true); }, 0);
+ja.addEventListener('click', function (ev) { ev.stopPropagation(); document.removeEventListener('pointerdown', zu, true); tun(); });
+nein.addEventListener('click', function (ev) { ev.stopPropagation(); document.removeEventListener('pointerdown', zu, true); t.remove(); });
 }
 cv.addEventListener('pointermove', function (ev) {
 if (phase !== 'wolke') return;
