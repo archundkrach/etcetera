@@ -3726,6 +3726,7 @@ setTimeout(function () { zielEl.classList.remove('etc-puls', 'puls'); void zielE
 }
 window.etcSeite = { legeAlle: function (ids, von) { if (von) flug(ids, von); LISTE = ids.map(wer).filter(function (id, i, l) { return EIN[id] && l.indexOf(id) === i; }); neuAb = 0; var k = 0; do neuLegen(); while (neuAb < LISTE.length && ++k < 60);    tafelEl.scrollTop = 0; if (schmal() && !(window.etcWolke && window.etcWolke.sichtbar && window.etcWolke.sichtbar())) setTimeout(function () { zeigeSammlung(true); }, 1500); },
 ordner: ordnerLesen, ordnerSetze: ordnerSchreiben, adr: function (id) { return ADR[id] || id; }, idVon: ordnerId, lege: tafel, nimm: function (id) { nimmKarte(wer(id)); }, liegt: function () { return aufTafel.slice(); }, oben: function () { var k = tafelEl.querySelector('[data-karte]'); return k ? k.getAttribute('data-karte') : null; }, wer: wer, ansicht: function () { return ansicht; }, zeige: waehle, welten: hatPr, zeichen: function (t, ms) { zeichenNach(t, hatPr || wolkeHandy, ms); }, unten: hinweisKarte,
+leeren: function () { sammlungLeeren(); },
 sammlung: function (an, still) { zeigeSammlung(!!an); if (still) root.classList.remove('etc-rein-r', 'etc-rein-l'); },
 zweiSeiten: zweiSeiten,
 graphLage: function () { return ansicht === 'graph' && graphen.netz && graphen.netz._lage ? graphen.netz._lage() : null; },
@@ -3790,8 +3791,8 @@ var BER = ['wissen', 'bauwerke', 'büros', 'literatur', 'personen', 'bewegungen'
 var FONT = '"Commissioner Flare", system-ui, sans-serif', NAH = 420;
 var huelle = document.createElement('div'); huelle.id = 'etc-wolke';
 huelle.innerHTML = '<canvas><\/canvas><div class="ew-bau"><\/div><button type="button" class="ew-welt"><\/button><input type="text" class="ew-weiter" placeholder="suchen" aria-label="in der wolke suchen" autocomplete="off" spellcheck="false"><span class="ew-treffer"><\/span><button type="button" class="ew-sammlung" hidden title="zur Sammlung auf der Seite"><\/button><div class="ew-abgelegt"><\/div><div class="ew-spur"><\/div>'
-+ '<div class="ew-hinweis">' + (HANDY ? 'ziehen dreht · aufziehen fährt hinein bis zur seite · tippen zeigt verbindungen, zweites tippen sammelt'
-: 'zwei finger wandern hoch und runter, seitlich drehen sie · aufziehen fährt hinein, bis hinunter zur seite · ziehen dreht · klick zeigt verbindungen, zweiter klick legt in die sammlung') + '<\/div>';
++ '<div class="ew-hinweis">' + (HANDY ? 'ziehen dreht · aufziehen fährt hinein bis zur seite · tippen zeigt verbindungen, zweites tippen sammelt · lange daneben drücken leert alles'
+: 'zwei finger wandern hoch und runter, seitlich drehen sie · aufziehen fährt hinein, bis hinunter zur seite · ziehen dreht · klick zeigt verbindungen, zweiter klick legt in die sammlung · lange daneben drücken leert alles') + '<\/div>';
 var stil = document.createElement('style');
 stil.textContent = '#etc-wolke{position:fixed;inset:0;z-index:950;font:14px/1.45 "Commissioner Flare",system-ui,sans-serif;color:#000;-webkit-font-smoothing:antialiased;overscroll-behavior:none}'
 + 'html.nacht #etc-wolke{color:#fff}'
@@ -3815,6 +3816,7 @@ stil.textContent = '#etc-wolke{position:fixed;inset:0;z-index:950;font:14px/1.45
 + '#etc-wolke .ew-sammlung{position:absolute;right:17px;top:9px;line-height:26px;box-sizing:border-box;width:28px;height:28px;display:flex;align-items:center;justify-content:center;padding:0!important;border:1px solid #c8c8c8!important;border-radius:6px;background:rgba(255,255,255,.35)!important;color:#000!important;font-variant-numeric:tabular-nums;transition:opacity .25s}'
 + '#etc-wolke .ew-sammlung svg,.ew-stapel svg{display:block;flex:0 0 auto}#etc-wolke .ew-sammlung .ew-zahl,.ew-stapel .ew-zahl{display:inline-block;font-size:7.5px;line-height:1;vertical-align:top;margin:2px 0 0 0;letter-spacing:.02em;overflow:hidden;white-space:nowrap}'
 + '#etc-wolke .ew-sammlung[hidden]{display:none}html.nacht #etc-wolke .ew-sammlung{background:rgba(255,255,255,.2)!important;color:#fff!important;border-color:rgba(255,255,255,.38)!important}'
++ '#etc-wolke .ew-geleert{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:70;padding:6px 14px;border-radius:999px;background:rgba(0,0,0,.82);color:#fff;font-size:13px;pointer-events:none;transition:opacity .5s}#etc-wolke .ew-geleert.weg{opacity:0}html.nacht #etc-wolke .ew-geleert{background:rgba(255,255,255,.9);color:#000}'
 + '#etc-wolke .ew-sammlung.blitz{animation:ew-puls .5s ease-out}#etc-wolke .ew-sammlung.blitz svg rect{fill:currentColor;animation:ew-blatt 1.6s ease-in forwards}@keyframes ew-blatt{0%,18%{fill-opacity:1}28%,36%{fill-opacity:0}46%,72%{fill-opacity:1}100%{fill-opacity:0}}'
 + '#etc-wolke .ew-sammlung.puls{animation:ew-puls .5s ease-out}@keyframes ew-puls{0%{transform:scale(1)}35%{transform:scale(1.16)}100%{transform:scale(1)}}'
 + '#etc-wolke .ew-abgelegt{position:absolute;right:17px;top:46px;color:#6f6f6f;font-size:12px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .5s;background:rgba(255,255,255,.8);padding:3px 12px;border-radius:6px}'
@@ -4966,7 +4968,17 @@ if (phase !== 'wolke' || ev.button) return;
 if (ev.pointerType === 'touch' && fingerAn(ev)) return;
 schwung = [0, 0]; zieht = { x: ev.clientX, y: ev.clientY, weg: 0 }; try { cv.setPointerCapture(ev.pointerId); } catch (e) {}
 cv.classList.add('zieht'); regung();
+clearTimeout(langZeit); if (unter(ev.clientX, ev.clientY) < 0) { var zz = zieht; langZeit = setTimeout(function () { if (zieht === zz && zz.weg < 10 && phase === 'wolke') { zz.weg = 1e4; allesLeer(); } }, 750); }
 });
+var langZeit = 0;
+function allesLeer() {
+if (AW && AW.an()) AW.leer(); sucheLeer();
+var a = api(); if (a && a.leeren) a.leeren();
+try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {}
+var t = document.createElement('div'); t.className = 'ew-geleert'; t.textContent = 'auswahl und sammlung geleert'; huelle.appendChild(t);
+setTimeout(function () { t.classList.add('weg'); }, 1300); setTimeout(function () { t.remove(); }, 1800);
+setTimeout(function () { gesText = '\u0001'; sammlungLesen(); ganz(); }, 0);
+}
 cv.addEventListener('pointermove', function (ev) {
 if (phase !== 'wolke') return;
 if (ev.pointerType === 'touch' && fingerZug(ev)) return;
@@ -4980,7 +4992,7 @@ hov = unter(ev.clientX, ev.clientY); cv.classList.toggle('zeigt', hov >= 0);
 });
 cv.addEventListener('pointerup', function (ev) {
 if (ev.pointerType === 'touch' && fingerAb(ev)) return;
-var z = zieht; zieht = null; cv.classList.remove('zieht'); if (phase !== 'wolke' || !z || z.weg > (ev.pointerType === 'touch' ? 12 : 6)) return;
+clearTimeout(langZeit); var z = zieht; zieht = null; cv.classList.remove('zieht'); if (phase !== 'wolke' || !z || z.weg > (ev.pointerType === 'touch' ? 12 : 6)) return;
 schwung = [0, 0];
 if (sel < 0 && inselKlick(ev.clientX, ev.clientY)) return;
 var i = unter(ev.clientX, ev.clientY), a = api();
@@ -4995,7 +5007,7 @@ else if (sel >= 0 && ev.pointerType === 'touch' && !nachbar[i]) abwahl(true);
 else waehle(i);
 });
 cv.addEventListener('pointerleave', function () { if (!zieht) hov = -1; });
-cv.addEventListener('pointercancel', function () { zieht = null; fingerWeg(); cv.classList.remove('zieht'); });
+cv.addEventListener('pointercancel', function () { clearTimeout(langZeit); zieht = null; fingerWeg(); cv.classList.remove('zieht'); });
 if (HANDY) huelle.addEventListener('touchmove', function (ev) { if (ev.target !== weiter && !(ev.target.closest && ev.target.closest('.etc-aw-fach'))) ev.preventDefault(); }, { passive: false });
 var doppelZuletzt = 0, tippLeer = null;
 function doppelLeer(x, y) { if (phase !== 'wolke' || unter(x, y) >= 0) return;
