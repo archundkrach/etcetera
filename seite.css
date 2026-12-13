@@ -251,6 +251,7 @@ grid-auto-flow: row dense; align-content: start; }
 .etc .etc-neu-satz { margin-top: 1.2em; } .etc .etc-neu-satz + .etc-neu-satz { margin-top: .6em; }
 .etc .etc-neu-titel { text-decoration-color: var(--grau); text-align: left; }
 .etc .etc-neu-misch { text-decoration: none; color: var(--grau); }
+.etc .etc-neu-zwei { display: flex; gap: 1.4em; margin-top: 1.6em; }
 @keyframes etc-da { from { background: rgba(0,0,0,.06); } to { background: transparent; } }
 
 .etc .etc-tafel-leer { grid-column: 1 / -1; padding: 20px var(--rand) 40px calc(var(--rand) + var(--pos) + 16px); max-width: calc(48ch + 120px); }

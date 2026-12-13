@@ -255,6 +255,7 @@ grid-auto-flow: row dense; align-content: start; }
 .etc .etc-neu-satz { margin-top: 1.2em; } .etc .etc-neu-satz + .etc-neu-satz { margin-top: .6em; }
 .etc .etc-neu-titel { text-decoration-color: var(--grau); text-align: left; }
 .etc .etc-neu-misch { text-decoration: none; color: var(--grau); }
+.etc .etc-neu-zwei { display: flex; gap: 1.4em; margin-top: 1.6em; }
 @keyframes etc-da { from { background: rgba(0,0,0,.06); } to { background: transparent; } }
 
 .etc .etc-tafel-leer { grid-column: 1 / -1; padding: 20px var(--rand) 40px calc(var(--rand) + var(--pos) + 16px); max-width: calc(48ch + 120px); }
@@ -2964,9 +2965,16 @@ liste.forEach(function (id, n) { var b = el('button', 'etc-neu-knopf etc-neu-tit
 if (neuMisch) { var m = el('button', 'etc-neu-knopf etc-neu-misch', '↻'); m.type = 'button'; m.setAttribute('aria-label', 'neu mischen'); m.addEventListener('click', neuMisch); p.appendChild(document.createTextNode(' ')); p.appendChild(m); }
 return p;
 };
+if (!schmal()) {
+var zw = el('p', 'etc-neu-zeile etc-neu-satz etc-neu-zwei'), k1 = el('button', 'etc-neu-knopf etc-neu-start', 'neueste'), k2 = el('button', 'etc-neu-knopf etc-neu-start', 'zufällig'); k1.type = k2.type = 'button';
+k1.addEventListener('click', function () { LISTE = NEU; neuAb = 0; neuLegen(); });
+k2.addEventListener('click', function () { var mm = gut.slice(); for (var i = mm.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = mm[i]; mm[i] = mm[j]; mm[j] = t; } LISTE = mm; neuAb = 0; neuLegen(); });
+zw.appendChild(k1); zw.appendChild(k2); leer.appendChild(zw);
+} else {
 leer.appendChild(satz('Neu', gut.slice(0, 4), function () { LISTE = NEU; neuAb = 0; neuLegen(); }));
 if (!window.__etcMisch || window.__etcMisch.length !== gut.length) { var mm = gut.slice(); for (var i = mm.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = mm[i]; mm[i] = mm[j]; mm[j] = t; } window.__etcMisch = mm; }
 leer.appendChild(satz('Zufällig', window.__etcMisch.slice(0, 3), function () { LISTE = window.__etcMisch.slice(); neuAb = 0; neuLegen(); }, function () { window.__etcMisch = null; aktualisiere(); }));
+}
 }
 tafelEl.appendChild(leer);
 }
