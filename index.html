@@ -492,15 +492,19 @@ background: none; border: 0; border-radius: 0; box-shadow: none; font-size: inhe
 .etc .etc-aw-seite .etc-aw-chip, .etc .etc-aw-seite .etc-aw-chip.etc-aw-o { height: 35px !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; line-height: 35px !important; color: var(--ink) !important; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .etc .etc-aw-seite .etc-aw-chip i { font-size: 15px !important; margin-left: 5px !important; color: var(--grau); display: inline-block; text-decoration: none; }
 .etc .etc-aw-seite { column-gap: 16px !important; }
-.etc .etc-aw-seite .etc-aw-chip, .etc .etc-aw-seite .etc-aw-chip.etc-aw-o { height: 27px !important; line-height: 25px !important; margin: 4px 0 !important; padding: 0 10px 0 12px !important; border: 1px solid rgba(0,0,0,.28) !important; border-radius: 13.5px !important; text-decoration: none !important; box-sizing: border-box; }
-.etc .etc-aw-seite .etc-aw-chip:hover { border-color: var(--ink) !important; }
-.etc .etc-aw-seite .etc-aw-chip.etc-aw-rein { border-style: dashed !important; padding: 0 12px !important; }
-html.nacht .etc .etc-aw-seite .etc-aw-chip { border-color: rgba(255,255,255,.32) !important; }
-html.nacht .etc .etc-aw-seite .etc-aw-chip:hover { border-color: #fff !important; }
+.etc .etc-aw-seite .etc-aw-chip, .etc .etc-aw-seite .etc-aw-chip.etc-aw-o { height: 27px !important; line-height: 17px !important; margin: 4px 0 !important; padding: 4px 12px !important; border: 1px solid transparent !important; border-radius: 13px !important; background: rgba(0,0,0,.075) !important; color: #000 !important; font-size: 12.5px !important; text-decoration: none !important; box-sizing: border-box; }
+.etc .etc-aw-seite .etc-aw-chip small { font-size: 10.5px !important; opacity: .5; color: inherit !important; margin-left: 4px; }
+.etc .etc-aw-seite .etc-aw-chip i { font-size: 12.5px !important; margin-left: 6px !important; opacity: .4; color: inherit !important; }
+.etc .etc-aw-seite .etc-aw-chip:hover i { opacity: 1; }
+.etc .etc-aw-seite .etc-aw-chip.etc-aw-rein { background: none !important; border: 1px dashed rgba(128,128,128,.6) !important; }
+html.nacht .etc .etc-aw-seite .etc-aw-chip { background: rgba(255,255,255,.14) !important; color: #fff !important; }
+html.nacht .etc .etc-aw-seite .etc-aw-chip.etc-aw-rein { background: none !important; }
+.etc .etc-aw-fach .etc-aw-w { font-size: 12.5px !important; }
+.etc .etc-aw-fach .etc-aw-w small { font-size: 10.5px !important; }
 .etc .etc-aw-seite { column-gap: 8px !important; }
 .etc .etc-aw-seite .etc-aw-allet { margin-left: 8px; }
-.etc a.etc-filt { color: inherit; text-decoration: underline; text-decoration-color: var(--haar, rgba(128,128,128,.5)); text-underline-offset: 4px; cursor: pointer; }
-.etc a.etc-filt:hover { text-decoration-color: currentColor; }
+.etc a.etc-filt { color: inherit !important; border: 0 !important; text-decoration: none !important; background: none; border-radius: 4px; margin: 0 -3px; padding: 1px 3px; cursor: pointer; transition: background-color .15s; }
+.etc a.etc-filt:hover, .etc a.etc-filt:active { background: rgba(128,128,128,.2); }
 .etc .etc-aw-fach-in .etc-aw-w[hidden] { display: none !important; }
 .etc .etc-aw-fach-in .etc-aw-w { height: 35px !important; line-height: 35px !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; }
 .etc .etc-aw-fach-in .etc-aw-w:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -715,7 +719,10 @@ tn.parentNode.replaceChild(f, tn);
 document.addEventListener('click', function (ev) {
 var l = ev.target.closest && ev.target.closest('a.etc-filt'); if (!l) return;
 ev.preventDefault(); ev.stopPropagation();
-AW.leer(); AW.dazu(l.getAttribute('data-g'), l.getAttribute('data-v'));
+var g = l.getAttribute('data-g'), v = l.getAttribute('data-v'), pf = AW.pfad(), k = -1;
+for (var i = 0; i < pf.length; i++) if (pf[i][0] === g && pf[i][1] === v) k = i;
+if (k >= 0) { AW.zurueck(k); return; }
+AW.dazu(g, v);
 if (typeof zeigeSammlung === 'function' && root.classList.contains('etc-zeige-sammlung')) zeigeSammlung(false);
 if (ihalt) ihalt.scrollTop = 0;
 }, true);
@@ -891,7 +898,7 @@ var A = {
 DIM: DIM, werte: werte, menge: menge, gruppen: gruppen, zahlen: zahlen, daten: daten,
 pfad: function () { return pfad.slice(); }, ord: function () { return ord; }, an: function () { return pfad.length > 0 || !!ord; },
 hoere: function (f) { hoerer.push(f); },
-dazu: function (g, v) { setze(pfad.concat([[g, v]]), ord === g ? null : ord); },
+dazu: function (g, v) { if (pfad.some(function (f) { return f[0] === g && f[1] === v; })) return; setze(pfad.concat([[g, v]]), ord === g ? null : ord); },
 hinein: function (v) { if (ord) setze(pfad.concat([[ord, v]]), null); },
 zurueck: function (k) { setze(pfad.slice(0, k).concat(pfad.slice(k + 1)), ord); },
 ordne: function (g) { setze(pfad, ord === g ? null : g); },
