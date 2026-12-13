@@ -121,7 +121,7 @@ linear-gradient(var(--linie), var(--linie)) 0 45px / 100% 1px no-repeat var(--gr
 .etc .etc-ihalt li.etc-lang > details > summary { background-image: linear-gradient(rgba(128,128,128,.32), rgba(128,128,128,.32)); background-size: 0 100%; background-repeat: no-repeat; animation: etc-lang .9s linear forwards; -webkit-touch-callout: none; user-select: none; }
 @keyframes etc-lang { from { background-size: 0 100%; background-color: transparent; } to { background-size: 100% 100%; } }
 .etc-aw-nichts { color: #8a8a8a; align-self: center; line-height: 35px; }
-.etc-aw-w.etc-aw-bj { display: flex !important; align-items: center; gap: 12px; flex: 1 1 auto; min-width: 220px; max-width: 420px; cursor: default; }
+.etc-aw-w.etc-aw-bj { display: flex !important; align-items: center; gap: 12px; flex: 1 1 auto; min-width: min(300px, 100%); max-width: 440px; cursor: default; }
 .etc-aw-bj-spur { position: relative; flex: 1 1 auto; height: 16px; min-width: 90px; touch-action: none; cursor: pointer; }
 .etc-aw-bj-spur::before { content: ""; position: absolute; left: 6px; right: 6px; top: 7.5px; height: 1px; background: rgba(128,128,128,.4); }
 .etc-aw-bj-fuell { position: absolute; top: 7px; height: 2px; background: rgba(150,150,150,.85); }
@@ -129,7 +129,7 @@ linear-gradient(var(--linie), var(--linie)) 0 45px / 100% 1px no-repeat var(--gr
 .etc-aw-bj-spur input::-webkit-slider-thumb { -webkit-appearance: none; pointer-events: none; width: 12px; height: 12px; border-radius: 50%; background: #9a9a9a; border: 0; cursor: pointer; }
 .etc-aw-bj-spur input::-moz-range-thumb { pointer-events: none; width: 12px; height: 12px; border-radius: 50%; background: #9a9a9a; border: 0; cursor: pointer; }
 .etc-aw-bj-spur input::-webkit-slider-runnable-track { background: none; } .etc-aw-bj-spur input::-moz-range-track { background: none; }
-.etc-aw-bj-text { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.etc-aw-bj-text { white-space: nowrap; font-variant-numeric: tabular-nums; display: inline-block; min-width: 12.5ch; }
 @media (pointer: coarse) { .etc .etc-ihalt .etc-thema li[data-id] summary, .etc .etc-ihalt .etc-thema li[data-id] summary * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; } }
 .etc-aw-seite[hidden] { display: none !important; }
 .etc .etc-rueck { margin: 0 !important; } .etc .etc-rueck h3 { margin: 0 !important; } .etc :not(.etc-rueck) + .etc-rueck { margin-top: 1.4em !important; } .etc .etc-rueck + .etc-rueck { margin-top: .55em !important; } .etc .etc-rueck > summary h3 { font-weight: inherit !important; }
@@ -305,6 +305,7 @@ border-bottom: 1px solid var(--linie); font-variant-numeric: tabular-nums; }
 .etc .etc-leer-frage .etc-leer-ja { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
 .etc .etc-leer-frage .etc-leeren:focus-visible { outline: 1px solid var(--grau); outline-offset: 3px; border-radius: 2px; }
 .etc .etc-fragt .etc-gen, .etc .etc-fragt .etc-ordner-plus { display: none; }
+@media (max-width: 800px) { .etc .etc-fragt-kopf .etc-tafel-titel { display: none; } .etc .etc-fragt-kopf .etc-tafel-knoepfe { margin-left: auto; } }
 .etc .etc-ordner-notiz { padding: 7px var(--rand); color: var(--grau); font-weight: 250; }
 .etc .etc-ordner-link { display: block; width: calc(100% - 2 * var(--rand)); margin: 8px var(--rand); box-sizing: border-box; font: inherit; font-size: 13px; color: var(--ink); background: var(--feld);
 border: 1px solid var(--feldrand); border-radius: 6px; padding: 3px 8px; }
@@ -342,7 +343,7 @@ border: 1px solid var(--ink); border-radius: 50%; transition: background-color .
 .etc .etc-seiten-zahl:empty { display: none; }
 .etc .etc-seiten.etc-puls { animation: etc-puls-mobil 1.3s ease-in-out; }
 .etc .etc-graph-info { bottom: calc(64px + env(safe-area-inset-bottom)); line-height: 1.3; }
-@keyframes etc-rein-r { from { transform: translateX(35%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes etc-rein-r { from { transform: translateX(28%); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes etc-rein-l { from { transform: translateX(-35%); opacity: 0; } to { transform: none; opacity: 1; } }
 .etc.etc-rein-r .etc-tafel-bereich { animation: etc-rein-r .28s ease-out; }
 .etc.etc-rein-l .etc-links { animation: etc-rein-l .28s ease-out; }
@@ -505,7 +506,7 @@ background: linear-gradient(var(--linie), var(--linie)) 0 45px / 100% 1px no-rep
 .etc .etc-kopf .etc-welt-knopf svg * { vector-effect: none; stroke-width: 7px; }
 @media (max-width: 800px) { .etc .etc-welt-knopf { width: 32px; height: 32px; } }
 @media (max-width: 800px), (max-height: 500px) and (pointer: coarse) and (hover: none) {
-.etc .etc-mit-zeichen .etc-welt-knopf { order: -1; margin-left: 0; margin-right: -6px; }
+.etc .etc-mit-zeichen .etc-welt-knopf { order: -1; margin-left: 0; margin-right: -8px; }
 .etc .etc-mit-zeichen .etc-wahl-knopf, .etc .etc-mit-zeichen .etc-suche-box { margin-left: 0; width: auto; }
 .etc .etc-mit-zeichen .etc-wahl-liste { left: calc(var(--rand) + 42px); }
 }
@@ -522,7 +523,7 @@ html, .etc, .etc .etc-raster, .etc .etc-tafel { touch-action: pan-y; }
 .etc input, .etc .etc-suche-kopf, .etc select, .etc textarea { font-size: 16px; }
 }
 @media (hover: hover) and (min-width: 801px) {
-.etc .etc-mit-zeichen .etc-welt-knopf { order: -1; margin-left: 0; margin-right: -6px; }
+.etc .etc-mit-zeichen .etc-welt-knopf { order: -1; margin-left: 0; margin-right: -8px; }
 .etc .etc-mit-zeichen .etc-wahl-knopf, .etc .etc-mit-zeichen .etc-suche-box { margin-left: 0; width: auto; }
 .etc .etc-mit-zeichen .etc-wahl-liste { left: calc(var(--rand) + 38px); }
 }
