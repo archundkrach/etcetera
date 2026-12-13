@@ -252,6 +252,7 @@ grid-auto-flow: row dense; align-content: start; }
 .etc .etc-neu-satz { margin-top: 1.2em; } .etc .etc-neu-satz + .etc-neu-satz { margin-top: .6em; }
 .etc .etc-neu-titel { text-decoration-color: var(--grau); text-align: left; }
 .etc .etc-neu-misch { text-decoration: none; color: var(--grau); }
+.etc-flug { position: fixed; z-index: 99999; width: 28px; height: 28px; background: #bbb center / cover no-repeat; pointer-events: none; box-shadow: 0 0 0 1px rgba(255,255,255,.6); will-change: transform; }
 .etc-aw-chip.etc-aw-rein { background: none !important; border: 1px dashed rgba(128,128,128,.6) !important; color: inherit; }
 .etc .etc-neu-zwei { display: flex; gap: 1.4em; margin-top: 1.6em; }
 @keyframes etc-da { from { background: rgba(0,0,0,.06); } to { background: transparent; } }
