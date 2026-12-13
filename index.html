@@ -695,6 +695,8 @@ function aufDaten() { if (!AUFD) { var sd = document.getElementById('etc-auf-dat
 function filterWoerter(a, id) {
 if (typeof AW === 'undefined' || !AW) return;
 var map = {}; AW.DIM.forEach(function (d) { if (d[0] === 'baujahr') return; AW.werte(id, d[0]).forEach(function (v) { var k = String(v).toLowerCase(); if (!map[k]) map[k] = [d[0], v]; }); });
+var SYN = { sichtbeton: 'beton', backstein: 'ziegel', mauerwerk: 'ziegel', klinker: 'ziegel', stein: 'naturstein', metall: 'stahl' };
+for (var sy in SYN) if (!map[sy] && map[SYN[sy]]) map[sy] = map[SYN[sy]];
 if (!Object.keys(map).length) return;
 function filtA(x, m) { var l = document.createElement('a'); l.href = '#'; l.className = 'etc-filt'; l.setAttribute('data-g', m[0]); l.setAttribute('data-v', m[1]); l.textContent = x; l.title = m[0] + ': ' + m[1] + ' – im Fundus zeigen'; return l; }
 var typ = AW.werte(id, 'typ'), stadt = AW.werte(id, 'stadt');
