@@ -4021,7 +4021,7 @@ stil.textContent = '#etc-wolke{position:fixed;inset:0;z-index:950;font:14px/1.45
 + '#etc-wolke>button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}'
 + '#etc-wolke .ew-weiter{position:absolute;left:64px;top:9px;height:28px;width:200px;box-sizing:border-box;font:inherit;color:inherit;border:0;outline:0;padding:0 10px;margin:0 0 0 -10px;border-radius:6px;background:rgba(255,255,255,.8);transition:opacity .25s,box-shadow .2s;-webkit-appearance:none;appearance:none}'
 + '#etc-wolke .ew-loesch{position:absolute;z-index:3;border:0;background:none;color:inherit;font:inherit;font-size:18px;line-height:1;opacity:.55;cursor:pointer;padding:0}#etc-wolke .ew-loesch:hover{opacity:1}#etc-wolke .ew-loesch[hidden]{display:none}#etc-wolke .ew-weiter{padding-right:30px}'
-+ '#etc-wolke .ew-regler{position:absolute;right:17px;bottom:14px;display:flex;align-items:center;gap:8px;color:#6f6f6f;font-size:12px;white-space:nowrap;background:none;padding:3px 0;opacity:.45;transition:opacity .25s}#etc-wolke .ew-regler:hover{opacity:1}#etc-wolke.bau .ew-regler{opacity:0;pointer-events:none}html.nacht #etc-wolke .ew-regler{color:#9a9a9a}#etc-wolke .ew-regler input{width:70px;height:14px;margin:0;cursor:pointer;-webkit-appearance:none;appearance:none;background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat}#etc-wolke .ew-regler input::-webkit-slider-thumb{-webkit-appearance:none;width:9px;height:9px;border-radius:50%;background:currentColor;border:0}#etc-wolke .ew-regler input::-moz-range-thumb{width:9px;height:9px;border-radius:50%;background:currentColor;border:0}#etc-wolke .ew-regler input::-webkit-slider-runnable-track{background:none}#etc-wolke .ew-regler input::-moz-range-track{background:none}#etc-wolke .ew-neu{border:0;background:none;color:inherit;font:inherit;font-size:14px;line-height:1;padding:2px 6px;cursor:pointer;border-radius:4px}#etc-wolke .ew-neu:hover{background:rgba(128,128,128,.15)}#etc-wolke .ew-neu.dreht{opacity:.35}'
++ '#etc-wolke .ew-regler{position:absolute;right:17px;bottom:14px;display:flex;align-items:center;gap:8px;color:#6f6f6f;font-size:12px;white-space:nowrap;background:none;padding:3px 0;opacity:.45;transition:opacity .25s}#etc-wolke .ew-regler:hover{opacity:1}#etc-wolke.bau .ew-regler{opacity:0;pointer-events:none}html.nacht #etc-wolke .ew-regler{color:#9a9a9a}#etc-wolke .ew-regler input{width:70px;height:14px;margin:0;cursor:pointer;-webkit-appearance:none;appearance:none;background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat}#etc-wolke .ew-regler input::-webkit-slider-thumb{-webkit-appearance:none;width:9px;height:9px;border-radius:50%;background:currentColor;border:0}#etc-wolke .ew-regler input::-moz-range-thumb{width:9px;height:9px;border-radius:50%;background:currentColor;border:0}#etc-wolke .ew-regler input::-webkit-slider-runnable-track{background:none}#etc-wolke .ew-regler input::-moz-range-track{background:none}#etc-wolke .ew-neu{border:0;background:none;color:inherit;font:inherit;font-size:14px;line-height:1;padding:2px 6px;cursor:pointer;border-radius:4px}#etc-wolke .ew-neu:hover{background:rgba(128,128,128,.15)}#etc-wolke .ew-neu.dreht{opacity:.35}#etc-wolke .ew-meins{border:0;background:none;color:inherit;font:inherit;line-height:1;padding:2px 6px;margin-right:6px;cursor:pointer;border-radius:4px}#etc-wolke .ew-meins:hover{background:rgba(128,128,128,.15)}#etc-wolke .ew-meins.an{color:#000;box-shadow:inset 0 -1px 0 currentColor;border-radius:0}html.nacht #etc-wolke .ew-meins.an{color:#fff}#etc-wolke .ew-regler:has(.ew-meins.an){opacity:1}'
 + '#etc-wolke .ew-ganz{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);font:inherit;font-size:12.5px;color:inherit;border:1px solid rgba(128,128,128,.45);background:rgba(255,255,255,.8);border-radius:14px;padding:4px 14px;cursor:pointer}html.nacht #etc-wolke .ew-ganz{background:rgba(0,0,0,.62)}#etc-wolke .ew-ganz[hidden]{display:none}#etc-wolke.bau .ew-ganz{display:none}'
 + '#etc-wolke .ew-weiter::placeholder{color:#6f6f6f}#etc-wolke .ew-weiter:focus{box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}'
 + 'html.nacht #etc-wolke .ew-weiter{background:rgba(0,0,0,.62)}html.nacht #etc-wolke .ew-weiter::placeholder{color:rgba(255,255,255,.72)}html.nacht #etc-wolke .ew-weiter:focus{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}'
@@ -4240,6 +4240,22 @@ if (!HANDY) huelle.appendChild(wxLeiste);
 var wxOrdZeit = 0;
 wxRegler.addEventListener('input', function () { ZUG = Math.pow(2, +wxRegler.value); if (ORD || filterAn) { clearTimeout(wxOrdZeit); wxOrdZeit = setTimeout(ordne, 120); return; } if (WX && WX.an && !WX.geb) { WX.ruhe = 220; return; } wxStart(false); });
 wxKnopf.addEventListener('click', function () { wxStart(true); });
+var MEINS = false, meinS = {}, meinZahl = 0, meinZeit = 0;
+var meinK = document.createElement('button'); meinK.type = 'button'; meinK.className = 'ew-meins'; meinK.textContent = 'meins'; wxLeiste.insertBefore(meinK, wxLeiste.firstChild);
+function meinLesen() {
+var a = api(), o = []; try { o = a && a.ordner ? a.ordner() : []; } catch (e) { o = []; }
+meinS = {}; meinZahl = 0;
+o.forEach(function (f) { (f.s || []).forEach(function (sm) { (sm.e || []).forEach(function (ad) { var id = a.idVon ? a.idVon(ad) : ad, n = id && NACH[id]; if (n && !n.pr && !meinS[n.i]) { meinS[n.i] = 1; meinZahl++; } }); }); });
+if (!meinZahl && MEINS) MEINS = false;
+meinK.textContent = meinZahl ? 'meins ' + meinZahl : 'meins'; meinK.classList.toggle('an', MEINS); meinK.setAttribute('aria-pressed', String(MEINS));
+meinK.title = meinZahl ? (MEINS ? 'wieder alles zeigen' : 'nur zeigen, was in deinen ordnern liegt') : 'noch kein ordner: das + in der sammlung legt sie in einen ordner';
+}
+function meinAus() { if (!MEINS) return false; MEINS = false; meinLesen(); return true; }
+meinK.addEventListener('click', function () {
+meinLesen(); clearTimeout(meinZeit);
+if (!meinZahl) { meinK.textContent = 'noch kein ordner'; meinZeit = setTimeout(meinLesen, 2400); return; }
+MEINS = !MEINS; meinLesen(); if (sel >= 0) abwahl(); ordne();
+});
 var NACH = {}; N.forEach(function (n) { NACH[n.id] = n; });
 
 var cam = { yaw: .4, pitch: -.12, dist: 2600, cx: 0, cy: 0, cz: 0 }, ziel = { yaw: 1.1, pitch: -.12, dist: 1500, cx: 0, cy: 0, cz: 0 };
@@ -4499,7 +4515,7 @@ ev.preventDefault();
 
 var DIM = { bereich: 'b', typ: 'ty', umgang: 'um', material: 'ma', stadt: 'st', thema: 'th', baujahr: 'bj' }, PFAD = [], ORD = null, INSELN = [], filterAn = false, drin = {};
 function werte(n, g) { if (AW && AW.werte && g === 'baujahr') return AW.werte(n.id, g); var v = n[DIM[g]]; return v ? (typeof v === 'string' ? [v] : v) : []; }
-function passt(n) { return !n.pr && PFAD.every(function (f) { return AW && AW.trifft ? AW.trifft(n.id, f[0], f[1]) : werte(n, f[0]).indexOf(f[1]) >= 0; }); }
+function passt(n) { return !n.pr && (!MEINS || meinS[n.i]) && PFAD.every(function (f) { return AW && AW.trifft ? AW.trifft(n.id, f[0], f[1]) : werte(n, f[0]).indexOf(f[1]) >= 0; }); }
 function kugel(k, j, c, r) {
 var y = 1 - 2 * (j + .5) / k, ra = Math.sqrt(1 - y * y), w = j * 2.39996, s = r * Math.cbrt((j + .5) / k);
 return [c[0] + Math.cos(w) * ra * s, c[1] + y * s, c[2] + Math.sin(w) * ra * s];
@@ -4516,7 +4532,8 @@ return [c[0] + x * g, c[1] + y * g, c[2] + z * g];
 }
 function ordne() {
 if (AW) { PFAD = AW.pfad(); ORD = AW.ord(); }
-filterAn = PFAD.length > 0 || !!ORD; drin = {}; INSELN = [];
+if (MEINS) meinLesen();
+filterAn = PFAD.length > 0 || !!ORD || MEINS; drin = {}; INSELN = [];
 if (!filterAn) { HEIM = NETZ; N.forEach(function (o) { if (o.nach !== NETZ[o.i]) stelle(o.i, NETZ[o.i]); }); leiste(); sucheNeu(); uebersicht(); return; }
 var H2 = NETZ.map(function (p) { return [p[0] * 2.6, p[1] * 2.2, p[2] * 2.6, p[3], p[4]]; });
 var dabei = N.filter(function (n) { if (!passt(n)) return false; drin[n.i] = 1; return true; });
@@ -5217,13 +5234,13 @@ if (ob) { ziel.cx = ob.c[0]; ziel.cy = ob.c[1]; ziel.cz = ob.c[2]; ziel.dist = o
 zeichen(1); zeichne(1);
 if (vonDerSeite || atlasDa) frei(); else { var fw = performance.now(); (function warte() { if (atlasDa || phase === 'aus' || performance.now() - fw > 1200) frei(); else requestAnimationFrame(warte); })(); }
 if (!lauf) lauf = requestAnimationFrame(runde);
-if (AW && AW.an()) inselnBald();
+meinLesen(); if ((AW && AW.an()) || MEINS) inselnBald();
 }
 
 var angefasst = false, EINST = '', ganzK = document.createElement('button');
 ganzK.type = 'button'; ganzK.className = 'ew-ganz'; ganzK.textContent = 'ganze wolke'; ganzK.hidden = true; huelle.appendChild(ganzK);
 ganzK.addEventListener('click', function (ev) { ev.stopPropagation(); if (sel >= 0) abwahl();
-if (filterAn || weiter.value || (AW && AW.an())) { if (AW && AW.an()) AW.leer(); sucheLeer(); ganzK.hidden = true; setTimeout(ganz, 0); return; }
+if (filterAn || weiter.value || (AW && AW.an())) { if (AW && AW.an()) AW.leer(); sucheLeer(); if (meinAus()) ordne(); ganzK.hidden = true; setTimeout(ganz, 0); return; }
 uebersicht(); ganzK.hidden = true; });
 ['pointerdown', 'wheel', 'keydown', 'touchstart'].forEach(function (t) { huelle.addEventListener(t, function () { if (!angefasst) { angefasst = true; if (trefferK.textContent === EINST) trefferK.textContent = ''; } }, { passive: true }); });
 setInterval(function () {
@@ -5349,7 +5366,7 @@ if (HANDY) huelle.addEventListener('touchmove', function (ev) { if (ev.target !=
 var doppelZuletzt = 0, tippLeer = null;
 function doppelLeer(x, y) { if (phase !== 'wolke' || unter(x, y) >= 0) return;
 var jetzt = performance.now(); if (jetzt - doppelZuletzt < 500) return; doppelZuletzt = jetzt;
-if (!weltPr && (filterAn || weiter.value || (AW && AW.an()))) { if (AW && AW.an()) AW.leer(); sucheLeer(); setTimeout(ganz, 0); return; }
+if (!weltPr && (filterAn || weiter.value || (AW && AW.an()))) { if (AW && AW.an()) AW.leer(); sucheLeer(); if (meinAus()) ordne(); setTimeout(ganz, 0); return; }
 uebersicht(); }
 cv.addEventListener('dblclick', function (ev) { doppelLeer(ev.clientX, ev.clientY); });
 var geste = { t: 0, achse: '', sx: 0, sy: 0 }, padBis = 0;
