@@ -3919,7 +3919,7 @@ var FONT = '"Commissioner Flare", system-ui, sans-serif', NAH = 420;
 var huelle = document.createElement('div'); huelle.id = 'etc-wolke';
 huelle.innerHTML = '<canvas><\/canvas><div class="ew-bau"><\/div><button type="button" class="ew-welt"><\/button><input type="text" class="ew-weiter" placeholder="suchen" aria-label="in der wolke suchen" autocomplete="off" spellcheck="false"><span class="ew-treffer"><\/span><button type="button" class="ew-sammlung" hidden title="zur Sammlung auf der Seite"><\/button><div class="ew-abgelegt"><\/div><div class="ew-spur"><\/div>'
 + '<div class="ew-hinweis">' + (HANDY ? 'ziehen dreht · aufziehen fährt hinein bis zur seite · tippen zeigt verbindungen, zweites tippen sammelt · lange daneben drücken leert alles'
-: 'zwei finger wandern hoch und runter, seitlich drehen sie · aufziehen fährt hinein, bis hinunter zur seite · ziehen dreht · klick zeigt verbindungen, zweiter klick legt in die sammlung · lange daneben drücken leert alles') + '<\/div>';
+: 'ziehen dreht · scrollen fährt hinein bis zur seite · klick zeigt verbindungen, zweiter klick sammelt')    + '<\/div>';
 var stil = document.createElement('style');
 stil.textContent = '#etc-wolke{position:fixed;inset:0;z-index:950;font:14px/1.45 "Commissioner Flare",system-ui,sans-serif;color:#000;-webkit-font-smoothing:antialiased;overscroll-behavior:none}'
 + 'html.nacht #etc-wolke{color:#fff}'
@@ -3929,7 +3929,7 @@ stil.textContent = '#etc-wolke{position:fixed;inset:0;z-index:950;font:14px/1.45
 + '#etc-wolke>button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}'
 + '#etc-wolke .ew-weiter{position:absolute;left:64px;top:9px;height:28px;width:200px;box-sizing:border-box;font:inherit;color:inherit;border:0;outline:0;padding:0 10px;margin:0 0 0 -10px;border-radius:6px;background:rgba(255,255,255,.8);transition:opacity .25s,box-shadow .2s;-webkit-appearance:none;appearance:none}'
 + '#etc-wolke .ew-loesch{position:absolute;z-index:3;border:0;background:none;color:inherit;font:inherit;font-size:18px;line-height:1;opacity:.55;cursor:pointer;padding:0}#etc-wolke .ew-loesch:hover{opacity:1}#etc-wolke .ew-loesch[hidden]{display:none}#etc-wolke .ew-weiter{padding-right:30px}'
-+ '#etc-wolke .ew-regler{position:absolute;right:17px;bottom:14px;display:flex;align-items:center;gap:8px;color:#6f6f6f;font-size:12px;white-space:nowrap;background:rgba(255,255,255,.8);padding:3px 4px 3px 12px;border-radius:6px;opacity:.75;transition:opacity .25s}#etc-wolke .ew-regler:hover{opacity:1}#etc-wolke.bau .ew-regler{opacity:0;pointer-events:none}html.nacht #etc-wolke .ew-regler{color:#9a9a9a;background:rgba(0,0,0,.72)}#etc-wolke .ew-regler input{width:84px;height:14px;margin:0;accent-color:#8a8a8a;cursor:pointer}#etc-wolke .ew-neu{border:0;background:none;color:inherit;font:inherit;font-size:14px;line-height:1;padding:2px 6px;cursor:pointer;border-radius:4px}#etc-wolke .ew-neu:hover{background:rgba(128,128,128,.15)}#etc-wolke .ew-neu.dreht{animation:ew-dreh 1.2s linear infinite}@keyframes ew-dreh{to{transform:rotate(360deg)}}#etc-wolke:has(.ew-hinweis:not(.weg)) .ew-regler{bottom:44px}'
++ '#etc-wolke .ew-regler{position:absolute;right:17px;bottom:14px;display:flex;align-items:center;gap:8px;color:#6f6f6f;font-size:12px;white-space:nowrap;background:none;padding:3px 0;opacity:.45;transition:opacity .25s}#etc-wolke .ew-regler:hover{opacity:1}#etc-wolke.bau .ew-regler{opacity:0;pointer-events:none}html.nacht #etc-wolke .ew-regler{color:#9a9a9a}#etc-wolke .ew-regler input{width:70px;height:12px;margin:0;accent-color:#8a8a8a;cursor:pointer}#etc-wolke .ew-neu{border:0;background:none;color:inherit;font:inherit;font-size:14px;line-height:1;padding:2px 6px;cursor:pointer;border-radius:4px}#etc-wolke .ew-neu:hover{background:rgba(128,128,128,.15)}#etc-wolke .ew-neu.dreht{opacity:.35}'
 + '#etc-wolke .ew-ganz{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);font:inherit;font-size:12.5px;color:inherit;border:1px solid rgba(128,128,128,.45);background:rgba(255,255,255,.8);border-radius:14px;padding:4px 14px;cursor:pointer}html.nacht #etc-wolke .ew-ganz{background:rgba(0,0,0,.62)}#etc-wolke .ew-ganz[hidden]{display:none}#etc-wolke.bau .ew-ganz{display:none}'
 + '#etc-wolke .ew-weiter::placeholder{color:#6f6f6f}#etc-wolke .ew-weiter:focus{box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}'
 + 'html.nacht #etc-wolke .ew-weiter{background:rgba(0,0,0,.62)}html.nacht #etc-wolke .ew-weiter::placeholder{color:rgba(255,255,255,.72)}html.nacht #etc-wolke .ew-weiter:focus{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}'
@@ -4083,11 +4083,12 @@ var HEIM = NETZ;
 
 var WX = null, ZUG = 1, WX_DAUER = 16000;
 function wxStart(wachsen) {
-if (!FORMEN || !NETZ_P || ORD || bau || phase !== 'wolke') return false;
+if (ORD || filterAn) { if (!wachsen) ordne(); return false; }
+if (!FORMEN || !NETZ_P || bau || phase !== 'wolke') return false;
 var S = WX ? WX.S : NETZ_P.map(function (q) { return q.slice(); }), geb = null, folge = null;
 if (wachsen) {
 folge = N.map(function (n, i) { return i; }).sort(function (a, b) { var ga = N[a].g || '9', gb = N[b].g || '9'; return ga < gb ? -1 : ga > gb ? 1 : a - b; });
-geb = new Uint8Array(N.length); S = N.map(function () { return [0, 0, 0]; });
+geb = new Uint8Array(N.length);
 }
 WX = { an: true, S: S, K: S.map(function () { return [0, 0, 0]; }), geb: geb, folge: folge, zahl: 0, t0: performance.now(), ruhe: 220,
 G: NETZ.map(function (q) { return [q[0], q[1], q[2]]; }) };
@@ -4110,15 +4111,17 @@ for (j = 0; j < 3; j++) { K[i][j] -= S[i][j] * gz; S[i][j] += kl(K[i][j], -m, m)
 }
 function wxRunde(jetzt) {
 var n = N.length, i;
-if (ORD || bau || phase !== 'wolke') { WX.an = false; WX.geb = null; wxKnopf.classList.remove('dreht'); wxText.textContent = 'anziehung'; return; }
+if (ORD || filterAn || bau || phase !== 'wolke') { WX.an = false; WX.geb = null; wxKnopf.classList.remove('dreht'); wxText.textContent = 'anziehung'; return; }
 if (WX.geb && WX.zahl < n) {
 var soll = Math.min(n, Math.ceil(n * Math.pow(kl((jetzt - WX.t0) / WX_DAUER, 0, 1), 1.4)));
 while (WX.zahl < soll) { var k = WX.folge[WX.zahl++], nb = -1;
 for (var q = 0; q < N[k].l.length; q++) if (WX.geb[N[k].l[q]]) { nb = N[k].l[q]; break; }
-var c = nb >= 0 ? WX.S[nb] : [0, 0, 0]; WX.S[k] = [c[0] + (Math.random() - .5) * 60, c[1] + (Math.random() - .5) * 60, c[2] + (Math.random() - .5) * 60]; WX.geb[k] = 1; }
+var nk = N[k], von = nb >= 0 ? N[nb].p : NETZ[k]; nk.von = [von[0], von[1], von[2], NETZ[k][3], NETZ[k][4]]; nk.nach = NETZ[k]; nk.t0 = jetzt; nk.dau = 1100; nk.hl = 0; WX.geb[k] = 1; }
 var gk = N[WX.folge[Math.max(0, WX.zahl - 1)]].g || ''; wxText.textContent = gk ? wxDatum(gk) + ' · ' + WX.zahl : String(WX.zahl);
-} else if (--WX.ruhe <= 0) WX.an = false;
-wxSchritt(); if (N.length < 700 || WX.geb) wxSchritt();
+bewegtBis = jetzt + 300; return;
+} else if (WX.geb) { WX.an = false; WX.geb = null; wxKnopf.classList.remove('dreht'); wxText.textContent = 'anziehung'; return; }
+if (--WX.ruhe <= 0) WX.an = false;
+wxSchritt(); if (N.length < 700) wxSchritt();
 var D2 = FORMEN(WX.S), z = WX.geb && WX.zahl < n ? .35 : .18;
 for (i = 0; i < n; i++) { var G = WX.G[i], d = D2[i], nn = N[i];
 if (WX.geb && !WX.geb[i]) { G[0] = d[0]; G[1] = d[1]; G[2] = d[2]; } else { G[0] += (d[0] - G[0]) * z; G[1] += (d[1] - G[1]) * z; G[2] += (d[2] - G[2]) * z; }
@@ -4133,11 +4136,12 @@ RAUM = wt[Math.floor(wt.length * .92)] + 60;
 var MON = ['Jan.', 'Feb.', 'März', 'April', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sept.', 'Okt.', 'Nov.', 'Dez.'];
 function wxDatum(g) { var t = g.split('-'); return t.length >= 2 ? (t[2] ? +t[2] + '. ' : '') + MON[+t[1] - 1] + ' ' + t[0] : t[0]; }
 var wxLeiste = document.createElement('div'); wxLeiste.className = 'ew-regler';
-wxLeiste.innerHTML = '<span class="ew-rt">anziehung<\/span><input type="range" min="-1.5" max="1.5" step="0.05" value="0" aria-label="anziehung im graphen"><button type="button" class="ew-neu" title="graph neu aufbauen" aria-label="graph neu aufbauen">↻<\/button>';
+wxLeiste.innerHTML = '<span class="ew-rt">anziehung<\/span><input type="range" min="-1.5" max="2.6" step="0.05" value="0" aria-label="anziehung im graphen"><button type="button" class="ew-neu" title="graph neu aufbauen" aria-label="graph neu aufbauen">↻<\/button>';
 var wxText = wxLeiste.querySelector('.ew-rt'), wxRegler = wxLeiste.querySelector('input'), wxKnopf = wxLeiste.querySelector('.ew-neu');
 if (!HANDY) huelle.appendChild(wxLeiste);
 ['pointerdown', 'pointermove', 'pointerup', 'wheel', 'keydown', 'click', 'dblclick', 'touchstart'].forEach(function (t) { wxLeiste.addEventListener(t, function (ev) { ev.stopPropagation(); }); });
-wxRegler.addEventListener('input', function () { ZUG = Math.pow(2, +wxRegler.value); if (WX && WX.an) { WX.ruhe = 220; return; } wxStart(false); });
+var wxOrdZeit = 0;
+wxRegler.addEventListener('input', function () { ZUG = Math.pow(2, +wxRegler.value); if (ORD || filterAn) { clearTimeout(wxOrdZeit); wxOrdZeit = setTimeout(ordne, 120); return; } if (WX && WX.an && !WX.geb) { WX.ruhe = 220; return; } wxStart(false); });
 wxKnopf.addEventListener('click', function () { wxStart(true); });
 var NACH = {}; N.forEach(function (n) { NACH[n.id] = n; });
 
@@ -4424,7 +4428,8 @@ var proId = {}; dabei.forEach(function (n) { proId[n.id] = n; });
 var liste = (AW ? AW.gruppen(dabei.map(function (n) { return n.id; }), ORD) : []).map(function (gr) { var m = gr.platz.map(function (id) { return proId[id]; }); return { v: gr.v, n: gr.ids.length, m: m, rest: gr.rest }; });
 var A = achsen(ziel), sum = 0;
 var GAP = 170;
-liste.forEach(function (ins) { ins.r = 22 * Math.sqrt(ins.m.length) + 34; sum += Math.pow(2 * ins.r + GAP, 2); });
+var iz = 1 / Math.pow(ZUG, .45); GAP *= iz;
+liste.forEach(function (ins) { ins.r = (22 * Math.sqrt(ins.m.length) + 34) * iz; sum += Math.pow(2 * ins.r + GAP, 2); });
 var mass = Math.min(1, RAUM * 1.15 / Math.sqrt(sum / Math.max(1.2, W / H)));
 if (mass < 1) { sum = 0; GAP *= mass; liste.forEach(function (ins) { ins.r *= mass; sum += Math.pow(2 * ins.r + GAP, 2); }); }
 var breitMax = Math.sqrt(sum * Math.max(1.2, W / H)), reihen = [[]], rb = 0;
@@ -4441,7 +4446,7 @@ INSELN.push(ins);
 oy += hoehen[ri];
 });
 } else {
-var r = Math.min(34 * Math.sqrt(dabei.length) + 60, RAUM * .8);
+var r = Math.min(34 * Math.sqrt(dabei.length) + 60, RAUM * .8) / Math.pow(ZUG, .45);
 var lage0 = wolkig(dabei, [0, 0, 0], r); dabei.forEach(function (n, q) { var p = lage0[q]; H2[n.i] = [p[0], p[1], p[2], NETZ[n.i][3], NETZ[n.i][4]]; });
 }
 HEIM = H2;
