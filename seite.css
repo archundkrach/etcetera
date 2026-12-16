@@ -627,12 +627,15 @@ html.etc-angemeldet .etc .etc-karte:not(.etc-karte-bild) .etc-mit { display: fle
 .etc .etc-inline form { max-width: none; margin: 0; }
 .etc .etc-karte .etc-mit[hidden] { display: none !important; }
 /* Bearbeiten in der Notiz */
-.etc .etc-karte.etc-bearbeiten .etc-text[contenteditable=true] { outline: 1px dashed var(--feldrand); outline-offset: 6px; cursor: text; }
-.etc .etc-karte.etc-bearbeiten .etc-text[contenteditable=true]:focus { outline-color: var(--ink); }
+.etc .etc-karte.etc-bearbeiten .etc-text[contenteditable=true] { outline: 0; border: 1px dashed var(--feldrand); padding: 10px 12px; max-width: none; cursor: text; }
+.etc .etc-karte.etc-bearbeiten .etc-textblock { margin-top: 22px; padding-right: 0; }
+.etc .etc-karte.etc-bearbeiten .etc-text[contenteditable=true]:focus { border-color: var(--ink); }
 .etc .etc-karte.etc-bearbeiten .etc-text { max-height: none !important; }
 .etc .etc-karte.etc-bearbeiten .etc-bild-zu, .etc .etc-karte.etc-bearbeiten .etc-text-zu { display: none !important; }
 .etc .etc-karte.etc-bearbeiten figure { position: relative; }
-.etc .etc-karte .etc-bild-raus { position: absolute; top: 0; right: 0; display: flex; font: inherit; line-height: 1; padding: 5px; color: var(--ink); background: var(--grund); border: 0; cursor: pointer; }
+.etc .etc-karte .etc-bild-raus { position: absolute; top: 0; right: 0; font: inherit; font-size: 13px; line-height: 1; padding: 5px 7px; color: var(--ink); background: var(--grund); border: 0; cursor: pointer; }
+.etc .etc-karte .etc-bild-raus:hover { text-decoration: underline; text-underline-offset: 3px; }
+.etc .etc-karte figure.etc-raus .etc-datei { opacity: .3; }
 .etc .etc-karte figure.etc-raus img { opacity: .2; }
 .etc .etc-karte .etc-bild-neu { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px; min-height: 120px; width: 220px; max-width: 100%;
   border: 1px dashed var(--feldrand); color: var(--grau); cursor: pointer; margin: 0; }
@@ -660,10 +663,13 @@ html.etc-angemeldet .etc .etc-karte:not(.etc-karte-bild) .etc-mit { display: fle
 .etc .etc-inline label:first-child { margin-top: 0; }
 .etc .etc-karte-neu .etc-ti input { font: inherit; color: var(--ink); background: none; border: 0; border-bottom: 1px dashed var(--feldrand); padding: 0; width: 100%; outline: 0; }
 .etc .etc-karte-neu .etc-ti input:focus { border-bottom-color: var(--ink); }
-.etc .etc-karte-neu .etc-dl select { font: inherit; color: var(--ink); background: none; border: 0; border-bottom: 1px dashed var(--feldrand); padding: 0 2px 1px 0; margin-right: 14px; border-radius: 0; }
-.etc .etc-karte-neu .etc-text:empty::before, .etc .etc-karte-neu .etc-text > p:only-child:empty::before { content: attr(data-leer); color: var(--grau); }
-.etc .etc-karte-neu .etc-text > p:only-child:empty::before { content: 'was es ist, wo, wann, von wem; dann geordnet, was daran wichtig ist. mit [[ verknüpfen.'; }
-.etc .etc-karte-neu .etc-text { min-height: 6em; }
+.etc .etc-karte-neu .etc-dl select option { color: #000; background: #fff; }
+.etc .etc-karte-neu .etc-dl select { font: inherit; color: var(--ink); border: 0; border-bottom: 1px dashed var(--feldrand); padding: 0 16px 1px 0; margin: 0 18px 0 0; border-radius: 0; -webkit-appearance: none; appearance: none;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6'%3E%3Cpath d='M0 0l4.5 6L9 0z' fill='%238a8a8a'/%3E%3C/svg%3E") no-repeat right 2px center; cursor: pointer; }  /* bündig mit den anderen Angaben (16.12.26) */
+.etc .etc-karte-neu .etc-text:empty::before { content: attr(data-leer); color: var(--grau); }
+.etc .etc-karte-neu .etc-text { min-height: 16em; }
+.etc .etc-karte-neu .etc-text:has(> p:only-child:empty)::before { content: attr(data-leer); color: var(--grau); display: block; }
+.etc .etc-karte-neu .etc-text > p:only-child:empty { margin: 0; }
 .etc .etc-ablage { border: 1px dashed var(--feldrand); padding: 14px 12px; color: var(--grau); }
 .etc .etc-ablage.etc-zieht { border-color: var(--ink); color: var(--ink); background: var(--feld); }
 .etc .etc-ablage input[type=file] { display: none; }

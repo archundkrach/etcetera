@@ -1,5 +1,5 @@
-/* Service Worker der Seite (aus .website/app.py, nicht von Hand ändern). Fassung: 8dc521fe79 */
-var LAGER = 'etc-app-1', BILDER = 'etc-bilder-1', GRUND = ["./", "fonts/commissioner-latin-full-normal.woff2", "fonts/jspdf.umd.min.js", "texte-015c7587ba.json", "projekte-apple-touch-icon.png?v=6a88d7f8", "projekte-favicon-192.png?v=6a88d7f8"], TEXTE = "texte-015c7587ba.json";
+/* Service Worker der Seite (aus .website/app.py, nicht von Hand ändern). Fassung: 2299218f4f */
+var LAGER = 'etc-app-1', BILDER = 'etc-bilder-1', GRUND = ["./", "fonts/commissioner-latin-full-normal.woff2", "fonts/jspdf.umd.min.js", "texte-23f902ede1.json", "projekte-apple-touch-icon.png?v=6a88d7f8", "projekte-favicon-192.png?v=6a88d7f8"], TEXTE = "texte-23f902ede1.json";
 var BILDER_MAX = 800, WARTEN = 4000, ALT = 14 * 864e5;
 var WURZEL = new URL('./', self.location).href;
 
