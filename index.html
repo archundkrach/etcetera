@@ -5457,7 +5457,7 @@ else if (window.etcWolkeStart) zeige(true);
 })();</script>
 <script>(function(){try{if(!('serviceWorker' in navigator))return;var los=function(){navigator.serviceWorker.register('sw.js').catch(function(){})};if(document.readyState==='complete')los();else window.addEventListener('load',los);if(!document.documentElement.classList.contains('etc-app'))return;try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}var weg=0;document.addEventListener('visibilitychange',function(){if(document.hidden){weg=Date.now()}else if(weg&&Date.now()-weg>3*3600*1000){weg=0;location.reload()}});}catch(e){}})();</script>
 <script>(function () {
-  var API = 'https://api.github.com/repos/archundkrach/etcetera-eingang', K = 'etc-schluessel', KD = 'etc-darf', KN = 'etc-name', KB = 'etc-stand-basis', BEST = ["archundkrach"];
+  var API = 'https://api.github.com/repos/etcetera-fundus/etcetera-eingang', K = 'etc-schluessel', KD = 'etc-darf', KN = 'etc-name', KB = 'etc-stand-basis', BEST = ["archundkrach"];
   function darf() { try { return localStorage.getItem(KD) === '1'; } catch (e) { return false; } }
   /* wer bestätigen darf, bestätigt den eigenen Wunsch gleich mit */
   function mitJa(name, was) { return darf() ? lege('bestaetigt/' + name, b64('{}'), 'App: bestätigt ' + was) : null; }
