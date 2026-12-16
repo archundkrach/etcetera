@@ -581,12 +581,27 @@ html, .etc, .etc .etc-raster, .etc .etc-tafel { touch-action: pan-y; }
    weglassen) half nicht und schob die Pille nach unten, er ist wieder heraus. */
 html.etc-app, html.etc-app body { height: 100%; }
 html.etc-app .etc .etc-buehne { position: fixed; left: 0; top: 0; right: 0; bottom: 0; height: auto; }
-.etc .etc-konto-an, .etc .etc-fundus-weg { display: none; }
+.etc .etc-konto-an, .etc .etc-mit { display: none; }
 html.etc-angemeldet .etc .etc-konto-an { display: block; }
 html.etc-angemeldet .etc .etc-konto-aus { display: none; }
-html.etc-angemeldet .etc .etc-karte:not(.etc-karte-bild) .etc-fundus-weg { display: block; }
-.etc .etc-fundus-weg { font: inherit; color: var(--grau); background: none; border: 0; padding: 0; margin: 14px 0 0; cursor: pointer; }
-.etc .etc-fundus-weg:hover { color: var(--ink); }
+/* an der Karte, angemeldet: anmerken · anpassen · herausnehmen, eine Zeile über die ganze Breite (Christian, 16.12.26: „ganz unten links
+   eingefügt, schöner, bündiger“) */
+html.etc-angemeldet .etc .etc-karte:not(.etc-karte-bild) .etc-mit { display: flex; }
+.etc .etc-mit { gap: 0 18px; flex-wrap: wrap; margin: -12px var(--rand) 0 calc(var(--rand) + var(--pos) + 16px); padding: 0 0 16px; }  /* ohne Linie darüber, mit Abstand zu den Seiten wie der Text (Christian, 16.12.26) */
+@media (max-width: 800px) { .etc .etc-mit { margin-left: var(--rand); } }
+.etc .etc-mit button { font: inherit; color: var(--grau); background: none; border: 0; padding: 0; cursor: pointer; }
+.etc .etc-mit button:hover { color: var(--ink); }
+.etc .etc-mit button[data-mit=weg] { margin-left: auto; }
+.etc .etc-blatt .etc-blatt-kopf { margin: 0 0 4px; }
+.etc .etc-blatt textarea.etc-blatt-kurz { min-height: 4.2em; }
+.etc .etc-blatt .etc-blatt-dateien { margin: 2px 0 0; overflow-wrap: anywhere; }
+.etc .etc-blatt .etc-chips { display: grid; gap: 6px; margin-bottom: 4px; }
+.etc .etc-blatt .etc-chips-reihe { display: grid; grid-template-columns: 9ch 1fr; align-items: baseline; }
+.etc .etc-blatt .etc-chips-reihe > div { display: flex; flex-wrap: wrap; gap: 5px 6px; }
+@media (max-width: 560px) { .etc .etc-blatt .etc-chips-reihe { grid-template-columns: 1fr; row-gap: 4px; } }
+.etc .etc-blatt .etc-chip { border: 1px solid var(--feldrand); padding: 2px 8px; line-height: 1.35; color: var(--grau); }
+.etc .etc-blatt .etc-chip.etc-an { border-color: var(--ink); color: var(--ink); background: var(--feld); }
+.etc .etc-blatt input[type=text]::placeholder { color: var(--grau); }
 .etc .etc-konto-wartet { margin: 0 0 0.9em; }
 .etc .etc-konto-wartet p { display: flex; gap: 10px; margin: 0; padding: 5px 0; border-bottom: 1px solid var(--haar); }
 .etc .etc-konto-wartet p span:first-child { color: var(--grau); flex: 0 0 13ch; }
