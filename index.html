@@ -1582,13 +1582,27 @@ function legeOderNimm(li) {
 var id = li.getAttribute('data-id');
 if (li.classList.contains('etc-auf-tafel')) nimmKarte(wer(id)); else tafel(id);
 }
+function titelTreffer(ids, q) {
+var worte = q.split(/\s+/).filter(Boolean), best = null, bw = 1e9;
+if (!worte.length) return null;
+ids.forEach(function (id) {
+var e = EIN[id], ti = e && e.li && e.li.querySelector('.etc-ti'); if (!ti) return;
+var t = falt(ti.textContent.toLowerCase()), w;
+if (t === worte.join(' ')) w = 0;
+else if (worte.every(function (x) { return new RegExp('(^|[^a-z0-9äöüß])' + x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(t); })) w = 1000;
+else if (worte.every(function (x) { return t.indexOf(x) >= 0; })) w = 2000;
+else return;
+w += t.length; if (w < bw) { bw = w; best = id; }
+});
+return best;
+}
 function suchMarke(li) {
 if (suchWahl) suchWahl.classList.remove('etc-such-wahl');
 suchWahl = li || null;
 if (suchWahl) { suchWahl.classList.add('etc-such-wahl'); suchWahl.scrollIntoView({ block: 'nearest' }); }
 }
 sucheFeld.addEventListener('keydown', function (ev) {
-if (ev.key === 'Enter' && awSeite && awSeite.offen()) { ev.preventDefault(); if (awSeite.ersten()) { sucheFeld.value = ''; loesch.hidden = true; AW.wort(''); } return; }
+if (ev.key === 'Enter' && awSeite && awSeite.offen() && awSeite.ersten()) { ev.preventDefault(); sucheFeld.value = ''; loesch.hidden = true; AW.wort(''); return; }
 if ((ev.key === 'ArrowDown' || ev.key === 'ArrowUp') && bildAnsicht()) {
 ev.preventDefault();
 clearTimeout(sucheZeit); if (falt(sucheFeld.value.trim().toLowerCase()) !== letzteSuche) suche(sucheFeld.value);
@@ -1610,6 +1624,7 @@ var einz = suchMenge(falt(sucheFeld.value.trim().toLowerCase()));
 if (einz) {
 var eins = {}; Object.keys(einz).forEach(function (k) { if (k !== '__n' && k.indexOf('tag:') !== 0) eins[wer(k)] = 1; });
 var ks = Object.keys(eins); if (ks.length === 1) { ev.preventDefault(); tafel(ks[0]); return; }
+var bt = titelTreffer(ks, falt(sucheFeld.value.trim().toLowerCase())); if (bt) { ev.preventDefault(); tafel(bt); return; }
 }
 clearTimeout(sucheZeit); suche(sucheFeld.value);
 }
@@ -4026,7 +4041,7 @@ stil.textContent = '#etc-wolke{position:fixed;inset:0;z-index:950;font:14px/1.45
 + '#etc-wolke .ew-sammlung.blitz{animation:ew-puls .5s ease-out}#etc-wolke .ew-sammlung.blitz svg rect{fill:currentColor;animation:ew-blatt 1.1s ease-in forwards}@keyframes ew-blatt{0%,55%{fill-opacity:1}100%{fill-opacity:0}}'
 + '#etc-wolke .ew-sammlung.puls{animation:ew-puls .5s ease-out}@keyframes ew-puls{0%{transform:scale(1)}35%{transform:scale(1.16)}100%{transform:scale(1)}}'
 + '#etc-wolke .ew-abgelegt{position:absolute;right:17px;top:46px;color:#6f6f6f;font-size:12px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .5s;background:rgba(255,255,255,.8);padding:3px 12px;border-radius:6px}'
-+ '#etc-wolke .ew-spur{position:absolute;left:17px;bottom:14px;color:#6f6f6f;font-size:12px;white-space:nowrap;pointer-events:none;background:rgba(255,255,255,.8);padding:3px 12px 3px 0;border-radius:6px;transition:opacity .25s}#etc-wolke .ew-spur:empty{display:none}html.nacht #etc-wolke .ew-spur{color:#9a9a9a;background:rgba(0,0,0,.72)}#etc-wolke.bau .ew-spur{opacity:0}@media (max-width:1300px){#etc-wolke .ew-spur{bottom:44px}}'
++ '#etc-wolke .ew-spur{position:absolute;left:17px;bottom:14px;color:#6f6f6f;font-size:12px;white-space:nowrap;pointer-events:none;background:rgba(255,255,255,.8);padding:3px 12px 3px 0;border-radius:6px;transition:opacity .25s}#etc-wolke .ew-spur:empty{display:none}#etc-wolke .ew-spur{opacity:.45}html.nacht #etc-wolke .ew-spur{color:#9a9a9a;background:rgba(0,0,0,.72)}#etc-wolke.bau .ew-spur{opacity:0}@media (max-width:1300px){#etc-wolke .ew-spur{bottom:44px}}'
 + 'html.nacht #etc-wolke .ew-abgelegt{color:#9a9a9a;background:rgba(0,0,0,.72)}#etc-wolke .ew-abgelegt.da{opacity:1}'
 + '#etc-wolke .ew-flug{position:absolute;left:0;top:0;pointer-events:none;will-change:transform}#etc-wolke .ew-flug>*{display:block;transform-origin:50% 50%;will-change:transform,opacity}'
 + '#etc-wolke .ew-flug canvas{position:static;width:auto;height:auto;cursor:default;outline:1.5px solid #000}html.nacht #etc-wolke .ew-flug canvas{outline-color:#fff}'
