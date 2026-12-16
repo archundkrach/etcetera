@@ -626,6 +626,15 @@ html.etc-angemeldet .etc .etc-karte:not(.etc-karte-bild) .etc-mit { display: fle
 .etc .etc-karte > .etc-inline { margin: -12px var(--rand) 0 calc(var(--rand) + var(--pos) + 16px); padding: 0 0 22px; }
 .etc .etc-inline form { max-width: none; margin: 0; }
 .etc .etc-karte .etc-mit[hidden] { display: none !important; }
+/* Bearbeiten in der Notiz */
+.etc .etc-karte.etc-bearbeiten [contenteditable=true] { outline: 1px dashed var(--feldrand); outline-offset: 4px; cursor: text; }
+.etc .etc-karte.etc-bearbeiten [contenteditable=true]:focus { outline-color: var(--ink); }
+.etc .etc-karte.etc-bearbeiten .etc-text { max-height: none !important; }
+.etc .etc-karte.etc-bearbeiten .etc-bild-zu, .etc .etc-karte.etc-bearbeiten .etc-text-zu { display: none !important; }
+.etc .etc-karte.etc-bearbeiten figure { position: relative; }
+.etc .etc-karte .etc-bild-raus { position: absolute; left: 6px; bottom: 6px; font: inherit; font-size: 13px; background: var(--grund); color: var(--ink); border: 0; padding: 2px 7px; cursor: pointer; }
+.etc .etc-karte figure.etc-raus img { opacity: .2; }
+.etc .etc-auf > .etc-inline-teil { margin: 14px 0 18px; }
 .etc .etc-inline label:first-child { margin-top: 0; }
 .etc .etc-karte-neu .etc-ti { color: var(--grau); }
 .etc .etc-ablage { border: 1px dashed var(--feldrand); padding: 14px 12px; color: var(--grau); }
@@ -638,7 +647,7 @@ html.etc-angemeldet .etc .etc-karte:not(.etc-karte-bild) .etc-mit { display: fle
 /* am Handy nur Anmelden und die Liste des Eingangs, Mitarbeiten geht am Rechner (Christian, 16.12.26) */
 .etc .etc-nur-handy, html.etc-angemeldet .etc .etc-konto-an.etc-nur-handy { display: none; }
 @media (max-width: 800px), (hover: none) {
-  html.etc-angemeldet .etc .etc-karte .etc-mit, .etc [data-konto=neu], .etc .etc-karte-neu, .etc .etc-karte > .etc-inline { display: none !important; }
+  html.etc-angemeldet .etc .etc-karte .etc-mit, .etc .etc-bild-raus, .etc .etc-inline-teil, .etc [data-konto=neu], .etc .etc-karte-neu, .etc .etc-karte > .etc-inline { display: none !important; }
   html.etc-angemeldet .etc .etc-konto-an.etc-nur-handy { display: block; }
   .etc .etc-nur-rechner { display: none !important; }
 }
