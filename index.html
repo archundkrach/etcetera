@@ -4721,7 +4721,7 @@ sk.el.style.opacity = kl(se * 2.5, 0, 1).toFixed(3);
 if (jetzt - bau.t0 >= bau.dauer) { var bz = bau.samW && bau.samW.nr ? bau.samW : null; if (bau.ri > 0) { var nb = nachBau; nachBau = null; schluss(); bauEnde(bz, 1); if (nb) { try { nb(); } catch (e) {} } return; } bauEnde(bz, -1); if (bau.wandel || bau.samW) { weiter.style.transition = samK.style.transition = 'none'; requestAnimationFrame(function () { requestAnimationFrame(function () { weiter.style.transition = samK.style.transition = ''; }); }); } bauWeg(); phase = 'wolke'; huelle.classList.remove('bau'); letzteRegung = obenHalt ? jetzt + 4000 : jetzt; obenHalt = false; }
 return;
 }
-if (phase === 'wolke' && sel < 0 && weg > 0 && richtung > 0 && !zieht && darfDurch && (vor > RAUM * 2.2 || (vor > RAUM * .8 && sichtbar === 0 && lSicht === 0) || (filterAn && vor > RAUM * .6 && sichtbar === 0 && lSicht === 0))) ab();
+if (phase === 'wolke' && sel < 0 && weg > 0 && richtung > 0 && !zieht && darfDurch && (vor > RAUM * 3 || (vor > RAUM * .8 && sichtbar === 0 && lSicht === 0) || (filterAn && vor > RAUM * .6 && sichtbar === 0 && lSicht === 0))) ab();
 }
 
 function aussen(n) { var k = kamera(n.p[0], n.p[1], n.p[2]), l = Math.sqrt(k[0] * k[0] + k[1] * k[1]) || 1, r = Math.max(W, H) * .75; return [MX + k[0] / l * r, H / 2 + k[1] / l * r, 1.5, 600]; }
