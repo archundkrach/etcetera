@@ -652,6 +652,12 @@ html.etc-angemeldet .etc .etc-karte:not(.etc-karte-bild) .etc-mit { display: fle
 .etc .etc-tags-alle .etc-chips-reihe { display: grid; grid-template-columns: 9ch 1fr; align-items: baseline; }
 .etc .etc-tags-alle .etc-chips-reihe > div { display: flex; flex-wrap: wrap; gap: 5px 6px; }
 .etc .etc-tags-alle .etc-chip { font: inherit; background: none; border: 1px solid var(--feldrand); padding: 2px 8px; line-height: 1.35; color: var(--grau); cursor: pointer; }
+.etc .etc-tags-alle .etc-chip-neu { border-style: dotted; cursor: text; display: inline-flex; align-items: center; }
+.etc .etc-tags-alle .etc-chip-neu input { font: inherit; color: var(--ink); background: none; border: 0; outline: 0; padding: 0; margin: 0; min-width: 1.2ch; text-align: center; }
+.etc .etc-tags-alle .etc-chip-neu input::placeholder { color: var(--grau); opacity: 1; }
+.etc .etc-tags-alle .etc-chip-neu:focus-within { border-color: var(--ink); }
+.etc .etc-tags-alle .etc-chip-neu:focus-within input { text-align: left; }
+.etc .etc-tags-alle .etc-chip-neu:focus-within input::placeholder { color: transparent; }
 .etc .etc-tags-alle .etc-chip.etc-an { border-color: var(--ink); color: var(--ink); background: var(--feld); }
 .etc .etc-karte.etc-bearbeiten .etc-text a[data-ziel] { white-space: nowrap; }
 .etc .etc-los { color: var(--grau); cursor: pointer; padding: 0 2px 0 3px; font-size: .9em; }

@@ -656,6 +656,12 @@ html.etc-angemeldet .etc .etc-karte:not(.etc-karte-bild) .etc-mit { display: fle
 .etc .etc-tags-alle .etc-chips-reihe { display: grid; grid-template-columns: 9ch 1fr; align-items: baseline; }
 .etc .etc-tags-alle .etc-chips-reihe > div { display: flex; flex-wrap: wrap; gap: 5px 6px; }
 .etc .etc-tags-alle .etc-chip { font: inherit; background: none; border: 1px solid var(--feldrand); padding: 2px 8px; line-height: 1.35; color: var(--grau); cursor: pointer; }
+.etc .etc-tags-alle .etc-chip-neu { border-style: dotted; cursor: text; display: inline-flex; align-items: center; }
+.etc .etc-tags-alle .etc-chip-neu input { font: inherit; color: var(--ink); background: none; border: 0; outline: 0; padding: 0; margin: 0; min-width: 1.2ch; text-align: center; }
+.etc .etc-tags-alle .etc-chip-neu input::placeholder { color: var(--grau); opacity: 1; }
+.etc .etc-tags-alle .etc-chip-neu:focus-within { border-color: var(--ink); }
+.etc .etc-tags-alle .etc-chip-neu:focus-within input { text-align: left; }
+.etc .etc-tags-alle .etc-chip-neu:focus-within input::placeholder { color: transparent; }
 .etc .etc-tags-alle .etc-chip.etc-an { border-color: var(--ink); color: var(--ink); background: var(--feld); }
 .etc .etc-karte.etc-bearbeiten .etc-text a[data-ziel] { white-space: nowrap; }
 .etc .etc-los { color: var(--grau); cursor: pointer; padding: 0 2px 0 3px; font-size: .9em; }
@@ -5586,7 +5592,7 @@ else if (window.etcWolkeStart) zeige(true);
   }
   /* solange ein Formular offen ist und darin getippt wird, gehören die Tasten ihm (die Seite sucht sonst beim Tippen, Esc nähme Filter zurück) */
   function drin(ev) { return blatt && (blatt.className === 'etc-blatt' || blatt.contains(ev.target) || !!(ev.target && ev.target.closest && ev.target.closest('.etc-bearbeiten'))); }
-  window.addEventListener('keydown', function (ev) { if (!drin(ev)) return; ev.stopPropagation(); if (tastenHaken && tastenHaken(ev)) return; if (ev.key === 'Escape') { ev.preventDefault(); zu(); } }, true);
+  window.addEventListener('keydown', function (ev) { if (!drin(ev)) return; ev.stopPropagation(); if (ev.target && ev.target._taste) { ev.target._taste(ev); return; } if (tastenHaken && tastenHaken(ev)) return; if (ev.key === 'Escape') { ev.preventDefault(); zu(); } }, true);
   window.addEventListener('keyup', function (ev) { if (drin(ev)) ev.stopPropagation(); }, true);
   window.addEventListener('keypress', function (ev) { if (drin(ev)) ev.stopPropagation(); }, true);
   /* Mitarbeiten nur am Rechner (Christian, 16.12.26: „anmerken usw. nur am Desktop, bei mobil sind nur Ordner dann noch da“) */
@@ -5804,7 +5810,7 @@ else if (window.etcWolkeStart) zeige(true);
     var kreuz = (karte.querySelector('.etc-bild-zu') || {}).innerHTML || '×';
     karte.classList.add('etc-bearbeiten');
     function halt(ev) {  /* Klicks in Text und Angaben bleiben dort, Links öffnen nicht */
-      var t = ev.target; if (!t || !t.closest || !t.closest('[contenteditable=true], .etc-dl') || t.closest('button, input, select')) return;
+      var t = ev.target; if (!t || !t.closest || !t.closest('[contenteditable=true], .etc-dl') || t.closest('button, input, select, .etc-chip-neu')) return;
       ev.stopPropagation(); if (t.closest('a') && !t.closest('.etc-los')) ev.preventDefault();
     }
     karte.addEventListener('click', halt, true);
@@ -5825,7 +5831,7 @@ else if (window.etcWolkeStart) zeige(true);
     });
     if (!themenDd && dl) { var dt0 = el('dt', '', 'themen'); themenDd = el('dd'); dl.appendChild(dt0); dl.appendChild(themenDd); }
     /* Schlagworte: die gewählten mit ×, ein + klappt alle auf; jede Änderung steht sofort in der Zeile */
-    var tagsAuf = false;
+    var tagsAuf = false, tagsNeuIn = null;
     function zeichneTags() {
       if (!themenDd) return; themenDd.textContent = ''; themenDd.className = 'etc-tags-bearb';
       var reihe = el('span', 'etc-tags-gew');
@@ -5847,11 +5853,21 @@ else if (window.etcWolkeStart) zeige(true);
           c.addEventListener('click', function () { if (gew[t]) delete gew[t]; else gew[t] = 1; zeichneTags(); });
           wo.appendChild(c);
         });
+        /* eigenes Schlagwort: am Ende jeder Reihe ein gepunktetes Feld mit +, darin schreiben, Enter (Christian, 16.12.26) */
+        var nf = el('span', 'etc-chip etc-chip-neu'), ni = el('input'); ni.type = 'text'; ni.size = 2; ni.setAttribute('aria-label', 'eigenes schlagwort (' + g[1] + ')');
+        ni.placeholder = '+'; nf.appendChild(ni); nf.title = 'eigenes schlagwort, enter';
+        ni.addEventListener('input', function () { ni.size = Math.max(2, ni.value.length + 1); });
+        ni._taste = function (ev) {
+          if (ev.key === 'Enter') { ev.preventDefault(); ev.stopPropagation(); var w = ni.value.trim().toLowerCase().replace(/\s+/g, '-').replace(/[\/#]/g, ''); if (w) { gew[g[1] + '/' + w] = 1; tagsNeuIn = g[1]; zeichneTags(); } }
+          else if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); ni.value = ''; ni.blur(); }
+        };  /* das Fenster fängt die Tasten im Bearbeiten vorher ab und reicht sie hierher */
+        nf.addEventListener('click', function () { ni.focus(); });
+        wo.appendChild(nf);
         box.appendChild(zl);
+        if (tagsNeuIn === g[1]) setTimeout(function () { ni.focus(); }, 0);
       });
-      var neuT = el('input'); neuT.type = 'text'; neuT.placeholder = 'neues schlagwort, z. b. material/kork, enter'; neuT.className = 'etc-angabe';
-      neuT.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); var w = neuT.value.trim().toLowerCase(); if (w) { gew[w.indexOf('/') < 0 ? 'thema/' + w : w] = 1; zeichneTags(); } } });
-      box.appendChild(neuT); themenDd.appendChild(box);
+      tagsNeuIn = null;
+      themenDd.appendChild(box);
     }
     zeichneTags();
 
