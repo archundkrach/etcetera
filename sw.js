@@ -1,5 +1,5 @@
-/* Service Worker der Seite (aus .website/app.py, nicht von Hand ändern). Fassung: 3795d5e7de */
-var LAGER = 'etc-app-1', BILDER = 'etc-bilder-1', GRUND = ["./", "fonts/commissioner-latin-full-normal.woff2", "fonts/jspdf.umd.min.js", "texte-e2f43db162.json", "projekte-apple-touch-icon.png?v=6a88d7f8", "projekte-favicon-192.png?v=6a88d7f8"], TEXTE = "texte-e2f43db162.json", ERSETZT = ["img/fundus-wohnhaus-kanzleistrasse-zurich-lutjens-padmanabhan-1-k.jpg", "img/fundus-wohnhaus-kanzleistrasse-zurich-lutjens-padmanabhan-1.jpg", "img/fundus-wohnhaus-kanzleistrasse-zurich-lutjens-padmanabhan-2-k.jpg", "img/fundus-wohnhaus-kanzleistrasse-zurich-lutjens-padmanabhan-2.jpg"];
+/* Service Worker der Seite (aus .website/app.py, nicht von Hand ändern). Fassung: 3f73949a1e */
+var LAGER = 'etc-app-1', BILDER = 'etc-bilder-1', GRUND = ["./", "fonts/commissioner-latin-full-normal.woff2", "fonts/jspdf.umd.min.js", "texte-e2f43db162.json", "projekte-apple-touch-icon.png?v=6a88d7f8", "projekte-favicon-192.png?v=6a88d7f8"], TEXTE = "texte-e2f43db162.json";
 var BILDER_MAX = 800, WARTEN = 4000, ALT = 14 * 864e5;
 var WURZEL = new URL('./', self.location).href;
 
@@ -19,11 +19,6 @@ self.addEventListener('install', function (e) {
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (ns) {
     return Promise.all(ns.filter(function (n) { return /^etc-/.test(n) && n !== LAGER && n !== BILDER; }).map(function (n) { return caches.delete(n); }));
-  }).then(function () {
-    /* Bilder, die unter gleichem Namen ersetzt wurden, aus dem Speicher nehmen: sie kommen beim nächsten Ansehen frisch (16.12.26) */
-    return caches.open(BILDER).then(function (c) {
-      return Promise.all(ERSETZT.map(function (u) { return c.delete(new URL(u, WURZEL).href); }));
-    }).catch(function () {});
   }).then(function () {
     /* alte Textdateien gehen, die aktuelle und die vorige bleiben (eine offene Seite der vorigen Fassung findet ihre noch) */
     return caches.open(LAGER).then(function (c) {
@@ -85,9 +80,15 @@ function netzZuerst(e, schluessel, zeit, seite) {
         return a;
       });
       if (!da) return netz.catch(function (f) { if (seite) return ohneNetz(); throw f; });
-      e.waitUntil(netz.catch(function () {}));
+      /* kam die gespeicherte Fassung, weil das Netz zu langsam war, meldet die Seite, wenn die neue da ist (Christian, 16.12.26:
+         „gebe Lutyens in die Suche ein und komme nicht zum neuen Beitrag“) */
+      var netzDa = false, altGezeigt = false;
+      e.waitUntil(netz.then(function (a) {
+        netzDa = true;
+        if (altGezeigt && seite && a.ok) return self.clients.matchAll({ type: 'window' }).then(function (cs) { cs.forEach(function (c) { c.postMessage({ etc: 'neu' }); }); });
+      }).catch(function () {}));
       var wege = [netz.catch(function () { return da; })];
-      if (zeit) wege.push(new Promise(function (ok) { setTimeout(function () { ok(da); }, zeit); }));
+      if (zeit) wege.push(new Promise(function (ok) { setTimeout(function () { if (!netzDa) altGezeigt = true; ok(da); }, zeit); }));
       return Promise.race(wege);
     });
   });
