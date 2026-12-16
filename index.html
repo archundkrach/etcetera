@@ -636,8 +636,7 @@ html.etc-angemeldet .etc .etc-karte:not(.etc-karte-bild) .etc-mit { display: fle
 .etc .etc-karte.etc-bearbeiten .etc-text { max-height: none !important; }
 .etc .etc-karte.etc-bearbeiten .etc-bild-zu, .etc .etc-karte.etc-bearbeiten .etc-text-zu { display: none !important; }
 .etc .etc-karte.etc-bearbeiten figure { position: relative; }
-.etc .etc-karte .etc-bild-raus { position: absolute; top: 0; right: 0; font: inherit; font-size: 13px; line-height: 1; padding: 5px 7px; color: var(--ink); background: var(--grund); border: 0; cursor: pointer; }
-.etc .etc-karte .etc-bild-raus:hover { text-decoration: underline; text-underline-offset: 3px; }
+.etc .etc-karte .etc-bild-raus { position: absolute; top: 0; right: 0; display: flex; font: inherit; line-height: 1; padding: 5px; color: var(--ink); background: var(--grund); border: 0; cursor: pointer; }
 .etc .etc-karte figure.etc-raus img { opacity: .2; }
 .etc .etc-karte .etc-bild-neu { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px; min-height: 120px; width: 220px; max-width: 100%;
   border: 1px dashed var(--feldrand); color: var(--grau); cursor: pointer; margin: 0; }
@@ -5872,8 +5871,8 @@ else if (window.etcWolkeStart) zeige(true);
     if (!bilder) { bilder = el('div', 'etc-bilder'); aufEl.appendChild(bilder); dazu.push(bilder); }
     var figs = Array.prototype.slice.call(bilder.querySelectorAll('figure'));
     figs.forEach(function (fg) {
-      var b = el('button', 'etc-bild-raus', 'herausnehmen'); b.type = 'button'; b.title = 'bild aus der notiz nehmen';  /* Wort statt × (Christian, 16.12.26) */
-      b.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); var r = fg.classList.toggle('etc-raus'); b.textContent = r ? 'behalten' : 'herausnehmen'; });
+      var b = el('button', 'etc-bild-raus'); b.type = 'button'; b.innerHTML = kreuz; b.title = 'bild aus der notiz nehmen';  /* das normale × (Christian, 16.12.26: „mach doch normales x“); herausgenommen: ↺ behält es */
+      b.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); var r = fg.classList.toggle('etc-raus'); b.innerHTML = r ? '↺' : kreuz; b.title = r ? 'behalten' : 'bild aus der notiz nehmen'; });
       fg.appendChild(b); dazu.push(b);
     });
     var neue = [], feldNeu = el('figure', 'etc-bild-neu'), wahl = el('input');
@@ -5886,7 +5885,7 @@ else if (window.etcWolkeStart) zeige(true);
       var fg = el('figure', 'etc-bild-vorschau');
       if (istBild(datei)) { var u = URL.createObjectURL(datei); urls.push(u); var im = el('img'); im.src = u; im.alt = datei.name; fg.appendChild(im); }
       else fg.appendChild(el('span', 'etc-datei', (endung(datei) + ' · ' + datei.name)));
-      var x = el('button', 'etc-bild-raus', 'herausnehmen'); x.type = 'button'; x.title = 'wieder heraus';
+      var x = el('button', 'etc-bild-raus'); x.type = 'button'; x.innerHTML = kreuz; x.title = 'wieder heraus';
       x.addEventListener('click', function (ev) { ev.stopPropagation(); neue.splice(neue.indexOf(datei), 1); fg.parentNode.removeChild(fg); });
       fg.appendChild(x); bilder.insertBefore(fg, feldNeu); dazu.push(fg); bilder.classList.add('etc-mehrere');
     }
@@ -5912,7 +5911,7 @@ else if (window.etcWolkeStart) zeige(true);
     auf(function (f, los) {
       los.textContent = 'ablegen';
       f.insertBefore(el('p', 'etc-grau etc-blatt-kopf', neuK ? 'Titel, Angaben und Text oben direkt hineinschreiben, mit [[ verknüpfen, Bilder in die Reihe ziehen. Die Notiz erscheint, wenn sie eingearbeitet ist.'
-        : 'Text und Angaben oben direkt überschreiben, mit [[ verknüpfen, „herausnehmen“ an Bildern, × an Schlagworten. Abgelegt wird ein Vorschlag; er erscheint, wenn er eingearbeitet ist.'), f.firstChild);
+        : 'Text und Angaben oben direkt überschreiben, mit [[ verknüpfen, × an Bildern und Schlagworten nimmt heraus. Abgelegt wird ein Vorschlag; er erscheint, wenn er eingearbeitet ist.'), f.firstChild);
       var n = feld(f, 'anmerkung', 'textarea', 'anmerkung (optional)'); n.className = 'etc-blatt-kurz';
       var links = linksFeld(f);
       return function (sag) {

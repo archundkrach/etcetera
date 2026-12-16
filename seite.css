@@ -632,8 +632,7 @@ html.etc-angemeldet .etc .etc-karte:not(.etc-karte-bild) .etc-mit { display: fle
 .etc .etc-karte.etc-bearbeiten .etc-text { max-height: none !important; }
 .etc .etc-karte.etc-bearbeiten .etc-bild-zu, .etc .etc-karte.etc-bearbeiten .etc-text-zu { display: none !important; }
 .etc .etc-karte.etc-bearbeiten figure { position: relative; }
-.etc .etc-karte .etc-bild-raus { position: absolute; top: 0; right: 0; font: inherit; font-size: 13px; line-height: 1; padding: 5px 7px; color: var(--ink); background: var(--grund); border: 0; cursor: pointer; }
-.etc .etc-karte .etc-bild-raus:hover { text-decoration: underline; text-underline-offset: 3px; }
+.etc .etc-karte .etc-bild-raus { position: absolute; top: 0; right: 0; display: flex; font: inherit; line-height: 1; padding: 5px; color: var(--ink); background: var(--grund); border: 0; cursor: pointer; }
 .etc .etc-karte figure.etc-raus img { opacity: .2; }
 .etc .etc-karte .etc-bild-neu { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px; min-height: 120px; width: 220px; max-width: 100%;
   border: 1px dashed var(--feldrand); color: var(--grau); cursor: pointer; margin: 0; }
