@@ -631,16 +631,44 @@ html.etc-angemeldet .etc .etc-karte:not(.etc-karte-bild) .etc-mit { display: fle
 .etc .etc-inline form { max-width: none; margin: 0; }
 .etc .etc-karte .etc-mit[hidden] { display: none !important; }
 /* Bearbeiten in der Notiz */
-.etc .etc-karte.etc-bearbeiten [contenteditable=true] { outline: 1px dashed var(--feldrand); outline-offset: 4px; cursor: text; }
-.etc .etc-karte.etc-bearbeiten [contenteditable=true]:focus { outline-color: var(--ink); }
+.etc .etc-karte.etc-bearbeiten .etc-text[contenteditable=true] { outline: 1px dashed var(--feldrand); outline-offset: 6px; cursor: text; }
+.etc .etc-karte.etc-bearbeiten .etc-text[contenteditable=true]:focus { outline-color: var(--ink); }
 .etc .etc-karte.etc-bearbeiten .etc-text { max-height: none !important; }
 .etc .etc-karte.etc-bearbeiten .etc-bild-zu, .etc .etc-karte.etc-bearbeiten .etc-text-zu { display: none !important; }
 .etc .etc-karte.etc-bearbeiten figure { position: relative; }
-.etc .etc-karte .etc-bild-raus { position: absolute; left: 6px; bottom: 6px; font: inherit; font-size: 13px; background: var(--grund); color: var(--ink); border: 0; padding: 2px 7px; cursor: pointer; }
+.etc .etc-karte .etc-bild-raus { position: absolute; top: 0; right: 0; font: inherit; font-size: 13px; line-height: 1; padding: 5px 7px; color: var(--ink); background: var(--grund); border: 0; cursor: pointer; }
+.etc .etc-karte .etc-bild-raus:hover { text-decoration: underline; text-underline-offset: 3px; }
 .etc .etc-karte figure.etc-raus img { opacity: .2; }
+.etc .etc-karte .etc-bild-neu { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px; min-height: 120px; width: 220px; max-width: 100%;
+  border: 1px dashed var(--feldrand); color: var(--grau); cursor: pointer; margin: 0; }
+.etc .etc-karte .etc-bild-neu.etc-zieht, .etc .etc-karte .etc-bild-neu:hover { border-color: var(--ink); color: var(--ink); }
+.etc .etc-karte .etc-bild-vorschau .etc-datei { display: flex; align-items: center; min-height: 120px; padding: 0 30px 0 12px; border: 1px solid var(--haar); background: var(--feld); }
+.etc .etc-karte.etc-bearbeiten .etc-dl input.etc-angabe, .etc .etc-tags-alle input.etc-angabe { font: inherit; color: var(--ink); background: none; border: 0; border-bottom: 1px dashed var(--feldrand); padding: 0 0 1px; width: 100%; outline: 0; border-radius: 0; }
+.etc .etc-karte.etc-bearbeiten .etc-dl input.etc-angabe:focus, .etc .etc-tags-alle input.etc-angabe:focus { border-bottom-color: var(--ink); }
+.etc .etc-tags-gew { display: inline-flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.etc .etc-tag-gew { white-space: nowrap; }
+.etc .etc-tag-x, .etc .etc-tag-plus { font: inherit; background: none; border: 0; padding: 0 0 0 3px; color: var(--grau); cursor: pointer; }
+.etc .etc-tag-plus { padding: 0 4px; border: 1px solid var(--feldrand); line-height: 1.1; }
+.etc .etc-tag-x:hover, .etc .etc-tag-plus:hover { color: var(--ink); }
+.etc .etc-tags-alle { display: grid; gap: 6px; margin: 10px 0 4px; }
+.etc .etc-tags-alle .etc-chips-reihe { display: grid; grid-template-columns: 9ch 1fr; align-items: baseline; }
+.etc .etc-tags-alle .etc-chips-reihe > div { display: flex; flex-wrap: wrap; gap: 5px 6px; }
+.etc .etc-tags-alle .etc-chip { font: inherit; background: none; border: 1px solid var(--feldrand); padding: 2px 8px; line-height: 1.35; color: var(--grau); cursor: pointer; }
+.etc .etc-tags-alle .etc-chip.etc-an { border-color: var(--ink); color: var(--ink); background: var(--feld); }
+.etc .etc-karte.etc-bearbeiten .etc-text a[data-ziel] { white-space: nowrap; }
+.etc .etc-los { color: var(--grau); cursor: pointer; padding: 0 2px 0 3px; font-size: .9em; }
+.etc .etc-los:hover { color: var(--ink); }
+.etc .etc-vorschlag { position: fixed; z-index: 3500; display: grid; min-width: 240px; max-width: 420px; background: var(--grund); border: 1px solid var(--feldrand); box-shadow: 0 6px 24px rgba(0,0,0,.12); }
+.etc .etc-vorschlag button { font: inherit; text-align: left; background: none; border: 0; padding: 5px 10px; color: var(--ink); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.etc .etc-vorschlag button.etc-an, .etc .etc-vorschlag button:hover { background: var(--feld); text-decoration: underline; text-underline-offset: 3px; }
 .etc .etc-auf > .etc-inline-teil { margin: 14px 0 18px; }
 .etc .etc-inline label:first-child { margin-top: 0; }
-.etc .etc-karte-neu .etc-ti { color: var(--grau); }
+.etc .etc-karte-neu .etc-ti input { font: inherit; color: var(--ink); background: none; border: 0; border-bottom: 1px dashed var(--feldrand); padding: 0; width: 100%; outline: 0; }
+.etc .etc-karte-neu .etc-ti input:focus { border-bottom-color: var(--ink); }
+.etc .etc-karte-neu .etc-dl select { font: inherit; color: var(--ink); background: none; border: 0; border-bottom: 1px dashed var(--feldrand); padding: 0 2px 1px 0; margin-right: 14px; border-radius: 0; }
+.etc .etc-karte-neu .etc-text:empty::before, .etc .etc-karte-neu .etc-text > p:only-child:empty::before { content: attr(data-leer); color: var(--grau); }
+.etc .etc-karte-neu .etc-text > p:only-child:empty::before { content: 'was es ist, wo, wann, von wem; dann geordnet, was daran wichtig ist. mit [[ verknüpfen.'; }
+.etc .etc-karte-neu .etc-text { min-height: 6em; }
 .etc .etc-ablage { border: 1px dashed var(--feldrand); padding: 14px 12px; color: var(--grau); }
 .etc .etc-ablage.etc-zieht { border-color: var(--ink); color: var(--ink); background: var(--feld); }
 .etc .etc-ablage input[type=file] { display: none; }
@@ -5521,7 +5549,7 @@ else if (window.etcWolkeStart) zeige(true);
   }
   /* solange ein Formular offen ist und darin getippt wird, gehören die Tasten ihm (die Seite sucht sonst beim Tippen, Esc nähme Filter zurück) */
   function drin(ev) { return blatt && (blatt.className === 'etc-blatt' || blatt.contains(ev.target) || !!(ev.target && ev.target.closest && ev.target.closest('.etc-bearbeiten'))); }
-  window.addEventListener('keydown', function (ev) { if (!drin(ev)) return; ev.stopPropagation(); if (ev.key === 'Escape') { ev.preventDefault(); zu(); } }, true);
+  window.addEventListener('keydown', function (ev) { if (!drin(ev)) return; ev.stopPropagation(); if (tastenHaken && tastenHaken(ev)) return; if (ev.key === 'Escape') { ev.preventDefault(); zu(); } }, true);
   window.addEventListener('keyup', function (ev) { if (drin(ev)) ev.stopPropagation(); }, true);
   window.addEventListener('keypress', function (ev) { if (drin(ev)) ev.stopPropagation(); }, true);
   /* Mitarbeiten nur am Rechner (Christian, 16.12.26: „anmerken usw. nur am Desktop, bei mobil sind nur Ordner dann noch da“) */
@@ -5664,92 +5692,244 @@ else if (window.etcWolkeStart) zeige(true);
     var l = feld(f, 'links', 'textarea', text || 'quelle, links (einer je zeile)'); l.className = 'etc-blatt-kurz'; l.setAttribute('inputmode', 'url'); l.setAttribute('spellcheck', 'false');
     return function () { return l.value.split(/\s+/).map(function (s) { return s.trim(); }).filter(function (s) { return /^(https?:\/\/|www\.)/i.test(s); }); };
   }
-  /* neue Notiz: eine leere Karte oben in der Sammlung (Christian, 16.12.26: „öffnet sich rechts ein Blanko-Feld, wo man Sachen
-     reindraggen kann, Tags, Titel, Quelle“) */
+  /* neue Notiz: eine leere Notiz oben in der Sammlung, so gebaut wie eine fertige (Christian, 16.12.26: „rechts ein Blanko-Feld, wo man
+     Sachen reindraggen kann“, „näher am Live-Abbild“, „die Kategorien haben auch Unterkategorien“): Titel im Kopf, Bereich und Typ,
+     Angaben, Text, Bildreihe; bearbeitet wie eine bestehende (anmerken(karte, true)). */
+  function bereiche() {
+    var D = daten(), z = {};
+    for (var id in D) { var n = D[id]; if (n.pr || !n.b || /^(projekte|aachen|löffel)$/.test(n.b)) continue; z[n.b] = z[n.b] || {}; if (n.ty) z[n.b][n.ty] = (z[n.b][n.ty] || 0) + 1; }
+    return z;
+  }
   function neu() {
     if (!rechner()) return;
     var tf = document.querySelector('#etc .etc-tafel'); if (!tf) return;
     try { if (window.etcSeite && etcSeite.sammlung) etcSeite.sammlung(true); } catch (e) {}
     var alt = tf.querySelector('.etc-karte-neu'); if (alt) { try { alt.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {} return; }
     var k = el('article', 'etc-karte etc-karte-neu'), h = el('header', 'etc-karte-kopf');
-    h.appendChild(el('span', 'etc-pos', '')); h.appendChild(el('span', 'etc-ti', 'neue notiz')); h.appendChild(el('span', 'etc-typ', 'eingang'));
-    var innen = el('div', 'etc-auf'); k.appendChild(h); k.appendChild(innen);
+    var ti = el('span', 'etc-ti'), tin = el('input'); tin.type = 'text'; tin.placeholder = 'titel, z. b. Haus Rauch, Schlins – Roger Boltshauser'; tin.setAttribute('autocomplete', 'off'); ti.appendChild(tin);
+    h.appendChild(el('span', 'etc-pos', '')); h.appendChild(ti); h.appendChild(el('span', 'etc-typ', 'neu'));
+    var innen = el('div', 'etc-auf'), dl = el('dl', 'etc-dl');
+    var B = bereiche(), bs = Object.keys(B).sort(), bSel = el('select'), tSel = el('select');
+    bSel.name = 'bereich'; tSel.name = 'typ';
+    bs.forEach(function (b) { var o = el('option', '', b); o.value = b; bSel.appendChild(o); }); bSel.value = B.bauwerke ? 'bauwerke' : bs[0];
+    function typen() { tSel.textContent = ''; var t = Object.keys(B[bSel.value] || {}).sort(function (a, b) { return B[bSel.value][b] - B[bSel.value][a]; });
+      tSel.hidden = !t.length; t.forEach(function (x) { var o = el('option', '', x); o.value = x; tSel.appendChild(o); }); }
+    bSel.addEventListener('change', typen); typen();
+    function zeile(feld, inhalt, fest) { var dt = el('dt', '', feld), dd = el('dd'); if (fest) { dd.setAttribute('data-fest', ''); inhalt.forEach(function (x) { dd.appendChild(x); }); } else dd.textContent = ''; dl.appendChild(dt); dl.appendChild(dd); }
+    zeile('bereich', [bSel, tSel], true);
+    ['autor', 'jahr', 'ort', 'quelle'].forEach(function (f) { zeile(f); });
+    zeile('themen');
+    var tb = el('div', 'etc-textblock'), tx = el('div', 'etc-text'); tx.setAttribute('data-leer', 'was es ist, wo, wann, von wem; dann geordnet, was daran wichtig ist. mit [[ verknüpfen.'); tx.appendChild(el('p'));
+    tb.appendChild(tx); innen.appendChild(dl); innen.appendChild(tb);
+    k.appendChild(h); k.appendChild(innen);
     tf.insertBefore(k, tf.firstChild); tf.scrollTop = 0;
-    auf(function (f) {
-      var t = feld(f, 'titel', 'input', 'titel', 'text');
-      var a = feld(f, 'art', 'select', 'art');
-      ['bauwerk', 'person', 'büro', 'literatur', 'wissen', 'bewegung', 'kunst', 'möbel', 'fundstück', 'weiß nicht'].forEach(function (n) { var o = el('option', '', n); o.value = n; a.appendChild(o); });
-      var tags = tagFeld(f, []), links = linksFeld(f, 'quelle, links (einer je zeile)');
-      var n = feld(f, 'notiz', 'textarea', 'notiz (was es ist, warum es in den fundus gehört)');
-      var b = dateiFeld(f, k);
-      return function (sag) {
-        var titel = t.value.trim(); if (!titel) throw new Error('titel fehlt.');
-        var ls = links();
-        return ablegen('neu', titel, { titel: titel, art: a.value, schlagworte: tags(), links: ls, link: ls[0] || '', notiz: n.value.trim() }, b(), 'neu', sag);
-      };
-    }, innen, function () { if (k.parentNode) k.parentNode.removeChild(k); });
+    anmerken(k, true);
+    try { tin.focus(); } catch (e) {}
   }
   function kartenInfo(karte) {
     var id = karte.getAttribute('data-karte'), ti = karte.querySelector('.etc-ti'), ty = karte.querySelector('.etc-karte-kopf .etc-typ');
     return { id: id, titel: ti ? ti.textContent.trim() : id, nr: ty ? ty.textContent.split('·')[0].trim() : '' };
   }
   function kopf(f, wort, k) { var p = el('p', 'etc-blatt-kopf', wort + ' '); p.appendChild(el('span', '', '„' + k.titel + '“')); if (k.nr) p.appendChild(el('span', 'etc-grau', ' ' + k.nr)); f.appendChild(p); }
-  /* Bearbeiten (Christian, 16.12.26: „anmerken und anpassen gleich?“ → eins; dann „eher direkt beim Text, bei den Tags, da wo sie
-     stehen; den richtigen Text bearbeiten, Bilder rausnehmen, neue rein; Anmerkungen kann drin bleiben“): Die Notiz in der Sammlung wird
-     selbst bearbeitbar. Text und Angaben lassen sich überschreiben, unter den Angaben stehen die Schlagworte zum Umstellen, jedes Bild
-     lässt sich herausnehmen, neue kommen in die Ablage, unten Anmerkung und Quelle. Abgelegt wird ein Vorschlag; die Seite zeigt danach
-     wieder den Stand von vorher, bis Claude ihn einarbeitet. */
-  function anmerken(karte) {
+  /* Bearbeiten (Christian, 16.12.26: „anmerken und anpassen gleich?“ → eins; „direkt beim Text, bei den Tags, da wo sie stehen; den
+     richtigen Text bearbeiten, Bilder rausnehmen, neue rein“; dann „weitere Tags gefällt mir nicht, aufklappen und alle sehen; verlinken
+     mit [[ ]] und Verbindungen aufheben; Tags gleich angezeigt; bessere Lösung für Ort und Baujahr; heraus wie das × oben rechts; neue
+     Bilder direkt darstellen und ein neues Feld für das nächste, eine Live-Vorschau“): Die Notiz in der Sammlung wird selbst bearbeitbar.
+     Abgelegt wird ein Vorschlag; danach zeigt die Notiz wieder den alten Stand, bis Claude ihn einarbeitet. */
+  var tastenHaken = null;
+  function titelVon(id) { var n = daten()[id]; return n ? n.t : ''; }
+  function serial(knoten) {  /* Text der Notiz wie im Vault: Verknüpfungen als [[Titel]] (oder [[Titel|Wort]]), Absätze als Leerzeile */
+    var aus = '';
+    (function geh(k) {
+      for (var c = k.firstChild; c; c = c.nextSibling) {
+        if (c.nodeType === 3) { aus += c.nodeValue; continue; }
+        if (c.nodeType !== 1 || c.getAttribute('contenteditable') === 'false') continue;
+        var t = c.tagName;
+        if (t === 'A' && c.getAttribute('data-ziel')) { var w = Array.prototype.map.call(c.childNodes, function (x) { return x.nodeType === 3 ? x.nodeValue : x.classList && x.classList.contains('etc-los') ? '' : x.textContent; }).join('').trim(), ti = titelVon(c.getAttribute('data-ziel')) || w; aus += '[[' + ti + (w && w !== ti ? '|' + w : '') + ']]'; continue; }
+        if (t === 'BR') { aus += '\n'; continue; }
+        if (t === 'SUMMARY') continue;
+        var block = /^(P|DIV|LI|UL|OL|DETAILS|H\d)$/.test(t);
+        if (block && aus && !/\n\n$/.test(aus)) aus += aus.slice(-1) === '\n' ? '\n' : '\n\n';
+        if (t === 'LI') aus += '- ';
+        geh(c);
+        if (block && !/\n$/.test(aus)) aus += '\n';
+      }
+    })(knoten);
+    return aus.replace(/ /g, ' ').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+  }
+  function anmerken(karte, neuK) {  /* neuK: die leere Karte einer neuen Notiz (neu()), gleich bearbeitet wie eine bestehende */
     if (!rechner()) return;
-    var k = kartenInfo(karte), schon = tagsVon(k.id), mit = karte.querySelector('.etc-mit'), aufEl = karte.querySelector('.etc-auf');
-    var tx = karte.querySelector('.etc-text'), txHtml = tx ? tx.innerHTML : '', txVor = tx ? tx.innerText.trim() : '';
-    var dds = Array.prototype.slice.call(karte.querySelectorAll('.etc-dl > dd')).map(function (dd) {
-      var dt = dd.previousElementSibling; return { dd: dd, feld: dt ? dt.textContent.trim() : '', html: dd.innerHTML, vor: dd.innerText.trim() };
-    });
-    dds = dds.filter(function (d) { return d.feld !== 'themen'; });  /* die Themen sind die Schlagworte darunter */
-    var figs = Array.prototype.slice.call(karte.querySelectorAll('.etc-bilder figure'));
-    var dazu = [];  /* eingefügte Teile, beim Schließen wieder heraus */
+    var k = neuK ? { titel: '', nr: '', id: '' } : kartenInfo(karte), schon = neuK ? [] : tagsVon(k.id), mit = karte.querySelector('.etc-mit') || el('div'), aufEl = karte.querySelector('.etc-auf');
+    var tx = karte.querySelector('.etc-text'), txHtml = tx ? tx.innerHTML : '', txVor = tx ? serial(tx) : '';
+    var dl = karte.querySelector('.etc-dl'), dlHtml = dl ? dl.innerHTML : null, dazu = [], urls = [];
+    var kreuz = (karte.querySelector('.etc-bild-zu') || {}).innerHTML || '×';
     karte.classList.add('etc-bearbeiten');
-    function halt(ev) {  /* im Bearbeiten: Klicks in Text und Angaben bleiben dort, Links öffnen nicht */
-      var t = ev.target; if (!t || !t.closest || !t.closest('[contenteditable=true]')) return;
-      ev.stopPropagation(); if (t.closest('a')) ev.preventDefault();
+    function halt(ev) {  /* Klicks in Text und Angaben bleiben dort, Links öffnen nicht */
+      var t = ev.target; if (!t || !t.closest || !t.closest('[contenteditable=true], .etc-dl') || t.closest('button, input, select')) return;
+      ev.stopPropagation(); if (t.closest('a') && !t.closest('.etc-los')) ev.preventDefault();
     }
     karte.addEventListener('click', halt, true);
-    if (tx) tx.contentEditable = 'true';
-    dds.forEach(function (d) { d.dd.contentEditable = 'true'; });
+
+    /* Angaben: je Zeile ein Eingabefeld; „ort“ ohne „auf der Karte“, „jahr“ als Zahl; die Themen-Zeile sind die Schlagworte */
+    var angaben = [], gew = {}; schon.forEach(function (t) { gew[t] = 1; });
+    var themenDd = null;
+    if (dl) Array.prototype.forEach.call(dl.querySelectorAll('dd'), function (dd) {
+      var dt = dd.previousElementSibling, feld = dt ? dt.textContent.trim() : '';
+      if (feld === 'themen') { themenDd = dd; return; }
+      if (dd.hasAttribute('data-fest')) return;
+      var z = dd.cloneNode(true); Array.prototype.forEach.call(z.querySelectorAll('.etc-zur-karte, .etc-grau'), function (x) { x.parentNode.removeChild(x); });
+      var vor = z.innerText.replace(/\s*·\s*$/, '').replace(/\n+/g, ' · ').trim();
+      var e = el('input'); e.type = 'text'; e.value = vor; e.className = 'etc-angabe'; e.setAttribute('autocomplete', 'off');
+      if (feld === 'jahr') { e.setAttribute('inputmode', 'numeric'); e.placeholder = 'z. b. 1931 oder 1929–1931'; }
+      if (feld === 'ort') e.placeholder = 'ort, stadt (die lage auf der karte sucht claude)';
+      dd.textContent = ''; dd.appendChild(e); angaben.push({ feld: feld, vor: vor, e: e });
+    });
+    if (!themenDd && dl) { var dt0 = el('dt', '', 'themen'); themenDd = el('dd'); dl.appendChild(dt0); dl.appendChild(themenDd); }
+    /* Schlagworte: die gewählten mit ×, ein + klappt alle auf; jede Änderung steht sofort in der Zeile */
+    var tagsAuf = false;
+    function zeichneTags() {
+      if (!themenDd) return; themenDd.textContent = ''; themenDd.className = 'etc-tags-bearb';
+      var reihe = el('span', 'etc-tags-gew');
+      Object.keys(gew).forEach(function (t) {
+        var c = el('span', 'etc-tag-gew', t.split('/').pop()); c.title = t;
+        var x = el('button', 'etc-tag-x', '×'); x.type = 'button'; x.title = 'schlagwort entfernen';
+        x.addEventListener('click', function () { delete gew[t]; zeichneTags(); });
+        c.appendChild(x); reihe.appendChild(c);
+      });
+      var plus = el('button', 'etc-tag-plus', tagsAuf ? '−' : '+'); plus.type = 'button'; plus.title = tagsAuf ? 'zuklappen' : 'alle schlagworte';
+      plus.addEventListener('click', function () { tagsAuf = !tagsAuf; zeichneTags(); });
+      reihe.appendChild(plus); themenDd.appendChild(reihe);
+      if (!tagsAuf) return;
+      var box = el('div', 'etc-tags-alle'), alle = vorrat(); Object.keys(gew).forEach(function (t) { if (alle.indexOf(t) < 0) alle.push(t); });
+      GRUPPEN.forEach(function (g) {
+        var zl = el('div', 'etc-chips-reihe'), wo = el('div'); zl.appendChild(el('span', 'etc-grau', g[1])); zl.appendChild(wo);
+        alle.filter(function (t) { return t.indexOf(g[1] + '/') === 0; }).forEach(function (t) {
+          var c = el('button', 'etc-chip' + (gew[t] ? ' etc-an' : ''), t.split('/')[1]); c.type = 'button';
+          c.addEventListener('click', function () { if (gew[t]) delete gew[t]; else gew[t] = 1; zeichneTags(); });
+          wo.appendChild(c);
+        });
+        box.appendChild(zl);
+      });
+      var neuT = el('input'); neuT.type = 'text'; neuT.placeholder = 'neues schlagwort, z. b. material/kork, enter'; neuT.className = 'etc-angabe';
+      neuT.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); var w = neuT.value.trim().toLowerCase(); if (w) { gew[w.indexOf('/') < 0 ? 'thema/' + w : w] = 1; zeichneTags(); } } });
+      box.appendChild(neuT); themenDd.appendChild(box);
+    }
+    zeichneTags();
+
+    /* Text: direkt überschreiben; [[ schlägt Notizen vor, × an einer Verknüpfung löst sie */
+    var vorschlag = null, vWahl = 0, vTreffer = [];
+    function losKnopf(a) {
+      if (a.querySelector('.etc-los')) return;
+      var x = el('span', 'etc-los', '×'); x.setAttribute('contenteditable', 'false'); x.title = 'verknüpfung lösen';
+      x.addEventListener('mousedown', function (ev) { ev.preventDefault(); ev.stopPropagation(); x.parentNode.removeChild(x); a.parentNode.replaceChild(document.createTextNode(a.textContent), a); });
+      a.appendChild(x);
+    }
+    function vorschlagZu() { if (vorschlag) { vorschlag.parentNode && vorschlag.parentNode.removeChild(vorschlag); vorschlag = null; } }
+    function setzeLink(id) {
+      var s = window.getSelection(); if (!s.rangeCount) return; var r = s.getRangeAt(0), n = r.startContainer;
+      if (n.nodeType !== 3) { vorschlagZu(); return; }
+      var vorText = n.nodeValue.slice(0, r.startOffset), m = /\[\[([^\[\]]*)$/.exec(vorText); if (!m) { vorschlagZu(); return; }
+      var start = r.startOffset - m[0].length, rest = n.nodeValue.slice(r.startOffset).replace(/^\]\]/, '');
+      var a = el('a', 'etc-neu-link', titelVon(id)); a.href = '#' + id; a.setAttribute('data-ziel', id);
+      var nach = document.createTextNode(' ' + rest.replace(/^\s/, ''));
+      n.nodeValue = n.nodeValue.slice(0, start);
+      n.parentNode.insertBefore(nach, n.nextSibling); n.parentNode.insertBefore(a, nach); losKnopf(a);
+      var r2 = document.createRange(); r2.setStart(nach, 1); r2.collapse(true); s.removeAllRanges(); s.addRange(r2);
+      vorschlagZu();
+    }
+    function suche() {
+      var s = window.getSelection(); if (!s.rangeCount) return vorschlagZu(); var r = s.getRangeAt(0), n = r.startContainer;
+      if (n.nodeType !== 3 || !tx.contains(n)) return vorschlagZu();
+      var m = /\[\[([^\[\]]{0,60})$/.exec(n.nodeValue.slice(0, r.startOffset)); if (!m) return vorschlagZu();
+      var q = m[1].toLowerCase().trim(), D = daten();
+      vTreffer = Object.keys(D).filter(function (id) { var t = (D[id].t || '').toLowerCase(); return t && (!q || t.indexOf(q) >= 0); })
+        .sort(function (a, b) { return (D[a].t.toLowerCase().indexOf(q) === 0 ? 0 : 1) - (D[b].t.toLowerCase().indexOf(q) === 0 ? 0 : 1); }).slice(0, 8);
+      if (!vTreffer.length) return vorschlagZu();
+      if (!vorschlag) { vorschlag = el('div', 'etc-vorschlag'); document.getElementById('etc').appendChild(vorschlag); }
+      vWahl = Math.min(vWahl, vTreffer.length - 1); vorschlag.textContent = '';
+      vTreffer.forEach(function (id, i) {
+        var b = el('button', i === vWahl ? 'etc-an' : '', D[id].t); b.type = 'button';
+        b.addEventListener('mousedown', function (ev) { ev.preventDefault(); setzeLink(id); });
+        vorschlag.appendChild(b);
+      });
+      var rc = r.getBoundingClientRect(); vorschlag.style.left = Math.round(rc.left) + 'px'; vorschlag.style.top = Math.round(rc.bottom + 6) + 'px';
+    }
+    if (tx) {
+      tx.contentEditable = 'true';
+      Array.prototype.forEach.call(tx.querySelectorAll('a[data-ziel]'), losKnopf);
+      tx.addEventListener('input', suche); tx.addEventListener('keyup', function (ev) { if (/^Arrow(Left|Right)$/.test(ev.key)) suche(); });
+    }
+    tastenHaken = function (ev) {
+      if (!vorschlag) return false;
+      if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') { ev.preventDefault(); vWahl = (vWahl + (ev.key === 'ArrowDown' ? 1 : vTreffer.length - 1)) % vTreffer.length; suche(); return true; }
+      if (ev.key === 'Enter' || ev.key === 'Tab') { ev.preventDefault(); setzeLink(vTreffer[vWahl]); return true; }
+      if (ev.key === 'Escape') { ev.preventDefault(); vorschlagZu(); return true; }
+      return false;
+    };
+
+    /* Bilder: × oben rechts nimmt heraus (noch einmal: behalten); neue erscheinen gleich in der Reihe, dahinter ein Feld für das nächste */
+    var bilder = karte.querySelector('.etc-bilder');
+    if (!bilder) { bilder = el('div', 'etc-bilder'); aufEl.appendChild(bilder); dazu.push(bilder); }
+    var figs = Array.prototype.slice.call(bilder.querySelectorAll('figure'));
     figs.forEach(function (fg) {
-      var b = el('button', 'etc-bild-raus', 'heraus'); b.type = 'button';
-      b.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); var r = fg.classList.toggle('etc-raus'); b.textContent = r ? 'behalten' : 'heraus'; });
+      var b = el('button', 'etc-bild-raus', 'herausnehmen'); b.type = 'button'; b.title = 'bild aus der notiz nehmen';  /* Wort statt × (Christian, 16.12.26) */
+      b.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); var r = fg.classList.toggle('etc-raus'); b.textContent = r ? 'behalten' : 'herausnehmen'; });
       fg.appendChild(b); dazu.push(b);
     });
-    var tagBox = el('div', 'etc-inline etc-inline-teil'), tags = tagFeld(tagBox, schon);
-    var dl = karte.querySelector('.etc-dl'); if (dl) dl.parentNode.insertBefore(tagBox, dl.nextSibling); else aufEl.insertBefore(tagBox, aufEl.firstChild);
-    dazu.push(tagBox);
-    var ablBox = el('div', 'etc-inline etc-inline-teil'), neuB = dateiFeld(ablBox, karte);
-    ablBox.querySelector('label').textContent = 'neue bilder, pläne, pdf';
-    aufEl.appendChild(ablBox); dazu.push(ablBox);
+    var neue = [], feldNeu = el('figure', 'etc-bild-neu'), wahl = el('input');
+    wahl.type = 'file'; wahl.multiple = true; wahl.accept = 'image/*,application/pdf,.pdf,.dwg,.dxf'; wahl.hidden = true;
+    feldNeu.appendChild(el('span', '', '+ bild, plan, pdf')); feldNeu.appendChild(el('small', '', 'hierher ziehen oder klicken')); feldNeu.appendChild(wahl);
+    feldNeu.addEventListener('click', function (ev) { if (ev.target !== wahl) { ev.stopPropagation(); wahl.click(); } });
+    bilder.appendChild(feldNeu); dazu.push(feldNeu);
+    var warMehr = bilder.classList.contains('etc-mehrere');
+    function zeigNeu(datei) {
+      var fg = el('figure', 'etc-bild-vorschau');
+      if (istBild(datei)) { var u = URL.createObjectURL(datei); urls.push(u); var im = el('img'); im.src = u; im.alt = datei.name; fg.appendChild(im); }
+      else fg.appendChild(el('span', 'etc-datei', (endung(datei) + ' · ' + datei.name)));
+      var x = el('button', 'etc-bild-raus', 'herausnehmen'); x.type = 'button'; x.title = 'wieder heraus';
+      x.addEventListener('click', function (ev) { ev.stopPropagation(); neue.splice(neue.indexOf(datei), 1); fg.parentNode.removeChild(fg); });
+      fg.appendChild(x); bilder.insertBefore(fg, feldNeu); dazu.push(fg); bilder.classList.add('etc-mehrere');
+    }
+    function nimm(fl) { Array.prototype.forEach.call(fl || [], function (d) { neue.push(d); zeigNeu(d); }); }
+    wahl.addEventListener('change', function () { nimm(wahl.files); wahl.value = ''; });
+    function ueber(ev) { if (ev.dataTransfer && Array.prototype.indexOf.call(ev.dataTransfer.types || [], 'Files') >= 0) { ev.preventDefault(); feldNeu.classList.add('etc-zieht'); } }
+    function fallen(ev) { if (!ev.dataTransfer || !ev.dataTransfer.files.length) return; ev.preventDefault(); ev.stopPropagation(); feldNeu.classList.remove('etc-zieht'); nimm(ev.dataTransfer.files); }
+    karte.addEventListener('dragover', ueber); karte.addEventListener('drop', fallen);
+
     function zurueck() {
       karte.classList.remove('etc-bearbeiten'); karte.removeEventListener('click', halt, true);
-      if (tx) { tx.removeAttribute('contenteditable'); tx.innerHTML = txHtml; }
-      dds.forEach(function (d) { d.dd.removeAttribute('contenteditable'); d.dd.innerHTML = d.html; });
+      karte.removeEventListener('dragover', ueber); karte.removeEventListener('drop', fallen);
+      tastenHaken = null; vorschlagZu();
+      if (tx) { tx.removeAttribute('contenteditable'); tx.removeEventListener('input', suche); tx.innerHTML = txHtml; }
+      if (dl) { if (dlHtml !== null) dl.innerHTML = dlHtml; }
+      if (neuK && karte.parentNode) karte.parentNode.removeChild(karte);
       figs.forEach(function (fg) { fg.classList.remove('etc-raus'); });
       dazu.forEach(function (e) { if (e.parentNode) e.parentNode.removeChild(e); });
+      if (!warMehr) bilder.classList.remove('etc-mehrere');
+      urls.forEach(function (u) { try { URL.revokeObjectURL(u); } catch (e) {} });
       mit.hidden = false;
     }
     auf(function (f, los) {
       los.textContent = 'ablegen';
-      f.insertBefore(el('p', 'etc-grau etc-blatt-kopf', 'Text und Angaben oben lassen sich direkt überschreiben, Bilder herausnehmen. Abgelegt wird ein Vorschlag; er erscheint, wenn er eingearbeitet ist.'), f.firstChild);
+      f.insertBefore(el('p', 'etc-grau etc-blatt-kopf', neuK ? 'Titel, Angaben und Text oben direkt hineinschreiben, mit [[ verknüpfen, Bilder in die Reihe ziehen. Die Notiz erscheint, wenn sie eingearbeitet ist.'
+        : 'Text und Angaben oben direkt überschreiben, mit [[ verknüpfen, „herausnehmen“ an Bildern, × an Schlagworten. Abgelegt wird ein Vorschlag; er erscheint, wenn er eingearbeitet ist.'), f.firstChild);
       var n = feld(f, 'anmerkung', 'textarea', 'anmerkung (optional)'); n.className = 'etc-blatt-kurz';
       var links = linksFeld(f);
       return function (sag) {
-        var jetzt = tags(), tdazu = jetzt.filter(function (t) { return schon.indexOf(t) < 0; }), tweg = schon.filter(function (t) { return jetzt.indexOf(t) < 0; });
-        var txNeu = tx ? tx.innerText.trim() : '', angaben = dds.filter(function (d) { return d.dd.innerText.trim() !== d.vor; }).map(function (d) { return { feld: d.feld, vorher: d.vor, neu: d.dd.innerText.trim() }; });
+        var jetzt = Object.keys(gew), tdazu = jetzt.filter(function (t) { return schon.indexOf(t) < 0; }), tweg = schon.filter(function (t) { return jetzt.indexOf(t) < 0; });
+        var txNeu = tx ? serial(tx) : '', geaendert = angaben.filter(function (a) { return a.e.value.trim() !== a.vor; }).map(function (a) { return { feld: a.feld, vorher: a.vor, neu: a.e.value.trim() }; });
         var raus = figs.filter(function (fg) { return fg.classList.contains('etc-raus'); }).map(function (fg) { var im = fg.querySelector('img'); return im ? (im.getAttribute('src') || '').split('/').pop() : ''; }).filter(Boolean);
-        var ds = neuB(), ls = links(), textAnders = tx && txNeu !== txVor;
-        if (!n.value.trim() && !tdazu.length && !tweg.length && !ds.length && !ls.length && !textAnders && !angaben.length && !raus.length) throw new Error('es ist noch nichts geändert.');
-        var d = { titel: k.titel, nr: k.nr, id: k.id, anmerkung: n.value.trim(), schlagworte_dazu: tdazu, schlagworte_weg: tweg, links: ls, angaben: angaben, bilder_weg: raus };
+        var ls = links(), textAnders = tx && txNeu !== txVor;
+        if (neuK) {
+          var ti = karte.querySelector('.etc-ti input'), titel = ti ? ti.value.trim() : ''; if (!titel) { if (ti) ti.focus(); throw new Error('titel fehlt.'); }
+          var be = karte.querySelector('select[name=bereich]'), ty = karte.querySelector('select[name=typ]'), ang = {};
+          angaben.forEach(function (a) { if (a.e.value.trim()) ang[a.feld] = a.e.value.trim(); });
+          return ablegen('neu', titel, { titel: titel, bereich: be ? be.value : '', typ: ty ? ty.value : '', art: be ? be.value : '', angaben: ang, schlagworte: jetzt, links: ls, link: ls[0] || '', notiz: txNeu }, neue.slice(), 'neu', sag);
+        }
+        if (!n.value.trim() && !tdazu.length && !tweg.length && !neue.length && !ls.length && !textAnders && !geaendert.length && !raus.length) throw new Error('es ist noch nichts geändert.');
+        var d = { titel: k.titel, nr: k.nr, id: k.id, anmerkung: n.value.trim(), schlagworte_dazu: tdazu, schlagworte_weg: tweg, links: ls, angaben: geaendert, bilder_weg: raus };
         if (textAnders) { d.text_vorher = txVor; d.text_neu = txNeu; }
-        return ablegen('anmerken', k.nr + ' ' + k.titel, d, ds, 'bearbeiten', sag);
+        return ablegen('anmerken', k.nr + ' ' + k.titel, d, neue.slice(), 'bearbeiten', sag);
       };
     }, karte, zurueck);
     mit.hidden = true;

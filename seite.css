@@ -627,16 +627,44 @@ html.etc-angemeldet .etc .etc-karte:not(.etc-karte-bild) .etc-mit { display: fle
 .etc .etc-inline form { max-width: none; margin: 0; }
 .etc .etc-karte .etc-mit[hidden] { display: none !important; }
 /* Bearbeiten in der Notiz */
-.etc .etc-karte.etc-bearbeiten [contenteditable=true] { outline: 1px dashed var(--feldrand); outline-offset: 4px; cursor: text; }
-.etc .etc-karte.etc-bearbeiten [contenteditable=true]:focus { outline-color: var(--ink); }
+.etc .etc-karte.etc-bearbeiten .etc-text[contenteditable=true] { outline: 1px dashed var(--feldrand); outline-offset: 6px; cursor: text; }
+.etc .etc-karte.etc-bearbeiten .etc-text[contenteditable=true]:focus { outline-color: var(--ink); }
 .etc .etc-karte.etc-bearbeiten .etc-text { max-height: none !important; }
 .etc .etc-karte.etc-bearbeiten .etc-bild-zu, .etc .etc-karte.etc-bearbeiten .etc-text-zu { display: none !important; }
 .etc .etc-karte.etc-bearbeiten figure { position: relative; }
-.etc .etc-karte .etc-bild-raus { position: absolute; left: 6px; bottom: 6px; font: inherit; font-size: 13px; background: var(--grund); color: var(--ink); border: 0; padding: 2px 7px; cursor: pointer; }
+.etc .etc-karte .etc-bild-raus { position: absolute; top: 0; right: 0; font: inherit; font-size: 13px; line-height: 1; padding: 5px 7px; color: var(--ink); background: var(--grund); border: 0; cursor: pointer; }
+.etc .etc-karte .etc-bild-raus:hover { text-decoration: underline; text-underline-offset: 3px; }
 .etc .etc-karte figure.etc-raus img { opacity: .2; }
+.etc .etc-karte .etc-bild-neu { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px; min-height: 120px; width: 220px; max-width: 100%;
+  border: 1px dashed var(--feldrand); color: var(--grau); cursor: pointer; margin: 0; }
+.etc .etc-karte .etc-bild-neu.etc-zieht, .etc .etc-karte .etc-bild-neu:hover { border-color: var(--ink); color: var(--ink); }
+.etc .etc-karte .etc-bild-vorschau .etc-datei { display: flex; align-items: center; min-height: 120px; padding: 0 30px 0 12px; border: 1px solid var(--haar); background: var(--feld); }
+.etc .etc-karte.etc-bearbeiten .etc-dl input.etc-angabe, .etc .etc-tags-alle input.etc-angabe { font: inherit; color: var(--ink); background: none; border: 0; border-bottom: 1px dashed var(--feldrand); padding: 0 0 1px; width: 100%; outline: 0; border-radius: 0; }
+.etc .etc-karte.etc-bearbeiten .etc-dl input.etc-angabe:focus, .etc .etc-tags-alle input.etc-angabe:focus { border-bottom-color: var(--ink); }
+.etc .etc-tags-gew { display: inline-flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.etc .etc-tag-gew { white-space: nowrap; }
+.etc .etc-tag-x, .etc .etc-tag-plus { font: inherit; background: none; border: 0; padding: 0 0 0 3px; color: var(--grau); cursor: pointer; }
+.etc .etc-tag-plus { padding: 0 4px; border: 1px solid var(--feldrand); line-height: 1.1; }
+.etc .etc-tag-x:hover, .etc .etc-tag-plus:hover { color: var(--ink); }
+.etc .etc-tags-alle { display: grid; gap: 6px; margin: 10px 0 4px; }
+.etc .etc-tags-alle .etc-chips-reihe { display: grid; grid-template-columns: 9ch 1fr; align-items: baseline; }
+.etc .etc-tags-alle .etc-chips-reihe > div { display: flex; flex-wrap: wrap; gap: 5px 6px; }
+.etc .etc-tags-alle .etc-chip { font: inherit; background: none; border: 1px solid var(--feldrand); padding: 2px 8px; line-height: 1.35; color: var(--grau); cursor: pointer; }
+.etc .etc-tags-alle .etc-chip.etc-an { border-color: var(--ink); color: var(--ink); background: var(--feld); }
+.etc .etc-karte.etc-bearbeiten .etc-text a[data-ziel] { white-space: nowrap; }
+.etc .etc-los { color: var(--grau); cursor: pointer; padding: 0 2px 0 3px; font-size: .9em; }
+.etc .etc-los:hover { color: var(--ink); }
+.etc .etc-vorschlag { position: fixed; z-index: 3500; display: grid; min-width: 240px; max-width: 420px; background: var(--grund); border: 1px solid var(--feldrand); box-shadow: 0 6px 24px rgba(0,0,0,.12); }
+.etc .etc-vorschlag button { font: inherit; text-align: left; background: none; border: 0; padding: 5px 10px; color: var(--ink); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.etc .etc-vorschlag button.etc-an, .etc .etc-vorschlag button:hover { background: var(--feld); text-decoration: underline; text-underline-offset: 3px; }
 .etc .etc-auf > .etc-inline-teil { margin: 14px 0 18px; }
 .etc .etc-inline label:first-child { margin-top: 0; }
-.etc .etc-karte-neu .etc-ti { color: var(--grau); }
+.etc .etc-karte-neu .etc-ti input { font: inherit; color: var(--ink); background: none; border: 0; border-bottom: 1px dashed var(--feldrand); padding: 0; width: 100%; outline: 0; }
+.etc .etc-karte-neu .etc-ti input:focus { border-bottom-color: var(--ink); }
+.etc .etc-karte-neu .etc-dl select { font: inherit; color: var(--ink); background: none; border: 0; border-bottom: 1px dashed var(--feldrand); padding: 0 2px 1px 0; margin-right: 14px; border-radius: 0; }
+.etc .etc-karte-neu .etc-text:empty::before, .etc .etc-karte-neu .etc-text > p:only-child:empty::before { content: attr(data-leer); color: var(--grau); }
+.etc .etc-karte-neu .etc-text > p:only-child:empty::before { content: 'was es ist, wo, wann, von wem; dann geordnet, was daran wichtig ist. mit [[ verknüpfen.'; }
+.etc .etc-karte-neu .etc-text { min-height: 6em; }
 .etc .etc-ablage { border: 1px dashed var(--feldrand); padding: 14px 12px; color: var(--grau); }
 .etc .etc-ablage.etc-zieht { border-color: var(--ink); color: var(--ink); background: var(--feld); }
 .etc .etc-ablage input[type=file] { display: none; }
