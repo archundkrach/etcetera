@@ -175,6 +175,10 @@ padding: 3px 10px 3px 10px; text-align: left; cursor: default; }
 .etc .etc-wahl-liste.etc-tasten .etc-wahl-punkt:hover:not(.etc-fokus) { background: none; color: inherit; }
 .etc .etc-wahl-punkt:focus { outline: none; }
 .etc .etc-wahl-punkt[hidden] { display: none; }
+html:not(.etc-angemeldet) .etc .etc-wahl-punkt.etc-nur-angemeldet { display: none; }
+.etc .etc-als-profil .etc-ueber > :not(.etc-konto), .etc .etc-als-profil .etc-nur-info { display: none !important; }
+.etc .etc-nur-profil { display: none !important; }
+.etc .etc-als-profil .etc-nur-profil { display: block !important; }
 .etc .etc-wahl-zeile { display: flex; align-items: stretch; gap: 2px; }
 .etc .etc-wahl-zeile .etc-wahl-punkt { flex: 1 1 auto; width: auto; min-width: 0; }
 .etc .etc-wahl-auf { flex: 0 0 38px; display: flex; align-items: center; justify-content: center; color: inherit; opacity: .5; background: none; border: 0; border-radius: 4px; padding: 0; cursor: pointer; }
@@ -200,6 +204,14 @@ padding: 3px 10px 3px 10px; text-align: left; cursor: default; }
 .etc .etc-karte-zeit-text { font-size: 13px; color: var(--grau); font-variant-numeric: tabular-nums; }
 .etc .etc-graph { position: relative; }
 .etc .etc-graph canvas { display: block; touch-action: none; cursor: grab; }
+.etc .etc-meins-g-alt { position: absolute; right: 17px; bottom: 12px; z-index: 2; font: inherit; font-size: 12px; color: var(--grau); background: none; border: 1px solid var(--feldrand); border-radius: 999px; padding: 1px 11px; cursor: pointer; opacity: .75; }
+.etc .etc-meins-g[hidden] { display: none; }
+.etc .etc-meins-g { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 28px; height: 28px; margin: 0 0 0 -8px; padding: 0; border: 1px solid var(--feldrand); border-radius: 6px; background: none; color: var(--ink); cursor: pointer; }
+.etc .etc-meins-g i { display: block; width: 9px; height: 9px; box-sizing: border-box; border: 1.2px solid currentColor; opacity: .7; }
+.etc .etc-meins-g[aria-pressed=true] i { background: currentColor; opacity: 1; }
+.etc .etc-meins-g[aria-pressed=true] { border-color: var(--ink); }
+.etc .etc-meins-g:hover { border-color: var(--ink); }
+@media (max-width: 800px) { .etc .etc-meins-g { width: 32px; height: 32px; } }
 .etc .etc-graph-info { position: absolute; left: var(--rand); right: var(--rand); bottom: 14px; color: var(--grau); pointer-events: none; }
 .etc .etc-karte .etc-graph-info { font-size: .82em; }
 @media (max-height: 500px) and (pointer: coarse) and (hover: none) {
@@ -683,6 +695,26 @@ html.etc-angemeldet .etc .etc-karte:not(.etc-karte-bild) .etc-mit { display: fle
 .etc .etc-ablage-liste p { display: flex; gap: 10px; margin: 6px 0 0; color: var(--ink); }
 .etc .etc-ablage-liste p span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .etc .etc-ablage-liste button { text-decoration: none; color: var(--grau); }
+/* eigener Graph, Stufe a (Claude, 16.12.26): nur für Angemeldete mit eigenem Graphen (Klasse etc-eigen an html, gesetzt von KONTO_JS) */
+@keyframes etc-wechsel { 0% { opacity: 1; filter: none; } 18% { opacity: .35; filter: brightness(1.6); } 100% { opacity: 1; filter: none; } }
+html.etc-wechsel #etc .etc-ihalt, html.etc-wechsel #etc .etc-tafel { animation: etc-wechsel .9s ease-out; }
+@media (prefers-reduced-motion: reduce) { html.etc-wechsel #etc .etc-ihalt, html.etc-wechsel #etc .etc-tafel { animation: none; } }
+.etc .etc-eigen-an { display: none; }
+html.etc-eigen .etc .etc-eigen-an { display: block; }
+.etc .etc-eigen-an button, .etc .etc-meins-knopf { font: inherit; color: var(--grau); background: none; border: 0; padding: 0; cursor: pointer; }
+.etc .etc-eigen-an button:hover { color: var(--ink); }
+.etc .etc-meins-knopf { border: 1px solid var(--feldrand); border-radius: 999px; padding: 2px 11px; line-height: 1.35; }
+.etc .etc-meins-knopf[aria-pressed=true] { color: var(--ink); border-color: var(--ink); background: var(--feld); }
+.etc .etc-eigen-aus { margin: 0 0 .9em; }
+.etc .etc-eigen-aus p { display: flex; gap: 10px; margin: 0; padding: 5px 0; border-bottom: 1px solid var(--haar); }
+.etc .etc-eigen-aus p span:first-child { color: var(--grau); flex: 0 0 9ch; }
+.etc .etc-eigen-aus p span:nth-child(2) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.etc .etc-mit [data-mit=aus] { display: none; }
+html.etc-eigen .etc .etc-mit [data-mit=aus] { display: inline; }
+.etc .etc-mit .etc-mit-frage { color: var(--ink); }
+.etc .etc-mit [hidden] { display: none !important; }
+/* eigene Notizen: ein feiner Ring hinter dem Titel, sonst wie die übrigen */
+.etc li.etc-mein .etc-ti::after, .etc .etc-karte-mein .etc-karte-kopf .etc-ti::after { content: ""; display: inline-block; width: .38em; height: .38em; background: currentColor; margin-left: .5em; opacity: .55; vertical-align: .12em; }  /* eigene Notiz: ein kleines Quadrat, wie der Schalter oben (nicht der Kreis von 2D/3D; Christian, 16.12.26) */
 /* am Handy nur Anmelden und die Liste des Eingangs, Mitarbeiten geht am Rechner (Christian, 16.12.26) */
 .etc .etc-nur-handy, html.etc-angemeldet .etc .etc-konto-an.etc-nur-handy { display: none; }
 @media (max-width: 800px), (hover: none) {
