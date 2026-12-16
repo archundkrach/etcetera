@@ -4133,6 +4133,11 @@ var wt = NETZ.map(function (p) { var x = p[0] / BREIT, zz = p[2] / TIEF; return 
 RAUM = wt[Math.floor(wt.length * .92)] + 60;
 }
 }
+function wxHalt() {
+if (WX.geb) { var t = performance.now(); N.forEach(function (n, i) { if (!WX.geb[i]) { n.von = NETZ[i].slice(); n.nach = NETZ[i]; n.t0 = t - 2000; } }); WX.geb = null; }
+else NETZ_P = WX.S.map(function (q) { return q.slice(); });
+WX.an = false; wxKnopf.classList.remove('dreht'); wxText.textContent = 'anziehung';
+}
 var MON = ['Jan.', 'Feb.', 'März', 'April', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sept.', 'Okt.', 'Nov.', 'Dez.'];
 function wxDatum(g) { var t = g.split('-'); return t.length >= 2 ? (t[2] ? +t[2] + '. ' : '') + MON[+t[1] - 1] + ' ' + t[0] : t[0]; }
 var wxLeiste = document.createElement('div'); wxLeiste.className = 'ew-regler';
@@ -5333,6 +5338,7 @@ if (phase !== 'wolke') return;
 if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
 var t = ev.target; if (t && t.closest && t.closest('input, select, textarea')) return;
 var k = ev.key, fertig = true;
+if (k === 'Escape' && WX && WX.an) { wxHalt(); ev.preventDefault(); return; }
 if (k === 'Escape') { if (sel >= 0) abwahl(); else if (suchWort) sucheLeer(); else if (AW && AW.an()) AW.schritt(); else hinab(); }
 else if (k === 'Enter') { if (sel >= 0 && tast >= 0 && nachbar[tast]) waehle(tast); else if (sel >= 0) ablegen(sel); else if (suchWort && trefferL.length) waehle(trefferL[0]); else weiter.focus(); }
 else if ((k === 'ArrowDown' || k === 'ArrowUp') && sel >= 0) { var l = N[sel].l, p = l.indexOf(tast); if (l.length) tast = k === 'ArrowDown' ? l[(p + 1) % l.length] : l[p <= 0 ? l.length - 1 : p - 1]; }
