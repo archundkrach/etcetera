@@ -584,24 +584,23 @@ html.etc-app .etc .etc-buehne { position: fixed; left: 0; top: 0; right: 0; bott
 .etc .etc-konto-an, .etc .etc-mit { display: none; }
 html.etc-angemeldet .etc .etc-konto-an { display: block; }
 html.etc-angemeldet .etc .etc-konto-aus { display: none; }
-/* an der Karte, angemeldet: anmerken · anpassen · herausnehmen, eine Zeile über die ganze Breite (Christian, 16.12.26: „ganz unten links
+/* an der Karte, angemeldet: anmerken · herausnehmen nebeneinander (Christian, 16.12.26: „ganz unten links
    eingefügt, schöner, bündiger“) */
 html.etc-angemeldet .etc .etc-karte:not(.etc-karte-bild) .etc-mit { display: flex; }
 .etc .etc-mit { gap: 0 18px; flex-wrap: wrap; margin: -12px var(--rand) 0 calc(var(--rand) + var(--pos) + 16px); padding: 0 0 16px; }  /* ohne Linie darüber, mit Abstand zu den Seiten wie der Text (Christian, 16.12.26) */
 @media (max-width: 800px) { .etc .etc-mit { margin-left: var(--rand); } }
 .etc .etc-mit button { font: inherit; color: var(--grau); background: none; border: 0; padding: 0; cursor: pointer; }
 .etc .etc-mit button:hover { color: var(--ink); }
-.etc .etc-mit button[data-mit=weg] { margin-left: auto; }
-.etc .etc-blatt .etc-blatt-kopf { margin: 0 0 4px; }
-.etc .etc-blatt textarea.etc-blatt-kurz { min-height: 4.2em; }
-.etc .etc-blatt .etc-blatt-dateien { margin: 2px 0 0; overflow-wrap: anywhere; }
-.etc .etc-blatt .etc-chips { display: grid; gap: 6px; margin-bottom: 4px; }
-.etc .etc-blatt .etc-chips-reihe { display: grid; grid-template-columns: 9ch 1fr; align-items: baseline; }
-.etc .etc-blatt .etc-chips-reihe > div { display: flex; flex-wrap: wrap; gap: 5px 6px; }
+.etc .etc-blatt .etc-blatt-kopf, .etc .etc-inline .etc-blatt-kopf { margin: 0 0 4px; }
+.etc .etc-blatt textarea.etc-blatt-kurz, .etc .etc-inline textarea.etc-blatt-kurz { min-height: 4.2em; }
+.etc .etc-blatt .etc-blatt-dateien, .etc .etc-inline .etc-blatt-dateien { margin: 2px 0 0; overflow-wrap: anywhere; }
+.etc .etc-blatt .etc-chips, .etc .etc-inline .etc-chips { display: grid; gap: 6px; margin-bottom: 4px; }
+.etc .etc-blatt .etc-chips-reihe, .etc .etc-inline .etc-chips-reihe { display: grid; grid-template-columns: 9ch 1fr; align-items: baseline; }
+.etc .etc-blatt .etc-chips-reihe > div, .etc .etc-inline .etc-chips-reihe > div { display: flex; flex-wrap: wrap; gap: 5px 6px; }
 @media (max-width: 560px) { .etc .etc-blatt .etc-chips-reihe { grid-template-columns: 1fr; row-gap: 4px; } }
-.etc .etc-blatt .etc-chip { border: 1px solid var(--feldrand); padding: 2px 8px; line-height: 1.35; color: var(--grau); }
-.etc .etc-blatt .etc-chip.etc-an { border-color: var(--ink); color: var(--ink); background: var(--feld); }
-.etc .etc-blatt input[type=text]::placeholder { color: var(--grau); }
+.etc .etc-blatt .etc-chip, .etc .etc-inline .etc-chip { border: 1px solid var(--feldrand); padding: 2px 8px; line-height: 1.35; color: var(--grau); }
+.etc .etc-blatt .etc-chip.etc-an, .etc .etc-inline .etc-chip.etc-an { border-color: var(--ink); color: var(--ink); background: var(--feld); }
+.etc .etc-blatt input[type=text]::placeholder, .etc .etc-inline input[type=text]::placeholder { color: var(--grau); }
 .etc .etc-konto-wartet { margin: 0 0 0.9em; }
 .etc .etc-konto-wartet p { display: flex; gap: 10px; margin: 0; padding: 5px 0; border-bottom: 1px solid var(--haar); }
 .etc .etc-konto-wartet p span:first-child { color: var(--grau); flex: 0 0 13ch; }
@@ -610,18 +609,39 @@ html.etc-angemeldet .etc .etc-karte:not(.etc-karte-bild) .etc-mit { display: fle
 .etc .etc-konto-wartet button[data-konto=ja] { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .etc .etc-blatt { position: fixed; inset: 0; z-index: 3000; background: var(--grund); color: var(--ink); overflow-y: auto; -webkit-overflow-scrolling: touch;
   padding: calc(20px + env(safe-area-inset-top)) var(--rand) calc(40px + env(safe-area-inset-bottom)); }
-.etc .etc-blatt form { max-width: 560px; margin: 0 auto; display: grid; gap: 6px; }
-.etc .etc-blatt label { color: var(--grau); margin-top: 12px; }
-.etc .etc-blatt input[type=text], .etc .etc-blatt input[type=url], .etc .etc-blatt input[type=password], .etc .etc-blatt select, .etc .etc-blatt textarea {
+.etc .etc-blatt form, .etc .etc-inline form { max-width: 560px; margin: 0 auto; display: grid; gap: 6px; }
+.etc .etc-blatt label, .etc .etc-inline label { color: var(--grau); margin-top: 12px; }
+.etc .etc-blatt input[type=text], .etc .etc-blatt input[type=url], .etc .etc-blatt input[type=password], .etc .etc-blatt select, .etc .etc-blatt textarea, .etc .etc-inline input[type=text], .etc .etc-inline input[type=url], .etc .etc-inline input[type=password], .etc .etc-inline select, .etc .etc-inline textarea {
   font: inherit; font-size: 16px; color: var(--ink); background: var(--feld); border: 1px solid var(--feldrand); border-radius: 0; padding: 8px 10px; width: 100%; margin: 0; -webkit-appearance: none; appearance: none; }
-.etc .etc-blatt textarea { min-height: 9em; resize: vertical; line-height: 1.45; }
-.etc .etc-blatt input[type=file] { font: inherit; color: var(--grau); }
-.etc .etc-blatt .etc-blatt-knoepfe { display: flex; gap: 18px; margin-top: 20px; }
-.etc .etc-blatt button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
-.etc .etc-blatt button[type=submit] { text-decoration: underline; text-underline-offset: 3px; }
-.etc .etc-blatt button:disabled { color: var(--grau); cursor: default; }
-.etc .etc-blatt .etc-blatt-stand { color: var(--grau); min-height: 1.45em; margin-top: 10px; }
-.etc .etc-blatt p { margin: 0 0 .6em; }
+.etc .etc-blatt textarea, .etc .etc-inline textarea { min-height: 9em; resize: vertical; line-height: 1.45; }
+.etc .etc-blatt input[type=file], .etc .etc-inline input[type=file] { font: inherit; color: var(--grau); }
+.etc .etc-blatt .etc-blatt-knoepfe, .etc .etc-inline .etc-blatt-knoepfe { display: flex; gap: 18px; margin-top: 20px; }
+.etc .etc-blatt button, .etc .etc-inline button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.etc .etc-blatt button[type=submit], .etc .etc-inline button[type=submit] { text-decoration: underline; text-underline-offset: 3px; }
+.etc .etc-blatt button:disabled, .etc .etc-inline button:disabled { color: var(--grau); cursor: default; }
+.etc .etc-blatt .etc-blatt-stand, .etc .etc-inline .etc-blatt-stand { color: var(--grau); min-height: 1.45em; margin-top: 10px; }
+.etc .etc-blatt p, .etc .etc-inline p { margin: 0 0 .6em; }
+
+/* in der Sammlung aufgeklappt (16.12.26): unter der Karte, so weit eingerückt wie ihr Text */
+.etc .etc-karte > .etc-inline { margin: -12px var(--rand) 0 calc(var(--rand) + var(--pos) + 16px); padding: 0 0 22px; }
+.etc .etc-inline form { max-width: none; margin: 0; }
+.etc .etc-karte .etc-mit[hidden] { display: none !important; }
+.etc .etc-inline label:first-child { margin-top: 0; }
+.etc .etc-karte-neu .etc-ti { color: var(--grau); }
+.etc .etc-ablage { border: 1px dashed var(--feldrand); padding: 14px 12px; color: var(--grau); }
+.etc .etc-ablage.etc-zieht { border-color: var(--ink); color: var(--ink); background: var(--feld); }
+.etc .etc-ablage input[type=file] { display: none; }
+.etc .etc-ablage button { text-decoration: underline; text-underline-offset: 3px; color: var(--ink); }
+.etc .etc-ablage-liste p { display: flex; gap: 10px; margin: 6px 0 0; color: var(--ink); }
+.etc .etc-ablage-liste p span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.etc .etc-ablage-liste button { text-decoration: none; color: var(--grau); }
+/* am Handy nur Anmelden und die Liste des Eingangs, Mitarbeiten geht am Rechner (Christian, 16.12.26) */
+.etc .etc-nur-handy, html.etc-angemeldet .etc .etc-konto-an.etc-nur-handy { display: none; }
+@media (max-width: 800px), (hover: none) {
+  html.etc-angemeldet .etc .etc-karte .etc-mit, .etc [data-konto=neu], .etc .etc-karte-neu, .etc .etc-karte > .etc-inline { display: none !important; }
+  html.etc-angemeldet .etc .etc-konto-an.etc-nur-handy { display: block; }
+  .etc .etc-nur-rechner { display: none !important; }
+}
 
 .etc.etc-einzel { display: block; max-width: 760px; margin: 0 auto; padding: 18px var(--rand, 16px) 60px; height: auto; overflow: visible; }
 .etc-einzel-kopf { display: flex; gap: 16px; align-items: baseline; padding: 6px 0 28px; }
