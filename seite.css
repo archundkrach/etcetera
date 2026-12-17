@@ -166,6 +166,8 @@ background: #b4b4b4; color: #fff; font: inherit; font-size: 12px; line-height: 1
 border-radius: 6px; cursor: pointer; box-shadow: 0 .5px 1px rgba(0,0,0,.08); }
 .etc .etc-suche-fertig:active { background: #e8e8e8; }
 .etc .etc-impressum-angaben { margin-top: 2em; }
+.etc .etc-recht { margin-top: 2em; }
+.etc .etc-recht a { color: inherit; }
 .etc .etc-ueber .etc-impressum-angaben p { margin: 0 0 0.3em; }
 .etc .etc-nichts { padding: 18px var(--rand); color: var(--grau); font-style: italic; }
 .etc .etc-wahl-punkt { position: relative; display: block; width: 100%; font: inherit; color: inherit; background: none; border: 0; border-radius: 4px;
@@ -312,19 +314,30 @@ background: #f4f4f4; color: #000; border-radius: 7px; box-shadow: 0 0 0 .5px rgb
 border: 1px solid #c6c6c6; border-radius: 6px; padding: 2px 8px; outline: none; -webkit-appearance: none; appearance: none; }
 .etc .etc-ordner-neu:focus { border-color: #7aa7f0; box-shadow: 0 0 0 3px rgba(42,110,232,.38); }
 .etc .etc-ordner-neu::placeholder { color: #9a9a9a; }
-.etc .etc-thema h2.etc-ordner-kopf { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; color: var(--ink); font-weight: inherit; border-bottom: 1px solid var(--linie); }
-.etc .etc-ordner-teil + .etc-ordner-teil { margin-top: 26px; }
-.etc .etc-ordner-name { min-width: 0; overflow-wrap: anywhere; display: block; position: relative; padding: 12px 0 12px 17px; margin: -12px 0; font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
-.etc .etc-ordner-name svg { position: absolute; left: 0; top: calc(12px + .7em - 5px); top: calc(12px + .5lh - 5px); opacity: .5; transition: transform .15s; }
-.etc .etc-ordner-name.etc-offen svg { transform: rotate(90deg); }
-.etc .etc-ordner-name:hover svg, .etc .etc-ordner-name:focus-visible svg { opacity: 1; }
-.etc .etc-ordner-name:focus-visible { outline: 1px solid var(--grau); outline-offset: 3px; border-radius: 2px; }
-.etc .etc-ordner-name .etc-ordner-zahl { color: var(--grau); opacity: 1; font-weight: 250; font-size: 14px; white-space: nowrap; margin-left: 9px; }
-.etc .etc-ordner-name.etc-offen .etc-ordner-zahl { display: none; }
-.etc .etc-ordner-inhalt[hidden] { display: none; }
-.etc .etc-ordner-knoepfe { flex: 0 0 auto; display: flex; gap: 16px; white-space: nowrap; }
-.etc .etc-ordner-sammlung { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px var(--rand) 7px; color: var(--grau); font-weight: 250;
-border-bottom: 1px solid var(--linie); font-variant-numeric: tabular-nums; }
+.etc .etc-ordner-z { display: grid; grid-template-columns: var(--spalte) minmax(0, 1fr) auto; gap: 0 16px; width: 100%; padding: 7px var(--rand); margin: 0;
+font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
+.etc .etc-ordner-z .etc-ti { overflow-wrap: anywhere; }
+.etc .etc-ordner-z:hover .etc-ti { color: var(--grau); }
+.etc .etc-ordner-z:focus-visible { outline: 1px solid var(--grau); outline-offset: -1px; }
+.etc .etc-ordner-n { color: var(--grau); font-weight: 250; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.etc .etc-ordner-leiste { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 18px; min-height: 50px; padding: 20px var(--rand) 8px; color: var(--grau); font-weight: 250; }
+.etc .etc-ordner-zurueck { order: 0; flex: 0 1 auto; min-width: 0; margin-right: auto; display: flex; align-items: center; gap: 9px; padding: 0; font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
+.etc .etc-ordner-zurueck svg { flex: 0 0 auto; }
+.etc .etc-ordner-zurueck:hover { color: var(--ink); }
+.etc .etc-ordner-zurueck:focus-visible { outline: 1px solid var(--grau); outline-offset: 3px; border-radius: 2px; }
+.etc .etc-ordner-titel { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.etc .etc-ordner-titel .etc-ordner-n { font-weight: inherit; }
+.etc .etc-ordner-knoepfe { order: 1; flex: 0 0 auto; display: flex; gap: 16px; white-space: nowrap; }
+.etc .etc-ordner-knoepfe .etc-leeren { font-weight: 250; }
+.etc .etc-ordner-um { order: 2; flex: 0 0 auto; display: flex; border: 1px solid var(--feldrand); border-radius: 6px; overflow: hidden; }
+.etc .etc-ordner-um button { display: flex; align-items: center; justify-content: center; width: 30px; height: 24px; padding: 0; color: var(--ink); background: var(--grund); border: 0; cursor: pointer; }
+.etc .etc-ordner-um button[aria-pressed="true"] { color: var(--grund); background: var(--ink); cursor: default; }
+.etc .etc-ordner-um button:focus-visible { outline: 1px solid var(--grau); outline-offset: -3px; }
+.etc .etc-ordner-leiste .etc-ordner-link { order: 4; flex: 1 1 100%; width: 100%; margin: 0; }
+.etc .etc-ordner-teil > ol { border-top: 1px solid var(--linie); }
+.etc .etc-karte-bereich > .etc-ordner-leiste { position: absolute; top: 0; left: 0; right: 0; z-index: 3; pointer-events: none; }
+.etc .etc-karte-bereich > .etc-ordner-leiste > * { pointer-events: auto; }
+.etc .etc-karte-bereich > .etc-ordner-leiste .etc-ordner-zurueck, .etc .etc-karte-bereich > .etc-ordner-leiste .etc-leeren { text-shadow: 0 0 2px var(--grund), 0 0 4px var(--grund), 0 0 6px var(--grund); }
 .etc .etc-leeren.etc-frage { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
 .etc .etc-leer-frage { display: inline-flex; align-items: baseline; gap: 12px; font-size: 14px; font-weight: 250; color: var(--grau); white-space: nowrap; }
 .etc .etc-leer-frage[hidden] { display: none; }
@@ -397,6 +410,11 @@ border: 1px solid var(--ink); border-radius: 50%; transition: background-color .
 .etc .etc-gen-symbol svg { width: 18px; height: 18px; }
 .etc .etc-ordner-neu, .etc .etc-ordner-link { font-size: 16px; }
 .etc .etc-ordner-wahl { top: 44px; }
+.etc .etc-ordner-z { grid-template-columns: minmax(0, 1fr) auto; padding: 10px var(--rand); }
+.etc .etc-ordner-z > :first-child { display: none; }
+.etc .etc-ordner-leiste { padding-top: 24px; row-gap: 6px; }
+.etc .etc-ordner-um { order: 1; }
+.etc .etc-ordner-knoepfe { order: 3; flex-basis: 100%; }
 .etc .etc-tafel-knoepfe .etc-karte-zu { height: 30px; }
 .etc .etc-tafel-knoepfe .etc-karte-zu svg, .etc .etc-karte-kopf .etc-karte-zu svg { width: 18px; height: 18px; }
 .etc .etc-ihalt .etc-thema:first-child h2 { padding-top: 24px; }
@@ -709,17 +727,39 @@ html.etc-eigen .etc .etc-eigen-an { display: block; }
 /* „eigener graph“ als Kippschalter wie bei Apple (Christian, 17.12.26): Wort links, rechts Bahn 44×26 mit rundem Knopf, gleitet .2 s;
    aus = Bahn mit Rand, Knopf links; an = Bahn in var(--ink), Knopf rechts in der Grundfarbe. role=switch mit aria-checked (eigenUi). */
 .etc .etc-meins-zeile { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; }
-.etc .etc-meins-knopf { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); line-height: 26px; }
+.etc .etc-meins-knopf { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); line-height: 1.4; }
 .etc .etc-eigen-an .etc-meins-knopf, .etc .etc-eigen-an .etc-meins-knopf:hover { color: var(--ink); }
-.etc .etc-schalter { position: relative; flex: 0 0 44px; width: 44px; height: 26px; box-sizing: border-box; border: 1.5px solid var(--grau); border-radius: 13px; background: transparent; transition: background-color .2s ease, border-color .2s ease; }
-.etc .etc-schalter::after { content: ""; position: absolute; top: 2px; left: 2px; width: 19px; height: 19px; border-radius: 50%; background: var(--grau); transition: transform .2s ease, background-color .2s ease; }
+.etc .etc-schalter { position: relative; flex: 0 0 30px; width: 30px; height: 17px; box-sizing: border-box; border: 1px solid var(--grau); border-radius: 9px; background: transparent; transition: background-color .2s ease, border-color .2s ease; }
+.etc .etc-schalter::after { content: ""; position: absolute; top: 2px; left: 2px; width: 11px; height: 11px; border-radius: 50%; background: var(--grau); transition: transform .2s ease, background-color .2s ease; }
 .etc .etc-meins-knopf[aria-checked=true] .etc-schalter { background: var(--ink); border-color: var(--ink); }
-.etc .etc-meins-knopf[aria-checked=true] .etc-schalter::after { transform: translateX(18px); background: var(--grund); }
+.etc .etc-meins-knopf[aria-checked=true] .etc-schalter::after { transform: translateX(13px); background: var(--grund); }
 .etc .etc-meins-knopf:hover .etc-schalter { border-color: var(--ink); }
 .etc .etc-meins-knopf:focus { outline: none; }
 .etc .etc-meins-knopf:focus-visible .etc-schalter { outline: 2px solid var(--ink); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .etc .etc-schalter, .etc .etc-schalter::after { transition: none; } }
 .etc .etc-eigen-aus { margin: 0 0 .9em; }
+/* profil gegliedert (17.12.26): jeder Teil mit grauer Überschrift und Haarlinie darüber, gleiche Abstände */
+/* gleiche Teile in information und profil (17.12.26) */
+.etc .etc-ueber .etc-pr-teil { padding: 0 0 26px; margin: 0; }
+.etc .etc-ueber > .etc-pr-teil:first-child, .etc .etc-nur-profil > .etc-pr-teil:first-child { border-top: 0; padding-top: 0; }
+.etc .etc-ueber .etc-pr-teil > .etc-pr-kopf { color: var(--grau); margin: 0 0 .6em; }
+.etc .etc-ueber .etc-darstellung.etc-pr-teil p.etc-grau { margin-top: .4em; }
+.etc .etc-ueber .etc-konto { margin-top: 0; }
+.etc .etc-ueber .etc-recht { margin-top: 1.2em; }
+.etc .etc-pr-teil { padding: 0 0 26px; }  /* ohne Haarlinien, nur Abstand (Christian, 17.12.26: „kein Haarlinien-Fan“) */
+.etc .etc-pr-teil:first-child { border-top: 0; padding-top: 0; }
+.etc .etc-pr-kopf { color: var(--grau); margin: 0 0 .5em; }
+.etc .etc-pr-teil p { margin: 0 0 .45em; }
+.etc .etc-pr-klein { color: var(--grau); font-size: .92em; line-height: 1.45; }
+.etc .etc-pr-zeile { display: flex; justify-content: space-between; gap: 1em; }
+.etc .etc-pr-zeile button, .etc .etc-pr-haupt { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; color: var(--ink); }
+.etc .etc-pr-zeile button { color: var(--grau); }
+.etc .etc-pr-zeile button:hover { color: var(--ink); }
+.etc .etc-pr-haupt { text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+.etc .etc-meins-zeile { display: flex; align-items: center; justify-content: space-between; gap: 1em; }
+.etc .etc-eigen-aus:not(:empty) + .etc-eigen-leer { display: none; }
+.etc .etc-pr-teil .etc-konto-wartet { margin-bottom: .6em; }
+
 .etc .etc-eigen-aus p { display: flex; gap: 10px; margin: 0; padding: 5px 0; border-bottom: 1px solid var(--haar); }
 .etc .etc-eigen-aus p span:first-child { color: var(--grau); flex: 0 0 9ch; }
 .etc .etc-eigen-aus p span:nth-child(2) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -742,7 +782,8 @@ html.etc-eigen .etc .etc-mit [data-mit=aus] { display: inline; }
 .etc .etc-konto-name::before { content: var(--etc-name, ""); color: var(--ink); }
 .etc .etc-konto-zeile button { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; margin-right: 0; }
 .etc .etc-mit button.etc-mit-an { color: var(--ink); }
-.etc .etc-mit [data-mit=weg] { display: none; }  /* herausnehmen nur für Bestätiger (Christian, 17.12.26) */
+.etc .etc-mit [data-mit=weg] { display: none; }
+.etc .etc-blatt-knoepfe .etc-raus-vorschlag { margin-left: auto; color: var(--grau); }  /* herausnehmen nur für Bestätiger (Christian, 17.12.26) */
 html.etc-darf .etc .etc-mit [data-mit=weg] { display: inline; }
 .etc .etc-klappe-satz { color: var(--ink); }
 .etc .etc-karte > .etc-inline.etc-klappe { margin-top: -4px; }
@@ -766,6 +807,15 @@ html.etc-darf .etc .etc-mit [data-mit=weg] { display: inline; }
 .etc-einzel h1 { font-size: 22px; font-weight: 400; margin: 0 0 18px; }
 .etc-einzel .etc-bilder img { max-width: 100%; height: auto; }
 .etc-einzel-fuss { margin-top: 36px; }
+/* gleiche Schrift wie überall (Christian, 17.12.26): Überschriften grau in Textgröße, keine fette oder große Schrift */
+.etc-recht-seite h1 { font-size: inherit; font-weight: 400; margin: 0 0 1.4em; }
+.etc-recht-seite h2 { font-size: inherit; font-weight: 400; color: var(--grau); margin: 2em 0 .4em; }
+.etc-recht-seite main p { font-size: inherit; line-height: inherit; }
+.etc-recht-seite main p { max-width: 62ch; }
+.etc-recht-seite .etc-impressum-angaben { margin-top: 0; }
+.etc-recht-seite a { color: inherit; }
+.etc-recht-seite .etc-einzel-fuss { margin-top: 36px; }
+.etc-recht-seite .etc-impressum-angaben + p { margin-top: .8em; }
 .etc-einzel .etc-text { margin-top: 22px; }
 .etc-einzel .etc-bilder { margin-top: 22px; display: grid; gap: 12px; }
 .etc-einzel .etc-bilder figure.etc-plan { justify-self: start; }  /* der Maßstab misst in % der Bildbreite (Claude, 12.12.26) */
