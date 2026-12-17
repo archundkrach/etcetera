@@ -706,8 +706,19 @@ html.etc-wechsel #etc .etc-ihalt, html.etc-wechsel #etc .etc-tafel { animation: 
 html.etc-eigen .etc .etc-eigen-an { display: block; }
 .etc .etc-eigen-an button, .etc .etc-meins-knopf { font: inherit; color: var(--grau); background: none; border: 0; padding: 0; cursor: pointer; }
 .etc .etc-eigen-an button:hover { color: var(--ink); }
-.etc .etc-meins-knopf { border: 1px solid var(--feldrand); border-radius: 999px; padding: 2px 11px; line-height: 1.35; }
-.etc .etc-meins-knopf[aria-pressed=true] { color: var(--ink); border-color: var(--ink); background: var(--feld); }
+/* „eigener graph“ als Kippschalter wie bei Apple (Christian, 17.12.26): Wort links, rechts Bahn 44×26 mit rundem Knopf, gleitet .2 s;
+   aus = Bahn mit Rand, Knopf links; an = Bahn in var(--ink), Knopf rechts in der Grundfarbe. role=switch mit aria-checked (eigenUi). */
+.etc .etc-meins-zeile { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; }
+.etc .etc-meins-knopf { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); line-height: 26px; }
+.etc .etc-eigen-an .etc-meins-knopf, .etc .etc-eigen-an .etc-meins-knopf:hover { color: var(--ink); }
+.etc .etc-schalter { position: relative; flex: 0 0 44px; width: 44px; height: 26px; box-sizing: border-box; border: 1.5px solid var(--grau); border-radius: 13px; background: transparent; transition: background-color .2s ease, border-color .2s ease; }
+.etc .etc-schalter::after { content: ""; position: absolute; top: 2px; left: 2px; width: 19px; height: 19px; border-radius: 50%; background: var(--grau); transition: transform .2s ease, background-color .2s ease; }
+.etc .etc-meins-knopf[aria-checked=true] .etc-schalter { background: var(--ink); border-color: var(--ink); }
+.etc .etc-meins-knopf[aria-checked=true] .etc-schalter::after { transform: translateX(18px); background: var(--grund); }
+.etc .etc-meins-knopf:hover .etc-schalter { border-color: var(--ink); }
+.etc .etc-meins-knopf:focus { outline: none; }
+.etc .etc-meins-knopf:focus-visible .etc-schalter { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .etc .etc-schalter, .etc .etc-schalter::after { transition: none; } }
 .etc .etc-eigen-aus { margin: 0 0 .9em; }
 .etc .etc-eigen-aus p { display: flex; gap: 10px; margin: 0; padding: 5px 0; border-bottom: 1px solid var(--haar); }
 .etc .etc-eigen-aus p span:first-child { color: var(--grau); flex: 0 0 9ch; }
@@ -726,6 +737,21 @@ html.etc-eigen .etc .etc-mit [data-mit=aus] { display: inline; }
 .etc .etc-mit [hidden] { display: none !important; }
 /* eigene Notizen: ein feiner Ring hinter dem Titel, sonst wie die übrigen */
 .etc li.etc-mein .etc-ti::after, .etc .etc-karte-mein .etc-karte-kopf .etc-ti::after { content: ""; display: inline-block; width: .38em; height: .38em; background: currentColor; margin-left: .5em; opacity: .55; vertical-align: .12em; }  /* eigene Notiz: ein kleines Quadrat, wie der Schalter oben (nicht der Kreis von 2D/3D; Christian, 16.12.26) */
+/* Mitarbeiten neu geordnet (Christian, 17.12.26): Name in „information“ über eine CSS-Variable (übersteht das Neubauen des Abschnitts);
+   Klasse etc-darf an html für Bestätiger; der aktive Knopf an der Karte (offene Klappfläche) in var(--ink) */
+.etc .etc-konto-name::before { content: var(--etc-name, ""); color: var(--ink); }
+.etc .etc-konto-zeile button { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; margin-right: 0; }
+.etc .etc-mit button.etc-mit-an { color: var(--ink); }
+.etc .etc-mit [data-mit=weg] { display: none; }  /* herausnehmen nur für Bestätiger (Christian, 17.12.26) */
+html.etc-darf .etc .etc-mit [data-mit=weg] { display: inline; }
+.etc .etc-klappe-satz { color: var(--ink); }
+.etc .etc-karte > .etc-inline.etc-klappe { margin-top: -4px; }
+.etc .etc-mit .etc-mit-stand { color: var(--grau); }
+.etc .etc-mit .etc-mit-stand:empty { display: none; }
+/* Pflichtangaben (17.12.26): fehlende Felder gestrichelt in voller Schrift und leicht hinterlegt, ohne Farbe */
+.etc .etc-karte.etc-bearbeiten .etc-dl input.etc-angabe.etc-fehlt, .etc .etc-karte-neu .etc-ti input.etc-fehlt, .etc .etc-karte-neu .etc-dl select.etc-fehlt {
+  border-bottom: 1.5px dashed var(--ink); background-color: var(--haar); }
+.etc .etc-karte.etc-bearbeiten .etc-dl input.etc-angabe.etc-fehlt::placeholder, .etc .etc-karte-neu .etc-ti input.etc-fehlt::placeholder { color: var(--ink); opacity: .6; }
 /* am Handy nur Anmelden und die Liste des Eingangs, Mitarbeiten geht am Rechner (Christian, 16.12.26) */
 .etc .etc-nur-handy, html.etc-angemeldet .etc .etc-konto-an.etc-nur-handy { display: none; }
 @media (max-width: 800px), (hover: none) {
