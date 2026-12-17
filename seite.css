@@ -98,7 +98,8 @@ background: linear-gradient(currentColor, currentColor) 50% 100% / 1px 100% no-r
 .etc .etc-vergleich-knopf:hover, .etc .etc-vergleich-an .etc-vergleich-knopf { color: var(--ink); }
 .etc .etc-vergleich-knopf[hidden] { display: none; }
 .etc .etc-vergleich-symbol { display: none; }
-.etc .etc-ueber { padding: 20px var(--rand) 20px calc(var(--rand) + var(--spalte) + 16px); max-width: calc(48ch + 160px); }
+.etc .etc-ueber { padding: 20px var(--rand) 20px calc(var(--rand) + var(--spalte) + 16px); }
+.etc .etc-ueber p:not(.etc-pr-z):not(.etc-pr-zeile):not(.etc-meins-zeile), .etc .etc-ueber .etc-pr-kopf { max-width: calc(70ch + 160px - var(--rand) - var(--spalte) - 16px - var(--rand)); }
 .etc .etc-ueber p, .etc .etc-tafel-leer p { font-size: 14px; line-height: 1.45; margin: 0 0 0.9em; }
 .etc .etc-ueber .etc-intro-hinweis, .etc .etc-tafel-leer .etc-intro-hinweis { color: var(--grau); margin-top: 1.6em; }
 .etc .etc-nur-mobil { display: none; }
@@ -339,6 +340,7 @@ border: 1px solid #c6c6c6; border-radius: 6px; padding: 2px 8px; outline: none; 
 .etc .etc-ordner-z { display: grid; grid-template-columns: var(--spalte) minmax(0, 1fr) auto; gap: 0 16px; width: 100%; padding: 7px var(--rand); margin: 0;
 font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
 .etc .etc-ordner-z .etc-ti { overflow-wrap: anywhere; }
+.etc .etc-ordner-zk .etc-ordner-z { border-bottom: 1px solid var(--linie); }
 .etc .etc-ordner-z:hover .etc-ti { color: var(--grau); }
 .etc .etc-ordner-z:focus-visible { outline: 1px solid var(--grau); outline-offset: -1px; }
 .etc .etc-ordner-n { color: var(--grau); font-weight: 250; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -412,10 +414,11 @@ border: 1px solid var(--feldrand); border-radius: 5px; outline: none; }
 .etc .etc-benennt .etc-ordner-um { margin-left: auto; }
 .etc .etc-ordner-ummeld:empty { display: none; }
 .etc .etc-ordner-liste h2 { max-height: 60px; overflow: hidden; transition: max-height .36s cubic-bezier(.3,.7,.2,1), padding .36s cubic-bezier(.3,.7,.2,1), opacity .3s ease; }
-.etc .etc-ordner-k { flex: 0 1 auto; padding-bottom: 0; overflow: hidden; }
+.etc .etc-ihalt.etc-ordner-k { flex: 0 0 0; height: 0; min-height: 0; padding-bottom: 0; overflow: visible; position: relative; z-index: 4; }
 .etc .etc-ordner-offen .etc-ordner-liste h2 { max-height: 0; padding-top: 0; padding-bottom: 0; opacity: 0; }
 .etc .etc-ordner-offen .etc-ordner-f:not(.etc-o-auf) > .etc-ordner-zk { grid-template-rows: 0fr; opacity: 0; }
-.etc .etc-ordner-k .etc-ordner-f .etc-ordner-leiste { border-bottom: 1px solid var(--haar); }
+.etc .etc-ordner-k .etc-ordner-f .etc-ordner-leiste { background: rgba(255,255,255,.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.nacht .etc .etc-ordner-k .etc-ordner-f .etc-ordner-leiste { background: rgba(0,0,0,.62); }
 .etc .etc-karte-bereich.etc-im-ordner.etc-ordner-k-weg { animation: etc-ordner-karte-aus .2s ease both; }
 @keyframes etc-ordner-karte-aus { from { opacity: 1; } to { opacity: 0; } }
 .etc .etc-karte-bereich.etc-im-ordner { animation: etc-ordner-karte .45s ease both; }
@@ -708,6 +711,8 @@ border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.18), 0 2px 6px rgba(0,0,
 .etc .etc-rundgang-los { line-height: inherit; border-bottom: 1px solid var(--haar); }
 .etc .etc-rundgang-los:hover { border-bottom-color: var(--ink); }
 .etc .etc-rg [hidden] { display: none; }
+.etc .etc-rg.etc-rg-frei .etc-rg-licht { opacity: 0; }
+.etc .etc-rg-hinweis { z-index: 4002; }
 .etc .etc-rg-blatt { left: 0; right: 0; bottom: 0; width: auto; border-radius: 12px 12px 0 0; padding: 14px var(--rand) calc(18px + env(safe-area-inset-bottom));
 box-shadow: 0 -6px 28px rgba(0,0,0,.12); }
 .etc .etc-rg-blatt.etc-rg-oben { top: 0; bottom: auto; border-radius: 0 0 12px 12px; padding: calc(14px + env(safe-area-inset-top)) var(--rand) 16px; }
@@ -839,10 +844,10 @@ html.etc-eigen .etc .etc-eigen-an { display: block; }
 .etc .etc-meins-zeile { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; }
 .etc .etc-meins-knopf { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); line-height: 1.4; }
 .etc .etc-eigen-an .etc-meins-knopf, .etc .etc-eigen-an .etc-meins-knopf:hover { color: var(--ink); }
-.etc .etc-schalter { position: relative; flex: 0 0 30px; width: 30px; height: 17px; box-sizing: border-box; border: 1px solid var(--grau); border-radius: 9px; background: transparent; transition: background-color .2s ease, border-color .2s ease; }
-.etc .etc-schalter::after { content: ""; position: absolute; top: 2px; left: 2px; width: 11px; height: 11px; border-radius: 50%; background: var(--grau); transition: transform .2s ease, background-color .2s ease; }
+.etc .etc-schalter { position: relative; flex: 0 0 34px; width: 34px; height: 19px; box-sizing: border-box; border: 1px solid var(--grau); border-radius: 10px; background: transparent; transition: background-color .2s ease, border-color .2s ease; }
+.etc .etc-schalter::after { content: ""; position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: var(--grau); transition: transform .2s ease, background-color .2s ease; }
 .etc .etc-meins-knopf[aria-checked=true] .etc-schalter { background: var(--ink); border-color: var(--ink); }
-.etc .etc-meins-knopf[aria-checked=true] .etc-schalter::after { transform: translateX(13px); background: var(--grund); }
+.etc .etc-meins-knopf[aria-checked=true] .etc-schalter::after { transform: translateX(15px); background: var(--grund); }
 .etc .etc-meins-knopf:hover .etc-schalter { border-color: var(--ink); }
 .etc .etc-meins-knopf:focus { outline: none; }
 .etc .etc-meins-knopf:focus-visible .etc-schalter { outline: 2px solid var(--ink); outline-offset: 2px; }
@@ -855,11 +860,13 @@ html.etc-eigen .etc .etc-eigen-an { display: block; }
 .etc .etc-ueber .etc-darstellung.etc-pr-teil p.etc-grau { margin-top: .4em; }
 .etc .etc-ueber .etc-konto { margin-top: 0; }
 .etc .etc-ueber .etc-recht { margin-top: 1.2em; }
-.etc .etc-pr-teil { padding: 0 0 22px; }  /* ohne Haarlinien, nur Abstand (Christian, 17.12.26: „kein Haarlinien-Fan“) */
+.etc .etc-pr-teil { padding: 0 0 30px; }  /* ohne Haarlinien, nur Abstand (Christian, 17.12.26: „kein Haarlinien-Fan“) */
 .etc .etc-pr-teil:first-child { border-top: 0; padding-top: 0; }
 .etc .etc-pr-kopf { color: var(--grau); margin: 0 0 .5em; }
 .etc .etc-pr-teil p { margin: 0 0 .45em; }
 .etc .etc-pr-klein { color: var(--grau); font-size: .92em; line-height: 1.45; }
+.etc .etc-pr-teil p.etc-pr-klein { margin: .8em 0; }  /* mehr Luft über und unter den Erklärsätzen (Christian, 17.12.26) */
+.etc .etc-pr-teil p.etc-pr-neu-z { margin-top: 1em !important; }
 .etc .etc-pr-zeile { display: flex; justify-content: space-between; gap: 1em; }
 .etc .etc-pr-zeile button, .etc .etc-pr-haupt { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; color: var(--ink); }
 .etc .etc-pr-zeile button { color: var(--grau); }
@@ -883,17 +890,22 @@ html.etc-warten .etc .etc-profil-knopf::after { content: ""; position: absolute;
 .etc .etc-pr-z.etc-pr-zeig:hover .etc-ti { color: var(--grau); }
 .etc .etc-pr-teil p.etc-pr-leer { margin: 0; }
 /* „+ neuer eintrag“ als klare Zeile mit Rahmen, wie die Knöpfe der Seite */
-.etc .etc-konto .etc-pr-neu { margin: 0; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 30px; height: 17px; padding: 0 8px; font: inherit; line-height: 1; color: var(--ink); background: transparent; border: 1px solid var(--grau); border-radius: 9px; cursor: pointer; overflow: hidden; white-space: nowrap; transition: height .25s ease, padding .25s ease, border-color .2s ease; }  /* so groß wie der Schalter, nur „+“; beim Darüberfahren wird es breiter zu „neuer eintrag“ (Christian, 17.12.26) */
+.etc .etc-konto .etc-pr-neu { margin: 0; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 34px; height: 19px; padding: 0 10px; font: inherit; line-height: 1; color: var(--ink); background: transparent; border: 1px solid var(--grau); border-radius: 10px; cursor: pointer; overflow: hidden; white-space: nowrap; transition: border-color .2s ease; }  /* Schalter und Pille gleich groß, 34 × 19 (Christian, 17.12.26) */  /* so groß wie der Schalter, nur „+“; beim Darüberfahren wird es breiter zu „neuer eintrag“ (Christian, 17.12.26) */
 .etc .etc-pr-neu .etc-pr-neu-plus { display: inline-block; transition: max-width .25s ease, opacity .2s ease; max-width: 1em; }
 .etc .etc-pr-neu .etc-pr-neu-wort { display: inline-block; max-width: 0; opacity: 0; transition: max-width .3s ease, opacity .25s ease; }
-.etc .etc-konto .etc-pr-neu:hover, .etc .etc-konto .etc-pr-neu:focus-visible { height: 22px; padding: 0 11px; border-color: var(--ink); border-radius: 11px; }
+.etc .etc-konto .etc-pr-neu:hover, .etc .etc-konto .etc-pr-neu:focus-visible { border-color: var(--ink); }  /* nur breiter, nicht höher */
 .etc .etc-pr-neu:hover .etc-pr-neu-plus, .etc .etc-pr-neu:focus-visible .etc-pr-neu-plus { max-width: 0; opacity: 0; }
 .etc .etc-pr-neu:hover .etc-pr-neu-wort, .etc .etc-pr-neu:focus-visible .etc-pr-neu-wort { max-width: 9em; opacity: 1; }
-@media (hover: none) { .etc .etc-konto .etc-pr-neu { height: 22px; padding: 0 11px; border-radius: 11px; } .etc .etc-pr-neu .etc-pr-neu-plus { display: none; } .etc .etc-pr-neu .etc-pr-neu-wort { max-width: none; opacity: 1; } }
+@media (hover: none) {  .etc .etc-pr-neu .etc-pr-neu-plus { display: none; } .etc .etc-pr-neu .etc-pr-neu-wort { max-width: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .etc .etc-konto .etc-pr-neu, .etc .etc-pr-neu span { transition: none; } }
 .etc .etc-pr-neu .etc-pr-neu-plus { color: var(--ink); }
 .etc .etc-pr-teil p:has(> .etc-pr-neu) { margin: .3em 0 0; height: 22px; display: flex; align-items: center; }
 @media (max-width: 800px) { .etc .etc-pr-teil p.etc-pr-z { margin-left: 0; } }
+/* Probe 17.12.26 (Christian: „Version mit Linien wie im Index“): Zeilen über die ganze Spalte mit Linie darunter, wie die Index-Zeilen */
+.etc .etc-pr-teil p.etc-pr-z, .etc .etc-pr-teil p.etc-pr-zeile { margin: 0 calc(-1 * var(--rand)) 0 calc(-1 * (var(--rand) + var(--spalte) + 16px)); padding: 7px var(--rand) 8px var(--rand); border-bottom: 1px solid var(--linie); }
+.etc .etc-pr-teil p.etc-pr-zeile { padding-left: calc(var(--rand) + var(--spalte) + 16px); }
+.etc .etc-pr-teil .etc-pr-liste:not(:empty) + .etc-pr-leer + .etc-pr-klein, .etc .etc-pr-teil .etc-pr-liste:not(:empty) + .etc-pr-klein { margin-top: .6em; }
+@media (max-width: 800px) { .etc .etc-pr-teil p.etc-pr-z, .etc .etc-pr-teil p.etc-pr-zeile { margin-left: calc(-1 * var(--rand)); padding-left: var(--rand); } }
 .etc .etc-eigen-sicher button { font: inherit; color: var(--grau); background: none; border: 0; padding: 0; margin-right: 1.2em; cursor: pointer; }
 .etc .etc-eigen-sicher button:hover { color: var(--ink); }
 /* eigene Dateien in der Maske (Stufe b, 16.12.26) */
