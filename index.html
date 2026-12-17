@@ -403,7 +403,11 @@ border: 1px solid var(--feldrand); border-radius: 6px; padding: 3px 8px; }
 .etc .etc-ordner-f .etc-ordner-leiste { position: sticky; top: 0; z-index: 2; min-height: 0; padding: 9px var(--rand) 9px calc(var(--rand) + var(--spalte) + 16px); background: var(--grund); }
 .etc .etc-ordner-f .etc-ordner-zurueck { color: var(--ink); }
 .etc .etc-ordner-f .etc-ordner-zurueck:hover { color: var(--grau); }
-.etc .etc-ordner-f .etc-ordner-zurueck svg { position: absolute; left: calc(var(--rand) + var(--spalte) + 2px); top: 16px; transform: rotate(-90deg); color: var(--grau); }
+.etc p, .etc li, .etc .etc-pr-klein, .etc .etc-rg-text, .etc figcaption { text-wrap: pretty; }
+.etc .etc-ordner-f .etc-ordner-zurueck svg { display: none; }
+.etc .etc-ordner-x { order: 2; flex: 0 0 auto; margin-left: -4px; }
+.etc .etc-benennt .etc-ordner-x { display: none; }
+.etc .etc-ordner-alt-winkel { position: absolute; left: calc(var(--rand) + var(--spalte) + 2px); top: 16px; transform: rotate(-90deg); color: var(--grau); }
 .etc .etc-ordner-f .etc-ordner-teil > ol { border-top: 1px solid var(--linie); }
 .etc .etc-ordner-f .etc-ordner-klapp-in > .etc-raster { padding-top: 2px; }
 .etc .etc-ordner-f .etc-ordner-klapp-in > :last-child { margin-bottom: 14px; }
@@ -496,6 +500,7 @@ border: 1px solid var(--ink); border-radius: 50%; transition: background-color .
 .etc .etc-ordner-z > :first-child { display: none; }
 .etc .etc-ordner-leiste { padding-top: 24px; row-gap: 6px; }
 .etc .etc-ordner-um { order: 1; }
+.etc .etc-ordner-x { order: 2; margin-left: 2px; }
 .etc .etc-ordner-knoepfe { order: 3; flex-basis: 100%; }
 .etc .etc-ordner-f .etc-ordner-leiste { padding: 10px var(--rand) 10px calc(var(--rand) + 4px); }
 .etc .etc-ordner-f .etc-ordner-zurueck svg { left: 5px; top: 17px; }
@@ -910,6 +915,9 @@ html.etc-eigen .etc .etc-pr-teil.etc-pr-neu-teil > p:first-child { margin-top: .
 .etc .etc-pr-klein { color: var(--grau); font-size: .92em; line-height: 1.45; }
 .etc .etc-eigen-zahl { display: flex; flex-direction: column; align-items: flex-end; text-align: right; line-height: 1.35; }
 .etc .etc-eigen-zahl[hidden] { display: none; }
+/* die Zahlen bündig unter „in allen ansichten zeigen“, nicht frei rechts (Christian, 17.12.26: „mit nichts bündig“) */
+.etc .etc-meins-zeile { flex-wrap: wrap !important; justify-content: flex-start !important; row-gap: 2px !important; }
+.etc .etc-meins-zeile .etc-eigen-zahl { flex: 0 0 100%; align-items: flex-start; text-align: left; padding-left: 44px; box-sizing: border-box; }
 /* Trennlinien zwischen den Teilen ab „eigener graph“ (neuer eintrag, einträge, ausgeblendet, eingang), über die ganze Spalte wie im Index (Christian, 17.12.26) */
 .etc .etc-nur-profil > .etc-pr-teil + .etc-pr-teil:not(.etc-pr-eigen) { border-top: 1px solid var(--linie); margin: 0 calc(-1 * var(--rand)) 0 calc(-1 * (var(--rand) + var(--spalte) + 16px)); padding: 22px var(--rand) 30px calc(var(--rand) + var(--spalte) + 16px); }
 @media (max-width: 800px) { .etc .etc-nur-profil > .etc-pr-teil + .etc-pr-teil:not(.etc-pr-eigen) { margin-left: calc(-1 * var(--rand)); padding-left: var(--rand); } }
@@ -4166,7 +4174,8 @@ b.title = ORDNER_ZEICHEN[k][0]; b.setAttribute('aria-label', ORDNER_ZEICHEN[k][0
 b.innerHTML = '<svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.15">' + ORDNER_ZEICHEN[k][1] + '</svg>';
 um.appendChild(b);
 });
-lz.appendChild(zur); lz.appendChild(kn); lz.appendChild(um);
+var xzu = el('button', 'etc-karte-zu etc-ordner-x'); xzu.type = 'button'; xzu.setAttribute('data-ordner-tat', 'zu'); xzu.title = 'zuklappen'; xzu.setAttribute('aria-label', 'Mappe „' + f.n + '“ zuklappen'); xzu.innerHTML = KREUZ;
+lz.appendChild(zur); lz.appendChild(kn); lz.appendChild(um); lz.appendChild(xzu);
 return lz;
 }
 function ordnerFuellen(fe, f, sofort) {
