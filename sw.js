@@ -1,4 +1,4 @@
-/* Service Worker der Seite (aus .website/app.py, nicht von Hand ändern). Fassung: f254142197 */
+/* Service Worker der Seite (aus .website/app.py, nicht von Hand ändern). Fassung: 19a8d87fa3 */
 var LAGER = 'etc-app-1', BILDER = 'etc-bilder-1', GRUND = ["./", "fonts/commissioner-latin-full-normal.woff2", "fonts/jspdf.umd.min.js", "texte-e2f43db162.json", "projekte-apple-touch-icon.png?v=6a88d7f8", "projekte-favicon-192.png?v=6a88d7f8"], TEXTE = "texte-e2f43db162.json";
 var BILDER_MAX = 800, WARTEN = 4000, ALT = 14 * 864e5;
 var WURZEL = new URL('./', self.location).href;
@@ -96,7 +96,7 @@ function netzZuerst(e, schluessel, zeit, seite) {
 function ohneNetz() {
   return new Response('<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>et</title>'
     + '<style>body{margin:0;padding:18px 16px;font:14px/1.4 -apple-system,Helvetica,Arial,sans-serif;background:#fff;color:#000}a{color:inherit}'
-    + '@media(prefers-color-scheme:dark){body{background:#000;color:#fff}}</style></head><body><p>ohne netz ist diese seite nicht gespeichert.</p>'
+    + '@media(prefers-color-scheme:dark){body{background:#000;color:#fff}}</style></head><body><p>Ohne Netz ist diese Seite nicht gespeichert.</p>'
     + '<p><a href="' + WURZEL + '">zum fundus</a></p></body></html>', { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 }
 
