@@ -849,8 +849,8 @@ html.etc-warten .etc .etc-profil-knopf::after { content: ""; position: absolute;
 .etc .etc-pr-z.etc-pr-zeig:hover .etc-ti { color: var(--grau); }
 .etc .etc-pr-teil p.etc-pr-leer { margin: 0; }
 /* „+ neuer eintrag“ als klare Zeile mit Rahmen, wie die Knöpfe der Seite */
-.etc .etc-konto .etc-pr-neu { margin: 0; font: inherit; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; }  /* nur das Wort, ohne Pille und ohne + (Christian, 17.12.26) */
-.etc .etc-konto .etc-pr-neu:hover { color: var(--grau); }
+.etc .etc-konto .etc-pr-neu { margin: 0; display: inline-flex; align-items: center; box-sizing: border-box; height: 22px; padding: 0 11px; font: inherit; line-height: 20px; color: var(--ink); background: transparent; border: 1px solid var(--grau); border-radius: 999px; cursor: pointer; }  /* Pille nur mit dem Wort, ohne + (Christian, 17.12.26) */
+.etc .etc-konto .etc-pr-neu:hover { border-color: var(--ink); color: var(--ink); }
 .etc .etc-pr-neu span { color: var(--grau); }
 .etc .etc-pr-teil p:has(> .etc-pr-neu) { margin: 1.1em 0 .55em; }
 @media (max-width: 800px) { .etc .etc-pr-teil p.etc-pr-z { margin-left: 0; } }
