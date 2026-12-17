@@ -709,6 +709,14 @@ html.etc-eigen .etc .etc-eigen-an { display: block; }
 .etc .etc-eigen-aus p { display: flex; gap: 10px; margin: 0; padding: 5px 0; border-bottom: 1px solid var(--haar); }
 .etc .etc-eigen-aus p span:first-child { color: var(--grau); flex: 0 0 9ch; }
 .etc .etc-eigen-aus p span:nth-child(2) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.etc .etc-eigen-ort { margin: 0 0 .9em; }
+.etc .etc-eigen-sicher button { font: inherit; color: var(--grau); background: none; border: 0; padding: 0; margin-right: 1.2em; cursor: pointer; }
+.etc .etc-eigen-sicher button:hover { color: var(--ink); }
+/* eigene Dateien in der Maske (Stufe b, 16.12.26) */
+.etc .etc-karte .etc-dateien-alt { margin: .6em 0; }
+.etc .etc-karte .etc-dateien-alt p { display: flex; gap: 12px; margin: 2px 0; }
+.etc .etc-karte .etc-dateien-alt p.etc-raus span { opacity: .35; text-decoration: line-through; }
+.etc .etc-karte .etc-dateien-alt button { font: inherit; color: var(--grau); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
 .etc .etc-mit [data-mit=aus] { display: none; }
 html.etc-eigen .etc .etc-mit [data-mit=aus] { display: inline; }
 .etc .etc-mit .etc-mit-frage { color: var(--ink); }
