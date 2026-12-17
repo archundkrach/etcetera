@@ -404,9 +404,9 @@ border: 1px solid var(--feldrand); border-radius: 6px; padding: 3px 8px; }
 .etc .etc-ordner-f .etc-ordner-klapp-in > .etc-raster { padding-top: 2px; }
 .etc .etc-ordner-f .etc-ordner-klapp-in > :last-child { margin-bottom: 14px; }
 .etc .etc-ordner-f .etc-ordner-klapp-in > .etc-ordner-leiste:last-child { margin-bottom: 0; }
-.etc .etc-ordner-umname { flex: 0 1 18em; min-width: 8em; margin: -3px 0 -3px -25px; padding: 2px 6px; box-sizing: border-box; font: inherit; color: var(--ink); background: var(--feld);
-border: 1px solid var(--feldrand); border-radius: 5px; outline: none; }
-.etc .etc-ordner-umname:focus { border-color: #7aa7f0; box-shadow: 0 0 0 3px rgba(42,110,232,.3); }
+.etc .etc-ordner-umname { flex: 0 1 18em; min-width: 8em; margin: 0 0 0 -25px; padding: 0 0 1px; box-sizing: border-box; font: inherit; color: var(--ink); background: none;
+border: 0; border-bottom: 1px dashed var(--feldrand); border-radius: 0; outline: 0; }
+.etc .etc-ordner-umname:focus { border-bottom-color: var(--ink); box-shadow: none; }
 .etc .etc-benennt .etc-ordner-zurueck { flex: 0 0 0; width: 0; margin-right: 0; }
 .etc .etc-benennt .etc-ordner-titel, .etc .etc-benennt .etc-ordner-knoepfe { display: none; }
 .etc .etc-benennt .etc-ordner-zurueck svg { margin-left: -5px; }
@@ -495,7 +495,7 @@ border: 1px solid var(--ink); border-radius: 50%; transition: background-color .
 .etc .etc-ordner-knoepfe { order: 3; flex-basis: 100%; }
 .etc .etc-ordner-f .etc-ordner-leiste { padding: 10px var(--rand) 10px calc(var(--rand) + 4px); }
 .etc .etc-ordner-f .etc-ordner-zurueck svg { left: 5px; top: 17px; }
-.etc .etc-ordner-umname { flex: 1 1 10em; font-size: 16px; padding: 1px 6px; }
+.etc .etc-ordner-umname { flex: 1 1 10em; font-size: 16px; padding: 0 0 1px; }
 .etc .etc-ordner-ummeld { order: 3; flex-basis: 100%; }
 .etc .etc-tafel-knoepfe .etc-karte-zu { height: 30px; }
 .etc .etc-tafel-knoepfe .etc-karte-zu svg, .etc .etc-karte-kopf .etc-karte-zu svg { width: 18px; height: 18px; }
@@ -704,15 +704,15 @@ border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.18), 0 2px 6px rgba(0,0,
 .etc .etc-rg-zu { margin-left: auto; }
 .etc .etc-rg-text { margin: 0; }
 .etc .etc-rg-fuss { justify-content: flex-end; margin-top: 10px; }
-.etc .etc-rg button, .etc .etc-rg-hinweis button, .etc .etc-rundgang-los { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.etc .etc-rg button, .etc .etc-rg-hinweis button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 .etc .etc-rg-zu, .etc .etc-rg-zurueck { color: var(--grau); }
 .etc .etc-rg-zu:hover, .etc .etc-rg-zurueck:hover { color: var(--ink); }
 .etc .etc-rg-weiter { text-decoration: underline; text-underline-offset: 3px; }
-.etc .etc-rundgang-los { line-height: inherit; border-bottom: 1px solid var(--haar); }
-.etc .etc-rundgang-los:hover { border-bottom-color: var(--ink); }
 .etc .etc-rg [hidden] { display: none; }
 .etc .etc-rg.etc-rg-frei .etc-rg-licht { opacity: 0; }
-.etc .etc-rg-blatt.etc-rg-knapp { padding: calc(10px + env(safe-area-inset-top)) var(--rand) 10px; }
+.etc .etc-rg-blatt.etc-rg-knapp { padding: 10px var(--rand) calc(10px + env(safe-area-inset-bottom)); }
+.etc .etc-rg-blatt.etc-rg-schwebt { left: 8px; right: 8px; border-radius: 12px; padding-bottom: 14px; }
+.nacht .etc .etc-rg-blatt.etc-rg-schwebt { border-width: 1px; }
 .etc .etc-rg-knapp { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "text text" "kopf fuss"; align-items: baseline; }
 .etc .etc-rg-knapp .etc-rg-text { grid-area: text; }
 .etc .etc-rg-knapp .etc-rg-kopf { grid-area: kopf; margin: 6px 0 0; }
@@ -728,9 +728,36 @@ box-shadow: 0 -6px 28px rgba(0,0,0,.12); }
 .etc .etc-rg-hinweis-z { margin-top: 8px !important; }
 .etc .etc-rg-hinweis-zu { position: absolute; top: 14px; right: 14px; display: inline-flex; }
 .etc .etc-rg-hinweis-zu:hover { color: var(--grau); }
-@media (max-width: 800px) { .etc .etc-rg-hinweis { left: 12px; right: 12px; width: auto; bottom: calc(44px + env(safe-area-inset-bottom)); } }
+@media (max-width: 800px) {
+.etc .etc-rg-hinweis { left: 12px; right: 12px; width: auto; bottom: calc(44px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 14px; padding: 8px 12px 8px 14px; }
+.etc .etc-rg-hinweis p:first-child { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.etc .etc-rg-hinweis .etc-rg-hinweis-z { margin: 0 !important; flex: none; }
+.etc .etc-rg-hinweis .etc-rg-hinweis-zu { position: static; flex: none; }
+}
 html:not(.js) .etc .etc-rundgang-wo { display: none; }
 @media (prefers-reduced-motion: reduce) { .etc .etc-rg-licht, .etc .etc-rg-karte, .etc .etc-rg-hinweis, .etc .etc-rg.etc-rg-weg { transition: none; } }
+@media (max-width: 800px), (hover: none) {
+.etc .etc-kopf .etc-suche-loesch, .etc .etc-tafel-kopf .etc-recht-zu, .etc .etc-karte-kopf .etc-karte-zu, .etc .etc-tafel-knoepfe > button,
+.etc .etc-rg button, .etc .etc-ordner-leiste button { position: relative; }
+.etc .etc-kopf .etc-suche-loesch::before, .etc .etc-tafel-kopf .etc-recht-zu::before, .etc .etc-karte-kopf .etc-karte-zu::before, .etc .etc-text-zu::before,
+.etc .etc-tafel-knoepfe > button::before, .etc .etc-seiten .etc-punkt::before, .etc .etc-rg button::before, .etc .etc-ordner-leiste button::before { content: ""; position: absolute; }
+.etc .etc-kopf .etc-suche-loesch::before { inset: -11px -8px -11px -16px; }
+.etc .etc-tafel-kopf .etc-recht-zu::before { inset: -14px; }
+.etc .etc-karte-kopf .etc-karte-zu::before { inset: -11px; }
+.etc .etc-text-zu::before { inset: -10px; }
+.etc .etc-tafel-knoepfe > button::before { inset: -5px -8px; }
+.etc .etc-tafel-knoepfe > .etc-gen::before { inset: -5px -11px -5px -8px; }
+.etc .etc-tafel-knoepfe > .etc-ordner-plus::before { inset: -5px -11px; }
+.etc .etc-tafel-knoepfe > .etc-karte-zu:last-child::before { inset: -5px -18px -5px -11px; }
+.etc .etc-seiten .etc-punkt::before { inset: -5px -2px; }
+.etc .etc-seiten .etc-punkt:first-child::before { left: -10px; }
+.etc .etc-rg button::before { inset: -10px -7px; }
+.etc .etc-ordner-leiste .etc-ordner-knoepfe button::before { inset: -4px -8px -10px; }
+.etc .etc-ordner-leiste .etc-ordner-zurueck::before, .etc .etc-ordner-leiste .etc-ordner-um button::before { inset: -8px 0 -4px; }
+.etc .etc-ordner-um { overflow: visible; }
+.etc .etc-ordner-um button:first-child { border-radius: 5px 0 0 5px; } .etc .etc-ordner-um button:last-child { border-radius: 0 5px 5px 0; }
+.etc .etc-wahl-punkt { padding-top: 8px; padding-bottom: 8px; }
+}
 /* Als App am iPhone (Christian, 12.12.26: „oben verschwommen und nichts anklickbar, die Pille sitzt zu tief; in der Wolke nicht, nur im 2D,
    nur als App“): Dort ist 100dvh höher als das Fenster, die Seite ragt hinaus und rutscht mit dem Kopf unter die Statusleiste. Die Wolke
    sitzt mit position: fixed im Fenster und stimmt; die Bühne der Seite jetzt genauso. Ein erster Versuch (viewport-fit=cover als App
@@ -790,6 +817,7 @@ html.etc-angemeldet .etc .etc-karte:not(.etc-karte-bild) .etc-mit { display: fle
 .etc .etc-karte .etc-bild-neu { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px; min-height: 120px; width: 220px; max-width: 100%;
   border: 1px dashed var(--feldrand); color: var(--grau); cursor: pointer; margin: 0; }
 .etc .etc-karte .etc-bild-neu.etc-zieht, .etc .etc-karte .etc-bild-neu:hover { border-color: var(--ink); color: var(--ink); }
+.etc .etc-karte .etc-bild-neu small { font-size: inherit; }
 .etc .etc-karte .etc-bild-vorschau .etc-datei { display: flex; align-items: center; min-height: 120px; padding: 0 30px 0 12px; border: 1px solid var(--haar); background: var(--feld); }
 .etc .etc-karte.etc-bearbeiten .etc-dl input.etc-angabe, .etc .etc-tags-alle input.etc-angabe { font: inherit; color: var(--ink); background: none; border: 0; border-bottom: 1px dashed var(--feldrand); padding: 0 0 1px; width: 100%; outline: 0; border-radius: 0; }
 .etc .etc-karte.etc-bearbeiten .etc-dl input.etc-angabe:focus, .etc .etc-tags-alle input.etc-angabe:focus { border-bottom-color: var(--ink); }
@@ -842,6 +870,12 @@ html.etc-wechsel #etc .etc-ihalt, html.etc-wechsel #etc .etc-tafel { animation: 
 @media (prefers-reduced-motion: reduce) { html.etc-wechsel #etc .etc-ihalt, html.etc-wechsel #etc .etc-tafel { animation: none; } }
 .etc .etc-eigen-an { display: none; }
 html.etc-eigen .etc .etc-eigen-an { display: block; }
+/* mit und ohne eigenen Graphen (17.12.26): der Teil mit „+“ steht für alle Angemeldeten; mit eigenem Graphen schließt er ohne Abstand an dessen Teil an */
+.etc .etc-nur-eigen, html.etc-eigen .etc .etc-ohne-eigen { display: none; }
+html.etc-eigen .etc .etc-nur-eigen { display: inline; }
+html.etc-eigen .etc .etc-pr-teil.etc-pr-eigen { padding-bottom: 0; }
+.etc .etc-pr-teil.etc-pr-neu-teil > p:first-child { margin-top: 0; }
+html.etc-eigen .etc .etc-pr-teil.etc-pr-neu-teil > p:first-child { margin-top: .8em; }
 .etc .etc-eigen-an button, .etc .etc-meins-knopf { font: inherit; color: var(--grau); background: none; border: 0; padding: 0; cursor: pointer; }
 .etc .etc-eigen-an button:hover { color: var(--ink); }
 /* „eigener graph“ als Kippschalter wie bei Apple (Christian, 17.12.26): Wort links, rechts Bahn 44×26 mit rundem Knopf, gleitet .2 s;
@@ -870,6 +904,13 @@ html.etc-eigen .etc .etc-eigen-an { display: block; }
 .etc .etc-pr-kopf { color: var(--grau); margin: 0 0 .5em; }
 .etc .etc-pr-teil p { margin: 0 0 .45em; }
 .etc .etc-pr-klein { color: var(--grau); font-size: .92em; line-height: 1.45; }
+.etc .etc-eigen-zahl { display: flex; flex-direction: column; align-items: flex-end; text-align: right; line-height: 1.35; }
+.etc .etc-eigen-zahl[hidden] { display: none; }
+/* Trennlinien zwischen den Teilen ab „eigener graph“ (neuer eintrag, einträge, ausgeblendet, eingang), über die ganze Spalte wie im Index (Christian, 17.12.26) */
+.etc .etc-nur-profil > .etc-pr-teil + .etc-pr-teil:not(.etc-pr-eigen) { border-top: 1px solid var(--linie); margin: 0 calc(-1 * var(--rand)) 0 calc(-1 * (var(--rand) + var(--spalte) + 16px)); padding: 22px var(--rand) 30px calc(var(--rand) + var(--spalte) + 16px); }
+@media (max-width: 800px) { .etc .etc-nur-profil > .etc-pr-teil + .etc-pr-teil:not(.etc-pr-eigen) { margin-left: calc(-1 * var(--rand)); padding-left: var(--rand); } }
+/* „eingang“ / „deine vorschläge“ nur zeigen, wenn etwas darin liegt, am Rechner und am Handy (Christian, 17.12.26) */
+.etc .etc-pr-teil:has(> .etc-konto-wartet:empty) { display: none !important; }
 .etc .etc-pr-teil p.etc-pr-klein { margin: .8em 0; }  /* mehr Luft über und unter den Erklärsätzen (Christian, 17.12.26) */
 .etc .etc-pr-teil p.etc-pr-neu-z { margin-top: 1em !important; }
 .etc .etc-pr-zeile { display: flex; justify-content: space-between; gap: 1em; }
@@ -912,6 +953,12 @@ html.etc-warten .etc .etc-profil-knopf::after { content: ""; position: absolute;
 .etc .etc-pr-teil p.etc-pr-zeile button { margin-right: 0; }  /* abmelden bündig rechts wie die anderen grauen Wörter */
 .etc .etc-pr-teil .etc-pr-liste:not(:empty) + .etc-pr-leer + .etc-pr-klein, .etc .etc-pr-teil .etc-pr-liste:not(:empty) + .etc-pr-klein { margin-top: .6em; }
 @media (max-width: 800px) { .etc .etc-pr-teil p.etc-pr-z, .etc .etc-pr-teil p.etc-pr-zeile { margin-left: calc(-1 * var(--rand)); padding-left: var(--rand); } }
+/* nie zwei Linien übereinander (Beta-Test 17.12.26): folgt die Linie des nächsten Teils, hat die letzte Zeile davor keine eigene.
+   Unter „konto“ folgt sie, wenn der Teil „eigener graph“ fehlt (er hat oben keine Linie); unter „einträge“, wenn „für dich ausgeblendet“
+   (mit eigenem Graphen) oder ein gefüllter Eingang folgt */
+html:not(.etc-eigen) .etc .etc-nur-profil .etc-pr-teil p.etc-pr-zeile { border-bottom: 0; }
+html.etc-eigen .etc .etc-nur-profil .etc-eigen-liste > p.etc-pr-z:last-child,
+.etc .etc-nur-profil:has(.etc-konto-wartet:not(:empty)) .etc-eigen-liste > p.etc-pr-z:last-child { border-bottom: 0; }
 .etc .etc-eigen-sicher button { font: inherit; color: var(--grau); background: none; border: 0; padding: 0; margin-right: 1.2em; cursor: pointer; }
 .etc .etc-eigen-sicher button:hover { color: var(--ink); }
 /* eigene Dateien in der Maske (Stufe b, 16.12.26) */
@@ -939,6 +986,9 @@ html.etc-darf .etc .etc-nur-gast { display: none; }
 .etc .etc-karte-neu .etc-neu-kopf { color: var(--grau); }
 .etc .etc-karte-neu .etc-neu-zu { margin-left: auto; background: none; border: 0; padding: 4px; color: var(--ink); cursor: pointer; line-height: 0; }
 .etc .etc-karte-neu .etc-neu-zu:hover { color: var(--grau); }
+/* Rückfrage vor dem Verwerfen (Prüfung Fable 17.12.26): × und abbrechen werden zu „verwerfen?“, wie „mappe löschen?“ */
+.etc .etc-karte-neu .etc-neu-zu.etc-frage { font: inherit; line-height: inherit; padding: 0; color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+.etc .etc-blatt .etc-blatt-knoepfe button.etc-frage, .etc .etc-inline .etc-blatt-knoepfe button.etc-frage { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .etc .etc-karte-neu .etc-dl dt[hidden], .etc .etc-karte-neu .etc-dl dd[hidden] { display: none; }
 .etc .etc-karte-neu .etc-dl .etc-ti { display: block; }
 .etc .etc-karte-neu .etc-dl .etc-ti input.etc-angabe { font: inherit; color: var(--ink); background: none; border: 0; border-bottom: 1px dashed var(--feldrand); padding: 0 0 1px; width: 100%; outline: 0; }
@@ -961,7 +1011,15 @@ html.etc-darf .etc .etc-mit [data-mit=weg] { display: inline; }
   html.etc-angemeldet .etc .etc-karte .etc-mit, .etc .etc-bild-raus, .etc .etc-inline-teil, .etc [data-konto=neu], .etc .etc-karte-neu, .etc .etc-karte > .etc-inline { display: none !important; }
   html.etc-angemeldet .etc .etc-konto-an.etc-nur-handy { display: block; }
   .etc .etc-pr-teil p.etc-nur-handy { display: block; }
-  .etc .etc-nur-rechner { display: none !important; }
+  .etc .etc-nur-rechner, .etc .etc-pr-teil p.etc-pr-neu-z { display: none !important; }
+  html.etc-eigen .etc .etc-pr-teil.etc-pr-neu-teil > p.etc-nur-handy { margin-top: .8em; }
+  /* mit eigenem Graphen an gemeinsamen Karten nur „ausblenden“ (Beta-Test 17.12.26: im profil gab es „einblenden“, an der Karte nichts) */
+  html.etc-angemeldet.etc-eigen .etc .etc-karte:not(.etc-karte-bild) .etc-mit:has(> [data-mit=aus]) { display: flex !important; }
+  html.etc-angemeldet.etc-eigen .etc .etc-karte .etc-mit > :not([data-mit=aus]) { display: none !important; }
+  /* größere Trefferflächen (Beta-Test 17.12.26): unsichtbar um die Wörter, die Zeilen bleiben, wie sie sind; × im Eingang bis zum Rand */
+  .etc .etc-konto .etc-pr-tat button, .etc .etc-pr-zeile button, .etc .etc-mit button { position: relative; }
+  .etc .etc-konto .etc-pr-tat button::before, .etc .etc-pr-zeile button::before, .etc .etc-mit button::before { content: ""; position: absolute; inset: -8px -7px; }
+  .etc .etc-konto .etc-pr-tat button:last-child::before { inset: -8px -18px -8px -12px; }
 }
 
 .etc.etc-einzel { display: block; max-width: 760px; margin: 0 auto; padding: 18px var(--rand, 16px) 60px; height: auto; overflow: visible; }
