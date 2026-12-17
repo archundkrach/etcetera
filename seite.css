@@ -239,6 +239,9 @@ background: none; border: 0; cursor: pointer; }
 .etc .etc-tafel-titel { font-size: 14px; }
 .etc .etc-uhr { font-variant-numeric: tabular-nums; margin-left: 2px; }
 .etc .etc-tafel-knoepfe { display: flex; align-items: center; gap: 18px; }
+.etc .etc-tafel-knoepfe .etc-profil-knopf { display: none !important; }
+html.etc-angemeldet .etc .etc-tafel-knoepfe .etc-profil-knopf { display: inline-flex !important; }
+.etc .etc-tafel-knoepfe .etc-profil-knopf { visibility: visible; }
 .etc .etc-leeren { font: inherit; font-size: 14px; color: var(--grau); background: none; border: 0; padding: 0; cursor: pointer; }
 .etc .etc-leeren:hover { color: var(--ink); }
 .etc .etc-tafel { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 0 0 80px; display: grid; grid-template-columns: 1fr 1fr;
