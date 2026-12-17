@@ -99,7 +99,7 @@ background: linear-gradient(currentColor, currentColor) 50% 100% / 1px 100% no-r
 .etc .etc-vergleich-knopf[hidden] { display: none; }
 .etc .etc-vergleich-symbol { display: none; }
 .etc .etc-ueber { padding: 20px var(--rand) 20px calc(var(--rand) + var(--spalte) + 16px); }
-.etc .etc-ueber p:not(.etc-pr-z):not(.etc-pr-zeile):not(.etc-meins-zeile), .etc .etc-ueber .etc-pr-kopf { max-width: calc(70ch + 160px - var(--rand) - var(--spalte) - 16px - var(--rand)); }
+.etc .etc-ueber p:not(.etc-pr-z):not(.etc-pr-zeile):not(.etc-meins-zeile), .etc .etc-ueber .etc-pr-kopf { max-width: calc(48ch + 160px - var(--rand) - var(--spalte) - 16px - var(--rand)); }
 .etc .etc-ueber p, .etc .etc-tafel-leer p { font-size: 14px; line-height: 1.45; margin: 0 0 0.9em; }
 .etc .etc-ueber .etc-intro-hinweis, .etc .etc-tafel-leer .etc-intro-hinweis { color: var(--grau); margin-top: 1.6em; }
 .etc .etc-nur-mobil { display: none; }
@@ -712,6 +712,11 @@ border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.18), 0 2px 6px rgba(0,0,
 .etc .etc-rundgang-los:hover { border-bottom-color: var(--ink); }
 .etc .etc-rg [hidden] { display: none; }
 .etc .etc-rg.etc-rg-frei .etc-rg-licht { opacity: 0; }
+.etc .etc-rg-blatt.etc-rg-knapp { padding: calc(10px + env(safe-area-inset-top)) var(--rand) 10px; }
+.etc .etc-rg-knapp { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "text text" "kopf fuss"; align-items: baseline; }
+.etc .etc-rg-knapp .etc-rg-text { grid-area: text; }
+.etc .etc-rg-knapp .etc-rg-kopf { grid-area: kopf; margin: 6px 0 0; }
+.etc .etc-rg-knapp .etc-rg-fuss { grid-area: fuss; margin-top: 6px; }
 .etc .etc-rg-hinweis { z-index: 4002; }
 .etc .etc-rg-blatt { left: 0; right: 0; bottom: 0; width: auto; border-radius: 12px 12px 0 0; padding: 14px var(--rand) calc(18px + env(safe-area-inset-bottom));
 box-shadow: 0 -6px 28px rgba(0,0,0,.12); }
@@ -904,6 +909,7 @@ html.etc-warten .etc .etc-profil-knopf::after { content: ""; position: absolute;
 /* Probe 17.12.26 (Christian: „Version mit Linien wie im Index“): Zeilen über die ganze Spalte mit Linie darunter, wie die Index-Zeilen */
 .etc .etc-pr-teil p.etc-pr-z, .etc .etc-pr-teil p.etc-pr-zeile { margin: 0 calc(-1 * var(--rand)) 0 calc(-1 * (var(--rand) + var(--spalte) + 16px)); padding: 7px var(--rand) 8px var(--rand); border-bottom: 1px solid var(--linie); }
 .etc .etc-pr-teil p.etc-pr-zeile { padding-left: calc(var(--rand) + var(--spalte) + 16px); }
+.etc .etc-pr-teil p.etc-pr-zeile button { margin-right: 0; }  /* abmelden bündig rechts wie die anderen grauen Wörter */
 .etc .etc-pr-teil .etc-pr-liste:not(:empty) + .etc-pr-leer + .etc-pr-klein, .etc .etc-pr-teil .etc-pr-liste:not(:empty) + .etc-pr-klein { margin-top: .6em; }
 @media (max-width: 800px) { .etc .etc-pr-teil p.etc-pr-z, .etc .etc-pr-teil p.etc-pr-zeile { margin-left: calc(-1 * var(--rand)); padding-left: var(--rand); } }
 .etc .etc-eigen-sicher button { font: inherit; color: var(--grau); background: none; border: 0; padding: 0; margin-right: 1.2em; cursor: pointer; }
