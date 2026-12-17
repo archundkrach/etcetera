@@ -687,6 +687,40 @@ html, .etc, .etc .etc-raster, .etc .etc-tafel { touch-action: pan-y; }
 .nacht .etc .etc-suche-loesch { background: #666; color: #000; }
 @keyframes etc-da-nacht { from { background: rgba(255,255,255,.08); } to { background: transparent; } }
 .nacht .etc .etc-neu-da { animation-name: etc-da-nacht; }
+.etc .etc-rg-sperre { position: fixed; inset: 0; z-index: 4000; }
+.etc .etc-rg-licht { position: fixed; z-index: 4001; border-radius: 8px; pointer-events: none; box-shadow: 0 0 0 200vmax rgba(0,0,0,.38);
+transition: left .35s ease, top .35s ease, width .35s ease, height .35s ease; }
+.nacht .etc .etc-rg-licht { box-shadow: 0 0 0 1.5px var(--ink), 0 0 0 200vmax rgba(0,0,0,.62); }
+.etc .etc-rg-karte, .etc .etc-rg-hinweis { position: fixed; z-index: 4002; box-sizing: border-box; width: 300px; padding: 12px 16px; color: var(--ink); background: var(--grund);
+border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.18), 0 2px 6px rgba(0,0,0,.06); font-size: 14px; line-height: 1.45; opacity: 0; transition: opacity .25s ease; }
+.nacht .etc .etc-rg-karte, .nacht .etc .etc-rg-hinweis { border: 1px solid var(--feldrand); box-shadow: none; }
+.etc .etc-rg-karte.etc-rg-da, .etc .etc-rg-hinweis.etc-rg-da { opacity: 1; }
+.etc .etc-rg.etc-rg-weg { opacity: 0; transition: opacity .25s ease; }
+.etc .etc-rg-kopf, .etc .etc-rg-fuss { display: flex; align-items: baseline; gap: 14px; }
+.etc .etc-rg-kopf { color: var(--grau); margin-bottom: 6px; }
+.etc .etc-rg-zu { margin-left: auto; }
+.etc .etc-rg-text { margin: 0; }
+.etc .etc-rg-fuss { justify-content: flex-end; margin-top: 10px; }
+.etc .etc-rg button, .etc .etc-rg-hinweis button, .etc .etc-rundgang-los { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.etc .etc-rg-zu, .etc .etc-rg-zurueck { color: var(--grau); }
+.etc .etc-rg-zu:hover, .etc .etc-rg-zurueck:hover { color: var(--ink); }
+.etc .etc-rg-weiter { text-decoration: underline; text-underline-offset: 3px; }
+.etc .etc-rundgang-los { line-height: inherit; border-bottom: 1px solid var(--haar); }
+.etc .etc-rundgang-los:hover { border-bottom-color: var(--ink); }
+.etc .etc-rg [hidden] { display: none; }
+.etc .etc-rg-blatt { left: 0; right: 0; bottom: 0; width: auto; border-radius: 12px 12px 0 0; padding: 14px var(--rand) calc(18px + env(safe-area-inset-bottom));
+box-shadow: 0 -6px 28px rgba(0,0,0,.12); }
+.etc .etc-rg-blatt.etc-rg-oben { top: 0; bottom: auto; border-radius: 0 0 12px 12px; padding: calc(14px + env(safe-area-inset-top)) var(--rand) 16px; }
+.nacht .etc .etc-rg-blatt { border-width: 1px 0 0; }
+.nacht .etc .etc-rg-blatt.etc-rg-oben { border-width: 0 0 1px; }
+.etc .etc-rg-hinweis { left: var(--rand); bottom: 18px; width: 280px; padding: 12px 40px 12px 16px; }
+.etc .etc-rg-hinweis p { margin: 0; }
+.etc .etc-rg-hinweis-z { margin-top: 8px !important; }
+.etc .etc-rg-hinweis-zu { position: absolute; top: 14px; right: 14px; display: inline-flex; }
+.etc .etc-rg-hinweis-zu:hover { color: var(--grau); }
+@media (max-width: 800px) { .etc .etc-rg-hinweis { left: 12px; right: 12px; width: auto; bottom: calc(44px + env(safe-area-inset-bottom)); } }
+html:not(.js) .etc .etc-rundgang-wo { display: none; }
+@media (prefers-reduced-motion: reduce) { .etc .etc-rg-licht, .etc .etc-rg-karte, .etc .etc-rg-hinweis, .etc .etc-rg.etc-rg-weg { transition: none; } }
 /* Als App am iPhone (Christian, 12.12.26: „oben verschwommen und nichts anklickbar, die Pille sitzt zu tief; in der Wolke nicht, nur im 2D,
    nur als App“): Dort ist 100dvh höher als das Fenster, die Seite ragt hinaus und rutscht mit dem Kopf unter die Statusleiste. Die Wolke
    sitzt mit position: fixed im Fenster und stimmt; die Bühne der Seite jetzt genauso. Ein erster Versuch (viewport-fit=cover als App
