@@ -503,7 +503,9 @@ border: 1px solid var(--ink); border-radius: 50%; transition: background-color .
 .etc .etc-ordner-f .etc-ordner-zurueck { margin-right: 0; }
 .etc .etc-ordner-x { order: 0; margin-left: 4px; margin-right: auto; }
 .etc .etc-ordner-knoepfe { order: 3; flex-basis: 100%; }
-.etc .etc-ordner-f .etc-ordner-leiste { padding: 10px var(--rand); }
+.etc .etc-ordner-f .etc-ordner-leiste { padding: 16px var(--rand) 14px; row-gap: 12px; }
+.etc .etc-ordner-um button { width: 38px; height: 32px; }
+.etc .etc-ordner-um svg { width: 15px; height: 15px; }
 .etc .etc-ordner-f .etc-ordner-zurueck svg { left: 5px; top: 17px; }
 .etc .etc-ordner-umname { flex: 1 1 10em; font-size: 16px; padding: 0 0 1px; }
 .etc .etc-ordner-ummeld { order: 3; flex-basis: 100%; }
@@ -718,16 +720,11 @@ border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.18), 0 2px 6px rgba(0,0,
 .etc .etc-rg button, .etc .etc-rg-hinweis button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 .etc .etc-rg-zu, .etc .etc-rg-zurueck { color: var(--grau); }
 .etc .etc-rg-zu:hover, .etc .etc-rg-zurueck:hover { color: var(--ink); }
-.etc .etc-rg-weiter { text-decoration: underline; text-underline-offset: 3px; }
+.etc .etc-rg-weiter, .etc .etc-rg .etc-rg-mail { text-decoration: underline; text-underline-offset: 3px; }
 .etc .etc-rg [hidden] { display: none; }
 .etc .etc-rg.etc-rg-frei .etc-rg-licht { opacity: 0; }
-.etc .etc-rg-blatt.etc-rg-knapp { padding: 10px var(--rand) calc(10px + env(safe-area-inset-bottom)); }
-.etc .etc-rg-blatt.etc-rg-schwebt { left: 8px; right: 8px; border-radius: 12px; padding-bottom: 14px; }
+.etc .etc-rg-blatt.etc-rg-schwebt { left: 8px; right: 8px; border-radius: 12px; padding-bottom: 18px; }
 .nacht .etc .etc-rg-blatt.etc-rg-schwebt { border-width: 1px; }
-.etc .etc-rg-knapp { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "text text" "kopf fuss"; align-items: baseline; }
-.etc .etc-rg-knapp .etc-rg-text { grid-area: text; }
-.etc .etc-rg-knapp .etc-rg-kopf { grid-area: kopf; margin: 6px 0 0; }
-.etc .etc-rg-knapp .etc-rg-fuss { grid-area: fuss; margin-top: 6px; }
 .etc .etc-rg-hinweis { z-index: 4002; }
 .etc .etc-rg-blatt { left: 0; right: 0; bottom: 0; width: auto; border-radius: 12px 12px 0 0; padding: 14px var(--rand) calc(18px + env(safe-area-inset-bottom));
 box-shadow: 0 -6px 28px rgba(0,0,0,.12); }
