@@ -243,7 +243,22 @@ background: none; border: 0; cursor: pointer; }
 .etc .etc-tafel-knoepfe { display: flex; align-items: center; gap: 18px; }
 .etc .etc-tafel-knoepfe .etc-profil-knopf { display: none !important; }
 html.etc-angemeldet .etc .etc-tafel-knoepfe .etc-profil-knopf { display: inline-flex !important; }
-.etc .etc-tafel-knoepfe .etc-profil-knopf { visibility: visible; }
+.etc .etc-tafel-knoepfe .etc-profil-knopf { box-sizing: border-box; width: 26px; height: 26px; margin: 0 -6px; border: 1px solid transparent; border-radius: 6px; }
+.etc .etc-tafel-knoepfe .etc-profil-knopf[aria-pressed=true] { border-color: var(--ink); }
+.etc .etc-tafel-knoepfe .etc-profil-knopf:hover { border-color: var(--feldrand); color: var(--ink); }
+.etc .etc-tafel-knoepfe .etc-profil-knopf[aria-pressed=true]:hover { border-color: var(--ink); }
+.etc .etc-recht-titel, .etc .etc-tafel-kopf .etc-recht-zu, .etc .etc-recht-ueber { display: none; }
+.etc .etc-recht-an .etc-tafel-titel, .etc .etc-recht-an .etc-tafel-knoepfe, .etc .etc-recht-an .etc-ordner-wahl, .etc .etc-recht-an .etc-zurueck,
+.etc .etc-recht-an > .etc-tafel, .etc .etc-recht-an > .etc-vergleich { display: none !important; }
+.etc .etc-recht-an .etc-recht-titel { display: inline; font-size: 14px; }
+.etc .etc-recht-an .etc-tafel-kopf .etc-recht-zu { display: inline-flex; margin-left: auto; }
+.etc .etc-recht-an .etc-recht-ueber { display: block; flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
+padding: 18px var(--rand) 80px calc(var(--rand) + var(--pos) + 16px); }
+.etc .etc-recht-ueber .etc-text h2 { font-weight: 400; color: var(--grau); margin: 1.7em 0 .35em; }
+.etc .etc-recht-ueber .etc-text > h2:first-child { margin-top: 0; }
+.etc .etc-recht-ueber .etc-impressum-angaben { margin: 0; }
+.etc .etc-recht-ueber .etc-impressum-angaben p { margin: 0 0 .75em; }
+.etc .etc-recht-ueber a { color: inherit; }
 .etc .etc-leeren { font: inherit; font-size: 14px; color: var(--grau); background: none; border: 0; padding: 0; cursor: pointer; }
 .etc .etc-leeren:hover { color: var(--ink); }
 .etc .etc-tafel { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 0 0 80px; display: grid; grid-template-columns: 1fr 1fr;
@@ -310,6 +325,9 @@ background: #f4f4f4; color: #000; border-radius: 7px; box-shadow: 0 0 0 .5px rgb
 .etc .etc-ordner-zeile { padding: 4px 10px 5px; color: #6f6f6f; font-weight: 250; }
 .etc .etc-ordner-wahl .etc-wahl-punkt { display: flex; justify-content: space-between; gap: 14px; cursor: pointer; }
 .etc .etc-ordner-zahl { opacity: .55; font-variant-numeric: tabular-nums; }
+.etc .etc-ordner-wahl .etc-ordner-haken { flex: 0 0 1em; margin-right: -8px; }
+.etc .etc-ordner-wahl .etc-ordner-wname { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.etc .etc-ordner-wahl .etc-ordner-haken.etc-teils { opacity: .45; }
 .etc .etc-ordner-neu { display: block; width: calc(100% - 10px); margin: 3px 5px 0; box-sizing: border-box; font: inherit; font-size: 14px; line-height: 20px; color: #000; background: #fff;
 border: 1px solid #c6c6c6; border-radius: 6px; padding: 2px 8px; outline: none; -webkit-appearance: none; appearance: none; }
 .etc .etc-ordner-neu:focus { border-color: #7aa7f0; box-shadow: 0 0 0 3px rgba(42,110,232,.38); }
@@ -349,6 +367,13 @@ font: inherit; color: inherit; text-align: left; background: none; border: 0; cu
 .etc .etc-ordner-link { display: block; width: calc(100% - 2 * var(--rand)); margin: 8px var(--rand); box-sizing: border-box; font: inherit; font-size: 13px; color: var(--ink); background: var(--feld);
 border: 1px solid var(--feldrand); border-radius: 6px; padding: 3px 8px; }
 .etc .etc-ordner-leer p.etc-grau { color: var(--grau); }
+.etc .etc-ordner-info { padding-bottom: 4px; }
+.etc .etc-ordner-info p.etc-grau { color: var(--grau); }
+.etc .etc-ordner-info + .etc-ordner-liste h2 { padding-top: 14px; }
+.etc .etc-ordner-z .etc-ti { display: flex; flex-direction: column; min-width: 0; }
+.etc .etc-ordner-vor { color: var(--grau); font-weight: 250; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.etc .etc-ordner-z:hover .etc-ordner-vor { color: var(--grau); }
+.etc .etc-ordner-dat { margin-right: 14px; }
 .etc .etc-hinweis-karte { grid-column: 1 / -1; position: relative; padding: 20px calc(var(--rand) + 34px) 12px calc(var(--rand) + var(--pos) + 16px); border-bottom: 1px solid var(--linie); }
 .etc .etc-hinweis-text { max-width: 52ch; }
 .etc .etc-hinweis-text p { font-size: 14px; line-height: 1.45; margin: 0 0 0.9em; }
@@ -634,12 +659,6 @@ html.etc-angemeldet .etc .etc-karte:not(.etc-karte-bild) .etc-mit { display: fle
 .etc .etc-blatt .etc-chip, .etc .etc-inline .etc-chip { border: 1px solid var(--feldrand); padding: 2px 8px; line-height: 1.35; color: var(--grau); }
 .etc .etc-blatt .etc-chip.etc-an, .etc .etc-inline .etc-chip.etc-an { border-color: var(--ink); color: var(--ink); background: var(--feld); }
 .etc .etc-blatt input[type=text]::placeholder, .etc .etc-inline input[type=text]::placeholder { color: var(--grau); }
-.etc .etc-konto-wartet { margin: 0 0 0.9em; }
-.etc .etc-konto-wartet p { display: flex; gap: 10px; margin: 0; padding: 5px 0; border-bottom: 1px solid var(--haar); }
-.etc .etc-konto-wartet p span:first-child { color: var(--grau); flex: 0 0 13ch; }
-.etc .etc-konto-wartet p span:nth-child(2) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.etc .etc-konto-wartet button { margin: 0; color: var(--grau); }
-.etc .etc-konto-wartet button[data-konto=ja] { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .etc .etc-blatt { position: fixed; inset: 0; z-index: 3000; background: var(--grund); color: var(--ink); overflow-y: auto; -webkit-overflow-scrolling: touch;
   padding: calc(20px + env(safe-area-inset-top)) var(--rand) calc(40px + env(safe-area-inset-bottom)); }
 .etc .etc-blatt form, .etc .etc-inline form { max-width: 560px; margin: 0 auto; display: grid; gap: 6px; }
@@ -707,6 +726,9 @@ html.etc-angemeldet .etc .etc-karte:not(.etc-karte-bild) .etc-mit { display: fle
   background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6'%3E%3Cpath d='M0 0l4.5 6L9 0z' fill='%238a8a8a'/%3E%3C/svg%3E") no-repeat right 2px center; cursor: pointer; }  /* bündig mit den anderen Angaben (16.12.26) */
 .etc .etc-karte-neu .etc-text:empty::before { content: attr(data-leer); color: var(--grau); }
 .etc .etc-karte-neu .etc-text { min-height: 16em; }
+/* Maske „neuer eintrag“ (17.12.26): Angaben etwas luftiger, „themen“ und „umgang“ auf einer Grundlinie */
+.etc .etc-karte-neu .etc-dl { row-gap: 8px; align-items: baseline; }
+.etc .etc-karte-neu .etc-tags-bearb > .etc-tags-alle:first-child { margin-top: 0; }
 .etc .etc-karte-neu .etc-text:has(> p:only-child:empty)::before { content: attr(data-leer); color: var(--grau); display: block; }
 .etc .etc-karte-neu .etc-text > p:only-child:empty { margin: 0; }
 .etc .etc-ablage { border: 1px dashed var(--feldrand); padding: 14px 12px; color: var(--grau); }
@@ -737,16 +759,15 @@ html.etc-eigen .etc .etc-eigen-an { display: block; }
 .etc .etc-meins-knopf:focus { outline: none; }
 .etc .etc-meins-knopf:focus-visible .etc-schalter { outline: 2px solid var(--ink); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .etc .etc-schalter, .etc .etc-schalter::after { transition: none; } }
-.etc .etc-eigen-aus { margin: 0 0 .9em; }
 /* profil gegliedert (17.12.26): jeder Teil mit grauer Überschrift und Haarlinie darüber, gleiche Abstände */
 /* gleiche Teile in information und profil (17.12.26) */
-.etc .etc-ueber .etc-pr-teil { padding: 0 0 26px; margin: 0; }
+.etc .etc-ueber .etc-pr-teil { padding: 0 0 22px; margin: 0; }
 .etc .etc-ueber > .etc-pr-teil:first-child, .etc .etc-nur-profil > .etc-pr-teil:first-child { border-top: 0; padding-top: 0; }
 .etc .etc-ueber .etc-pr-teil > .etc-pr-kopf { color: var(--grau); margin: 0 0 .6em; }
 .etc .etc-ueber .etc-darstellung.etc-pr-teil p.etc-grau { margin-top: .4em; }
 .etc .etc-ueber .etc-konto { margin-top: 0; }
 .etc .etc-ueber .etc-recht { margin-top: 1.2em; }
-.etc .etc-pr-teil { padding: 0 0 26px; }  /* ohne Haarlinien, nur Abstand (Christian, 17.12.26: „kein Haarlinien-Fan“) */
+.etc .etc-pr-teil { padding: 0 0 22px; }  /* ohne Haarlinien, nur Abstand (Christian, 17.12.26: „kein Haarlinien-Fan“) */
 .etc .etc-pr-teil:first-child { border-top: 0; padding-top: 0; }
 .etc .etc-pr-kopf { color: var(--grau); margin: 0 0 .5em; }
 .etc .etc-pr-teil p { margin: 0 0 .45em; }
@@ -757,13 +778,28 @@ html.etc-eigen .etc .etc-eigen-an { display: block; }
 .etc .etc-pr-zeile button:hover { color: var(--ink); }
 .etc .etc-pr-haupt { text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
 .etc .etc-meins-zeile { display: flex; align-items: center; justify-content: space-between; gap: 1em; }
-.etc .etc-eigen-aus:not(:empty) + .etc-eigen-leer { display: none; }
-.etc .etc-pr-teil .etc-konto-wartet { margin-bottom: .6em; }
-
-.etc .etc-eigen-aus p { display: flex; gap: 10px; margin: 0; padding: 5px 0; border-bottom: 1px solid var(--haar); }
-.etc .etc-eigen-aus p span:first-child { color: var(--grau); flex: 0 0 9ch; }
-.etc .etc-eigen-aus p span:nth-child(2) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.etc .etc-eigen-ort { margin: 0 0 .9em; }
+/* Listen im profil (17.12.26 abends): Zeilenform des Index, Spalte · Titel · Tat; am Rechner hängt die Spalte links in den Rand wie im Index */
+.etc .etc-pr-liste { margin: 0 0 .2em; }
+.etc .etc-pr-teil p.etc-pr-z { display: grid; grid-template-columns: var(--spalte) minmax(0, 1fr) auto; gap: 0 16px; align-items: baseline; margin: 0 0 0 calc(-1 * (var(--spalte) + 16px)); padding: 3px 0; }
+.etc .etc-pr-z .etc-nr { color: var(--grau); overflow: hidden; text-overflow: ellipsis; }
+.etc .etc-pr-z .etc-ti { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.etc .etc-pr-tat { display: inline-flex; align-items: baseline; gap: 14px; white-space: nowrap; }
+.etc .etc-konto .etc-pr-tat button { margin: 0; font: inherit; color: var(--grau); background: none; border: 0; padding: 0; cursor: pointer; }
+.etc .etc-konto .etc-pr-tat button:hover { color: var(--ink); }
+.etc .etc-konto .etc-pr-tat .etc-pr-ja { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.etc .etc-pr-liste:not(:empty) + .etc-pr-leer { display: none; }
+.etc .etc-pr-z.etc-pr-zeig { cursor: pointer; }
+html.etc-warten .etc .etc-wahl-punkt[data-wert=profil]::after { content: " · " var(--etc-warten); }
+html.etc-warten .etc .etc-profil-knopf { position: relative; }
+html.etc-warten .etc .etc-profil-knopf::after { content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.etc .etc-pr-z.etc-pr-zeig:hover .etc-ti { color: var(--grau); }
+.etc .etc-pr-teil p.etc-pr-leer { margin: 0; }
+/* „+ neuer eintrag“ als klare Zeile mit Rahmen, wie die Knöpfe der Seite */
+.etc .etc-konto .etc-pr-neu { margin: 0; display: inline-flex; align-items: baseline; gap: 8px; font: inherit; color: var(--ink); background: var(--feld); border: 1px solid var(--feldrand); border-radius: 6px; padding: 3px 12px 4px 10px; cursor: pointer; }
+.etc .etc-konto .etc-pr-neu:hover { border-color: var(--ink); color: var(--ink); }
+.etc .etc-pr-neu span { color: var(--grau); }
+.etc .etc-pr-teil p:has(> .etc-pr-neu) { margin-bottom: .55em; }
+@media (max-width: 800px) { .etc .etc-pr-teil p.etc-pr-z { margin-left: 0; } }
 .etc .etc-eigen-sicher button { font: inherit; color: var(--grau); background: none; border: 0; padding: 0; margin-right: 1.2em; cursor: pointer; }
 .etc .etc-eigen-sicher button:hover { color: var(--ink); }
 /* eigene Dateien in der Maske (Stufe b, 16.12.26) */
@@ -783,6 +819,8 @@ html.etc-eigen .etc .etc-mit [data-mit=aus] { display: inline; }
 .etc .etc-konto-zeile button { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; margin-right: 0; }
 .etc .etc-mit button.etc-mit-an { color: var(--ink); }
 .etc .etc-mit [data-mit=weg] { display: none; }
+.etc .etc-rechte { display: flex; gap: 10px; align-items: baseline; margin: 18px 0 0; color: var(--grau); font-size: .92em; line-height: 1.45; cursor: pointer; max-width: 40em; }
+.etc .etc-rechte input { margin: 0; flex: 0 0 auto; transform: translateY(2px); accent-color: var(--ink); }
 .etc .etc-blatt-knoepfe .etc-raus-vorschlag { margin-left: auto; color: var(--grau); }  /* herausnehmen nur für Bestätiger (Christian, 17.12.26) */
 html.etc-darf .etc .etc-mit [data-mit=weg] { display: inline; }
 .etc .etc-klappe-satz { color: var(--ink); }
@@ -798,6 +836,7 @@ html.etc-darf .etc .etc-mit [data-mit=weg] { display: inline; }
 @media (max-width: 800px), (hover: none) {
   html.etc-angemeldet .etc .etc-karte .etc-mit, .etc .etc-bild-raus, .etc .etc-inline-teil, .etc [data-konto=neu], .etc .etc-karte-neu, .etc .etc-karte > .etc-inline { display: none !important; }
   html.etc-angemeldet .etc .etc-konto-an.etc-nur-handy { display: block; }
+  .etc .etc-pr-teil p.etc-nur-handy { display: block; }
   .etc .etc-nur-rechner { display: none !important; }
 }
 
