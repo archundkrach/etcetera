@@ -4980,9 +4980,10 @@ R.los = function () { sucheZu(); };
 } },
 { k: 'kreis', ohneWolke: true, vor: function () { seite(); }, ziel: function () { return erstes('.etc-kopf .etc-welt-knopf'); } },
 { k: 'eingrenzen', vor: function () { hinab(); menu(false); sammlung(false); fach(true); }, ziel: fachDa, warten: true, dann: function () {
-var c = null;
-spaeter(function () { var f = fachDa(); c = f && erstes('.etc-aw-reihe .etc-aw-ws .etc-aw-chip:not(.etc-aw-o)', f); if (c) c.click(); }, 1400);
-R.los = function () { var f = fachDa(), o = f && erstes('.etc-aw-ws .etc-aw-chip.etc-aw-o', f); if (c && o) o.click(); };
+var c = false, n0 = 0;
+function gew() { return Array.prototype.filter.call(document.querySelectorAll('.etc-aw-zeile .etc-aw-chip:not(.etc-aw-rein)'), function (x) { return !x.closest('#etc-wolke'); }); }
+spaeter(function () { var f = fachDa(), b = f && erstes('.etc-aw-reihe .etc-aw-ws .etc-aw-w:not(.etc-aw-mehr):not(.etc-aw-bj)', f); if (!b) return; n0 = gew().length; b.click(); c = true; spaeter(function () { neuZiel(fachDa()); }, 80); }, 1400);
+R.los = function () { var l = gew(); if (c && l.length > n0) l[l.length - 1].click(); };
 } },
 { k: 'index', vor: function () { seite('index'); }, ziel: function () { return erstes('.etc-ihalt'); }, warten: true },
 { k: 'eintrag', vor: function () { seite('index'); }, ziel: function () {
@@ -5019,8 +5020,9 @@ spaeter(function () { if (d && !d.open) { R.ziel.click(); spaeter(function () { 
 R.los = function () { if (d && !war) d.open = false; };
 } },
 { k: 'heraus', vor: bsp, ziel: function () { var k = karte(); if (k) k.scrollIntoView({ block: 'start' }); return inKarte('.etc-karte-kopf .etc-karte-zu'); }, dann: function () {
+if (vorher.lag) return;
 spaeter(function () { var x = inKarte('.etc-karte-kopf .etc-karte-zu'); if (x) { adrBleibt(function () { x.click(); }); neuZiel(null); } }, 1500);
-R.los = function () { if (!karte()) { gelegt = false; bsp(); } };
+R.los = function () { if (!karte()) { bsp(); gelegt = !vorher.lag; } };
 } },
 { k: 'pdf', vor: function () { hinab(); sammlung(true); }, ziel: function () { return erstes('.etc-gen'); } },
 { k: 'mappe', vor: function () { hinab(); sammlung(true); }, ziel: function () { return erstes('.etc-ordner-plus'); } },
@@ -5062,7 +5064,7 @@ var h = q('.etc-rg-hinweis'); if (h) h.parentNode.removeChild(h);
 try { localStorage.setItem(WAR, '1'); } catch (e) {}
 var ans = null; try { ans = sessionStorage.getItem('etc-ansicht'); } catch (e) {}
 vorher = { ansicht: ans || (S() && S().ansicht()) || 'index', oben: oben(), sammlung: root.classList.contains('etc-zeige-sammlung'), lag: !!karte(),
-fokus: document.activeElement, toben: (q('.etc-tafel') || {}).scrollTop || 0, ioben: (q('.etc-ihalt') || {}).scrollTop || 0 };
+hash: location.hash, fokus: document.activeElement, toben: (q('.etc-tafel') || {}).scrollTop || 0, ioben: (q('.etc-ihalt') || {}).scrollTop || 0 };
 try { sessionStorage.setItem('etc-rg-vorher', JSON.stringify({ a: vorher.ansicht, s: vorher.sammlung ? '1' : '0', o: vorher.oben ? 1 : 0, h: location.hash })); } catch (e) {}
 gelegt = false; wGelegt = [];
 var mitWolke = !!W();
@@ -5093,14 +5095,23 @@ var t = q('.etc-tafel'), ih = q('.etc-ihalt'); if (t) t.scrollTop = vorher.toben
 if (ih) setTimeout(function () { ih.scrollTop = vorher.ioben; }, 0);
 if (vorher.oben) hinauf();
 if (vorher.fokus && vorher.fokus.focus) try { vorher.fokus.focus({ preventScroll: true }); } catch (e) {}
+
+var h0 = vorher.hash, adr = function () { if (!R && location.hash !== h0 && window.history && history.replaceState) history.replaceState(history.state, '', location.pathname + location.search + h0); };
+adr(); setTimeout(adr, 400); setTimeout(adr, 1500);
+var soll = vorher.oben, nn = 0;
+(function eben() {
+if (R || !W() || nn++ > 80) return;
+if (soll) { if (wolkeBereit()) { wolkeLos(); return; } hinauf(); } else { if (!oben()) return; if (wolkeBereit()) wolkeLos(); hinab(); }
+setTimeout(eben, 150);
+})();
 }
 function zeigen(i, r) {
 if (!R) return;
 if (i < 0) i = 0;
 if (i >= R.liste.length) { ende(); return; }
-var s = R.liste[i], n = 0; R.i = i;
+var s = R.liste[i], n = 0, ne = 0, nochmal = 0; R.i = i;
 R.tz.forEach(clearTimeout); R.tz = [];
-if (R.los && !s.haelt) { var f = R.los; R.los = null; f(); }
+if (R.los && !(s.haelt && R.los === wolkeLos)) { var f = R.los; R.los = null; f(); }
 if (s.wolke) { menu(false); hinauf(); } else if (s.vor) s.vor();
 clearTimeout(kuerz);
 var k = q('.etc-rg-karte', R.el);
@@ -5109,7 +5120,9 @@ if (!R || R.i !== i) return;
 var ebene = s.wolke ? wolkeBereit() : !oben();
 var z = s.frei ? null : (ebene ? s.ziel() : null);
 var fehlt = !ebene || (!s.frei && (!z || !sicht(z)));
-if (fehlt && n++ < (s.wolke ? 400 : (s.warten || oben()) ? 40 : 3))    { kuerz = setTimeout(such, 120); return; }
+if (!ebene) { if (s.wolke) hinauf(); else hinab(); if (ne++ < 400) { kuerz = setTimeout(such, 120); return; } }
+if (ne && !s.wolke && s.vor && !nochmal) { nochmal = 1; s.vor(); kuerz = setTimeout(such, 120); return; }
+if (fehlt && n++ < (s.wolke || s.warten ? 40 : 3))    { kuerz = setTimeout(such, 120); return; }
 if (fehlt) { zeigen(i + r, r); return; }
 R.ziel = z;
 if (s.dann) s.dann();
