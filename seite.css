@@ -444,7 +444,7 @@ border: 0; border-bottom: 1px dashed var(--feldrand); border-radius: 0; outline:
 .etc .etc-hinweis-zu svg { display: block; }
 .etc .etc-gen.etc-laeuft { opacity: .45; }
 @keyframes etc-puls { 0% { background: var(--ink); color: var(--grund); } 100% { background: var(--feld); color: var(--ink); } }
-@keyframes etc-puls-mobil { 0% { transform: translateX(-50%) scale(1); } 22% { transform: translateX(-50%) scale(1.14); } 55% { transform: translateX(-50%) scale(1.14); } 100% { transform: translateX(-50%) scale(1); } }
+@keyframes etc-puls-mobil { 0% { transform: translateX(-50%) scale(1); box-shadow: 0 0 0 0 color-mix(in srgb, var(--ink) 28%, transparent); } 22% { transform: translateX(-50%) scale(1.2); } 60% { transform: translateX(-50%) scale(1.2); box-shadow: 0 0 0 11px color-mix(in srgb, var(--ink) 0%, transparent); } 100% { transform: translateX(-50%) scale(1); box-shadow: 0 0 0 0 transparent; } }
 .etc .etc-sammel-knopf.etc-puls { animation: etc-puls .7s ease-out; }
 
 @media (max-width: 800px) {
@@ -704,6 +704,11 @@ html, .etc, .etc .etc-raster, .etc .etc-tafel { touch-action: pan-y; }
 @keyframes etc-da-nacht { from { background: rgba(255,255,255,.08); } to { background: transparent; } }
 .nacht .etc .etc-neu-da { animation-name: etc-da-nacht; }
 .etc .etc-rg-sperre { position: fixed; inset: 0; z-index: 4000; }
+.etc .etc-rg-tipp { position: fixed; z-index: 4003; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; background: rgba(0,0,0,.16); border: 2px solid rgba(0,0,0,.5); pointer-events: none; animation: etc-rg-tipp .85s ease-out forwards; }
+.nacht .etc .etc-rg-tipp { background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.7); }
+@keyframes etc-rg-tipp { 0% { transform: scale(1.7); opacity: 0; } 35% { transform: scale(.75); opacity: 1; } 100% { transform: scale(1.25); opacity: 0; } }
+.etc a.etc-rg-verweis { text-decoration-thickness: 2px; background: rgba(0,0,0,.07); border-radius: 3px; }
+.nacht .etc a.etc-rg-verweis { background: rgba(255,255,255,.12); }
 .etc .etc-rg-licht { position: fixed; z-index: 4001; border-radius: 8px; pointer-events: none; box-shadow: 0 0 0 200vmax rgba(0,0,0,.38);
 transition: left .35s ease, top .35s ease, width .35s ease, height .35s ease; }
 .nacht .etc .etc-rg-licht { box-shadow: 0 0 0 1.5px var(--ink), 0 0 0 200vmax rgba(0,0,0,.62); }
