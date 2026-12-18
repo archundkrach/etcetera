@@ -76,7 +76,7 @@ if (wahl) {
 } else {
   w.url = BASIS;
   w.addSpacer();
-  const t = w.addText("et"); t.font = Font.mediumSystemFont(22); t.textColor = Color.white();
+  const t = w.addText("et cetera"); t.font = Font.mediumSystemFont(22); t.textColor = Color.white();
   const u = w.addText("ohne Netz noch nichts geladen"); u.font = Font.systemFont(11); u.textColor = new Color("#ffffff", 0.7);
 }
 w.refreshAfterDate = new Date(Date.now() + TAKT * 60000);
