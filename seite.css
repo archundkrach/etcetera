@@ -357,9 +357,13 @@ font: inherit; color: inherit; text-align: left; background: none; border: 0; cu
 .etc .etc-ordner-titel .etc-ordner-n { font-weight: inherit; }
 .etc .etc-ordner-knoepfe { order: 1; flex: 0 0 auto; display: flex; gap: 16px; white-space: nowrap; }
 .etc .etc-ordner-knoepfe .etc-leeren { font-weight: 250; }
-.etc .etc-ordner-um { order: 2; flex: 0 0 auto; display: flex; border: 1px solid var(--feldrand); border-radius: 6px; overflow: hidden; }
-.etc .etc-ordner-um button { display: flex; align-items: center; justify-content: center; width: 30px; height: 24px; padding: 0; color: var(--ink); background: var(--grund); border: 0; cursor: pointer; }
-.etc .etc-ordner-um button[aria-pressed="true"] { color: var(--grund); background: var(--ink); cursor: default; }
+.etc .etc-ordner-um { order: 2; flex: 0 0 auto; position: relative; display: flex; border: 1px solid var(--feldrand); border-radius: 6px; overflow: hidden; background: var(--grund); }
+.etc .etc-ordner-um button { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; width: 34px; height: 28px; padding: 0; color: var(--ink); background: none; border: 0; cursor: pointer; transition: color .28s ease; }
+.etc .etc-ordner-um button[aria-pressed="true"] { color: var(--grund); cursor: default; }
+.etc .etc-ordner-um-zeiger { position: absolute; left: 0; top: 0; bottom: 0; background: var(--ink); transition: transform .42s cubic-bezier(.3, 1.3, .45, 1); }
+.etc .etc-um-gleitet button[aria-pressed="true"] { animation: etc-um-farbe .42s ease; }
+@keyframes etc-um-farbe { 0%, 30% { color: var(--ink); } 100% { color: var(--grund); } }
+@media (prefers-reduced-motion: reduce) { .etc .etc-ordner-um-zeiger { transition: none; } }
 .etc .etc-ordner-um button:focus-visible { outline: 1px solid var(--grau); outline-offset: -3px; }
 .etc .etc-ordner-leiste .etc-ordner-link { order: 4; flex: 1 1 100%; width: 100%; margin: 0; }
 .etc .etc-ordner-teil > ol { border-top: 1px solid var(--linie); }
@@ -400,12 +404,13 @@ border: 1px solid var(--feldrand); border-radius: 6px; padding: 3px 8px; }
 .etc .etc-ordner-offen .etc-ordner-f:not(.etc-o-auf) .etc-ordner-z .etc-ti, .etc .etc-ordner-offen .etc-ordner-f:not(.etc-o-auf) .etc-ordner-z .etc-ordner-n { color: var(--grau); }
 .etc .etc-ordner-offen .etc-ordner-f:not(.etc-o-auf) .etc-ordner-z .etc-ordner-vor { opacity: .7; }
 .etc .etc-ordner-offen .etc-ordner-f:not(.etc-o-auf) .etc-ordner-z:hover .etc-ti { color: var(--ink); }
-.etc .etc-ordner-f .etc-ordner-leiste { position: sticky; top: 0; z-index: 2; min-height: 0; padding: 9px var(--rand) 9px calc(var(--rand) + var(--spalte) + 16px); background: var(--grund); }
+.etc .etc-ordner-f .etc-ordner-leiste { position: sticky; top: 0; z-index: 2; min-height: 0; padding: 16px var(--rand) 16px calc(var(--rand) + var(--spalte) + 16px); background: var(--grund); }
+.etc .etc-ordner-f .etc-ordner-zurueck { margin-right: 0; }
 .etc .etc-ordner-f .etc-ordner-zurueck { color: var(--ink); }
 .etc .etc-ordner-f .etc-ordner-zurueck:hover { color: var(--grau); }
 .etc p, .etc li, .etc .etc-pr-klein, .etc .etc-rg-text, .etc figcaption { text-wrap: pretty; }
 .etc .etc-ordner-f .etc-ordner-zurueck svg { display: none; }
-.etc .etc-ordner-x { order: 2; flex: 0 0 auto; margin-left: -4px; }
+.etc .etc-ordner-x { order: 0; flex: 0 0 auto; margin-left: 4px; margin-right: auto; }
 .etc .etc-benennt .etc-ordner-x { display: none; }
 .etc .etc-ordner-alt-winkel { position: absolute; left: calc(var(--rand) + var(--spalte) + 2px); top: 16px; transform: rotate(-90deg); color: var(--grau); }
 .etc .etc-ordner-f .etc-ordner-teil > ol { border-top: 1px solid var(--linie); }
