@@ -924,9 +924,9 @@ html.etc-eigen .etc .etc-pr-teil.etc-pr-neu-teil > p:first-child { margin-top: .
 .etc .etc-pr-klein { color: var(--grau); font-size: .92em; line-height: 1.45; }
 .etc .etc-eigen-zahl { display: flex; flex-direction: column; align-items: flex-end; text-align: right; line-height: 1.35; }
 .etc .etc-eigen-zahl[hidden] { display: none; }
-/* die Zahlen bündig unter „in allen ansichten zeigen“, nicht frei rechts (Christian, 17.12.26: „mit nichts bündig“) */
-.etc .etc-meins-zeile { flex-wrap: wrap !important; justify-content: flex-start !important; row-gap: 2px !important; }
-.etc .etc-meins-zeile .etc-eigen-zahl { flex: 0 0 100%; align-items: flex-start; text-align: left; padding-left: 44px; box-sizing: border-box; }
+/* die Zahlen rechtsbündig am Rand der Spalte, wie die grauen Taten der Zeilen darunter, nicht unter dem Schalter (Christian, 18.12.26; am 17.12. standen sie darunter) */
+.etc .etc-meins-zeile { flex-wrap: nowrap !important; justify-content: space-between !important; align-items: flex-start !important; }
+.etc .etc-meins-zeile .etc-eigen-zahl { flex: 0 0 auto; align-items: flex-end; text-align: right; padding-left: 0; }
 /* Trennlinien zwischen den Teilen ab „eigener graph“ (neuer eintrag, einträge, ausgeblendet, eingang), über die ganze Spalte wie im Index (Christian, 17.12.26) */
 .etc .etc-nur-profil > .etc-pr-teil + .etc-pr-teil:not(.etc-pr-eigen) { border-top: 1px solid var(--linie); margin: 0 calc(-1 * var(--rand)) 0 calc(-1 * (var(--rand) + var(--spalte) + 16px)); padding: 22px var(--rand) 30px calc(var(--rand) + var(--spalte) + 16px); }
 @media (max-width: 800px) { .etc .etc-nur-profil > .etc-pr-teil + .etc-pr-teil:not(.etc-pr-eigen) { margin-left: calc(-1 * var(--rand)); padding-left: var(--rand); } }
