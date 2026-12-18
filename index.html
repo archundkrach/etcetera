@@ -5076,7 +5076,10 @@ R.los = function () { if (document.documentElement.classList.contains('nacht') !
 { k: 'eigener graph', an: true, eng: true, vor: function () { seite('profil'); }, ziel: function () { return erstes('.etc-meins-zeile'); } },
 { k: 'neuer eintrag', an: true, rechner: true, vor: function () { seite('profil'); }, ziel: function () { return erstes('[data-konto="neu"]'); } },
 { k: 'vorschlagen', an: true, rechner: true, vor: bsp, ziel: function () { return inKarte('.etc-mit [data-mit="anmerken"]') || inKarte('.etc-mit'); }, warten: true, mitte: true, dann: function () {
-(function zeig() { spaeter(function () { tippe(R.ziel); zeig(); }, 1600); })();
+function blick() { var z = inKarte('.etc-mit [data-mit="anmerken"]') || inKarte('.etc-mit') || R.ziel; if (!z) return; var r = z.getBoundingClientRect();
+if (z !== R.ziel || r.top < 60 || r.bottom > innerHeight - 60) { z.scrollIntoView({ block: 'center' }); neuZiel(z); } else lage(); }
+spaeter(blick, 300);
+(function zeig() { spaeter(function () { blick(); tippe(R.ziel); zeig(); }, 1600); })();
 } },
 { k: 'schluss', gast: true, frei: true, mail: true, vor: function () { seite(); } },
 { k: 'schluss an', an: true, frei: true, mail: true, vor: function () { seite(); } }
