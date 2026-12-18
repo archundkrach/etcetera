@@ -308,11 +308,6 @@ grid-auto-flow: row dense; align-content: start; }
 .etc-aw-chip.etc-aw-rein { background: none !important; border: 1px dashed rgba(128,128,128,.6) !important; color: inherit; }
 .etc .etc-neu-zwei { display: flex; gap: 1.4em; margin-top: 3em; }
 @keyframes etc-da { from { background: rgba(0,0,0,.06); } to { background: transparent; } }
-.etc .etc-karte.etc-neu-da { animation: etc-da-karte 1.5s cubic-bezier(.22,.7,.3,1); }
-.nacht .etc .etc-karte.etc-neu-da { animation-name: etc-da-karte-nacht; }
-@keyframes etc-da-karte { 0% { opacity: 0; transform: translateY(-10px); background: rgba(0,0,0,.07); } 30% { opacity: 1; transform: none; background: rgba(0,0,0,.07); } 100% { background: transparent; } }
-@keyframes etc-da-karte-nacht { 0% { opacity: 0; transform: translateY(-10px); background: rgba(255,255,255,.09); } 30% { opacity: 1; transform: none; background: rgba(255,255,255,.09); } 100% { background: transparent; } }
-@media (prefers-reduced-motion: reduce) { .etc .etc-karte.etc-neu-da { animation-duration: .8s; } }
 
 .etc .etc-tafel-leer { grid-column: 1 / -1; padding: 20px var(--rand) 40px calc(var(--rand) + var(--pos) + 16px); max-width: calc(48ch + 120px); }
 
@@ -963,8 +958,9 @@ html.etc-warten .etc .etc-profil-knopf::after { content: ""; position: absolute;
 .etc .etc-pr-teil p.etc-pr-leer { margin: 0; }
 /* „+ neuer eintrag“ als klare Zeile mit Rahmen, wie die Knöpfe der Seite */
 .etc .etc-konto .etc-pr-neu { margin: 0; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 34px; height: 19px; padding: 0 10px; font: inherit; line-height: 1; color: var(--ink); background: transparent; border: 1px solid var(--grau); border-radius: 10px; cursor: pointer; overflow: hidden; white-space: nowrap; transition: border-color .2s ease; }  /* Schalter und Pille gleich groß, 34 × 19 (Christian, 17.12.26) */  /* so groß wie der Schalter, nur „+“; beim Darüberfahren wird es breiter zu „neuer eintrag“ (Christian, 17.12.26) */
-.etc .etc-pr-neu .etc-pr-neu-plus { display: inline-block; transition: max-width .25s ease, opacity .2s ease; max-width: 1em; }
-.etc .etc-pr-neu .etc-pr-neu-wort { display: inline-block; max-width: 0; opacity: 0; transition: max-width .3s ease, opacity .25s ease; }
+.etc .etc-pr-neu .etc-pr-neu-plus { display: inline-block; transition: max-width .5s cubic-bezier(.25,.8,.25,1), opacity .3s ease; max-width: 1em; }  /* langsamer und weicher (Christian, 18.12.26; vorher .25 s) */
+.etc .etc-pr-neu .etc-pr-neu-wort { display: inline-block; max-width: 0; opacity: 0; transition: max-width .6s cubic-bezier(.25,.8,.25,1), opacity .25s ease; }
+.etc .etc-pr-neu:hover .etc-pr-neu-wort, .etc .etc-pr-neu:focus-visible .etc-pr-neu-wort { transition: max-width .6s cubic-bezier(.25,.8,.25,1), opacity .45s ease .15s; }  /* das Wort blendet erst ein, wenn die Pille schon wächst */
 .etc .etc-konto .etc-pr-neu:hover, .etc .etc-konto .etc-pr-neu:focus-visible { border-color: var(--ink); }  /* nur breiter, nicht höher */
 .etc .etc-pr-neu:hover .etc-pr-neu-plus, .etc .etc-pr-neu:focus-visible .etc-pr-neu-plus { max-width: 0; opacity: 0; }
 .etc .etc-pr-neu:hover .etc-pr-neu-wort, .etc .etc-pr-neu:focus-visible .etc-pr-neu-wort { max-width: 9em; opacity: 1; }
