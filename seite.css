@@ -436,6 +436,8 @@ html.etc-angemeldet .etc .etc-tafel-knoepfe .etc-profil-knopf { display: inline-
 padding: 18px var(--rand) 80px calc(var(--rand) + var(--pos) + 16px); }
 .etc .etc-recht-ueber .etc-text h2 { font-weight: 400; color: var(--grau); margin: 1.7em 0 .35em; }
 .etc .etc-recht-ueber .etc-text > h2:first-child { margin-top: 0; }
+.etc .etc-recht-schalter { font: inherit; color: inherit; background: none; border: 1px solid var(--linie); border-radius: 7px; padding: 6px 12px; cursor: pointer; min-height: 34px; }
+.etc .etc-recht-schalter[hidden] { display: none; }
 .etc .etc-recht-ueber .etc-impressum-angaben { margin: 0; }
 .etc .etc-recht-ueber .etc-impressum-angaben p { margin: 0 0 .75em; }
 .etc .etc-recht-ueber a { color: inherit; }

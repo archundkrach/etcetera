@@ -95,6 +95,7 @@ function filtere() {
 if (!faden || H.classList.contains('ki-ruht')) return; var b = faden.L[faden.L.length - 1], T = b && b.treffer, n = S.menge(T && T.length ? T : null);
 if (b) b.h.textContent = S.ansicht() === 'karte' && T && T.length && n < T.length ? (n ? n + ' von ' + T.length : 'keiner der einträge') + ' auf der karte' : '';
 }
+function sucht() { var w = S.auswahl(); return !w ? 'sucht im ganzen fundus …' : 'sucht in ' + (w.lab === 'sammlung' ? 'der sammlung' : 'der auswahl') + ' …'; }
 function wahl() { var a = S.auswahl(); return a ? a.lab + (/sammlung/.test(a.lab) ? ' ' + Object.keys(a.m).filter(function (k) { return k !== '__n'; }).join(' ') : '') : ''; }
 function angebot() {
 var s = feld.value.trim(), b0 = faden && faden.L[faden.L.length - 1]; if (b0 && s === b0.f && b0.aus === wahl()) { angebotWeg(); H.classList.remove('ki-ruht'); H.classList.add('ki-an', 'ki-frage'); filtere(); return; }
@@ -120,7 +121,7 @@ for (;;) { var x = await l.read(); if (x.done) break; rest += dec.decode(x.value
 }
 function block(f) {
 neuerFaden(); angebotWeg(); neuerFaden(); H.classList.remove('ki-ruht'); H.classList.add('ki-an', 'ki-frage');
-var b = { f: f, k: el('section', 'ki-b'), a: el('div', 'ki-a ki-warte', 'sucht im fundus …'), h: el('div', 'ki-h'), treffer: null, aus: wahl() };
+var b = { f: f, k: el('section', 'ki-b'), a: el('div', 'ki-a ki-warte', sucht()), h: el('div', 'ki-h'), treffer: null, aus: wahl(), sucht: sucht() };
 b.a.setAttribute('aria-live', 'polite'); b.k.append(el('p', 'ki-q', f), b.a, b.h);
 faden.L.forEach(function (x) { x.k.remove(); }); faden.L = [b]; faden.append(b.k); filtere(); if (!flaeche()) S.ort().scrollTop = 0; zeigeLetzte(b.k); return b;
 }
@@ -131,26 +132,31 @@ try { fetch(C.dienst, { method: 'POST', keepalive: true, headers: { 'Content-Typ
 var ZULETZT = 'etc-angesehen', ZUG = ['typ', 'umgang', 'material', 'thema', 'land'];
 function angesehen() { try { var l = JSON.parse(localStorage.getItem(ZULETZT) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
 function merkAnsehen() { var a = decodeURIComponent(location.hash.slice(1)), l; if (!adressen()[a]) return; l = angesehen().filter(function (x) { return x !== a; }); l.push(a); try { localStorage.setItem(ZULETZT, JSON.stringify(l.slice(-60))); } catch (e) {} }
+function ohneVorlieben() { try { return localStorage.getItem('etc-vorlieben') === 'aus'; } catch (e) { return false; } }
+function interesse() {
+if (ohneVorlieben()) return undefined; var D = adressen(), je = {}, l = []; eintraege().forEach(function (e) { je[e.id] = e.adresse; });
+function dazu(a) { if (a && D[a] && l.indexOf(a) < 0 && l.length < 12) l.push(a); } window.etcSeite.liegt().slice(-6).reverse().forEach(function (i) { dazu(je[i]); }); angesehen().slice(-12).reverse().forEach(dazu); return l.length > 2 ? l : undefined;
+}
 function vorlieben(l) {
-var W = window.etcAuswahl, Z = {}, n = 0; if (!W || l.length < 3) return l; function dazu(id, g) { n += g; ZUG.forEach(function (d) { W.werte(id, d).forEach(function (v) { Z[d + v] = (Z[d + v] || 0) + g; }); }); }
+var W = window.etcAuswahl, Z = {}, n = 0; if (!W || l.length < 3 || ohneVorlieben()) return l; function dazu(id, g) { n += g; ZUG.forEach(function (d) { W.werte(id, d).forEach(function (v) { Z[d + v] = (Z[d + v] || 0) + g; }); }); }
 window.etcSeite.liegt().forEach(function (i) { dazu(i, 2); }); (window.etcSeite.ordner() || []).forEach(function (o) { if (o.i === 'herz') ((o.s && o.s[0] || o).e || []).forEach(function (a) { var e = adressen()[a]; if (e) dazu(e.id, 3); }); }); angesehen().forEach(function (a) { var e = adressen()[a]; if (e) dazu(e.id, 1); }); if (n < 6) return l;
 var P = l.map(function (e) { var s = 0, k = 0; ZUG.forEach(function (d) { W.werte(e.id, d).forEach(function (v) { s += (Z[d + v] || 0) / n; k++; }); }); return k ? s / Math.sqrt(k) : 0; }), mitte = P.reduce(function (a, b) { return a + b; }, 0) / P.length || 1;
 return l.map(function (e, i) { return [i - Math.min(3, Math.max(0, (P[i] / mitte - 1) * 3)), i, e]; }).sort(function (x, y) { return x[0] - y[0] || x[1] - y[1]; }).map(function (x) { return x[2]; });
 }
 var ZEILEN = { zeig: 12, liste: 30, buch: 8 };
-var ganzer = '';
+var ganzer = '', nochmal = '';
 async function frage() {
 var f = feld.value.trim(); if (!f) return; if (!(letzte && letzte.frage === f && NOCH.test(f)) && ausMerk(f, true)) { if (matchMedia('(hover: none)').matches) feld.blur(); return; } if (lauf) lauf.abort();
 var davor = letzte, b = block(f), N = [], W = [], voll = '', ab = lauf = new AbortController(), fehler = '', uhr = 0, spaet = false, bild = 0, wz = 0, zuEnde = false, d = { art: 'zeig', gut: 0 }, D = adressen(), wo = null; b.nach = davor ? davor.frage : '';
 if (matchMedia('(hover: none)').matches) feld.blur(); else feld.select();
 function text() { var voll2 = voll.replace(/ ?\((\d{1,2}(?:, ?\d{1,2})*)\)(?=[ .,;:]|$)/g, ' [$1]').replace(/[{}]/g, ''); return wo ? voll2.replace(/ ?\[[\d, ]+\]/g, function (t) { var l = t.match(/\d+/g).map(function (z) { return wo[z]; }).filter(Boolean); return l.length ? ' [' + l.join(', ') + ']' : ''; }) : voll2; }
 function male() { bild = 0; if (!voll.trim()) return; b.a.classList.remove('ki-warte'); zeichne(b.a, text(), N, W); }
-function warte() { clearTimeout(uhr); uhr = setTimeout(function () { spaet = true; ab.abort(); }, 25000); }
+function warte() { clearTimeout(uhr); uhr = setTimeout(function () { spaet = true; ab.abort(); }, 100000); }
 function melde(o) { warte();
 if (o.w) {
 var l = (o.n || []).concat(o.v || []); d.art = o.w.art; d.anzahl = o.w.anzahl; b.themen = o.w.themen || []; if (o.w.bezug && davor) { var ke = [].concat(davor.kette || davor.frage, f); b.kette = ke.length > 4 ? ke.slice(0, 1).concat(ke.slice(-3)) : ke; }    if (l.some(function (a) { return !D[a]; })) { wo = {}; var k = 0; l.forEach(function (a, i) { if (D[a]) wo[i + 1] = ++k; }); }
 N = l.map(function (a) { return D[a]; }).filter(Boolean); d.gut = (o.n || []).filter(function (a) { return D[a]; }).length;
-if (N.length && !voll) b.a.textContent = 'liest ' + N.length + (N.length > 1 ? ' einträge' : ' eintrag') + ': ' + N.slice(0, 3).map(function (n) { return n.titel.split(',')[0]; }).join(', ') + ' …';
+if (N.length && !voll) b.a.textContent = b.sucht.slice(0, -2) + ', liest gerade ' + N.slice(0, 3).map(function (n) { return n.titel.split(',')[0]; }).join(', ') + ' …';
 }
 if (o.b) { b.bild = o.b; zeigeBilder(b); }
 if (o.t) { voll += o.t; if (Date.now() - wz > 300) { wz = Date.now(); W = namenIn(text(), N); } if (!bild) bild = requestAnimationFrame(male); } if (o.raus) d.raus = o.raus; if (o.fehler) fehler = o.fehler; if (o.ende) zuEnde = true;
@@ -158,10 +164,12 @@ if (o.t) { voll += o.t; if (Date.now() - wz > 300) { wz = Date.now(); W = namenI
 warte(); try {
 var wa = S.auswahl(), al = ALLE.test(f) && S.frage(f), nur = wa && eintraege().filter(function (e) { return wa.m[e.id]; }).map(function (e) { return e.adresse; });
 if (al && al.n) { d.alle = al.lab; d.ids = eintraege().filter(function (e) { return al.m[e.id] && (!wa || wa.m[e.id]); }).map(function (e) { return e.id; }); if (!nur && d.ids.length) nur = eintraege().filter(function (e) { return al.m[e.id]; }).map(function (e) { return e.adresse; }); }
-await rufe({ schritt: 'suche', frage: f, verlauf: davor ? { frage: [].concat(davor.kette || davor.frage).join(' / '), kette: [].concat(davor.kette || davor.frage), antwort: davor.antwort, adressen: davor.gezeigt } : null, nur: nur || undefined, bilder: true }, ab.signal, melde); if (!fehler && !(zuEnde && voll.trim())) fehler = zuEnde ? 'Es kam keine Antwort.' : 'Die Antwort ist abgebrochen.';
+await rufe({ schritt: 'suche', frage: f, verlauf: davor ? { frage: [].concat(davor.kette || davor.frage).join(' / '), kette: [].concat(davor.kette || davor.frage), antwort: davor.antwort, adressen: davor.gezeigt } : null, nur: nur || undefined, interesse: interesse(), bilder: true }, ab.signal, melde); if (!fehler && !(zuEnde && voll.trim())) fehler = zuEnde ? 'Es kam keine Antwort.' : 'Die Antwort ist abgebrochen.';
 } catch (e) { if (spaet && lauf === ab) fehler = voll ? 'Die Antwort ist abgebrochen.' : 'Das Fragen dauert gerade zu lange.'; else if (e.name === 'AbortError') { clearTimeout(uhr); if (!voll) { b.k.remove(); if (faden) faden.L = faden.L.filter(function (x) { return x !== b; }); } return; } else if (lauf !== ab) { clearTimeout(uhr); return; } else fehler = voll ? 'Die Antwort ist abgebrochen.' : e.text && !/unlesbar/.test(e.text) ? e.text : 'Das Fragen ist gerade nicht erreichbar.'; }
 clearTimeout(uhr); if (bild) { cancelAnimationFrame(bild); bild = 0; }
 if (lauf === ab) lauf = null; else return;
+if (fehler && !voll && !spaet && nochmal !== f && /gerade nicht geklappt|gerade nicht erreichbar|antwortet gerade nicht|abgebrochen|keine Antwort/.test(fehler)) { nochmal = f; b.k.remove(); if (faden) faden.L = faden.L.filter(function (x) { return x !== b; }); await new Promise(function (ok) { setTimeout(ok, 1500); }); if (lauf) return; if (!feld.value.trim()) feld.value = getippt = wert = f; return feld.value.trim() === f ? frage() : undefined; }
+nochmal = '';
 if (!fehler && wa && !/sammlung/.test(wa.lab) && /^Dazu (steht nichts|hat sich) in dieser Auswahl/.test(voll) && window.etcAuswahl && window.etcAuswahl.leer) { b.k.remove(); if (faden) faden.L = faden.L.filter(function (x) { return x !== b; }); window.etcAuswahl.leer(); feld.value = getippt = wert = f; ganzer = f; return frage(); }
 if (ganzer === f) b.k.insertBefore(el('p', 'ki-s', 'in der auswahl fand sich nichts, das kommt aus dem ganzen fundus'), b.a); ganzer = '';
 voll = text(); fertig(b, d, N, voll, fehler); if (!fehler && voll.length > 1 && N.length) merke(b, d, N, voll);
