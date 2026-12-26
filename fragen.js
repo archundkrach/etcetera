@@ -175,10 +175,14 @@ schon[w[1]] = 1; var l = el('a', 'ki-w', w[0]); l.href = '#' + w[1]; a.append(t.
 }
 function zeichne(a, s, N, W) {
 var schon = {}; a.textContent = ''; s = s.replace(/\s*§\s*|[{}]/g, '').replace(/^\s*[*-]\s+/gm, '– ').replace(/^#+\s*/gm, '').replace(/\n{3,}/g, '\n\n');
-s.split(/(\s*\[[\d, ]+\]|\*\*[^*]+\*\*)/).forEach(function (t) {
-if (!/^\s*\[[\d, ]+\]$/.test(t)) mitNamen(a, t.replace(/\*/g, ''), W, schon); });
+s.split('\n\n').forEach(function (ab) { if (!ab.trim()) return; var p = el('div', 'ki-p'); a.append(p);
+ab.split(/(\s*\[[\d, ]+\]|\*\*[^*]+\*\*)/).forEach(function (t) {
+if (!/^\s*\[[\d, ]+\]$/.test(t)) mitNamen(p, t.replace(/\*/g, ''), W, schon); }); });
 }
-function zeile(n) { var l = el('a'), t = el('span', 'etc-ti', n.zeile[1]); l.href = '#' + n.adresse; l.append(el('span', 'etc-nr', n.zeile[0]), t, el('span', 'etc-typ', n.zeile[2])); return l; }
+function schwarz(ix) { var da = window.etcSeite.liegt(); Array.prototype.forEach.call(ix.children, function (l) { l.classList.toggle('ki-drin', da.indexOf(l.etcId) >= 0); }); }
+function zeile(n) { var l = el('a'), t = el('span', 'etc-ti', n.zeile[1]); l.href = '#' + n.adresse; l.etcId = n.id;
+l.onclick = function (ev) { if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return; if (window.etcSeite.liegt().indexOf(n.id) >= 0) { ev.preventDefault(); window.etcSeite.nimm(n.id); } else if (location.hash === l.hash) { ev.preventDefault(); window.dispatchEvent(new Event('hashchange')); } };
+l.append(el('span', 'etc-nr', n.zeile[0]), t, el('span', 'etc-typ', n.zeile[2])); return l; }
 
 function flaeche() { var a = S.ansicht(); return a === 'karte' || a === 'graph' || a === 'tafel'; }
 function oben() { if (!faden) return; var o = S.ort(); if (o.firstChild !== faden) o.insertBefore(faden, o.firstChild); H.classList.toggle('ki-flaeche', flaeche()); }
@@ -215,7 +219,7 @@ for (;;) { var x = await l.read(); if (x.done) break; rest += dec.decode(x.value
 }
 function block(f) {
 neuerFaden(); angebotWeg(); neuerFaden(); H.classList.remove('ki-ruht'); H.classList.add('ki-an', 'ki-frage');
-var b = { f: f, k: el('section', 'ki-b'), a: el('div', 'ki-a ki-warte', 'sucht in der sammlung …'), h: el('div', 'ki-h'), treffer: null, aus: wahl() };
+var b = { f: f, k: el('section', 'ki-b'), a: el('div', 'ki-a ki-warte', 'sucht im fundus …'), h: el('div', 'ki-h'), treffer: null, aus: wahl() };
 b.a.setAttribute('aria-live', 'polite'); b.k.append(el('p', 'ki-q', f), b.a, b.h);
 faden.L.forEach(function (x) { x.k.remove(); }); faden.L = [b]; faden.append(b.k); filtere(); if (!flaeche()) S.ort().scrollTop = 0; zeigeLetzte(b.k); return b;
 }
@@ -252,18 +256,18 @@ if (lauf === ab) lauf = null; else return;
 fertig(b, d, N, voll, fehler); if (!fehler && N.length && voll.length > 1) merke(b, d, N, voll);
 }
 function fertig(b, d, N, voll, fehler) {
-var W = [], leer = !voll.replace(/§/g, '').trim(), thema = !/^(Das gehört nicht zum Thema|Dazu steht nichts in der Sammlung|Hier antwortet (?:eine KI|Claude))/.test(voll);
-if (leer && voll && !fehler) { b.a.classList.remove('ki-warte'); b.a.textContent = b.aus ? 'Dazu steht nichts in dieser Auswahl.' : 'Dazu steht nichts in der Sammlung.'; return; }
+var W = [], leer = !voll.replace(/§/g, '').trim(), thema = !/^(Das gehört nicht zum Thema|Dazu steht nichts i(?:m Fundus|n der Sammlung)|Hier antwortet (?:eine KI|Claude))/.test(voll);
+if (leer && voll && !fehler) { b.a.classList.remove('ki-warte'); b.a.textContent = b.aus ? 'Dazu steht nichts in dieser Auswahl.' : 'Dazu steht nichts im Fundus.'; return; }
 W = namenIn(voll, N); if (voll) { b.a.classList.remove('ki-warte'); zeichne(b.a, voll, N, W); } if (fehler) { b.a.classList.remove('ki-warte'); b.a.append(el('span', 'ki-fehler', (voll ? '\n' : '') + fehler)); if (!voll) b.a.firstChild.nodeType === 3 && b.a.firstChild.remove();
 b.fehler = true; var nm = el('button', 'ki-m', 'noch einmal fragen'); nm.type = 'button'; nm.onclick = function (ev) { ev.stopPropagation(); feld.value = getippt = wert = b.f; frage(); }; b.k.append(nm); if (!voll) return; }
 if (!N.length || !voll || !thema) return; var fo = folge(voll, N); W.forEach(function (w) { N.forEach(function (n, i) { if (n.adresse === w[1] && fo.indexOf(i + 1) < 0) fo.push(i + 1); }); });
 letzte = { b: b, frage: b.f, antwort: voll, wunsch: d.wunsch, ids: (fo.length ? fo.map(function (z) { return N[z - 1]; }) : N).map(function (n) { return n.id; }) };
 var ix = el('div', 'ki-ix'), mehr = N.filter(function (n, i) { return fo.indexOf(i + 1) < 0; }), da = {}; N.forEach(function (n) { da[n.id] = 1; });
 if (d.ids && !d.still && d.art !== 'ueberblick') eintraege().forEach(function (e) { if (!da[e.id] && d.ids.indexOf(e.id) >= 0) mehr.push(e); });
-if (d.art === 'ueberblick') b.k.insertBefore(el('p', 'ki-s', 'ausgewählt: worauf in der sammlung am meisten verwiesen wird'), b.h);
+if (d.art === 'ueberblick') b.k.insertBefore(el('p', 'ki-s', 'ausgewählt: worauf im fundus am meisten verwiesen wird'), b.h);
 fo.forEach(function (z) { ix.append(zeile(N[z - 1])); }); b.k.append(ix);
 var ganz = fo.map(function (z) { return N[z - 1]; }); if (d.alle) { ganz = ganz.concat(mehr.filter(function (n) { return d.ids.indexOf(n.id) >= 0; })); b.k.insertBefore(el('p', 'ki-s', 'alle ' + ganz.length + ' einträge zu ' + d.alle), ix); if (ganz.length <= 60) { mehr.forEach(function (n) { ix.append(zeile(n)); }); mehr = []; } }
-var al = el('button', 'ki-m ki-alle'); al.type = 'button'; al.etcZeig = function () { var l = sicht(), n = l.filter(function (i) { return window.etcSeite.liegt().indexOf(i) < 0; }).length; al.hidden = l.length < 3; al.textContent = n ? '+ ' + n + ' in die sammlung' : '− ' + l.length + ' aus der sammlung'; };
+var al = el('button', 'ki-m ki-alle'); al.type = 'button'; al.etcZeig = function () { schwarz(ix); var l = sicht(), n = l.filter(function (i) { return window.etcSeite.liegt().indexOf(i) < 0; }).length; al.hidden = l.length < 3; al.textContent = n ? '+ ' + n + ' in die sammlung' : '− ' + l.length + ' aus der sammlung'; };
 function sicht() { return ganz.map(function (n) { return n.id; }); }
 al.onclick = function (ev) { ev.stopPropagation(); var l = sicht(), da = window.etcSeite.liegt(), fehlt = l.filter(function (i) { return da.indexOf(i) < 0; }); if (fehlt.length) window.etcSeite.legeAlle(fehlt, al); else l.forEach(function (i) { window.etcSeite.nimm(i); }); setTimeout(al.etcZeig, 60); };
 var vorher = d.wunsch && d.wunsch.ohne || []; letzte.gezeigt = sicht().concat(vorher); al.etcZeig(); b.k.append(al);
