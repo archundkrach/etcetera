@@ -187,6 +187,58 @@ function zeile(n) { var l = el('a'), t = el('span', 'etc-ti', n.zeile[1]); l.hre
 l.onclick = function (ev) { if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return; if (window.etcSeite.liegt().indexOf(n.id) >= 0) { ev.preventDefault(); window.etcSeite.nimm(n.id); } else if (location.hash === l.hash) { ev.preventDefault(); window.dispatchEvent(new Event('hashchange')); } };
 l.append(el('span', 'etc-nr', n.zeile[0]), t, el('span', 'etc-typ', n.zeile[2])); return l; }
 
+var BW = null, BWL = null;
+function bildworte() { return BWL || (BWL = fetch(document.querySelector('[data-bildworte]').getAttribute('data-bildworte')).then(function (r) { return r.json(); }).then(function (j) { BW = j; eintraege().forEach(function (e) { e.bilder = (j[e.adresse] || []).map(function (b) { return { n: b[0], w: b[1], h: b[2], k: b[3], art: b[4], worte: b[5] }; }); }); }).catch(function () { BWL = null; })); }
+function planArt(b) { return b.art; }
+function istFoto(b) { return !b.art && /-\d+(-v\d+)?$/.test(b.n); }
+var BLASS = /^(haus|hauser|bau|baue|bauen|land|baut|bauten|gebaud|gebaude|bauwerk|architektur|architekt|raum|aussen|innen|wohnhaus|bild|foto|kunstwerk|modern|moderne|schwarzweiss|schweiz|gut|neu|alt|altbau|bestand|klein|gross|schon|beispiel)$/;
+function sieht(b) { return falt(b.worte + ', ' + b.art).split(/\s*,\s*/).filter(Boolean).map(function (x) { return x.split(/[^a-z0-9]+/).map(stamm); }); }
+var STOFF = /^(holz|stein|naturstein|beton|backstein|ziegel|klinker|stahl|metall|blech|glas|lehm|stroh|putz|kork|kupfer)$/;
+function passt(w, K) { var g = 0; K.forEach(function (k) { k.forEach(function (x) { if (x === w) g = Math.max(g, k.length > 1 ? 2.5 : 3); else if (w.length > 2 && x.slice(-w.length) === w || STOFF.test(w) && x.indexOf(w) === 0) g = Math.max(g, 2); else if (w.length > 3 && x.indexOf(w) === 0) g = Math.max(g, 1); }); }); return g; }
+function nahWort(a, b) { var n = 0; while (n < a.length && a[n] === b[n]) n++; return n >= 5 && n >= Math.min(a.length, b.length) - 3; }
+function genannt(f, N) {
+var q = falt(f), G = {}, l = []; eintraege().forEach(function (e) { [e.titel, e.titel.split(',')[0], e.titel.split(' – ')[0]].forEach(function (t) { t = falt(t).trim(); if (t.length < 4 || (t.indexOf(' ') < 0 && ['wissen', 'personen', 'büros', 'bewegungen'].indexOf(e.b) < 0)) return; var s = stelle(q, t); if (s >= 0 && (!G[t] || G[t].l.indexOf(e) < 0)) (G[t] = G[t] || { s: s, n: t.length, l: [] }).l.push(e); }); });
+Object.keys(G).map(function (t) { return G[t]; }).sort(function (a, b) { return b.n - a.n; }).forEach(function (g) { var L = g.l.length > 1 ? g.l.filter(function (e) { return N.indexOf(e) >= 0; }) : g.l; if (L.length !== 1 || l.some(function (x) { return x.e === L[0] || g.s < x.s + x.n && x.s < g.s + g.n; })) return; l.push({ e: L[0], s: g.s, n: g.n }); });
+return l.sort(function (a, b) { return a.s - b.s; }).map(function (x) { return x.e; });
+}
+function werkVon(e, N) { var n = falt(e.titel), w = function (x) { return x.b === 'bauwerke' && x.bilder.length && x.autor.indexOf(n) >= 0; }; return N.filter(w)[0] || eintraege().filter(w)[0] || eintraege().filter(function (x) { return x.b === 'literatur' && x.bilder.length && x.autor.indexOf(n) >= 0; })[0]; }
+function bildwahl(f, N, muss, auch, d, nur) {
+if (!BW) return [];
+var l = [], drin = function (e) { return !nur || !!nur[e.id]; }, dazu = function (e, i) { if (l.length < 2 && i >= 0 && e.bilder[i] && !l.some(function (x) { return x[0] === e.id && x[1] === i; })) l.push([e.id, i]); };
+var foto = function (e) { var B = e.bilder; for (var i = 0; i < B.length; i++) if (istFoto(B[i])) return i; for (i = 0; i < B.length; i++) if (!planArt(B[i])) return i; return B.length ? 0 : -1; }, plan = function (e) { var r = -1; e.bilder.forEach(function (b, i) { if (r < 0 && planArt(b)) r = i; }); return r; };
+var M = []; muss.forEach(function (t) { worte(t).forEach(function (w) { if (w.length > 2 && M.indexOf(w) < 0) M.push(w); }); });
+var g0 = genannt(f, N), g = g0.map(function (e) { return e.bilder.length || e.b !== 'personen' && e.b !== 'büros' ? e : werkVon(e, N); }).filter(function (e) { return e && drin(e) && e.bilder.length; });
+var x = sorte(f), E1 = M.filter(function (w) { return !BLASS.test(w) && !(x && passt(w, [worte(x.w.replace(/[^\p{L}]+/gu, ' '))])); });
+if (!g.length && M.length) g = N.filter(function (e) { var T = worte(e.titel); return e.b === 'wissen' && e.bilder.length && E1.length && E1.every(function (w) { return T.some(function (t) { return t === w || nahWort(t, w); }); }); }).slice(0, 1);
+if (g.length > 1) { dazu(g[0], foto(g[0])); dazu(g[1], foto(g[1])); return l; }
+if (g.length) { var e0 = g[0]; dazu(e0, foto(e0)); if (g0.length > 1) return l; dazu(e0, plan(e0)); if (e0.b === 'personen' || e0.b === 'büros') { var we = werkVon(e0, N); if (we && drin(we)) dazu(we, foto(we)); } if (e0.b !== 'wissen' || l.length > 1) return l; }
+if (d.art === 'ueberblick') { N.filter(function (e) { return e.b === 'bauwerke' && e.bilder.length; }).slice(0, 2).forEach(function (e) { dazu(e, foto(e)); }); return l; }
+if (x && x.b[0] === 'literatur') { N.filter(function (e) { return e.b === 'literatur' && e.bilder.length; }).slice(0, 2).forEach(function (e) { dazu(e, foto(e)); }); return l; }
+var A = []; auch.forEach(function (t) { var w = worte(t); if (w.length === 1) A.push(w[0]); });
+var P = []; eintraege().forEach(function (e) {
+if (!E1.length || !drin(e) || e.b === 'personen' || e.b === 'literatur' || x && !vonSorte(e, x, true)) return; var o = N.indexOf(e), kopf = null, text = null;
+e.bilder.forEach(function (b, i) {
+var K = sieht(b), s = 0, zeigt = 0, fehlt = 0;
+E1.forEach(function (w) { var v = passt(w, K); if (v) { s += v; zeigt = Math.max(zeigt, v); return; }
+if (!kopf) kopf = falt(e.titel + ' ' + e.angaben); if (kopf.indexOf(w) >= 0) { s += .5; return; } if (o < 0) { fehlt = 9; return; }
+if (!text) text = falt(e.text); if (text.indexOf(w) < 0) { fehlt++; s -= 1.5; } });
+if (E1.length > 1 && K.some(function (k) { return k.some(function (y) { return E1.filter(function (w) { return y !== w && (y.indexOf(w) === 0 || y.slice(-w.length) === w); }).length > 1; }); })) s += 2;
+if (zeigt < 2 && o >= 0 && o < 10 && fehlt <= E1.length / 2 && A.some(function (w) { return !BLASS.test(w) && passt(w, K) === 3; })) { zeigt = 2; s += 1; }
+if (fehlt && (o < 0 || o > 9 || fehlt > E1.length / 2) || zeigt < 2 || o < 0 && zeigt < 2.5) return; P.push([s + (o < 0 ? 0 : 2 * (1 - o / N.length)) - i * .05 - (istFoto(b) ? 0 : planArt(b) ? .4 : 1), e, i]); }); });
+P.sort(function (a, b) { return b[0] - a[0]; }).forEach(function (p) { if (!l.some(function (x) { return x[0] === p[1].id; })) dazu(p[1], p[2]); });
+if (!l.length && (!x || x.b[0] === 'bauwerke')) N.filter(function (e) { return e.b === 'bauwerke' && e.bilder.length && drin(e) && M.some(function (w) { return ortVon(e).indexOf(' ' + w) >= 0; }); }).slice(0, 2).forEach(function (e) { dazu(e, foto(e)); });
+return l;
+}
+function zeigeBilder(b) {
+if (b.bk || !BW || !b.bild || !b.bild.length) return; var D = {}, k = b.bk = el('div', 'ki-bilder'), vor = null; eintraege().forEach(function (e) { D[e.id] = e; });
+b.bild.forEach(function (x) { var e = D[x[0]], v = e && e.bilder[x[1]]; if (!v) return; var a = el('a', 'ki-bild'), i = el('img'), art = planArt(v), r = v.w / v.h; a.href = '#' + e.adresse; a.style.flex = r.toFixed(3) + ' 1 0'; a.style.maxWidth = 'calc(var(--ki-hoch) * ' + r.toFixed(3) + ')';
+a.onclick = function (ev) { if (ev.metaKey || ev.ctrlKey || ev.shiftKey || location.hash !== a.hash) return; ev.preventDefault(); window.dispatchEvent(new Event('hashchange')); };
+i.alt = e.titel + (art ? ', ' + art : ''); i.width = v.w; i.height = v.h; i.style.aspectRatio = v.w + ' / ' + v.h; i.decoding = 'async'; i.src = 'img/' + v.n + (v.k ? '-k' : '') + '.webp'; if (v.k) { i.sizes = '(max-width: 800px) 60vw, 420px'; i.srcset = 'img/' + v.n + '-k.webp 800w, img/' + v.n + '.webp ' + v.w + 'w'; }
+a.append(i, el('span', '', vor === e.id && art ? art : e.titel.split(',')[0] + (art ? ', ' + art : ''))); vor = e.id; k.append(a); });
+if (k.firstChild) b.k.insertBefore(k, b.a);
+}
+function bilderWeg(b) { b.bild = null; if (b.bk) { b.bk.remove(); b.bk = null; } }
+
 function flaeche() { var a = S.ansicht(); return a === 'karte' || a === 'graph' || a === 'tafel'; }
 function oben() { if (!faden) return; var o = S.ort(); if (o.firstChild !== faden) o.insertBefore(faden, o.firstChild); H.classList.toggle('ki-flaeche', flaeche()); }
 function neuerFaden() { if (!faden) { faden = el('div', 'ki'); faden.L = []; } oben(); return faden; }
@@ -229,9 +281,9 @@ faden.L.forEach(function (x) { x.k.remove(); }); faden.L = [b]; faden.append(b.k
 function themenAus(f) { return (f.replace(new RegExp(UEBER.source, 'gi'), ' ').toLowerCase().match(/[\p{L}-]{4,}/gu) || []).filter(function (w) { return !STOPP[falt(w)]; }).slice(0, 3); }
 async function frage() {
 var f = feld.value.trim(); if (!f) return; if (!(letzte && letzte.frage === f && NOCH.test(f)) && ausMerk(f, true)) { if (matchMedia('(hover: none)').matches) feld.blur(); return; } if (lauf) lauf.abort();
-var davor = letzte, b = block(f), N = [], W = [], voll = '', ab = lauf = new AbortController(), fehler = '', bild = 0, wz = 0, zuEnde = false; b.nach = davor ? davor.frage : '';
+var davor = letzte, b = block(f), N = [], W = [], voll = '', ab = lauf = new AbortController(), fehler = '', bild = 0, wz = 0, zuEnde = false, wahlB = null; bildworte(); b.nach = davor ? davor.frage : '';
 if (matchMedia('(hover: none)').matches) feld.blur(); else feld.select();
-function male() { bild = 0; if (!voll) return; b.a.classList.remove('ki-warte'); zeichne(b.a, voll, N, W); }
+function male() { bild = 0; if (!voll) return; if (!b.bild && wahlB && BW && voll.replace(/[§\s]/g, '')) { b.bild = wahlB(); zeigeBilder(b); } b.a.classList.remove('ki-warte'); zeichne(b.a, voll, N, W); }
 function melde(o) { if (o.notizen) { var D = {}; eintraege().forEach(function (e) { D[e.id] = e; }); N = o.notizen.map(function (i) { return D[i]; }).filter(Boolean); } if (o.t) { voll += o.t; if (Date.now() - wz > 300) { wz = Date.now(); W = namenIn(voll, N); } if (!bild) bild = requestAnimationFrame(male); } if (o.fehler) fehler = o.fehler; if (o.ende) zuEnde = true; }
 try {
 await new Promise(function (r) { S.texte(r); }); var d = deute(f), no = davor && NOCH.exec(f); if (no) { var wd = davor.wunsch, nn = ZAHL[(no[1] || no[2] || '').toLowerCase()] || +(no[1] || no[2] || 0); d = { art: 'liste', ids: null, wunsch: { n: Math.min(HOECHSTENS, Math.max(3, nn || (wd ? wd.n : 6))), thema: wd ? wd.thema : davor.frage, x: wd ? wd.x : null, ohne: davor.gezeigt } }; }
@@ -254,19 +306,23 @@ if (d.wunsch && !no && erw.muss.length && worte(d.wunsch.thema).length > 3) d.wu
 erw.eng = d.eng; N = d.wunsch ? vorrat(d.wunsch, erw, davor && davor.frage) : d.art === 'ueberblick' ? d.ids.map(function (i) { return D[i]; }) : tief(suche(f, kurz ? davor.frage : '', erw, d.ids, 60), d, f); if (d.ids && !d.still && N.length < 9 && d.art !== 'ueberblick') d.ids.forEach(function (i) { if (N.length < 9 && N.indexOf(D[i]) < 0) N.push(D[i]); });
 var vor3 = N.slice(0, 3).map(function (n) { return n.titel.split(',')[0]; }), nenn = vor3.join(', ') + ' …';
 if (N.length && !voll) b.a.textContent = (d.wunsch ? 'wählt aus ' + N.length + ' einträgen' : 'liest ' + N.length + (N.length > 1 ? ' einträge' : ' eintrag')) + ': ' + nenn;
+wahlB = function () { return bildwahl(f, N, erw.muss.length ? erw.muss : themenAus(f), erw.auch, d, wa && wa.m); };
 if (!N.length) voll = '§';
 else await rufe({ schritt: 'antwort', frage: f, verlauf: v, art: d.art, zahl: d.wunsch ? Math.min(d.wunsch.n, N.length) : undefined, adressen: N.map(function (n) { return n.adresse; }), paare: paare(N), themen: no ? undefined : erw.muss.length ? erw.muss : d.wunsch && d.wunsch.thema ? [d.wunsch.thema] : vorab && neu ? [vorab.titel.split(',')[0]] : themenAus(f), auswahl: wa || no || d.ids ? true : undefined, worte: worte(f).concat(erw.muss.map(falt), erw.auch.map(falt)).slice(0, 20), neu: neu }, ab.signal, melde).then(function () { if (!zuEnde && !fehler) fehler = 'Die Antwort ist abgebrochen.'; });
 }
 } catch (e) { if (e.name === 'AbortError') { if (!voll) { b.k.remove(); if (faden) faden.L = faden.L.filter(function (x) { return x !== b; }); } return; } if (lauf !== ab) return; fehler = e.text || (C.lokal ? 'Das Modell läuft nicht.' : 'Das Fragen ist gerade nicht erreichbar.'); }
 if (lauf === ab) lauf = null; else return;
+if (!b.bild && wahlB && BW) b.bild = wahlB();
 fertig(b, d, N, voll, fehler); if (!fehler && N.length && voll.length > 1) merke(b, d, N, voll);
 }
 function fertig(b, d, N, voll, fehler) {
 var W = [], leer = !voll.replace(/§/g, '').trim(), thema = !/^(Das gehört nicht zum Thema|Dazu steht nichts i(?:m Fundus|n der Sammlung)|Hier antwortet (?:eine KI|Claude))/.test(voll);
-if (leer && voll && !fehler) { b.a.classList.remove('ki-warte'); b.a.textContent = b.aus ? 'Dazu steht nichts in dieser Auswahl.' : 'Dazu steht nichts im Fundus.'; return; }
+if (leer && voll && !fehler) { bilderWeg(b); b.a.classList.remove('ki-warte'); b.a.textContent = b.aus ? 'Dazu steht nichts in dieser Auswahl.' : 'Dazu steht nichts im Fundus.'; return; }
+if (!thema) bilderWeg(b); else zeigeBilder(b);
 W = namenIn(voll, N); if (voll) { b.a.classList.remove('ki-warte'); zeichne(b.a, voll, N, W); } if (fehler) { b.a.classList.remove('ki-warte'); b.a.append(el('span', 'ki-fehler', (voll ? '\n' : '') + fehler)); if (!voll) b.a.firstChild.nodeType === 3 && b.a.firstChild.remove();
 b.fehler = true; var nm = el('button', 'ki-m', 'noch einmal fragen'); nm.type = 'button'; nm.onclick = function (ev) { ev.stopPropagation(); feld.value = getippt = wert = b.f; frage(); }; b.k.append(nm); if (!voll) return; }
 if (!N.length || !voll || !thema) return; var fo = folge(voll, N); W.forEach(function (w) { N.forEach(function (n, i) { if (n.adresse === w[1] && fo.indexOf(i + 1) < 0) fo.push(i + 1); }); });
+(b.bild || []).forEach(function (x) { var i = N.map(function (n) { return n.id; }).indexOf(x[0]); if (i < 0) { var e = eintraege().filter(function (e) { return e.id === x[0]; })[0]; if (!e) return; N = N.concat([e]); i = N.length - 1; } if (fo.indexOf(i + 1) < 0) fo.push(i + 1); });
 letzte = { b: b, frage: b.f, antwort: voll, wunsch: d.wunsch, ids: (fo.length ? fo.map(function (z) { return N[z - 1]; }) : N).map(function (n) { return n.id; }) };
 var ix = el('div', 'ki-ix'), mehr = N.filter(function (n, i) { return fo.indexOf(i + 1) < 0; }), da = {}; N.forEach(function (n) { da[n.id] = 1; });
 if (d.ids && !d.still && d.art !== 'ueberblick') eintraege().forEach(function (e) { if (!da[e.id] && d.ids.indexOf(e.id) >= 0) mehr.push(e); });
@@ -284,12 +340,12 @@ var MERK = 'etc-ki-antworten';
 function gemerkt() { try { return JSON.parse(sessionStorage.getItem(MERK) || '[]'); } catch (e) { return []; } }
 function schreib(l) { try { sessionStorage.setItem(MERK, JSON.stringify(l.slice(-10))); } catch (e) {} }
 function haengt(f) { return NOCH.test(f) || /^\s*und\s/i.test(f) || /(^|\s)(davon|darunter|diese[rnms]?|dieselben|deren|ihnen|dort|dazu|auch|dafür|darin|dabei|solche[rnms]?|stattdessen|hier|er|sie|es|ihm|ihn|beiden?|das)(?=\s|[?.,!]|$)/i.test(f) || worte(f).length <= 2; }
-function merke(b, d, N, voll) { var w = d.wunsch; schreib(gemerkt().filter(function (x) { return x.f !== b.f || (x.aus || '') !== b.aus; }).concat([{ f: b.f, aus: b.aus, still: d.still, nach: b.nach || '', v: voll, n: N.map(function (e) { return e.id; }), art: d.art, ids: d.ids && d.ids.length < 400 ? d.ids : null, alle: d.ids && d.ids.length < 400 ? d.alle : undefined, w: w ? { n: w.n, thema: w.thema, x: w.x ? SORTEN.indexOf(w.x) : -1, ohne: w.ohne } : null }])); }
+function merke(b, d, N, voll) { var w = d.wunsch; schreib(gemerkt().filter(function (x) { return x.f !== b.f || (x.aus || '') !== b.aus; }).concat([{ f: b.f, aus: b.aus, bild: b.bild || undefined, still: d.still, nach: b.nach || '', v: voll, n: N.map(function (e) { return e.id; }), art: d.art, ids: d.ids && d.ids.length < 400 ? d.ids : null, alle: d.ids && d.ids.length < 400 ? d.alle : undefined, w: w ? { n: w.n, thema: w.thema, x: w.x ? SORTEN.indexOf(w.x) : -1, ohne: w.ohne } : null }])); }
 function merkOffen(b) { schreib(gemerkt().map(function (x) { if (x.f === b.f && (x.aus || '') === b.aus) x.offen = true; return x; })); }
 function ausMerk(f, gefragt) {
 var m = gemerkt().filter(function (x) { return x.f === f && (x.aus || '') === wahl(); })[0]; if (!m || !an || gefragt && haengt(f) && m.nach !== (letzte ? letzte.frage : '')) return false; var D = {}; eintraege().forEach(function (e) { D[e.id] = e; });
 var N = m.n.map(function (i) { return D[i]; }); if (N.some(function (e) { return !e; })) return false;
-if (lauf) { lauf.abort(); lauf = null; } var b = block(f); b.offen = m.offen; b.nach = m.nach;
+if (lauf) { lauf.abort(); lauf = null; } var b = block(f); b.offen = m.offen; b.nach = m.nach; b.bild = m.bild; if (b.bild && b.bild.length && !BW) bildworte().then(function () { zeigeBilder(b); });
 fertig(b, { art: m.art, still: m.still, ids: m.ids, alle: m.alle, wunsch: m.w ? { n: m.w.n, thema: m.w.thema, x: SORTEN[m.w.x] || null, ohne: m.w.ohne } : undefined }, N, m.v, ''); return true;
 }
 async function fetchWorte(f, v, signal) {
@@ -298,8 +354,8 @@ if (!r.ok) throw Object.assign(new Error('dienst'), { text: o.fehler }); return 
 }
 function hinweis() { var h = an ? 'suchen und fragen' : 'suchen'; feld.placeholder = h; taste.textContent = h; if (window.etcWolke && etcWolke.sucheName) etcWolke.sucheName(h); }
 
-window.etcFragen.geht = function () { return !!(an && S && !S.auswahl()); };
-window.etcFragen.vorfuehren = function (f, voll, adr) { if (!f) { weg(); return; } var D = {}; eintraege().forEach(function (e) { D[e.adresse] = e; }); var N = adr.map(function (a) { return D[a]; }); if (N.some(function (e) { return !e; })) return; feld.value = getippt = wert = f; fertig(block(f), { art: 'normal', ids: null }, N, voll, ''); };
+window.etcFragen.geht = function () { bildworte(); return !!(an && S && !S.auswahl()); };
+window.etcFragen.vorfuehren = function (f, voll, adr) { if (!f) { weg(); return; } var D = {}; eintraege().forEach(function (e) { D[e.adresse] = e; }); var N = adr.map(function (a) { return D[a]; }); if (N.some(function (e) { return !e; })) return; feld.value = getippt = wert = f; var b = block(f), z = function () { b.bild = bildwahl(f, N, themenAus(f), [], {}, null); }; if (BW) z(); else bildworte().then(function () { if (!b.k.isConnected || !BW) return; z(); zeigeBilder(b); }); fertig(b, { art: 'normal', ids: null }, N, voll, ''); };
 window.etcFragt = function (s) { if (!S) return 0; s = s.trim(); var l = faden && faden.L[faden.L.length - 1]; return l && l.f === s && l.aus === wahl() && l.treffer && l.treffer.length ? 2 : fragt(s) ? 1 : 0; };
 window.etcFrage = function (s) { window.etcSeite.wort(s); var l = faden && faden.L[faden.L.length - 1]; if (l && l.f === s && l.aus === wahl() && !l.fehler) angebot(); else frage(); };
 window.etcFragenAn = function (x) { an = x; if (!feld) return; hinweis(); if (!an) weg(); else angebot(); };
