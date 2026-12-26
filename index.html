@@ -6783,7 +6783,7 @@ function meinAus() { return false; }
 meinK.addEventListener('click', function (ev) { ev.stopPropagation(); if (window.etcEigen) window.etcEigen.schalte(); });
 var NACH = {}; N.forEach(function (n) { NACH[n.id] = n; });
 
-var cam = { yaw: .4, pitch: -.12, dist: 2600, cx: 0, cy: 0, cz: 0 }, ziel = { yaw: 1.1, pitch: -.12, dist: 1500, cx: 0, cy: 0, cz: 0 };
+var cam = { yaw: .4, pitch: -.12, dist: 2600, cx: 0, cy: 0, cz: 0, s: 1 }, ziel = { yaw: 1.1, pitch: -.12, dist: 1500, cx: 0, cy: 0, cz: 0, s: 1 };
 
 function seiteRuht(an) {
 var s = document.querySelector('.etc'); if (!s || s.contains(huelle)) return;
@@ -6834,10 +6834,10 @@ weitMerk = [key, hi, weitCy]; return hi;
 var SM = null, SM_N = 36, smAn = 1;
 function seitMitte() {
 if (SM && SM.netz === NETZ && SM.w === W && SM.h === H) return SM;
-var d = weit(), t = [], cp = Math.cos(-.12), sp = Math.sin(-.12);
+var d = weit(), t = [];
 for (var k = 0; k < SM_N; k++) {
-var y = k / SM_N * 2 * Math.PI, cy = Math.cos(y), sy = Math.sin(y);
-var xs = NETZ.map(function (p) { return (p[0] * cy - p[2] * sy) * F / Math.max(120, (p[1] - weitCy) * sp + (p[0] * sy + p[2] * cy) * cp + d); }).sort(function (a, b) { return a - b; });
+var K = blick({ yaw: k / SM_N * 2 * Math.PI, pitch: -.12, s: 1 }), Kr = K[0], Kd = K[2];
+var xs = NETZ.map(function (p) { var h = p[1] - weitCy; return (p[0] * Kr[0] + h * Kr[1] + p[2] * Kr[2]) * F / Math.max(120, p[0] * Kd[0] + h * Kd[1] + p[2] * Kd[2] + d); }).sort(function (a, b) { return a - b; });
 t.push(xs.length ? (xs[Math.floor(xs.length * .015)] + xs[Math.ceil(xs.length * .985) - 1]) / 2 : 0);
 }
 t = t.map(function (v, i) { return (t[(i + SM_N - 1) % SM_N] + 2 * v + t[(i + 1) % SM_N]) / 4; });
@@ -6850,17 +6850,29 @@ var s = seitMitte(), q = cam.yaw / (2 * Math.PI); q = (q - Math.floor(q)) * SM_N
 var l = Math.sqrt(cam.cx * cam.cx + (cam.cy - weitCy) * (cam.cy - weitCy) + cam.cz * cam.cz), nah = kl((cam.dist / s.d - .4) / .5, 0, 1) * kl(1 - l / (RAUM * .8), 0, 1);
 return W / 2 - v * smAn * nah * nah * (3 - 2 * nah);
 }
-function achsen(k) { var cy = Math.cos(k.yaw), sy = Math.sin(k.yaw), cp = Math.cos(k.pitch), sp = Math.sin(k.pitch); return { R: [cy, 0, -sy], U: [-sy * sp, cp, -cy * sp], D: [sy * cp, sp, cy * cp] }; }
-var kY = NaN, kP = NaN, kcy = 1, ksy = 0, kcp = 1, ksp = 0;
-function kWinkel() { if (cam.yaw !== kY) { kY = cam.yaw; kcy = Math.cos(kY); ksy = Math.sin(kY); } if (cam.pitch !== kP) { kP = cam.pitch; kcp = Math.cos(kP); ksp = Math.sin(kP); } }
+function drehung(yaw, pitch) { var cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch); return [[cy, 0, -sy], [-sy * sp, cp, -cy * sp], [sy * cp, sp, cy * cp]]; }
+var C0 = drehung(1.1, -.12);
+function gestreckt(C, m) {
+var aus = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], i, j, a, b, v;
+for (j = 0; j < 3; j++) for (a = 0; a < 3; a++) { v = 0; for (b = 0; b < 3; b++) v += C0[b][a] * C[b][j]; v *= m[a] / m[j]; for (i = 0; i < 3; i++) aus[i][j] += C0[i][a] * v; }
+return aus;
+}
+function streckung(s) { return [Math.pow(BREIT / .95, s), 1, Math.pow(TIEF / .95, s)]; }
+function blick(k) { var C = drehung(k.yaw, k.pitch); return HANDY || k.s < .001 ? C : gestreckt(C, streckung(k.s)); }
+function achsen(k) {
+var K = blick(k), I = K; if (!HANDY && k.s >= .001) I = gestreckt(drehung(k.yaw, k.pitch), streckung(k.s).map(function (v) { return 1 / v; }));
+return { R: I[0], U: I[1], D: I[2], r: K[0], u: K[1], d: K[2] };
+}
+var kY = NaN, kP = NaN, kS = NaN, k0, k1, k2, k3, k4, k5, k6, k7, k8;
+function kWinkel() { if (cam.yaw === kY && cam.pitch === kP && cam.s === kS) return; kY = cam.yaw; kP = cam.pitch; kS = cam.s; var K = blick(cam);
+k0 = K[0][0]; k1 = K[0][1]; k2 = K[0][2]; k3 = K[1][0]; k4 = K[1][1]; k5 = K[1][2]; k6 = K[2][0]; k7 = K[2][1]; k8 = K[2][2]; }
 function kamera(x, y, z) {
 x -= cam.cx; y -= cam.cy; z -= cam.cz; kWinkel();
-var x1 = x * kcy - z * ksy, z1 = x * ksy + z * kcy;
-return [x1, y * kcp - z1 * ksp, y * ksp + z1 * kcp + cam.dist];
+return [x * k0 + y * k1 + z * k2, x * k3 + y * k4 + z * k5, x * k6 + y * k7 + z * k8 + cam.dist];
 }
 function proj(x, y, z) {
 x -= cam.cx; y -= cam.cy; z -= cam.cz; kWinkel();
-var x1 = x * kcy - z * ksy, z1 = x * ksy + z * kcy, y2 = y * kcp - z1 * ksp, z2 = y * ksp + z1 * kcp + cam.dist;
+var x1 = x * k0 + y * k1 + z * k2, y2 = x * k3 + y * k4 + z * k5, z2 = x * k6 + y * k7 + z * k8 + cam.dist;
 if (z2 < 60) return null; var m = F / z2; return [MX + x1 * m, mitteY() + y2 * m, m, z2];
 }
 function ganz() { ziel.dist = weit(); ziel.pitch = -.12; ziel.cx = ziel.cz = 0; ziel.cy = weitCy; weg = 0; tief = 0; }
@@ -6886,7 +6898,7 @@ richtung = v > 0 ? 1 : -1;
 var A = achsen(cam), dx = mx - MX, dy = my - mitteY(), k, a, b;
 if (v > 0) {
 a = Math.min(v, Math.max(0, ziel.dist - NAH)); b = v - a; k = v / F * .9;
-if (!darfDurch) b = Math.min(b, Math.max(0, ende() - 40 - (ziel.cx * A.D[0] + ziel.cy * A.D[1] + ziel.cz * A.D[2] - ziel.dist)));
+if (!darfDurch) b = Math.min(b, Math.max(0, ende() - 40 - (ziel.cx * A.d[0] + ziel.cy * A.d[1] + ziel.cz * A.d[2] - ziel.dist)));
 ziel.dist -= a; weg += b;
 ziel.cx += (A.R[0] * dx + A.U[0] * dy) * k + A.D[0] * b; ziel.cy += (A.R[1] * dx + A.U[1] * dy) * k + A.D[1] * b; ziel.cz += (A.R[2] * dx + A.U[2] * dy) * k + A.D[2] * b;
 } else {
@@ -7105,8 +7117,8 @@ else { flugBis = performance.now() + 900; a.lege(n.id); sammlungLesen(); if (ges
 function obenLage(yaw0) {
 var a = api(), id = null; try { id = a && a.oben ? a.oben() : null; } catch (e) {}
 var n = id && NACH[id]; if (!n) return null;
-var p = NETZ[n.i], l = Math.sqrt(p[0] * p[0] + p[2] * p[2]), y = yaw0;
-if (l > 1) { var d = Math.atan2(-p[0], -p[2]) - yaw0; d -= Math.round(d / 6.2832) * 6.2832; y = yaw0 + d; }
+var p = NETZ[n.i], px = p[0] / BREIT, pz = p[2] / TIEF, l = Math.sqrt(px * px + pz * pz), y = yaw0;
+if (l > 1) { var d = Math.atan2(-px, -pz) - yaw0; d -= Math.round(d / 6.2832) * 6.2832; y = yaw0 + d; }
 var dw = weit(); return { yaw: y, c: [0, weitCy, 0], dist: dw };
 }
 var obenHalt = false;
@@ -7148,9 +7160,9 @@ trefferK.addEventListener('pointerdown', function (ev) { ev.stopPropagation(); }
 trefferK.addEventListener('click', function (ev) { ev.stopPropagation(); fragLos(); });
 var aufT = false;
 function aufTreffer() {
-var s = [0, 0, 0], k = trefferL.length, r = [];
+ziel.pitch = -.12; var s = [0, 0, 0], k = trefferL.length, r = [], K = blick(ziel);
 trefferL.forEach(function (i) { var p = HEIM[i]; s[0] += p[0] / k; s[1] += p[1] / k; s[2] += p[2] / k; });
-trefferL.forEach(function (i) { var p = HEIM[i]; r.push(Math.sqrt((p[0] - s[0]) * (p[0] - s[0]) + (p[1] - s[1]) * (p[1] - s[1]) + (p[2] - s[2]) * (p[2] - s[2]))); });
+trefferL.forEach(function (i) { var p = HEIM[i], x = p[0] - s[0], y = p[1] - s[1], z = p[2] - s[2], q = K.map(function (v) { return v[0] * x + v[1] * y + v[2] * z; }); r.push(Math.sqrt(q[0] * q[0] + q[1] * q[1] + q[2] * q[2])); });
 r.sort(function (a, b) { return a - b; }); var rr = r[r.length <= 20 ? r.length - 1 : Math.floor(r.length * .85)] || 0;
 ziel.cx = s[0]; ziel.cy = s[1]; ziel.cz = s[2]; ziel.pitch = -.12; weg = 0; tief = 0; aufT = true;
 ziel.dist = kl(F * (rr * 1.15 + 160) / Math.max(240, halb() - 60) * (W < H ? 1 : .8), 900, weit());
@@ -7212,7 +7224,7 @@ var mx = 0, my = 0; pts.forEach(function (p) { mx += p[0] / pts.length; my += p[
 pts.forEach(function (p) { var x = p[0] - mx, y = p[1] - my, z = p[2], n = dabei[p[3]]; H2[n.i] = [x * Rv[0] + y * Uv[0] + z * Dv[0], x * Rv[1] + y * Uv[1] + z * Dv[1], x * Rv[2] + y * Uv[2] + z * Dv[2], NETZ[n.i][3], NETZ[n.i][4]]; });
 }
 function suchWolkeLage() {
-var dabei = trefferL.map(function (i) { return N[i]; });
+var dabei = trefferL.map(function (i) { return N[i]; }); ziel.s = 0;
 var H2 = NETZ.map(function (p) { return [p[0] * 2.6, p[1] * 2.2, p[2] * 2.6, p[3], p[4]]; });
 var r = Math.min(50 * Math.sqrt(dabei.length) + 80, RAUM * 1.1) / Math.pow(ZUG, .45), lage = wolkig(dabei, [0, 0, 0], r);
 flachLage(dabei, lage, r, H2);
@@ -7266,7 +7278,7 @@ return [c[0] + x * g, c[1] + y * g, c[2] + z * g];
 }
 function ordne() {
 if (AW) { PFAD = AW.pfad(); ORD = AW.ord(); }
-filterAn = PFAD.length > 0 || !!ORD; drin = {}; INSELN = []; suchWolke = ''; pilleWeg(); wortAn = PFAD.some(function (f) { return f[0] === 'wort' || f[0] === 'sammlung'; });
+filterAn = PFAD.length > 0 || !!ORD; drin = {}; INSELN = []; suchWolke = ''; ziel.s = filterAn ? 0 : 1; pilleWeg(); wortAn = PFAD.some(function (f) { return f[0] === 'wort' || f[0] === 'sammlung'; });
 if (!filterAn) { HEIM = NETZ; N.forEach(function (o) { if (o.nach !== NETZ[o.i]) stelle(o.i, NETZ[o.i]); }); leiste(); sucheNeu(); uebersicht(); return; }
 var H2 = NETZ.map(function (p) { return [p[0] * 2.6, p[1] * 2.2, p[2] * 2.6, p[3], p[4]]; });
 var dabei = N.filter(function (n) { if (!passt(n)) return false; drin[n.i] = 1; return true; });
@@ -7305,7 +7317,7 @@ leiste(); sucheNeu();
 if (ORD || !weiter.value.trim()) inselBlick(); else if (trefferL.length) aufTreffer();
 }
 function inselBlick() {
-var A = achsen(ziel), ex = 0, ey = 0; N.forEach(function (n) { if (drin[n.i]) { var p = HEIM[n.i], x = Math.abs(p[0] * A.R[0] + p[1] * A.R[1] + p[2] * A.R[2]), y = Math.abs(p[0] * A.U[0] + p[1] * A.U[1] + p[2] * A.U[2]); if (x > ex) ex = x; if (y > ey) ey = y; } });
+var A = achsen(ziel), ex = 0, ey = 0; N.forEach(function (n) { if (drin[n.i]) { var p = HEIM[n.i], x = Math.abs(p[0] * A.r[0] + p[1] * A.r[1] + p[2] * A.r[2]), y = Math.abs(p[0] * A.u[0] + p[1] * A.u[1] + p[2] * A.u[2]); if (x > ex) ex = x; if (y > ey) ey = y; } });
 ziel.cx = ziel.cy = ziel.cz = 0; weg = 0; tief = 0; aufT = false;
 ziel.dist = kl(Math.max(F * (ex + (HANDY ? 130 : 80)) / (HANDY ? Math.max(110, W / 2 - 22) : Math.max(200, W / 2 - 60)), F * (ey + 120) / Math.max(160, (H - DECKT) / 2 - 90)), 600, 12000);
 }
@@ -7573,7 +7585,7 @@ n.sx = px; n.sy = py;
 }
 if (n.q && n.q[3] > 190 && n.hl > .05 && (!filterAn || drin[n.i]) && n.q[0] > -40 && n.q[0] < bw + 40 && n.q[1] > -40 && n.q[1] < H + 40) sichtbar++;
 }
-var A = achsen(cam), vor = (cam.cx - A.D[0] * cam.dist) * A.D[0] + (cam.cy - A.D[1] * cam.dist) * A.D[1] + (cam.cz - A.D[2] * cam.dist) * A.D[2]; vorStand = vor;
+var A = achsen(cam), vor = cam.cx * A.d[0] + cam.cy * A.d[1] + cam.cz * A.d[2] - cam.dist; vorStand = vor;
 var deck = 1 - weich(kl((U - .3) / .6, 0, 1)); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); if (deck < 1) ctx.clearRect(0, 0, W, H); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = glatt = 'high'; ctx.lineCap = 'round';
 if (deck > 0) { ctx.fillStyle = farbe(GRUND, deck); ctx.fillRect(0, 0, W, H); }
 schilder.length = 0;
@@ -7598,7 +7610,7 @@ linie(lw, aa * .8 + ab * .2, a.sx, a.sy, c1x, c1y, mx, my); linie(lw, ab * .8 + 
 }
 });
 for (var bk in buendel) { var bl = buendel[bk]; if (!bl.length) continue; ctx.lineWidth = bl.w / 4; ctx.strokeStyle = farbe(TINTE, bl.a); ctx.beginPath(); for (var bi = 0; bi < bl.length; bi += 6) { ctx.moveTo(bl[bi], bl[bi + 1]); ctx.quadraticCurveTo(bl[bi + 2], bl[bi + 3], bl[bi + 4], bl[bi + 5]); } ctx.stroke(); bl.length = 0; }
-var obenauf = suchWort && !suchFrag && !bau && sel < 0 && trefferL.length <= 24;
+var obenauf = (filterAn ? !ORD && trefferL.length <= 150 : suchWort && !suchFrag && trefferL.length <= 24) && !bau && sel < 0;
 ordnung.sort(function (a, b) { return obenauf && (treffer[a.i] || 0) - (treffer[b.i] || 0) || (b.q ? b.q[3] : 0) - (a.q ? a.q[3] : 0); });
 var nahe = [], vorne = [];
 for (i = 0; i < ordnung.length; i++) {
@@ -8000,7 +8012,7 @@ flugBis = 0; gesText = '\n'; phase = 'bereit'; groesse(); sammlungLesen(); MX = 
 var jetzt = performance.now();
 sel = -1; hov = -1; tast = -1; folge = false; nachbar = {}; weg = 0; tief = 0; schwung = [0, 0]; zieht = null; zuletzt = 0; letzteRegung = jetzt; richtung = 1;
 weltPr = !!seite && seite.getAttribute('data-welt') === 'pr';
-PFAD = []; ORD = null; INSELN = []; filterAn = false; drin = {}; HEIM = NETZ; leiste();
+PFAD = []; ORD = null; INSELN = []; filterAn = false; drin = {}; HEIM = NETZ; cam.s = ziel.s = 1; leiste();
 N.forEach(function (n) { n.von = NETZ[n.i].slice(); n.nach = NETZ[n.i]; n.p = NETZ[n.i].slice(); n.t0 = jetzt - 2000; n.hl = vonDerSeite ? grundHell(n) : 0; n.la = 0; });
 var yawWar = cam.yaw, a0 = api();
 cam.pitch = ziel.pitch = -.12; cam.cx = cam.cy = cam.cz = 0; ziel.yaw = 1.1;
@@ -8016,7 +8028,7 @@ return { cx: ziel.cx, cy: ziel.cy, cz: ziel.cz, dist: ziel.dist };
 var al = null; if (vonDerSeite && (aus || wort)) { cam.yaw = ziel.yaw = yawWar; al = auswahlLage(); if (!aus && !trefferL.length) al = null; }
 if (al) {
 obenHalt = false;
-cam.cx = al.cx; cam.cy = al.cy; cam.cz = al.cz; cam.dist = al.dist * .8;
+cam.cx = al.cx; cam.cy = al.cy; cam.cz = al.cz; cam.s = ziel.s; cam.dist = al.dist * .8;
 phase = 'an'; huelle.classList.add('bau'); bauStart(-1, false, zuegig === true);
 } else if (vonDerSeite) {
 var ob = obenLage(yawWar); obenHalt = !!ob;
