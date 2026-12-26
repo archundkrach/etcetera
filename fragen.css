@@ -1,0 +1,28 @@
+html.ki-an:not(.ki-flaeche) .etc .etc-ihalt > :not(.ki), html.ki-frage .etc .etc-nichts, html.ki-frage .etc .etc-suche-zahl { display: none !important; }
+html.ki-ruht .etc .ki { display: none; }
+html.ki-frage .etc mark.etc-treffer { background: none !important; color: inherit !important; padding: 0 !important; margin: 0 !important; box-shadow: none !important; }
+.etc .ki { color: var(--ink); line-height: 1.5; padding-bottom: 60px; }
+.etc .ki-b { padding: 16px var(--rand, 18px) 0; }
+.etc .ki p { margin: 0; max-width: none; }
+.etc .ki .ki-q { color: var(--grau); margin-bottom: 10px; max-width: 62ch; }
+.etc .ki .ki-a { white-space: pre-wrap; max-width: 62ch; hyphens: auto; -webkit-hyphenate-limit-before: 3; -webkit-hyphenate-limit-after: 3; hyphenate-limit-chars: 6 3 3; }
+.etc .ki .ki-warte, .etc .ki .ki-fehler { color: var(--grau); }
+.etc .ki button { font: inherit; color: var(--ink); background: none; border: 0; padding: 8px 0; cursor: pointer; }
+.etc .ki > .ki-los { display: block; margin: 0 var(--rand, 18px); }
+.etc .ki .ki-los small { color: var(--grau); margin-left: 10px; font-size: 12.5px; }
+.etc .ki a { color: inherit !important; text-decoration: none !important; background: none; border-bottom: 0; }
+.etc .ki a.ki-w { text-decoration: underline !important; text-decoration-color: var(--grau) !important; text-decoration-thickness: 1px !important; text-underline-offset: 3px; }
+.etc .ki .ki-h:not(:empty), .etc .ki .ki-m, .etc .ki .ki-s { color: var(--grau); font-size: 13px; }
+.etc .ki .ki-h:not(:empty), .etc .ki .ki-s { margin-top: 10px; }
+.etc .ki .ki-ix { margin: 18px calc(-1 * var(--rand, 18px)) 6px; }
+.etc .ki .ki-ix:not(:empty) { border-top: 1px solid var(--linie); }
+.etc .ki .ki-ix a { display: grid; grid-template-columns: var(--spalte) minmax(0, 1fr) auto; gap: 0 16px; padding: 7px var(--rand, 18px); border-bottom: 1px solid var(--linie); }
+.etc .ki .ki-alle { display: block; } .etc .ki .ki-alle[hidden] { display: none; } .etc .ki .ki-m.ki-alle { color: var(--ink); } .etc .ki .ki-alle + .ki-m { padding-top: 0; }
+@media (hover: hover) { .etc .ki a.ki-w:hover { text-decoration-color: var(--ink) !important; } .etc .ki .ki-m:hover { color: var(--ink) !important; } .etc .ki .ki-ix a:hover { background: var(--ueber); } }
+@media (max-width: 800px) {
+.etc .ki .ki-los small { display: none; }
+.etc .ki .ki-ix a { grid-template-columns: var(--spalte) minmax(0, 1fr); column-gap: 12px; } .etc .ki .ki-ix .etc-typ { display: none; }
+}
+html.ki-flaeche .etc .ki .ki-ix, html.ki-flaeche .etc .ki .ki-m { display: none; }
+html.ki-flaeche .etc .ki { padding-bottom: 14px; }
+.etc .etc-graph-bereich > .ki { position: absolute; z-index: 5; left: 0; right: 0; top: 0; max-height: 45%; overflow-y: auto; background: var(--grund); border-bottom: 1px solid var(--linie); }

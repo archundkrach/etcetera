@@ -1,0 +1,34 @@
+{
+ "name": "et cetera",
+ "short_name": "et cetera",
+ "lang": "de",
+ "dir": "ltr",
+ "description": "Gemeinsamer Fundus für die Architektur",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#ffffff",
+ "theme_color": "#ffffff",
+ "icons": [
+  {
+   "src": "app-icon-192.png?v=3addb93e",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "app-icon-512.png?v=3addb93e",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "app-icon-maskable-512.png?v=3addb93e",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
