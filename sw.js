@@ -1,4 +1,4 @@
-var LAGER = 'etc-app-1', BILDER = 'etc-bilder-1', GRUND = ["./", "fonts/commissioner-latin-full-normal.woff2", "fonts/jspdf.umd.min.js", "texte-5f890a693e.json", "projekte-apple-touch-icon.png?v=e2823c8d", "projekte-favicon-192.png?v=e2823c8d"], TEXTE = "texte-5f890a693e.json";
+var LAGER = 'etc-app-1', BILDER = 'etc-bilder-1', GRUND = ["./", "fonts/commissioner-latin-full-normal.woff2", "fonts/jspdf.umd.min.js", "texte-d2a4a67715.json", "projekte-apple-touch-icon.png?v=e2823c8d", "projekte-favicon-192.png?v=e2823c8d"], TEXTE = "texte-d2a4a67715.json";
 var BILDER_MAX = 800, WARTEN = 4000, ALT = 14 * 864e5;
 var WURZEL = new URL('./', self.location).href;
 self.addEventListener('install', function (e) {
