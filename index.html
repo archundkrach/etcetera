@@ -1243,6 +1243,9 @@ html.etc-angemeldet.etc-eigen .etc .etc-karte .etc-mit > :not([data-mit=aus]) { 
 .etc .etc-konto .etc-pr-tat button::before, .etc .etc-pr-zeile button::before, .etc .etc-mit button::before { content: ""; position: absolute; inset: -8px -7px; }
 .etc .etc-konto .etc-pr-tat button:last-child::before { inset: -8px -18px -8px -12px; }
 }
+.etc .etc-konto .etc-ki-klapp > button { display: block; font: inherit; color: var(--ink); background: none; border: 0; padding: 4px 0; margin: 0; text-align: left; cursor: pointer; }
+.etc .etc-ki-klapp > button::after { content: " +"; } .etc .etc-ki-klapp > button[aria-expanded="true"]::after { content: " –"; }
+.etc .etc-pr-teil .etc-ki-klapp > p { margin: 2px 0 12px; white-space: pre-line; } .etc .etc-ki-klapp > p[hidden], .etc .etc-ki-klapp[hidden] { display: none !important; }
 html.etc-wolke-vor body::before { content: ""; position: fixed; inset: 0; z-index: 940; background: #fff; }
 html.nacht.etc-wolke-vor body::before { background: #000; }
 </style></head>
@@ -8608,9 +8611,18 @@ kiMerk = kiMerk || kiHol().catch(function () { kiMerk = null; return ''; });
 return Promise.race([kiMerk, new Promise(function (ok) { setTimeout(function () { ok(''); }, geduld || 2500); })]);
 }
 function kiListe(vor, l) { return l && l.length ? vor + l.slice(0, 8).map(function (x) { return x[0] + (x[1] > 1 ? ' (' + x[1] + ')' : ''); }).join(', ') + '.' : ''; }
+function kiKlapp(t, wort, text) {
+var d = t.parentNode.querySelector('[data-ki-klapp="' + wort + '"]');
+if (!d) { d = document.createElement('div'); d.className = 'etc-ki-klapp'; d.setAttribute('data-ki-klapp', wort); d.innerHTML = '<button type="button" aria-expanded="false">' + wort + '</button><p class="etc-pr-klein" hidden></p>';
+d.firstChild.onclick = function (ev) { ev.stopPropagation(); var auf = d.lastChild.hidden; d.lastChild.hidden = !auf; d.firstChild.setAttribute('aria-expanded', String(auf)); }; t.after(d); }
+d.hidden = !text; d.lastChild.textContent = text;
+}
 function kiStand(o) {
 kiAn = !!o.an; [].forEach.call(document.querySelectorAll('[data-konto=ki]'), function (b) { b.disabled = false; b.setAttribute('aria-checked', String(kiAn)); });
-var w = o.fehler || (o.an ? 'Bei allen Besuchern steht „suchen und fragen“.' : 'Alle sehen nur „suchen“.') + (o.fragen ? ' Heute ' + (o.fragen === 1 ? 'eine Frage' : o.fragen + ' Fragen') + '.' : '') + (o.claude ? ' Diesen Monat ' + String(o.dollar.toFixed(2)).replace('.', ',') + ' von höchstens ' + o.grenze + ' Dollar.' : '') + kiListe(' Zuletzt gefragt: ', o.aktuell) + kiListe(' Dazu fehlte etwas: ', o.luecken) + (o.letzte && o.letzte.length ? '\n\nDie letzten Fragen:\n' + o.letzte.slice(0, 12).map(function (x) { return x[1] + (x[3] ? '' : ' (nichts da)'); }).join('\n') : ''); [].forEach.call(document.querySelectorAll('.etc-ki-stand'), function (t) { t.style.whiteSpace = 'pre-line'; t.textContent = w; });
+var w = o.fehler || (o.claude ? 'Diesen Monat ' + String(o.dollar.toFixed(2)).replace('.', ',') + ' von höchstens ' + o.grenze + ' Dollar.' : ''), heute = o.fragen ? 'Heute ' + (o.fragen === 1 ? 'eine Frage' : o.fragen + ' Fragen') + '. ' : '';
+[].forEach.call(document.querySelectorAll('.etc-ki-stand'), function (t) { t.textContent = w; if (o.fehler) return;
+kiKlapp(t, 'dazu fehlte etwas', kiListe('', o.luecken));
+kiKlapp(t, 'zuletzt gefragt', [(heute + kiListe('Themen der letzten zwei Wochen: ', o.aktuell)).trim(), (o.letzte || []).slice(0, 12).map(function (x) { return x[1] + (x[3] ? '' : ' (nichts da)'); }).join('\n')].filter(Boolean).join('\n\n')); });
 }
 function kiSchalter(an) {
 if (!KI || !darf() || !schl()) return;

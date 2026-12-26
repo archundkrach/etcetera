@@ -1215,6 +1215,9 @@ html.etc-angemeldet.etc-eigen .etc .etc-karte .etc-mit > :not([data-mit=aus]) { 
 .etc .etc-konto .etc-pr-tat button::before, .etc .etc-pr-zeile button::before, .etc .etc-mit button::before { content: ""; position: absolute; inset: -8px -7px; }
 .etc .etc-konto .etc-pr-tat button:last-child::before { inset: -8px -18px -8px -12px; }
 }
+.etc .etc-konto .etc-ki-klapp > button { display: block; font: inherit; color: var(--ink); background: none; border: 0; padding: 4px 0; margin: 0; text-align: left; cursor: pointer; }
+.etc .etc-ki-klapp > button::after { content: " +"; } .etc .etc-ki-klapp > button[aria-expanded="true"]::after { content: " –"; }
+.etc .etc-pr-teil .etc-ki-klapp > p { margin: 2px 0 12px; white-space: pre-line; } .etc .etc-ki-klapp > p[hidden], .etc .etc-ki-klapp[hidden] { display: none !important; }
 .etc.etc-einzel { display: block; max-width: 760px; margin: 0 auto; padding: 18px var(--rand, 16px) 60px; height: auto; overflow: visible; }
 .etc-einzel-kopf { display: flex; gap: 16px; align-items: baseline; padding: 6px 0 28px; }
 .etc-einzel-kopf a { color: inherit; text-decoration: none; font-weight: 500; }
