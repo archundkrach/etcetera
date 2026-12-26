@@ -28,5 +28,5 @@ html.ki-frage .etc mark.etc-treffer { background: none !important; color: inheri
 .etc .ki .ki-ix a { grid-template-columns: var(--spalte) minmax(0, 1fr); column-gap: 12px; } .etc .ki .ki-ix .etc-typ { display: none; }
 }
 html.ki-flaeche .etc .ki .ki-ix, html.ki-flaeche .etc .ki .ki-m { display: none; }
-html.ki-flaeche .etc .ki { padding-bottom: 14px; }
+html.ki-flaeche .etc .ki { padding-bottom: 42px; }
 .etc .etc-graph-bereich > .ki { position: absolute; z-index: 5; left: 0; right: 0; top: 0; max-height: 45%; overflow-y: auto; background: var(--grund); border-bottom: 1px solid var(--linie); }

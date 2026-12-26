@@ -22,11 +22,13 @@ var SORTEN = [
 { n: 'wissen', w: 'bauwissen|wissensnotizen|wissenseintr[aä]gen?|anleitungen?|werkzeugen?', b: ['wissen'] },
 { n: 'bewegungen', w: 'bewegungen|str[oö]mungen|institutionen', b: ['bewegungen'] },
 { n: 'bauten', w: '\\p{L}*bauten|bauwerken?|geb[aä]uden?|\\p{L}*h[aä]usern?|kirchen|kapellen|schulen|kitas|kinderg[aä]rten|museen|siedlungen|bibliotheken|t[uü]rmen?|hallen|theatern?|architekturprojekten?|umbauten', b: ['bauwerke'], bleibt: 1 }];
+var TEILE = { bauten: ['bauwerke'], kunst: ['weiteres', 'kunstwerk'], fotografie: ['weiteres', 'fotografie'], film: ['weiteres', 'film'], 'bücher': ['literatur'], wissen: ['wissen'], personen: ['personen'] };
 var ALLES = 'notizen|eintr[aä]gen?|beispielen?|referenzen|projekten?|sachen|dingen?|arbeiten|werken?|positionen|quellen|orten?|treffern?|tipps';
 SORTEN.forEach(function (x) { x.re = new RegExp('(^|[\\s,(])(' + x.w + ')(?![\\p{L}])', 'iu'); });
 var ZAHLWORT = '(\\d{1,3}|' + Object.keys(ZAHL).join('|') + ')', ARTEN = '(' + ALLES + '|' + SORTEN.map(function (x) { return x.w; }).join('|') + ')(?![\\p{L}])', OHNE = new RegExp('(?:^|\\s)' + ARTEN, 'iu'), WUNSCH = new RegExp('(?:^|\\s)' + ZAHLWORT + '\\s+(?:[\\p{L}-]+\\s+){0,3}?' + ARTEN, 'iu');
 var STUECK = new RegExp('^\\s*(?:(?:bitte|gib|gibt|zeig|zeige|nenn|nenne|such|suche|finde|empfiehl|ich|brauche|suche|möchte|hätte|gern|gerne|mir|uns|kannst|du|mal)\\s+)*' + ZAHLWORT + '\\s+(?!(?:m|cm|mm|km|qm|meter\\p{L}*|quadratmeter\\p{L}*|zentimeter\\p{L}*|jahren?|prozent|euro|dollar|franken|uhr|grad|stock\\p{L}*|geschoss\\p{L}*|etagen?|stunden?|tagen?|minuten?|wochen?|mal)(?![\\p{L}]))(\\p{L}{4,})', 'iu');
 var NOCH = new RegExp('^\\s*(?:und\\s+)?(?:bitte\\s+)?(?:(?:zeig|gib)\\s+(?:mir\\s+)?)?(?:(?:noch\\s+)?(?:mal\\s+)?' + ZAHLWORT + '\\s+(?:weitere|andere|mehr)|noch\\s+' + ZAHLWORT + '(?=\\s*(?:$|[?.!]|bitte|davon|' + ALLES + '))|noch\\s+mehr|mehr|weitere|andere|noch\\s+eins|noch\\s+(?:weitere|andere|welche))(?:\\s+(?:davon|bitte|' + ALLES + '))*\\s*[?.!]*$', 'iu');
+var ZIFFER = new RegExp('(^|[^\\p{L}])' + ZAHLWORT + '(?![\\p{L}\\d])', 'iu');
 function sorte(s) { var g = null, wo = 1e9; SORTEN.forEach(function (x) { var m = x.re.exec(s); if (m && m.index < wo) { wo = m.index; g = x; } }); return g; }
 function vonSorte(e, x, auch) { return x.b.indexOf(e.b) >= 0 && (!x.t || x.t.indexOf(e.zeile[2]) >= 0 || !!(auch && x.auch && x.auch.indexOf(e.zeile[2]) >= 0)); }
 var FUELL = 'gib|gibt|geb|gebt|zeig|zeige|such|suche|nenn|nenne|stell|stelle|finde|empfiehl|brauche|bräuchte|hätte|gern|gerne|möchte|will|zusammen|raus|heraus|kannst|du|uns|liste|auswahl|zusammenstellung|thema|themen|seminar|semester|entwurf|vortrag|referat|vorlesung|studierende|passende|passenden|gute|guten|schöne|schönen|tolle|tollen|interessante|interessanten|spannende|spannenden|gelungene|gelungenen|beste|besten|wichtige|wichtigen|wichtigsten|die|der|das|den|dem|für|zum|zur|zu|über|von|mit|mir|ich|ein|eine|einen|mein|meinen|bitte|mal';
@@ -56,6 +58,7 @@ var je = {}, titel = {}; l = l.filter(function (e) { var t = falt(e.titel.split(
 if (x) return l.slice(0, ganz);
 var min = { bauwerke: .3, wissen: .12, literatur: .14, weiteres: .14, personen: .06, 'büros': .03, bewegungen: .03 }, max = { bauwerke: .45, wissen: .32, literatur: .25, weiteres: .25, personen: .15, 'büros': .1, bewegungen: .1 }, top = l.length ? wert[l[0].id] || 1 : 1, zahl = {}, nimm = {}, k = 0;
 function rein(e) { if (nimm[e.id] || k >= ganz) return; nimm[e.id] = 1; zahl[e.b] = (zahl[e.b] || 0) + 1; k++; }
+(w.b || []).forEach(function (t) { var g = TEILE[t], soll = Math.ceil(ganz * Math.min(.3, .8 / w.b.length)), da = 0; if (g) l.forEach(function (e) { if (da < soll && e.b === g[0] && (!g[1] || e.zeile[2] === g[1])) { da++; rein(e); } }); });
 l.forEach(function (e) { if ((zahl[e.b] || 0) < Math.ceil(ganz * (min[e.b] || .05)) && (wert[e.id] || 0) > top * .05) rein(e); }); l.forEach(function (e) { if ((zahl[e.b] || 0) < Math.ceil(ganz * (max[e.b] || .1))) rein(e); }); l.forEach(rein);
 return l.filter(function (e) { return nimm[e.id]; });
 }
@@ -245,6 +248,9 @@ else {
 var erw = { muss: [], auch: [] }; var vorab = d.art === 'kurz' && !d.ids && suche(f, '', erw, null, 1)[0]; if (vorab && stelle(falt(f), falt(vorab.titel)) >= 0) neu = true;
 if (!neu) { var wp = fetchWorte(f, v, ab.signal); wp.catch(function () {}); await new Promise(function (r) { setTimeout(r, 30); }); index(); erw = await wp; }
 var D = {}; eintraege().forEach(function (e) { D[e.id] = e; });
+if (!d.wunsch && erw.zahl >= 3 && d.art !== 'ueberblick' && ZIFFER.test(f)) d = { art: 'liste', ids: null, still: d.still, wunsch: { n: Math.min(HOECHSTENS, erw.zahl), thema: erw.muss.join(' '), x: null, nur: wa ? wa.m : undefined } };
+if (d.wunsch && erw.bereiche.length) { d.wunsch.b = erw.bereiche; if (erw.bereiche.length > 1) d.wunsch.x = null; }
+if (d.wunsch && !no && erw.muss.length && worte(d.wunsch.thema).length > 3) d.wunsch.thema = erw.muss.join(' ');
 erw.eng = d.eng; N = d.wunsch ? vorrat(d.wunsch, erw, davor && davor.frage) : d.art === 'ueberblick' ? d.ids.map(function (i) { return D[i]; }) : tief(suche(f, kurz ? davor.frage : '', erw, d.ids, 60), d, f); if (d.ids && !d.still && N.length < 9 && d.art !== 'ueberblick') d.ids.forEach(function (i) { if (N.length < 9 && N.indexOf(D[i]) < 0) N.push(D[i]); });
 var vor3 = N.slice(0, 3).map(function (n) { return n.titel.split(',')[0]; }), nenn = vor3.join(', ') + ' …';
 if (N.length && !voll) b.a.textContent = (d.wunsch ? 'wählt aus ' + N.length + ' einträgen' : 'liest ' + N.length + (N.length > 1 ? ' einträge' : ' eintrag')) + ': ' + nenn;
@@ -288,7 +294,7 @@ fertig(b, { art: m.art, still: m.still, ids: m.ids, alle: m.alle, wunsch: m.w ? 
 }
 async function fetchWorte(f, v, signal) {
 var r = await schick({ schritt: 'worte', frage: f, verlauf: v }, signal), o = await r.json().catch(function () { return {}; });
-if (!r.ok) throw Object.assign(new Error('dienst'), { text: o.fehler }); return { muss: o.muss || [], auch: o.auch || [] };
+if (!r.ok) throw Object.assign(new Error('dienst'), { text: o.fehler }); return { muss: o.muss || [], auch: o.auch || [], zahl: o.zahl || 0, bereiche: o.bereiche || [] };
 }
 function hinweis() { var h = an ? 'suchen und fragen' : 'suchen'; feld.placeholder = h; taste.textContent = h; if (window.etcWolke && etcWolke.sucheName) etcWolke.sucheName(h); }
 
