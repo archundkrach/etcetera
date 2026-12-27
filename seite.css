@@ -130,7 +130,7 @@ html.js.etc-langsam body::after { content: "lädt …"; position: fixed; left: 1
 html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--linie), var(--linie)) 50% 0 / 1px 100% no-repeat,
 linear-gradient(var(--linie), var(--linie)) 0 calc(var(--kh) - 1px) / 100% 1px no-repeat var(--grund); }
 @media (max-width: 800px) { html.js #etc:not(.etc-js) { background: linear-gradient(var(--linie), var(--linie)) 0 59px / 100% 1px no-repeat var(--grund); } }
-.etc .etc-buehne { display: grid; grid-template-columns: 1fr 1fr; height: 100vh; }
+.etc .etc-buehne { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); height: 100vh; }
 .etc .etc-links { min-height: 0; border-right: 1px solid var(--linie); background: var(--grund); color: var(--ink); transition: background-color .25s, color .25s; }
 .etc .etc-liste-bereich { height: 100%; display: flex; flex-direction: column; min-height: 0; }
 .etc .etc-kopf { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; min-height: var(--kh); padding: 0 var(--rand); flex: 0 0 auto; border-bottom: 1px solid var(--linie); }
