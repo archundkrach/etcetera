@@ -8,6 +8,10 @@ html.ki-frage .etc mark.etc-treffer { background: none !important; color: inheri
 .etc .ki .ki-q { color: var(--grau); margin-bottom: 10px; max-width: 62ch; }
 .etc .ki .ki-a { white-space: pre-wrap; max-width: 62ch; hyphens: auto; -webkit-hyphenate-limit-before: 3; -webkit-hyphenate-limit-after: 3; hyphenate-limit-chars: 6 3 3; }
 .etc .ki .ki-warte, .etc .ki .ki-fehler { color: var(--grau); }
+.etc .ki .ki-a.ki-warte { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.etc .ki .ki-neu { color: var(--grau); margin-bottom: 14px; } .etc .ki .ki-m.ki-vor { display: block; }
+.etc .ki .ki-gerade { transition: opacity .3s; } .etc .ki .ki-gerade.ki-weg { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .etc .ki .ki-gerade { transition: none; } }
 .etc .ki button { font: inherit; color: var(--ink); background: none; border: 0; padding: 8px 0; cursor: pointer; }
 .etc .ki > .ki-los { display: block; margin: 0 var(--rand, 18px); }
 .etc .ki .ki-los small { color: var(--grau); margin-left: 10px; font-size: 12.5px; }
@@ -33,4 +37,9 @@ html.ki-frage .etc mark.etc-treffer { background: none !important; color: inheri
 }
 html.ki-flaeche .etc .ki .ki-ix, html.ki-flaeche .etc .ki .ki-m { display: none; }
 html.ki-flaeche .etc .ki { padding-bottom: 42px; }
+html.ki-ruht .etc .ki-griff, .etc .ki-griff[hidden] { display: none; }
+.etc .ki-griff { position: absolute; z-index: 6; left: 0; right: 0; height: 24px; margin-top: -13px; cursor: row-resize; touch-action: none; -webkit-user-select: none; user-select: none; outline: none; }
+.etc .ki-griff::after { content: ''; position: absolute; left: 50%; top: 18px; width: 36px; height: 3px; margin-left: -18px; background: var(--grau); }
+.etc .ki-griff.ki-zieht::after, .etc .ki-griff:focus-visible::after { background: var(--ink); } @media (hover: hover) { .etc .ki-griff:hover::after { background: var(--ink); } }
+.etc .ki .ki-ix a.ki-wahl:not(.ki-drin) { background: var(--ueber); } .etc .ki .ki-ix a.ki-wahl.ki-drin { box-shadow: inset 3px 0 0 var(--grau); }
 .etc .etc-graph-bereich > .ki { position: absolute; z-index: 5; left: 0; right: 0; top: 0; max-height: 45%; overflow-y: auto; background: var(--grund); border-bottom: 1px solid var(--linie); }

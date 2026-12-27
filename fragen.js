@@ -85,12 +85,37 @@ if (k.firstChild) b.k.insertBefore(k, b.a);
 function bilderWeg(b) { b.bild = null; if (b.bk) { b.bk.remove(); b.bk = null; } }
 
 function flaeche() { var a = S.ansicht(); return a === 'karte' || a === 'graph' || a === 'tafel'; }
-function oben() { if (!faden) return; var o = S.ort(); if (o.firstChild !== faden) o.insertBefore(faden, o.firstChild); H.classList.toggle('ki-flaeche', flaeche()); }
+function oben() { if (!faden) return; var o = S.ort(); if (o.firstChild !== faden) o.insertBefore(faden, o.firstChild); H.classList.toggle('ki-flaeche', flaeche()); griffe(o); }
+var teil = 0, griff = null; try { teil = +sessionStorage.getItem('etc-ki-teil') || 0; } catch (e) {}
+function teile(x) { teil = x; if (faden) faden.style.maxHeight = teil && griff && griff.parentNode ? (teil * 100).toFixed(2) + '%' : ''; }
+function griffe(o) {
+var a = S.ansicht(), an = a === 'karte' || a === 'graph'; if (!an) { if (griff) griff.remove(); faden.style.maxHeight = ''; return; }
+if (!griff) {
+griff = el('div', 'ki-griff'); griff.tabIndex = 0; griff.setAttribute('role', 'separator'); griff.setAttribute('aria-orientation', 'horizontal'); griff.setAttribute('aria-label', 'Antwort größer oder kleiner ziehen'); var von = null;
+var lege = function (px) { var h = griff.parentNode.clientHeight; teile(Math.max(54, Math.min(px, faden.scrollHeight + 1, h - 90)) / h); }, fest = function () { try { sessionStorage.setItem('etc-ki-teil', teil); } catch (e) {} filtere(); };
+griff.addEventListener('pointerdown', function (ev) { if (ev.button) return; ev.preventDefault(); ev.stopPropagation(); griff.setPointerCapture(ev.pointerId); von = [ev.clientY, faden.offsetHeight, 0]; griff.classList.add('ki-zieht'); });
+griff.addEventListener('pointermove', function (ev) { if (!von) return; ev.stopPropagation(); if (Math.abs(ev.clientY - von[0]) > 2) von[2] = 1; if (von[2]) lege(von[1] + ev.clientY - von[0]); });
+['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (n) { griff.addEventListener(n, function (ev) { ev.stopPropagation(); if (!von) return; var z = von[2]; von = null; griff.classList.remove('ki-zieht'); if (z) fest(); }); });
+['touchstart', 'touchmove', 'touchend', 'mousedown', 'click'].forEach(function (n) { griff.addEventListener(n, function (ev) { ev.stopPropagation(); }, { passive: true }); });
+griff.addEventListener('dblclick', function (ev) { ev.stopPropagation(); teile(0); fest(); });
+griff.addEventListener('keydown', function (ev) { if (ev.key !== 'ArrowUp' && ev.key !== 'ArrowDown') return; ev.preventDefault(); ev.stopPropagation(); lege(faden.offsetHeight + (ev.key === 'ArrowDown' ? 40 : -40)); fest(); });
+}
+if (faden.nextSibling !== griff) faden.after(griff); teile(teil); if (faden.etcMisst) return; faden.etcMisst = true; var f = faden, ro = new ResizeObserver(function () { if (f !== faden) { ro.disconnect(); return; } griff.style.top = f.offsetHeight + 'px'; griff.hidden = !f.offsetHeight; }); ro.observe(f);
+}
+function zeilen() { return faden && H.classList.contains('ki-an') && !H.classList.contains('ki-ruht') && !flaeche() ? Array.prototype.slice.call(faden.querySelectorAll('.ki-ix a')) : []; }
+function markiert() { return zeilen().filter(function (l) { return l.classList.contains('ki-wahl'); })[0]; }
+function tasten(e) {
+if (e.isComposing || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || !/^(Enter|ArrowUp|ArrowDown)$/.test(e.key) || !faden || zu()) return false;
+var z = e.target; if (z !== feld && z && z.closest && z.closest('input, textarea, select, [contenteditable], .ki-griff' + (e.key === 'Enter' ? ', button, a, summary' : ''))) return false;
+var l = zeilen(), m = markiert(); if (!l.length || z === feld && feld.value.trim() !== jetzige().f) return false;
+if (e.key === 'Enter') { if (!m) return false; var i = m.etcId; if (window.etcSeite.liegt().indexOf(i) >= 0) window.etcSeite.nimm(i); else window.etcSeite.legeAlle([i], m); setTimeout(function () { if (m.parentNode) schwarz(m.parentNode); }, 60); return true; }
+var n = l.indexOf(m) + (e.key === 'ArrowDown' ? 1 : -1); if (n >= l.length) n = l.length - 1; if (m) m.classList.remove('ki-wahl'); if (n >= 0) { l[n].classList.add('ki-wahl'); l[n].scrollIntoView({ block: 'nearest' }); } else if (m) S.ort().scrollTop = 0; return true;
+}
 var AD = null; function adressen() { if (!AD) { AD = {}; eintraege().forEach(function (e) { AD[e.adresse] = e; }); } return AD; }
 function neuerFaden() { if (!faden) { faden = el('div', 'ki'); faden.L = []; } oben(); return faden; }
-function angebotWeg() { var b = faden && faden.querySelector('.ki-los'); if (b) b.remove(); if (faden && !faden.firstChild) { faden.remove(); faden = null; H.classList.remove('ki-an', 'ki-frage', 'ki-flaeche'); S.menge(undefined); } }
+function angebotWeg() { var b = faden && faden.querySelector('.ki-los'); if (b) b.remove(); if (faden && !faden.firstChild) { if (griff) griff.remove(); faden.remove(); faden = null; H.classList.remove('ki-an', 'ki-frage', 'ki-flaeche'); S.menge(undefined); } }
 function zu() { return !S.offen(); }
-function weg() { if (lauf) { lauf.abort(); lauf = null; } if (!faden) return; faden.remove(); faden = null; letzte = null; H.classList.remove('ki-an', 'ki-frage', 'ki-flaeche', 'ki-ruht'); S.menge(undefined); }
+function weg() { if (lauf) { lauf.abort(); lauf = null; } if (!faden) return; if (griff) griff.remove(); faden.remove(); faden = null; letzte = null; H.classList.remove('ki-an', 'ki-frage', 'ki-flaeche', 'ki-ruht'); S.menge(undefined); }
 function filtere() {
 if (!faden || H.classList.contains('ki-ruht')) return; var b = faden.L[faden.L.length - 1], T = b && b.treffer, n = S.menge(T && T.length ? T : null);
 if (b) b.h.textContent = S.ansicht() === 'karte' && T && T.length && n < T.length ? (n ? n + ' von ' + T.length : 'keiner der einträge') + ' auf der karte' : '';
@@ -145,32 +170,49 @@ return l.map(function (e, i) { return [i - Math.min(3, Math.max(0, (P[i] / mitte
 }
 var ZEILEN = { zeig: 12, liste: 30, buch: 8 };
 var ganzer = '', nochmal = '';
-async function frage() {
-var f = feld.value.trim(); if (!f) return; if (!(letzte && letzte.frage === f && NOCH.test(f)) && ausMerk(f, true)) { if (matchMedia('(hover: none)').matches) feld.blur(); return; } if (lauf) lauf.abort();
-var davor = letzte, b = block(f), N = [], W = [], voll = '', ab = lauf = new AbortController(), fehler = '', uhr = 0, spaet = false, bild = 0, wz = 0, zuEnde = false, d = { art: 'zeig', gut: 0 }, D = adressen(), wo = null; b.nach = davor ? davor.frage : '';
-if (matchMedia('(hover: none)').matches) feld.blur(); else feld.select();
+function jetzige() { return faden && faden.L[faden.L.length - 1]; }
+function eins(a, c) { return (a || []).concat(c || []).filter(function (x, i, l) { return l.indexOf(x) === i; }); }
+function eintrag(b) { return gemerkt().filter(function (x) { return x.f === b.f && (x.aus || '') === b.aus; })[0]; }
+window.etcFragen.neuGeht = function () { var b = jetzige(); return !!(an && b && !lauf && !b.demo && feld.value.trim() === b.f && b.aus === wahl()); };
+window.etcFragen.neu = function () { var b = jetzige(); if (window.etcFragen.neuGeht()) frage(b.fehler || !b.zeigt || !eintrag(b) ? undefined : b); };
+function vorige(b) {
+var j = eintrag(b), v = b.andere && b.andere[0]; if (!j || !v) return; var ohne = Object.assign({}, j); delete ohne.andere;
+schreib(gemerkt().filter(function (x) { return x.f !== b.f || (x.aus || '') !== b.aus; }).concat([Object.assign({}, v, { gesehen: eins(b.gesehen, b.zeigt()), andere: b.andere.slice(1).concat([ohne]) })])); ausMerk(b.f);
+}
+async function frage(neu) {
+var f = neu ? neu.f : feld.value.trim(); if (!f) return; if (!neu && !(letzte && letzte.frage === f && NOCH.test(f)) && ausMerk(f, true)) { if (matchMedia('(hover: none)').matches) feld.blur(); return; } if (lauf) lauf.abort();
+var davor = neu ? null : letzte, b = block(f), N = [], W = [], voll = '', ab = lauf = new AbortController(), fehler = '', uhr = 0, spaet = false, bild = 0, wz = 0, zuEnde = false, d = { art: 'zeig', gut: 0 }, D = adressen(), wo = null; b.nach = davor ? davor.frage : '';
+b.verlauf = davor ? { frage: [].concat(davor.kette || davor.frage).join(' / '), kette: [].concat(davor.kette || davor.frage), antwort: davor.antwort, adressen: davor.gezeigt } : null;
+if (neu) { var vm = eintrag(neu), oa = Object.assign({}, vm); delete oa.andere; b.nach = neu.nach; b.kette = neu.kette; b.verlauf = neu.verlauf; b.gesehen = eins(neu.gesehen, neu.zeigt()); b.andere = [oa].concat(neu.andere || []).slice(0, 3); b.sucht = b.a.textContent = 'sucht noch einmal …'; }
+if (matchMedia('(hover: none)').matches) feld.blur(); else if (!neu) feld.select();
 function text() { var voll2 = voll.replace(/ ?\((\d{1,2}(?:, ?\d{1,2})*)\)(?=[ .,;:]|$)/g, ' [$1]').replace(/[{}]/g, ''); return wo ? voll2.replace(/ ?\[[\d, ]+\]/g, function (t) { var l = t.match(/\d+/g).map(function (z) { return wo[z]; }).filter(Boolean); return l.length ? ' [' + l.join(', ') + ']' : ''; }) : voll2; }
 function male() { bild = 0; if (!voll.trim()) return; b.a.classList.remove('ki-warte'); zeichne(b.a, text(), N, W); }
 function warte() { clearTimeout(uhr); uhr = setTimeout(function () { spaet = true; ab.abort(); }, 100000); }
+var stapel = [], schon = {}, takt = 0;
+function lies(l) { if (voll || !l.length) return; stapel = l; if (takt) return; var s = el('span', 'ki-gerade'); s.setAttribute('aria-hidden', 'true'); b.a.textContent = 'liest gerade '; b.a.append(s); s.textContent = naechster(); takt = setInterval(function () {
+if (lauf !== ab || !b.a.classList.contains('ki-warte')) { clearInterval(takt); return; } s.classList.add('ki-weg'); setTimeout(function () { s.textContent = naechster(); s.classList.remove('ki-weg'); }, 300); }, 2000); }
+function naechster() { var n = stapel.filter(function (x) { return !schon[x.id]; })[0]; if (!n) { schon = {}; n = stapel[0]; } schon[n.id] = 1; return n.titel.split(',')[0] + ' …'; }
 function melde(o) { warte();
 if (o.w) {
 var l = (o.n || []).concat(o.v || []); d.art = o.w.art; d.anzahl = o.w.anzahl; b.themen = o.w.themen || []; if (o.w.bezug && davor) { var ke = [].concat(davor.kette || davor.frage, f); b.kette = ke.length > 4 ? ke.slice(0, 1).concat(ke.slice(-3)) : ke; }    if (l.some(function (a) { return !D[a]; })) { wo = {}; var k = 0; l.forEach(function (a, i) { if (D[a]) wo[i + 1] = ++k; }); }
 N = l.map(function (a) { return D[a]; }).filter(Boolean); d.gut = (o.n || []).filter(function (a) { return D[a]; }).length;
-if (N.length && !voll) b.a.textContent = b.sucht.slice(0, -2) + ', liest gerade ' + N.slice(0, 3).map(function (n) { return n.titel.split(',')[0]; }).join(', ') + ' …';
+lies(N);
 }
+if (o.l) lies(o.l.map(function (a) { return D[a]; }).filter(Boolean));
 if (o.b) { b.bild = o.b; zeigeBilder(b); }
 if (o.t) { voll += o.t; if (Date.now() - wz > 300) { wz = Date.now(); W = namenIn(text(), N); } if (!bild) bild = requestAnimationFrame(male); } if (o.raus) d.raus = o.raus; if (o.fehler) fehler = o.fehler; if (o.ende) zuEnde = true;
 }
 warte(); try {
 var wa = S.auswahl(), al = ALLE.test(f) && S.frage(f), nur = wa && eintraege().filter(function (e) { return wa.m[e.id]; }).map(function (e) { return e.adresse; });
 if (al && al.n) { d.alle = al.lab; d.ids = eintraege().filter(function (e) { return al.m[e.id] && (!wa || wa.m[e.id]); }).map(function (e) { return e.id; }); if (!nur && d.ids.length) nur = eintraege().filter(function (e) { return al.m[e.id]; }).map(function (e) { return e.adresse; }); }
-await rufe({ schritt: 'suche', frage: f, verlauf: davor ? { frage: [].concat(davor.kette || davor.frage).join(' / '), kette: [].concat(davor.kette || davor.frage), antwort: davor.antwort, adressen: davor.gezeigt } : null, nur: nur || undefined, interesse: interesse(), bilder: true }, ab.signal, melde); if (!fehler && !(zuEnde && voll.trim())) fehler = zuEnde ? 'Es kam keine Antwort.' : 'Die Antwort ist abgebrochen.';
+await rufe({ schritt: 'suche', frage: f, verlauf: b.verlauf || null, gesehen: b.gesehen, vorher: neu ? vm.v : undefined, nur: nur || undefined, interesse: interesse(), bilder: true }, ab.signal, melde); if (!fehler && !(zuEnde && voll.trim())) fehler = zuEnde ? 'Es kam keine Antwort.' : 'Die Antwort ist abgebrochen.';
 } catch (e) { if (spaet && lauf === ab) fehler = voll ? 'Die Antwort ist abgebrochen.' : 'Das Fragen dauert gerade zu lange.'; else if (e.name === 'AbortError') { clearTimeout(uhr); if (!voll) { b.k.remove(); if (faden) faden.L = faden.L.filter(function (x) { return x !== b; }); } return; } else if (lauf !== ab) { clearTimeout(uhr); return; } else fehler = voll ? 'Die Antwort ist abgebrochen.' : e.text && !/unlesbar/.test(e.text) ? e.text : 'Das Fragen ist gerade nicht erreichbar.'; }
 clearTimeout(uhr); if (bild) { cancelAnimationFrame(bild); bild = 0; }
 if (lauf === ab) lauf = null; else return;
-if (fehler && !voll && !spaet && nochmal !== f && /gerade nicht geklappt|gerade nicht erreichbar|antwortet gerade nicht|abgebrochen|keine Antwort/.test(fehler)) { nochmal = f; b.k.remove(); if (faden) faden.L = faden.L.filter(function (x) { return x !== b; }); await new Promise(function (ok) { setTimeout(ok, 1500); }); if (lauf) return; if (!feld.value.trim()) feld.value = getippt = wert = f; return feld.value.trim() === f ? frage() : undefined; }
+if (fehler && !voll && !spaet && nochmal !== f && /gerade nicht geklappt|gerade nicht erreichbar|antwortet gerade nicht|abgebrochen|keine Antwort/.test(fehler)) { nochmal = f; b.k.remove(); if (faden) faden.L = faden.L.filter(function (x) { return x !== b; }); await new Promise(function (ok) { setTimeout(ok, 1500); }); if (lauf) return; if (!feld.value.trim()) feld.value = getippt = wert = f; return feld.value.trim() === f ? frage(neu) : undefined; }
 nochmal = '';
-if (!fehler && wa && !/sammlung/.test(wa.lab) && /^Dazu (steht nichts|hat sich) in dieser Auswahl/.test(voll) && window.etcAuswahl && window.etcAuswahl.leer) { b.k.remove(); if (faden) faden.L = faden.L.filter(function (x) { return x !== b; }); window.etcAuswahl.leer(); feld.value = getippt = wert = f; ganzer = f; return frage(); }
+if (neu && (fehler || !N.length || /^(Dazu (steht nichts|hat sich)|Das gehört nicht)/.test(voll)) && ausMerk(f)) { var jb = jetzige(); jb.gesehen = b.gesehen; jb.k.insertBefore(el('p', 'ki-neu', fehler || 'mehr findet sich dazu gerade nicht'), jb.a); return; }
+if (!neu && !fehler && wa && !/sammlung/.test(wa.lab) && /^Dazu (steht nichts|hat sich) in dieser Auswahl/.test(voll) && window.etcAuswahl && window.etcAuswahl.leer) { b.k.remove(); if (faden) faden.L = faden.L.filter(function (x) { return x !== b; }); window.etcAuswahl.leer(); feld.value = getippt = wert = f; ganzer = f; return frage(); }
 if (ganzer === f) b.k.insertBefore(el('p', 'ki-s', 'in der auswahl fand sich nichts, das kommt aus dem ganzen fundus'), b.a); ganzer = '';
 voll = text(); fertig(b, d, N, voll, fehler); if (!fehler && voll.length > 1 && N.length) merke(b, d, N, voll);
 }
@@ -182,7 +224,7 @@ var ix = el('div', 'ki-ix'); l.slice(0, 12).forEach(function (n) { ix.append(zei
 function fertig(b, d, N, voll, fehler) {
 var W = [], thema = !/^(Das gehört nicht zum Thema|Dazu (?:steht nichts i(?:m Fundus|n (?:der Sammlung|dieser Auswahl))|hat sich i(?:m Fundus|n dieser Auswahl) nichts gefunden)|Hier antwortet (?:eine KI|Claude))/.test(voll);
 if (!thema) bilderWeg(b); else zeigeBilder(b);
-W = namenIn(voll, N); if (voll) { b.a.classList.remove('ki-warte'); zeichne(b.a, voll, N, W); } if (fehler) { b.a.classList.remove('ki-warte'); b.a.append(el('span', 'ki-fehler', (voll ? '\n' : '') + fehler)); if (!voll) b.a.firstChild.nodeType === 3 && b.a.firstChild.remove();
+W = namenIn(voll, N); if (voll) { b.a.classList.remove('ki-warte'); zeichne(b.a, voll, N, W); } if (fehler) { b.a.classList.remove('ki-warte'); if (!voll) b.a.textContent = ''; b.a.append(el('span', 'ki-fehler', (voll ? '\n' : '') + fehler));
 b.fehler = true; var nm = el('button', 'ki-m', 'noch einmal fragen'); nm.type = 'button'; nm.onclick = function (ev) { ev.stopPropagation(); feld.value = getippt = wert = b.f; frage(); }; b.k.append(nm); if (!voll) { ohneDienst(b); return; } }
 if (/^Dazu (steht nichts|hat sich) in dieser Auswahl/.test(voll) && S.auswahl() && window.etcAuswahl && window.etcAuswahl.leer) { var gz = el('button', 'ki-m', 'im ganzen fundus fragen'); gz.type = 'button'; gz.onclick = function (ev) { ev.stopPropagation(); var f = b.f; window.etcAuswahl.leer(); feld.value = getippt = wert = f; frage(); }; b.k.append(gz); }
 if (!N.length || !voll || !thema) return; var fo = folge(voll, N); W.forEach(function (w) { N.forEach(function (n, i) { if (n.adresse === w[1] && fo.indexOf(i + 1) < 0) fo.push(i + 1); }); });
@@ -191,6 +233,7 @@ var raus = d.raus || [], passt = function (n) { return raus.indexOf(n.adresse) <
 var genug = d.art === 'liste' ? d.anzahl || 12 : ZEILEN[d.art] || 0; for (var gi = 1; gi <= d.gut && fo.length < genug; gi++) if (fo.indexOf(gi) < 0 && passt(N[gi - 1])) fo.push(gi);
 letzte = { b: b, frage: b.f, kette: b.kette, antwort: voll };
 var ix = el('div', 'ki-ix'), mehr = vorlieben(N.filter(function (n, i) { return fo.indexOf(i + 1) < 0 && passt(n); })), da = {}; N.forEach(function (n) { da[n.id] = 1; });
+var genannt = fo.map(function (z) { return N[z - 1].adresse; }); b.zeigt = function () { return d.alle ? genannt : gezeigt(); };
 if (d.ids) eintraege().forEach(function (e) { if (!da[e.id] && d.ids.indexOf(e.id) >= 0) mehr.push(e); });
 fo.forEach(function (z) { ix.append(zeile(N[z - 1], b)); }); b.k.append(ix);
 var ganz = fo.map(function (z) { return N[z - 1]; }); if (d.alle) { ganz = ganz.filter(function (n) { return d.ids.indexOf(n.id) >= 0; }).concat(mehr.filter(function (n) { return d.ids.indexOf(n.id) >= 0; })); b.k.insertBefore(el('p', 'ki-s', 'alle ' + ganz.length + ' einträge zu ' + d.alle), ix); if (ganz.length <= 60) { ix.textContent = ''; ganz.forEach(function (n) { ix.append(zeile(n, b)); }); mehr = []; } }
@@ -199,6 +242,7 @@ function sicht() { return ganz.map(function (n) { return n.id; }); }
 al.onclick = function (ev) { ev.stopPropagation(); var l = sicht(), da = window.etcSeite.liegt(), fehlt = l.filter(function (i) { return da.indexOf(i) < 0; }); if (fehlt.length) window.etcSeite.legeAlle(fehlt, al); else l.forEach(function (i) { window.etcSeite.nimm(i); }); setTimeout(al.etcZeig, 60); };
 function gezeigt() { return ganz.map(function (n) { return n.adresse; }); } letzte.gezeigt = gezeigt(); al.etcZeig(); b.k.append(al);
 if (mehr.length) { var m = el('button', 'ki-m ki-mehr', 'weitere fundstellen +' + mehr.length); m.type = 'button'; m.onclick = function (ev) { ev.stopPropagation(); m.remove(); mehr.forEach(function (n) { ix.append(zeile(n, b)); }); ganz = ganz.concat(mehr.filter(function (n) { return ganz.indexOf(n) < 0; })); b.offen = true; al.etcZeig(); if (letzte && letzte.b === b) letzte.gezeigt = gezeigt(); b.treffer = sicht(); filtere(); merkOffen(b); }; b.k.append(m); if (b.offen) m.click(); }
+if (b.andere && b.andere.length) { var va = el('button', 'ki-m ki-vor', 'vorherige antwort'); va.type = 'button'; va.onclick = function (ev) { ev.stopPropagation(); vorige(b); }; b.k.append(va); }
 b.treffer = ganz.map(function (n) { return n.id; }); filtere();
 }
 var MERK = 'etc-ki-antworten-2';
@@ -206,18 +250,18 @@ function gemerkt() { try { return JSON.parse(sessionStorage.getItem(MERK) || '[]
 function schreib(l) { try { sessionStorage.setItem(MERK, JSON.stringify(l.slice(-10))); } catch (e) {} }
 function worte(t) { return (falt(t).match(/[a-z0-9]+/g) || []).filter(function (w) { return w.length > 2 && !/^(der|die|das|und|in|im|von|mit|aus|fur|zum|zur|den|dem|ein|eine)$/.test(w); }); }
 function haengt(f) { return NOCH.test(f) || /^\s*und\s/i.test(f) || /(^|\s)(davon|darunter|diese[rnms]?|dieselben|deren|ihnen|dort|dazu|auch|dafür|darin|dabei|solche[rnms]?|stattdessen|hier|er|sie|es|ihm|ihn|beiden?|das)(?=\s|[?.,!]|$)/i.test(f) || worte(f).length <= 2; }
-function merke(b, d, N, voll) { schreib(gemerkt().filter(function (x) { return x.f !== b.f || (x.aus || '') !== b.aus; }).concat([{ f: b.f, aus: b.aus, bild: b.bild || undefined, themen: b.themen, nach: b.nach || '', kette: b.kette, v: voll, n: N.map(function (e) { return e.id; }), art: d.art, gut: d.gut, raus: d.raus, anzahl: d.anzahl, ids: d.ids && d.ids.length < 400 ? d.ids : undefined, alle: d.ids && d.ids.length < 400 ? d.alle : undefined }])); }
+function merke(b, d, N, voll) { schreib(gemerkt().filter(function (x) { return x.f !== b.f || (x.aus || '') !== b.aus; }).concat([{ f: b.f, aus: b.aus, bild: b.bild || undefined, themen: b.themen, gesehen: b.gesehen, andere: b.andere, verlauf: b.verlauf || undefined, nach: b.nach || '', kette: b.kette, v: voll, n: N.map(function (e) { return e.id; }), art: d.art, gut: d.gut, raus: d.raus, anzahl: d.anzahl, ids: d.ids && d.ids.length < 400 ? d.ids : undefined, alle: d.ids && d.ids.length < 400 ? d.alle : undefined }])); }
 function merkOffen(b) { schreib(gemerkt().map(function (x) { if (x.f === b.f && (x.aus || '') === b.aus) x.offen = true; return x; })); }
 function ausMerk(f, gefragt) {
 var m = gemerkt().filter(function (x) { return x.f === f && (x.aus || '') === wahl(); })[0]; if (!m || !an || gefragt && haengt(f) && m.nach !== (letzte ? letzte.frage : '')) return false; var D = {}; eintraege().forEach(function (e) { D[e.id] = e; });
 var N = m.n.map(function (i) { return D[i]; }); if (N.some(function (e) { return !e; })) return false;
-if (lauf) { lauf.abort(); lauf = null; } var b = block(f); b.offen = m.offen; b.nach = m.nach; b.kette = m.kette; b.bild = m.bild; b.themen = m.themen;
+if (lauf) { lauf.abort(); lauf = null; } var b = block(f); b.offen = m.offen; b.nach = m.nach; b.kette = m.kette; b.bild = m.bild; b.themen = m.themen; b.gesehen = m.gesehen; b.andere = m.andere; b.verlauf = m.verlauf;
 fertig(b, { art: m.art, gut: m.gut || 0, raus: m.raus, anzahl: m.anzahl, ids: m.ids, alle: m.alle }, N, m.v, ''); return true;
 }
 function hinweis() { var h = an ? 'suchen und fragen' : 'suchen'; feld.placeholder = h; taste.textContent = h; if (window.etcWolke && etcWolke.sucheName) etcWolke.sucheName(h); }
 
 window.etcFragen.geht = function () { return !!(an && S && !S.auswahl()); };
-window.etcFragen.vorfuehren = function (f, voll, adr, bild) { if (!f) { weg(); return; } var N = adr.map(function (a) { return adressen()[a]; }); if (N.some(function (e) { return !e; })) return; feld.value = getippt = wert = f; var b = block(f); b.bild = bild; fertig(b, { art: 'was', gut: N.length }, N, voll, ''); };
+window.etcFragen.vorfuehren = function (f, voll, adr, bild) { if (!f) { weg(); return; } var N = adr.map(function (a) { return adressen()[a]; }); if (N.some(function (e) { return !e; })) return; feld.value = getippt = wert = f; var b = block(f); b.demo = true; b.bild = bild; fertig(b, { art: 'was', gut: N.length }, N, voll, ''); };
 window.etcFragen.nix = function (s) { return !!(an && S && s.trim().length > 2); };
 window.etcFragt = function (s) { if (!S) return 0; s = s.trim(); var l = faden && faden.L[faden.L.length - 1]; return l && l.f === s && l.aus === wahl() && l.treffer && l.treffer.length ? 2 : fragt(s) ? 1 : 0; };
 window.etcFrage = function (s) { window.etcSeite.wort(s); var l = faden && faden.L[faden.L.length - 1]; if (l && l.f === s && l.aus === wahl() && !l.fehler) angebot(); else frage(); };
@@ -229,7 +273,7 @@ hinweis(); merkAnsehen(); window.addEventListener('hashchange', merkAnsehen);
 new MutationObserver(oben).observe(document.querySelector('.etc-ihalt'), { childList: true });
 feld.addEventListener('input', function () { getippt = feld.value; angebot(); });
 feld.addEventListener('focus', function () { var l = faden && faden.L[faden.L.length - 1]; if (l && feld.value.trim() === l.f) setTimeout(function () { feld.select(); }, 0); });
-document.addEventListener('keydown', function (e) { if (e.target !== feld || e.key !== 'Enter' || e.isComposing || !(fragt(feld.value) || nix())) return; e.preventDefault(); e.stopImmediatePropagation(); var l = faden && faden.L[faden.L.length - 1]; if (!l || feld.value.trim() !== l.f || l.aus !== wahl() || !lauf && (l.fehler || letzte && NOCH.test(feld.value))) frage(); }, true);
+document.addEventListener('keydown', function (e) { if (tasten(e)) { e.preventDefault(); e.stopImmediatePropagation(); return; } if (e.key === 'Enter' && S.markiert()) return; if (e.target !== feld || e.key !== 'Enter' || e.isComposing || !(fragt(feld.value) || nix())) return; e.preventDefault(); e.stopImmediatePropagation(); var l = faden && faden.L[faden.L.length - 1]; if (!l || feld.value.trim() !== l.f || l.aus !== wahl() || !lauf && (l.fehler || letzte && NOCH.test(feld.value))) frage(); }, true);
 var gewaehlt = wahl();
 setInterval(function () { if (document.hidden || !faden && zu()) return;
 if (feld.value !== wert) { wert = feld.value; var l0 = faden && faden.L[faden.L.length - 1]; if (!wert && zu()) weg(); else if (!(wert && wert !== getippt && !(l0 && l0.f === wert.trim()) && ausMerk(wert.trim()))) angebot(); }
