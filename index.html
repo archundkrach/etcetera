@@ -8184,28 +8184,25 @@ return phase === 'wolke' && !AUF && !bau && !zieht && !flink && sel < 0 && hov <
 }
 function runde() { lauf = requestAnimationFrame(runde); try { if (phase !== 'aus') { var t = performance.now(); if (leerlauf(t) && (halbBild = !halbBild)) return; zeichne(0); } } catch (e) { schluss(); frei(); } }
 
-var AUF = null, AT = { etc: .5, etcDa: 1.2, logo: 1.05, logoDa: 1.9, stern: 1.75, sternDa: 2.5, linien: 2.35, bilder: 2.8, ende: 4.15 };
+var AUF = null, AT = { logo: .3, logoDa: .95, stern: .8, sternDa: 1.4, linien: 1.25, bilder: 1.5, ende: 2.55 };
 var AF = null;
 function aufForm() {
 var G = Math.PI / 180, R = 50, B = 19.5, n = 81, Z = window.etcZeichenForm, U = Z.v[Z.v.length - 1], NG = Math.atan2(Z.v[0][0] - U[0], U[1] - Z.v[0][1]) / G;
 (function () { var q = Z.r.concat(Z.a, Z.v), x = q.map(function (p) { return p[0]; }), y = q.map(function (p) { return p[1]; }), a = Math.min.apply(0, x), b = Math.max.apply(0, x), c = Math.min.apply(0, y), d = Math.max.apply(0, y), s = 223 / (d - c), o = { pfad: Z.pfad }; ['r', 'a', 'v'].forEach(function (k) { o[k] = Z[k].map(function (p) { return [(p[0] - (a + b) / 2) * s, (p[1] - (c + d) / 2) * s, p[2]]; }); }); Z = o; })();
 function gleich(P, n) { var L = [0], i, j = 0, o = []; for (i = 1; i < P.length; i++) L.push(L[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); for (i = 0; i < n; i++) { var t = L[L.length - 1] * i / (n - 1); while (j < P.length - 2 && L[j + 1] < t) j++; var f = (t - L[j]) / (L[j + 1] - L[j] || 1); o.push([P[j][0] + (P[j + 1][0] - P[j][0]) * f, P[j][1] + (P[j + 1][1] - P[j][1]) * f]); } return o; }
 function bogen(cx, cy, rx, ry, a, b) { var o = []; for (var i = 0; i <= 80; i++) { var w = (a + (b - a) * i / 80) * G; o.push([cx + rx * Math.cos(w), cy + ry * Math.sin(w)]); } return o; }
-var BU = { e: [bogen(0, 0, R, R, 13, -312), [[-R + 2, 3], [R - 3, 3]]], c: [bogen(0, 0, R, R, -48, -312)], t: [[[0, -98], [0, 22]].concat(bogen(28, 22, 28, 28, 180, 90), [[41, 50]]), [[-27, -R], [37, -R]]],
-r: [[[0, -61], [0, 61]], bogen(37, -6, 37, 44, 180, 288)], a: [bogen(0, 0, R, R, 0, -360), [[R, -61], [R, 61]]] };
-var AB = { et: 24.5, tc: 24.5, te: 24.5, ce: 31.5, er: 38.5, ra: 20.5 }, W = [], x = 0, vor = '', nr = 0;
-'et cetera'.split('').forEach(function (b) {
-if (b === ' ') { x += 80; vor = ''; return; }
+var BU = { e: [bogen(0, 0, R, R, 13, -312), [[-R + 2, 3], [R - 3, 3]]], c: [bogen(0, 0, R, R, -48, -312)], t: [[[0, -98], [0, 22]].concat(bogen(28, 22, 28, 28, 180, 90), [[41, 50]]), [[-27, -R], [37, -R]]] };
+var W = [], x = 0;
+'etc'.split('').forEach(function (b, nr) {
 var K = BU[b].map(function (P) { return P.map(function (p) { return [p[0] + (R - p[1]) * Math.tan(NG * G), p[1]]; }); }), l = 1e9, r = -1e9; K.forEach(function (P) { P.forEach(function (p) { l = Math.min(l, p[0]); r = Math.max(r, p[0]); }); });
-if (vor) x += AB[vor + b]; K.forEach(function (P) { W.push({ nr: nr, l: x, r: x + r - l, P: gleich(P.map(function (p) { return [p[0] + x - l, p[1]]; }), n) }); }); x += r - l; vor = b; nr++;
+if (nr) x += 24.5; K.forEach(function (P) { W.push(gleich(P.map(function (p) { return [p[0] + x - l, p[1]]; }), n)); }); x += r - l;
 });
-var breit = x, luecke = W[4].l - W[2].r - AB.tc, mitteE = (W[4].r - luecke) / 2;
-W.forEach(function (w) { w.wx = -breit / 2; w.ex = -mitteE - (w.nr > 1 ? luecke : 0); });
+W.forEach(function (P) { P.forEach(function (p) { p[0] -= x / 2; }); });
 function naeh(w, z) { while (w - z > Math.PI) w -= 2 * Math.PI; while (w - z < -Math.PI) w += 2 * Math.PI; return w; }
-function form(P, aus, dx) { var w = [], v = aus * G, l = 0, mx = 0, my = 0, i; for (i = 1; i < P.length; i++) { v = naeh(Math.atan2(P[i][1] - P[i - 1][1], P[i][0] - P[i - 1][0]), v); w.push(v); l += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); } P.forEach(function (p) { mx += p[0]; my += p[1]; }); return { w: w, l: l / (P.length - 1), m: [mx / P.length + (dx || 0), my / P.length] }; }
+function form(P, aus) { var w = [], v = aus * G, l = 0, mx = 0, my = 0, i; for (i = 1; i < P.length; i++) { v = naeh(Math.atan2(P[i][1] - P[i - 1][1], P[i][0] - P[i - 1][0]), v); w.push(v); l += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); } P.forEach(function (p) { mx += p[0]; my += p[1]; }); return { w: w, l: l / (P.length - 1), m: [mx / P.length, my / P.length] }; }
 function strahl(w) { return gleich([[-Math.cos(w * G) * 123, -Math.sin(w * G) * 123], [Math.cos(w * G) * 123, Math.sin(w * G) * 123]], n); }
-return { W: W, breit: breit, dick: B, gleich: gleich, pfad: Z.pfad, stark: B, neig: NG,
-drei: [[form(W[0].P, -90, W[0].ex), form(gleich(Z.r, n), -150), form(strahl(NG + 30), NG - 330)], [form(W[2].P, 90, W[2].ex), form(gleich(Z.v, n), 90), form(strahl(NG + 90), 90)], [form(W[4].P, -135, W[4].ex), form(gleich(Z.a, n), -380), form(strahl(NG - 30), NG - 390)]] };
+return { W: W, dick: B, gleich: gleich, pfad: Z.pfad, stark: B, neig: NG,
+drei: [[form(W[0], -90), form(gleich(Z.r, n), -150), form(strahl(NG + 30), NG - 330)], [form(W[2], 90), form(gleich(Z.v, n), 90), form(strahl(NG + 90), 90)], [form(W[4], -135), form(gleich(Z.a, n), -380), form(strahl(NG - 30), NG - 390)]] };
 }
 function aufMisch(A, B, C, f, g) {
 function mi(a, b, c) { a += (b - a) * f; return a + (c - a) * g; }
@@ -8215,16 +8212,16 @@ var dx = mi(A.m[0], B.m[0], C.m[0]) - sx / o.length, dy = mi(A.m[1], B.m[1], C.m
 function aufZw(a, b) { var x = kl((AUF.t - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); }
 function aufZahl(k) { var v = Math.sin((k + 1) * 127.1) * 43758.5453; return v - Math.floor(v); }
 function aufKann() { return !ruhig && !!window.etcZeichenForm && !!window.Path2D; }
-function aufAus() { return AUF.t < 0 ? 1 - kl((AUF.t + .5) / .42, 0, 1) * kl((AUF.t + .5) / .42, 0, 1) * (3 - 2 * kl((AUF.t + .5) / .42, 0, 1)) : 0; }
+function aufAus() { return AUF.t < 0 ? 1 - kl((AUF.t + .35) / .33, 0, 1) * kl((AUF.t + .35) / .33, 0, 1) * (3 - 2 * kl((AUF.t + .35) / .33, 0, 1)) : 0; }
 function aufStart() {
-AF = AF || aufForm(); AUF = { t: atlasDa ? -.5 : 0, weg: 0, da: performance.now(), st: {} };
+AF = AF || aufForm(); AUF = { t: atlasDa ? -.35 : 0, weg: 0, da: performance.now(), st: {} };
 var d = AUF.decke = document.createElement('div'); d.className = 'ew-auftakt'; d.setAttribute('aria-hidden', 'true');
-['pointerdown', 'wheel', 'touchstart'].forEach(function (t) { d.addEventListener(t, function (ev) { ev.stopPropagation(); if (ev.cancelable) ev.preventDefault(); aufWeg(); }, { passive: false }); });
+['pointerdown', 'wheel', 'touchstart'].forEach(function (t) { d.addEventListener(t, function (ev) { ev.stopPropagation(); if (ev.cancelable) ev.preventDefault(); if (t !== 'wheel') aufWeg(); }, { passive: false }); });
 ['click', 'pointermove', 'mousemove', 'touchmove', 'touchend', 'dblclick'].forEach(function (t) { d.addEventListener(t, function (ev) { ev.stopPropagation(); }); });
 huelle.appendChild(d); huelle.classList.add('auftakt'); window.addEventListener('keydown', aufWeg, true);
 }
 function aufWeg(ev) { if (ev && ev.type === 'keydown') { if (ev.metaKey || ev.ctrlKey || ev.altKey || ev.key === 'Shift') return; ev.preventDefault(); ev.stopImmediatePropagation(); }
-if (AUF && !AUF.weg) AUF.weg = performance.now(); }
+if (AUF && !AUF.weg && performance.now() - AUF.da > 500) AUF.weg = performance.now(); }
 function aufEnde() {
 if (!AUF) return; var d = AUF.decke; AUF = null; window.removeEventListener('keydown', aufWeg, true); huelle.classList.remove('auftakt'); huelle.classList.add('auftakt-aus'); letzteRegung = performance.now();
 setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 350);
@@ -8232,30 +8229,27 @@ setTimeout(function () { huelle.classList.remove('auftakt-aus'); }, 800);
 }
 function aufTakt(jetzt, dt) {
 if (phase !== 'wolke') { aufEnde(); return; }
-var warten = !atlasDa && jetzt - AUF.da < 4000; AUF.t = Math.min(AUF.t + Math.min(dt * .0167, .05), warten ? AT.etc : 99);
+var warten = !atlasDa && jetzt - AUF.da < 4000; AUF.t = Math.min(AUF.t + Math.min(dt * .0167, .05), warten ? AT.logo : 99);
 AUF.w = AUF.weg ? sanft(kl((jetzt - AUF.weg) / 380, 0, 1)) : 0; if (AUF.t >= AT.ende || AUF.w >= 1) { aufEnde(); return; }
-hov = -1; AUF.mass = .34 * Math.min(1, W * .6 / (AF.breit * .34));
+hov = -1; AUF.mass = .34;
 }
 function aufLinie(k, lw, al, a, b) {
 if (AUF.t < 0) { linie(lw, al * Math.max(aufAus(), AUF.w), a.sx, a.sy, (a.sx + b.sx) / 2, (a.sy + b.sy) / 2, b.sx, b.sy); return; }
 var s = AUF.st[k], my = mitteY();
-if (!s) { var wi = Math.hypot(a.sx - W / 2, a.sy - my) > Math.hypot(b.sx - W / 2, b.sy - my), f0 = wi ? a : b, w = Math.atan2(f0.sy - my, f0.sx - W / 2) * 180 / Math.PI, d = 999, g = 0; [-30, 30, 90, 150, 210, 270].forEach(function (x) { x += AF.neig; var u = Math.abs(((w - x) % 360 + 540) % 360 - 180); if (u < d) { d = u; g = x; } }); s = AUF.st[k] = [wi, Math.cos(g * Math.PI / 180), Math.sin(g * Math.PI / 180), aufZahl(k) * .35]; }
-var f = Math.max(AUF.w, aufZw(AT.linien + s[3], AT.linien + 1.25 + s[3])), da = Math.max(AUF.w, aufZw(AT.linien, AT.linien + .25)); if (da <= 0) return;
+if (!s) { var wi = Math.hypot(a.sx - W / 2, a.sy - my) > Math.hypot(b.sx - W / 2, b.sy - my), f0 = wi ? a : b, w = Math.atan2(f0.sy - my, f0.sx - W / 2) * 180 / Math.PI, d = 999, g = 0; [-30, 30, 90, 150, 210, 270].forEach(function (x) { x += AF.neig; var u = Math.abs(((w - x) % 360 + 540) % 360 - 180); if (u < d) { d = u; g = x; } }); s = AUF.st[k] = [wi, Math.cos(g * Math.PI / 180), Math.sin(g * Math.PI / 180), aufZahl(k) * .25]; }
+var f = Math.max(AUF.w, aufZw(AT.linien + s[3], AT.linien + .95 + s[3])), da = Math.max(AUF.w, aufZw(AT.linien, AT.linien + .2)); if (da <= 0) return;
 var i = s[0] ? b : a, o = s[0] ? a : b, L = 123 * AUF.mass, x0 = W / 2 + (i.sx - W / 2) * f, y0 = my + (i.sy - my) * f, x1 = W / 2 + s[1] * L, y1 = my + s[2] * L; x1 += (o.sx - x1) * f; y1 += (o.sy - y1) * f;
 linie(lw, al * da + (AUF.w ? 0 : .13 * Math.sin(Math.PI * f)), x0, y0, (x0 + x1) / 2, (y0 + y1) / 2, x1, y1);
 }
-function aufBild(n) { var v = AT.bilder + Math.min(1, Math.hypot(n.sx - W / 2, n.sy - mitteY()) / (.45 * Math.max(W, H))) * .5 + aufZahl(n.i) * .3; return Math.max(AUF.w, aufAus(), aufZw(v, v + .5)); }
+function aufBild(n) { var v = AT.bilder + Math.min(1, Math.hypot(n.sx - W / 2, n.sy - mitteY()) / (.45 * Math.max(W, H))) * .35 + aufZahl(n.i) * .2; return Math.max(AUF.w, aufAus(), aufZw(v, v + .45)); }
 function aufZeichen() {
-var t = AUF.t, weg = (1 - aufZw(AT.linien + .3, AT.linien + .75)) * (1 - AUF.w); if (weg <= 0 || t <= 0) return;
-var fe = aufZw(AT.etc, AT.etcDa), fl = aufZw(AT.logo, AT.logoDa), fs = aufZw(AT.stern, AT.sternDa), m = AUF.mass, dick = Math.max(1.5, (AF.dick + (AF.stark - AF.dick) * fl) * (1 - aufZw(AT.linien - .05, AT.linien + .7)));
+var t = AUF.t, weg = (1 - aufZw(AT.linien + .2, AT.linien + .55)) * (1 - AUF.w); if (weg <= 0 || t <= 0) return;
+var fl = aufZw(AT.logo, AT.logoDa), fs = aufZw(AT.stern, AT.sternDa), m = AUF.mass, dick = Math.max(1.5, (AF.dick + (AF.stark - AF.dick) * fl) * (1 - aufZw(AT.linien - .05, AT.linien + .5)));
 function zug(P, teil) { var d = dick * Math.min(1, Math.sqrt(teil / .45)); if (teil < .999) { if (teil < .015) return; P = AF.gleich(P, 160).slice(0, Math.max(3, Math.round(160 * teil))); } P = P.map(function (p) { return [p[0], p[1], d]; });    ctx.fill(new Path2D(AF.pfad(P))); }
-ctx.save(); ctx.translate(W / 2, mitteY()); ctx.scale(m, m); ctx.fillStyle = farbe(TINTE, 1); ctx.globalAlpha = weg * Math.min(1, t / .35);
-AF.drei.forEach(function (o, i) { var w = AF.W[i * 2]; ctx.save(); ctx.translate((w.wx - w.ex) * (1 - fe), 0); zug(aufMisch(o[0], o[1], o[2], fl, fs), 1); ctx.restore(); });
-if (fl < 1) AF.W.forEach(function (w, i) {
-if (i === 0 || i === 2 || i === 4) return; var teil = 1, al = 1, dx = w.wx + (w.ex - w.wx) * fe;
-if (i < 5) { var o = AF.drei[i === 1 ? 0 : 1]; teil = 1 - aufZw(AT.logo, AT.logo + .4); dx += (o[1].m[0] - o[0].m[0]) * fl; }
-else { var v = AT.etc + (7 - w.nr) * .045; al = 1 - aufZw(v, v + .36); dx -= 42 * (1 - al); }
-if (teil > 0 && al > 0) { ctx.save(); ctx.translate(dx, 0); ctx.globalAlpha *= al; zug(w.P, teil); ctx.restore(); }
+ctx.save(); ctx.translate(W / 2, mitteY()); ctx.scale(m, m); ctx.fillStyle = farbe(TINTE, 1); ctx.globalAlpha = weg * Math.min(1, t / .2);
+AF.drei.forEach(function (o) { zug(aufMisch(o[0], o[1], o[2], fl, fs), 1); });
+[1, 3].forEach(function (i) {
+var o = AF.drei[(i - 1) / 2], teil = 1 - aufZw(AT.logo, AT.logo + .3); if (teil > 0) { ctx.save(); ctx.translate((o[1].m[0] - o[0].m[0]) * fl, 0); zug(AF.W[i], teil); ctx.restore(); }
 });
 ctx.restore();
 }
