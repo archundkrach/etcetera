@@ -916,6 +916,7 @@ transition: left .35s ease, top .35s ease, width .35s ease, height .35s ease; }
 border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.18), 0 2px 6px rgba(0,0,0,.06); font-size: 14px; line-height: 1.45; opacity: 0; transition: opacity .25s ease; }
 .nacht .etc .etc-rg-karte, .nacht .etc .etc-rg-hinweis { border: 1px solid var(--feldrand); box-shadow: none; }
 .etc .etc-rg-karte.etc-rg-da, .etc .etc-rg-hinweis.etc-rg-da { opacity: 1; }
+.etc .etc-rg.etc-rg-auftakt { visibility: hidden; }
 .etc .etc-rg.etc-rg-weg { opacity: 0; transition: opacity .25s ease; }
 .etc .etc-rg-kopf, .etc .etc-rg-fuss { display: flex; align-items: baseline; gap: 14px; }
 .etc .etc-rg-kopf { color: var(--grau); margin-bottom: 6px; }
@@ -6460,8 +6461,10 @@ clearTimeout(kuerz);
 var k = q('.etc-rg-karte', R.el);
 (function such() {
 if (!R || R.i !== i) return;
+if (s.k === 'start' && !R.auf && wolkeBereit() && W().auftakt) { R.auf = 1; if (W().auftakt(schmal() ? .7 : 1)) R.el.classList.add('etc-rg-auftakt'); }
 var ebene = s.wolke ? wolkeBereit() : !oben();
 var z = s.frei ? null : (ebene ? s.ziel() : null);
+if (ebene) R.el.classList.remove('etc-rg-auftakt');
 var fehlt = !ebene || (!s.frei && (!z || !sicht(z)));
 if (!ebene) { if (s.wolke) hinauf(); else hinab(); if (ne++ < 400) { kuerz = setTimeout(such, 120); return; } }
 if (ne && !s.wolke && s.vor && !nochmal) { nochmal = 1; s.vor(); kuerz = setTimeout(such, 120); return; }
@@ -6560,6 +6563,7 @@ if (!R || ev.etcVor) return;
 var k = ev.key, inK = ev.target && ev.target.closest && ev.target.closest('.etc-rg-karte');
 if (k === 'Tab') { if (!inK) { ev.preventDefault(); var w = q('.etc-rg-weiter', R.el); if (w) w.focus(); } return; }
 ev.stopImmediatePropagation();
+if (R.el.classList.contains('etc-rg-auftakt')) { if (ev.metaKey || ev.ctrlKey || ev.altKey || k === 'Shift') return; ev.preventDefault(); if (W() && W().auftaktWeg) W().auftaktWeg(); if (k === 'Escape') ende(); return; }
 if (k === 'Escape') { ev.preventDefault(); ende(); }
 else if (k === 'ArrowRight' || (k === 'Enter' && !inK)) { ev.preventDefault(); weiter(); }
 else if (k === 'ArrowLeft') { ev.preventDefault(); zurueck(); }
@@ -6644,7 +6648,7 @@ huelle.innerHTML = '<canvas><\/canvas><div class="ew-bau"><\/div><button type="b
 var stil = document.createElement('style');
 stil.textContent = '#etc-wolke{position:fixed;inset:0;z-index:950;font:14px/1.45 "Commissioner Flare",system-ui,sans-serif;color:#000;-webkit-font-smoothing:antialiased;overscroll-behavior:none}'
 + 'html.nacht #etc-wolke{color:#fff}'
-+ '#etc-wolke .ew-auftakt{position:absolute;inset:0;z-index:99;touch-action:none}#etc-wolke.auftakt>*:not(canvas):not(.ew-auftakt){opacity:0!important;transition:none!important}#etc-wolke.auftakt-aus>*:not(canvas):not(.ew-auftakt){animation:ew-auftakt .7s both}@keyframes ew-auftakt{from{opacity:0}}'
++ '#etc-wolke .ew-auftakt{position:absolute;inset:0;z-index:99;touch-action:none}#etc-wolke.auftakt>*:not(canvas):not(.ew-auftakt){opacity:0!important;transition:opacity .3s!important}#etc-wolke.auftakt-aus>*:not(canvas):not(.ew-auftakt){animation:ew-auftakt .7s both}@keyframes ew-auftakt{from{opacity:0}}'
 + '#etc-wolke canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}'
 + '#etc-wolke canvas.zieht{cursor:grabbing}#etc-wolke canvas.zeigt{cursor:pointer}'
 + '#etc-wolke .ew-bau{position:absolute;inset:0;pointer-events:none;overflow:hidden}'
@@ -8180,7 +8184,7 @@ return phase === 'wolke' && !AUF && !bau && !zieht && !flink && sel < 0 && hov <
 }
 function runde() { lauf = requestAnimationFrame(runde); try { if (phase !== 'aus') { var t = performance.now(); if (leerlauf(t) && (halbBild = !halbBild)) return; zeichne(0); } } catch (e) { schluss(); frei(); } }
 
-var AUF = null, AUFTAKT_WAR = 'etc-auftakt-war', AT = { etc: .5, etcDa: 1.2, logo: 1.05, logoDa: 1.9, stern: 1.75, sternDa: 2.5, linien: 2.35, bilder: 2.8, ende: 4.15 };
+var AUF = null, AT = { etc: .5, etcDa: 1.2, logo: 1.05, logoDa: 1.9, stern: 1.75, sternDa: 2.5, linien: 2.35, bilder: 2.8, ende: 4.15 };
 var AF = null;
 function aufForm() {
 var G = Math.PI / 180, R = 50, B = 19.5, n = 81, Z = window.etcZeichenForm, U = Z.v[Z.v.length - 1], NG = Math.atan2(Z.v[0][0] - U[0], U[1] - Z.v[0][1]) / G;
@@ -8210,11 +8214,10 @@ var dx = mi(A.m[0], B.m[0], C.m[0]) - sx / o.length, dy = mi(A.m[1], B.m[1], C.m
 }
 function aufZw(a, b) { var x = kl((AUF.t - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); }
 function aufZahl(k) { var v = Math.sin((k + 1) * 127.1) * 43758.5453; return v - Math.floor(v); }
-function aufSoll() {
-try { if (ruhig || !window.etcZeichenForm || !window.Path2D || localStorage.getItem(AUFTAKT_WAR)) return false; localStorage.setItem(AUFTAKT_WAR, '1'); return localStorage.getItem(AUFTAKT_WAR) === '1'; } catch (e) { return false; }
-}
+function aufKann() { return !ruhig && !!window.etcZeichenForm && !!window.Path2D; }
+function aufAus() { return AUF.t < 0 ? 1 - kl((AUF.t + .5) / .42, 0, 1) * kl((AUF.t + .5) / .42, 0, 1) * (3 - 2 * kl((AUF.t + .5) / .42, 0, 1)) : 0; }
 function aufStart() {
-AF = AF || aufForm(); AUF = { t: 0, weg: 0, da: performance.now(), st: {} };
+AF = AF || aufForm(); AUF = { t: atlasDa ? -.5 : 0, weg: 0, da: performance.now(), st: {} };
 var d = AUF.decke = document.createElement('div'); d.className = 'ew-auftakt'; d.setAttribute('aria-hidden', 'true');
 ['pointerdown', 'wheel', 'touchstart'].forEach(function (t) { d.addEventListener(t, function (ev) { ev.stopPropagation(); if (ev.cancelable) ev.preventDefault(); aufWeg(); }, { passive: false }); });
 ['click', 'pointermove', 'mousemove', 'touchmove', 'touchend', 'dblclick'].forEach(function (t) { d.addEventListener(t, function (ev) { ev.stopPropagation(); }); });
@@ -8234,15 +8237,16 @@ AUF.w = AUF.weg ? sanft(kl((jetzt - AUF.weg) / 380, 0, 1)) : 0; if (AUF.t >= AT.
 hov = -1; AUF.mass = .34 * Math.min(1, W * .6 / (AF.breit * .34));
 }
 function aufLinie(k, lw, al, a, b) {
+if (AUF.t < 0) { linie(lw, al * Math.max(aufAus(), AUF.w), a.sx, a.sy, (a.sx + b.sx) / 2, (a.sy + b.sy) / 2, b.sx, b.sy); return; }
 var s = AUF.st[k], my = mitteY();
 if (!s) { var wi = Math.hypot(a.sx - W / 2, a.sy - my) > Math.hypot(b.sx - W / 2, b.sy - my), f0 = wi ? a : b, w = Math.atan2(f0.sy - my, f0.sx - W / 2) * 180 / Math.PI, d = 999, g = 0; [-30, 30, 90, 150, 210, 270].forEach(function (x) { x += AF.neig; var u = Math.abs(((w - x) % 360 + 540) % 360 - 180); if (u < d) { d = u; g = x; } }); s = AUF.st[k] = [wi, Math.cos(g * Math.PI / 180), Math.sin(g * Math.PI / 180), aufZahl(k) * .35]; }
 var f = Math.max(AUF.w, aufZw(AT.linien + s[3], AT.linien + 1.25 + s[3])), da = Math.max(AUF.w, aufZw(AT.linien, AT.linien + .25)); if (da <= 0) return;
 var i = s[0] ? b : a, o = s[0] ? a : b, L = 123 * AUF.mass, x0 = W / 2 + (i.sx - W / 2) * f, y0 = my + (i.sy - my) * f, x1 = W / 2 + s[1] * L, y1 = my + s[2] * L; x1 += (o.sx - x1) * f; y1 += (o.sy - y1) * f;
 linie(lw, al * da + (AUF.w ? 0 : .13 * Math.sin(Math.PI * f)), x0, y0, (x0 + x1) / 2, (y0 + y1) / 2, x1, y1);
 }
-function aufBild(n) { var v = AT.bilder + Math.min(1, Math.hypot(n.sx - W / 2, n.sy - mitteY()) / (.45 * Math.max(W, H))) * .5 + aufZahl(n.i) * .3; return Math.max(AUF.w, aufZw(v, v + .5)); }
+function aufBild(n) { var v = AT.bilder + Math.min(1, Math.hypot(n.sx - W / 2, n.sy - mitteY()) / (.45 * Math.max(W, H))) * .5 + aufZahl(n.i) * .3; return Math.max(AUF.w, aufAus(), aufZw(v, v + .5)); }
 function aufZeichen() {
-var t = AUF.t, weg = (1 - aufZw(AT.linien + .3, AT.linien + .75)) * (1 - AUF.w); if (weg <= 0) return;
+var t = AUF.t, weg = (1 - aufZw(AT.linien + .3, AT.linien + .75)) * (1 - AUF.w); if (weg <= 0 || t <= 0) return;
 var fe = aufZw(AT.etc, AT.etcDa), fl = aufZw(AT.logo, AT.logoDa), fs = aufZw(AT.stern, AT.sternDa), m = AUF.mass, dick = Math.max(1.5, (AF.dick + (AF.stark - AF.dick) * fl) * (1 - aufZw(AT.linien - .05, AT.linien + .7)));
 function zug(P, teil) { var d = dick * Math.min(1, Math.sqrt(teil / .45)); if (teil < .999) { if (teil < .015) return; P = AF.gleich(P, 160).slice(0, Math.max(3, Math.round(160 * teil))); } P = P.map(function (p) { return [p[0], p[1], d]; });    ctx.fill(new Path2D(AF.pfad(P))); }
 ctx.save(); ctx.translate(W / 2, mitteY()); ctx.scale(m, m); ctx.fillStyle = farbe(TINTE, 1); ctx.globalAlpha = weg * Math.min(1, t / .35);
@@ -8295,7 +8299,7 @@ phase = 'an'; huelle.classList.add('bau'); bauStart(-1, false, zuegig === true);
 fahre(-w0, MX, mitteY());
 if (ob) { ziel.cx = ob.c[0]; ziel.cy = ob.c[1]; ziel.cz = ob.c[2]; ziel.dist = ob.dist; weg = 0; tief = 0; }
 } else { cam.yaw = .4; cam.dist = 2600; if (aus) auswahlLage(); uebersicht(); for (var kz in ziel) if (typeof ziel[kz] === 'number') cam[kz] = ziel[kz]; phase = 'wolke'; seiteRuht(true); }
-if (AUF) aufEnde(); if (!vonDerSeite && phase === 'wolke' && !aus && aufSoll()) { aufStart(); requestAnimationFrame(frei); }
+if (AUF) aufEnde();
 if (vonDerSeite) zeichen(1); else { var az = api(); if (az && !az.welten && az.zeichen) az.zeichen(1, 1); }
 zeichne(1);
 if (vonDerSeite) frei(); else { var fw = performance.now(); (function warte() { if (atlasDa) requestAnimationFrame(function () { zeichne(1); requestAnimationFrame(function () { requestAnimationFrame(frei); }); }); else if (phase === 'aus' || performance.now() - fw > 2500) frei(); else requestAnimationFrame(warte); })(); }
@@ -8604,6 +8608,8 @@ sammle: function () { if (phase !== 'wolke' || sel < 0 || ges[sel]) return null;
 los: function () { if (phase === 'wolke' && sel >= 0) abwahl(); },
 ganz: function (f) { if (phase === 'wolke') { if (sel >= 0) abwahl(); ganz(); if (f) ziel.dist *= f; regung(); } },
 unten: function (px) { px = Math.max(0, px || 0); if (px === DECKT) return; DECKT = px; if (phase === 'aus') decktIst = px; else regung(); },
+auftakt: function (f) { if (AUF || phase !== 'wolke' || !aufKann()) return false; if (sel >= 0) abwahl(); ganz(); if (f) ziel.dist *= f; aufStart(); return true; },
+auftaktWeg: function () { if (AUF) aufWeg(); },
 dreh: function (d) { if (phase === 'wolke') { ziel.yaw += d; regung(); } },
 abstand: function (f) { if (phase === 'wolke' && sel < 0) { ziel.dist = weit() * f; regung(); } },
 oeffne: function () { if (phase === 'wolke' && sel >= 0) langAuf(sel); },
