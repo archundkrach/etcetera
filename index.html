@@ -8180,7 +8180,7 @@ return phase === 'wolke' && !AUF && !bau && !zieht && !flink && sel < 0 && hov <
 }
 function runde() { lauf = requestAnimationFrame(runde); try { if (phase !== 'aus') { var t = performance.now(); if (leerlauf(t) && (halbBild = !halbBild)) return; zeichne(0); } } catch (e) { schluss(); frei(); } }
 
-var AUF = null, AUFTAKT_WAR = 'etc-auftakt-war', AT = { etc: .85, etcDa: 1.6, logo: 1.95, logoDa: 2.75, stern: 3.05, sternDa: 3.7, linien: 3.78, bilder: 4.6, ende: 6 };
+var AUF = null, AUFTAKT_WAR = 'etc-auftakt-war', AT = { etc: .5, etcDa: 1.2, logo: 1.05, logoDa: 1.9, stern: 1.75, sternDa: 2.5, linien: 2.35, bilder: 2.8, ende: 4.15 };
 var AF = null;
 function aufForm() {
 var G = Math.PI / 180, R = 50, B = 19.5, n = 81, Z = window.etcZeichenForm, U = Z.v[Z.v.length - 1], NG = Math.atan2(Z.v[0][0] - U[0], U[1] - Z.v[0][1]) / G;
@@ -8203,11 +8203,12 @@ function strahl(w) { return gleich([[-Math.cos(w * G) * 123, -Math.sin(w * G) * 
 return { W: W, breit: breit, dick: B, gleich: gleich, pfad: Z.pfad, stark: B, neig: NG,
 drei: [[form(W[0].P, -90, W[0].ex), form(gleich(Z.r, n), -150), form(strahl(NG + 30), NG - 330)], [form(W[2].P, 90, W[2].ex), form(gleich(Z.v, n), 90), form(strahl(NG + 90), 90)], [form(W[4].P, -135, W[4].ex), form(gleich(Z.a, n), -380), form(strahl(NG - 30), NG - 390)]] };
 }
-function aufMisch(A, B, f) {
-var x = 0, y = 0, o = [[0, 0]], l = A.l + (B.l - A.l) * f, sx = 0, sy = 0, i; for (i = 0; i < A.w.length; i++) { var w = A.w[i] + (B.w[i] - A.w[i]) * f; x += Math.cos(w) * l; y += Math.sin(w) * l; o.push([x, y]); sx += x; sy += y; }
-var dx = A.m[0] + (B.m[0] - A.m[0]) * f - sx / o.length, dy = A.m[1] + (B.m[1] - A.m[1]) * f - sy / o.length; o.forEach(function (p) { p[0] += dx; p[1] += dy; }); return o;
+function aufMisch(A, B, C, f, g) {
+function mi(a, b, c) { a += (b - a) * f; return a + (c - a) * g; }
+var x = 0, y = 0, o = [[0, 0]], l = mi(A.l, B.l, C.l), sx = 0, sy = 0, i; for (i = 0; i < A.w.length; i++) { var w = mi(A.w[i], B.w[i], C.w[i]); x += Math.cos(w) * l; y += Math.sin(w) * l; o.push([x, y]); sx += x; sy += y; }
+var dx = mi(A.m[0], B.m[0], C.m[0]) - sx / o.length, dy = mi(A.m[1], B.m[1], C.m[1]) - sy / o.length; o.forEach(function (p) { p[0] += dx; p[1] += dy; }); return o;
 }
-function aufZw(a, b) { return sanft(kl((AUF.t - a) / (b - a), 0, 1)); }
+function aufZw(a, b) { var x = kl((AUF.t - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); }
 function aufZahl(k) { var v = Math.sin((k + 1) * 127.1) * 43758.5453; return v - Math.floor(v); }
 function aufSoll() {
 try { if (ruhig || !window.etcZeichenForm || !window.Path2D || localStorage.getItem(AUFTAKT_WAR)) return false; localStorage.setItem(AUFTAKT_WAR, '1'); return localStorage.getItem(AUFTAKT_WAR) === '1'; } catch (e) { return false; }
@@ -8243,14 +8244,14 @@ function aufBild(n) { var v = AT.bilder + Math.min(1, Math.hypot(n.sx - W / 2, n
 function aufZeichen() {
 var t = AUF.t, weg = (1 - aufZw(AT.linien + .3, AT.linien + .75)) * (1 - AUF.w); if (weg <= 0) return;
 var fe = aufZw(AT.etc, AT.etcDa), fl = aufZw(AT.logo, AT.logoDa), fs = aufZw(AT.stern, AT.sternDa), m = AUF.mass, dick = Math.max(1.5, (AF.dick + (AF.stark - AF.dick) * fl) * (1 - aufZw(AT.linien - .05, AT.linien + .7)));
-function zug(P, teil) { if (teil < .999) { if (teil < .02) return; P = AF.gleich(P, 160).slice(0, Math.max(3, Math.round(160 * teil))); } P = P.map(function (p) { return [p[0], p[1], dick]; }); ctx.fill(new Path2D(AF.pfad(P))); }
+function zug(P, teil) { var d = dick * Math.min(1, Math.sqrt(teil / .45)); if (teil < .999) { if (teil < .015) return; P = AF.gleich(P, 160).slice(0, Math.max(3, Math.round(160 * teil))); } P = P.map(function (p) { return [p[0], p[1], d]; });    ctx.fill(new Path2D(AF.pfad(P))); }
 ctx.save(); ctx.translate(W / 2, mitteY()); ctx.scale(m, m); ctx.fillStyle = farbe(TINTE, 1); ctx.globalAlpha = weg * Math.min(1, t / .35);
-AF.drei.forEach(function (o, i) { var w = AF.W[i * 2]; ctx.save(); ctx.translate((w.wx - w.ex) * (1 - fe), 0); zug(fs > 0 ? aufMisch(o[1], o[2], fs) : aufMisch(o[0], o[1], fl), 1); ctx.restore(); });
+AF.drei.forEach(function (o, i) { var w = AF.W[i * 2]; ctx.save(); ctx.translate((w.wx - w.ex) * (1 - fe), 0); zug(aufMisch(o[0], o[1], o[2], fl, fs), 1); ctx.restore(); });
 if (fl < 1) AF.W.forEach(function (w, i) {
-if (i === 0 || i === 2 || i === 4) return; var teil, dx = w.wx + (w.ex - w.wx) * fe;
+if (i === 0 || i === 2 || i === 4) return; var teil = 1, al = 1, dx = w.wx + (w.ex - w.wx) * fe;
 if (i < 5) { var o = AF.drei[i === 1 ? 0 : 1]; teil = 1 - aufZw(AT.logo, AT.logo + .4); dx += (o[1].m[0] - o[0].m[0]) * fl; }
-else { var v = AT.etc + (7 - w.nr) * .07; teil = 1 - aufZw(v, v + .42); }
-if (teil > 0) { ctx.save(); ctx.translate(dx, 0); ctx.globalAlpha *= sanft(kl((teil - .12) / .4, 0, 1)); zug(w.P, teil); ctx.restore(); }
+else { var v = AT.etc + (7 - w.nr) * .045; al = 1 - aufZw(v, v + .36); dx -= 42 * (1 - al); }
+if (teil > 0 && al > 0) { ctx.save(); ctx.translate(dx, 0); ctx.globalAlpha *= al; zug(w.P, teil); ctx.restore(); }
 });
 ctx.restore();
 }
