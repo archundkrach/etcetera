@@ -836,6 +836,8 @@ background: linear-gradient(var(--linie), var(--linie)) 0 calc(var(--kh) - 1px) 
 }
 .etc .etc-welt-knopf svg { display: block; width: 100%; height: 100%; flex: 0 0 auto; }
 .etc .etc-welt-knopf { position: relative; }
+html.etc-wechselt body .etc .etc-kopf .etc-welt-knopf, html.etc-wechselt body #etc-wolke .ew-welt { border-color: currentColor !important; transition: border-color .12s, opacity .2s !important; }
+html.etc-wechselt-aus body .etc .etc-kopf .etc-welt-knopf, html.etc-wechselt-aus body #etc-wolke .ew-welt { transition: border-color .6s, opacity .2s !important; }
 .etc-z, .etc-z span { position: absolute; inset: 0; pointer-events: none; }
 .etc-z span { will-change: transform, opacity; }
 .etc-z svg { display: block; width: 100%; height: 100%; overflow: visible; }

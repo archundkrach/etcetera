@@ -860,6 +860,8 @@ background: linear-gradient(var(--linie), var(--linie)) 0 calc(var(--kh) - 1px) 
 }
 .etc .etc-welt-knopf svg { display: block; width: 100%; height: 100%; flex: 0 0 auto; }
 .etc .etc-welt-knopf { position: relative; }
+html.etc-wechselt body .etc .etc-kopf .etc-welt-knopf, html.etc-wechselt body #etc-wolke .ew-welt { border-color: currentColor !important; transition: border-color .12s, opacity .2s !important; }
+html.etc-wechselt-aus body .etc .etc-kopf .etc-welt-knopf, html.etc-wechselt-aus body #etc-wolke .ew-welt { transition: border-color .6s, opacity .2s !important; }
 .etc-z, .etc-z span { position: absolute; inset: 0; pointer-events: none; }
 .etc-z span { will-change: transform, opacity; }
 .etc-z svg { display: block; width: 100%; height: 100%; overflow: visible; }
@@ -2124,7 +2126,7 @@ d += 'M' + r(a[0] - nx * a[2]) + ' ' + r(a[1] - ny * a[2]) + 'L' + r(b[0] - nx *
 }
 return d;
 }
-var zBild = ZEICHEN && zLagen(ZEICHEN), zKnoepfe = [], zHuellen = [], zStand = [1, 0], zLauf = null, zeichenZiel = 0, zeichenSicher = 0;
+var zBild = ZEICHEN && zLagen(ZEICHEN), zKnoepfe = [], zStand = [1, 0], zLauf = null, zeichenZiel = 0, zeichenSicher = 0;
 function zSetze(u, w) {
 var l = zBild.lage(u, w); zStand = [u, w];
 zKnoepfe.forEach(function (k) { for (var n in k) { k[n].style.transform = zBild.css(l[n]); k[n].style.opacity = l[n][8]; } });
@@ -2133,12 +2135,13 @@ function zBaue(knopf) {
 if (!zBild) return; var k = {}, h = el('span', 'etc-z'), n; h.setAttribute('aria-hidden', 'true');
 for (n in zBild.formen) { if (/^k[0-7]$/.test(n)) continue;
 k[n] = el('span'); k[n].innerHTML = '<svg viewBox="' + [-ZKANTE / 2, -ZKANTE / 2, ZKANTE, ZKANTE].join(' ') + '"><path fill="currentColor" d="' + zPfad(zBild.formen[n]) + '"/></svg>'; h.appendChild(k[n]); }
-knopf.textContent = ''; knopf.appendChild(h); zHuellen.push(h); zKnoepfe.push(k); zSetze(zStand[0], zStand[1]);
+knopf.textContent = ''; knopf.appendChild(h); zKnoepfe.push(k); zSetze(zStand[0], zStand[1]);
 }
 weltKnopf.etcZeichne = zBaue;
-function pochen() {
-if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-zHuellen.forEach(function (h) { if (h.animate) h.animate([{ transform: 'scale(1)' }, { transform: 'scale(.78)', offset: .22, easing: 'ease-out' }, { transform: 'scale(1.24)', offset: .55, easing: 'ease-in-out' }, { transform: 'scale(1)' }], { duration: 420, easing: 'ease-out' }); });
+var randUhr = 0;
+function randDunkel() {
+var H = document.documentElement.classList; clearTimeout(randUhr); H.remove('etc-wechselt-aus'); H.add('etc-wechselt');
+randUhr = setTimeout(function () { H.remove('etc-wechselt'); H.add('etc-wechselt-aus'); randUhr = setTimeout(function () { H.remove('etc-wechselt-aus'); }, 650); }, 800);
 }
 function zeichenNach(ziel, ohneTab, ms) {
 if (zLauf && ziel === zeichenZiel && ms !== 1) return;
@@ -2181,7 +2184,7 @@ weltKnopf.hidden = !zeichenDa;
 kopf.appendChild(weltKnopf);
 if (zeichenDa) kopf.classList.add('etc-mit-zeichen');
 var zDrueber = false, zKlickOrt = null;
-document.addEventListener('click', function (ev) { if (ev.target.closest && ev.target.closest('.etc-welt-knopf, .ew-welt')) { zKlickOrt = [ev.clientX, ev.clientY]; weltKnopf.etcRuht = true; zDrueber = false; pochen(); } }, true);
+document.addEventListener('click', function (ev) { if (ev.target.closest && ev.target.closest('.etc-welt-knopf, .ew-welt')) { zKlickOrt = [ev.clientX, ev.clientY]; weltKnopf.etcRuht = true; zDrueber = false; randDunkel(); } }, true);
 document.addEventListener('mousemove', function (ev) { if (zKlickOrt && Math.hypot(ev.clientX - zKlickOrt[0], ev.clientY - zKlickOrt[1]) > 24) { zKlickOrt = null; weltKnopf.etcRuht = false; } }, { capture: true, passive: true });
 if (window.matchMedia && matchMedia('(hover: hover)').matches) {
 weltKnopf.addEventListener('mouseenter', function (ev) { if (!weltKnopf.etcRuht && zeichenZiel === 0) { zDrueber = true; zeichenNach(1, true); } });
