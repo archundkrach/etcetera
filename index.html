@@ -8792,8 +8792,8 @@ var KI = 'https://etcetera-fragen.etcetera-fragen.workers.dev/', kiDa = false, k
 function kiZeig(an) {
 an = an && !!schl();
 if (window.etcFragenAn) { window.etcFragenAn(an); return; } if (!an || kiDa) return; kiDa = true;
-kiCode(); window.etcFragen = { dienst: KI, code: kiCode, eigen: function () { return !!(darf() && schl()); } }; var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'fragen.css?v=9d111c99';
-l.onload = function () { var s = document.createElement('script'); s.src = 'fragen.js?v=9d111c99'; document.body.appendChild(s); }; document.head.appendChild(l);
+kiCode(); window.etcFragen = { dienst: KI, code: kiCode, eigen: function () { return !!(darf() && schl()); } }; var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'fragen.css?v=1a464a24';
+l.onload = function () { var s = document.createElement('script'); s.src = 'fragen.js?v=1a464a24'; document.body.appendChild(s); }; document.head.appendChild(l);
 }
 var kiMerk = null;
 function kiHol() { return fetch(darf() ? APIJ + '/contents/fragen-schalter.txt' : API + '/contents/fragen-mitglied.txt', { cache: 'no-store', headers: { Authorization: 'Bearer ' + schl(), Accept: 'application/vnd.github.raw' } }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (c) { return c.trim(); }); }
@@ -8808,7 +8808,7 @@ function kiAlte() { try { var l = JSON.parse(localStorage.getItem('etc-fragen-al
 function kiAlleWeg() { try { localStorage.removeItem('etc-fragen-alt'); } catch (e) {} kiUi(); }
 var kiAuf = '', kiO = null;
 function kiZeile(links, text, recht, tat, wert, folge) {
-var p = el('p', 'etc-pr-z etc-pr-zeig' + (folge ? ' etc-alt-folge' : '')), s = el('button', 'etc-ti', text); s.type = 'button'; p.setAttribute('data-alt', tat); p.setAttribute('data-t', wert); s.title = tat === 'auf' ? 'antwort öffnen' : 'danach suchen';
+var p = el('p', 'etc-pr-z etc-pr-zeig' + (folge ? ' etc-alt-folge' : '')), s = el('button', 'etc-ti', text); s.type = 'button'; p.setAttribute('data-alt', tat); p.setAttribute('data-t', wert); s.title = tat === 'auf' ? 'antwort öffnen' : tat === 'frag' ? 'antwort zeigen' : 'danach suchen';
 p.append(el('span', 'etc-nr', links), s); if (recht) p.append(recht); return p;
 }
 function kiListen() {
@@ -8819,8 +8819,8 @@ var tat = el('span', 'etc-pr-tat'), v = el('button', '', '×'); v.type = 'button
 A.push(kiZeile(kiTag(new Date(x.t).toISOString()), x.f, tat, 'auf', x.t, i)); }); });
 var themen = (o.aktuell || []).slice(0, 6).map(function (x) { return x[0]; }).join(', ');
 return [['antworten', A, 'Nur in diesem Browser gespeichert.'],
-['zuletzt gefragt', (o.letzte || []).slice(0, 12).map(function (x) { return kiZeile(kiTag(x[0]), x[1], x[3] ? null : el('span', 'etc-pr-tat etc-grau', 'nichts da'), 'such', x[1]); }),
-[o.fragen ? 'Heute ' + (o.fragen === 1 ? 'eine Frage' : o.fragen + ' Fragen') + '.' : '', themen ? 'In den letzten zwei Wochen vor allem: ' + themen + '.' : ''].filter(Boolean).join(' ')],
+['zuletzt gefragt', (o.letzte || []).slice(0, 12).map(function (x) { return kiZeile(kiTag(x[0]), x[1], x[3] ? null : el('span', 'etc-pr-tat etc-grau', 'nichts da'), 'frag', x[1]); }),
+['Liegt eine Antwort nicht in diesem Browser, wird neu gefragt.', o.fragen ? 'Heute ' + (o.fragen === 1 ? 'eine Frage' : o.fragen + ' Fragen') + '.' : '', themen ? 'In den letzten zwei Wochen vor allem: ' + themen + '.' : ''].filter(Boolean).join(' ')],
 ['nicht gefunden', (o.luecken || []).slice(0, 12).map(function (x) { return kiZeile(x[1] + ' mal', x[0], null, 'such', x[0]); }), 'Danach wurde gefragt, im Fundus fand sich nichts.']]
 .filter(function (x, i) { return x[1].length && (!i || darf()); });
 }
@@ -8841,6 +8841,7 @@ document.addEventListener('click', function (ev) {
 var b = ev.target && ev.target.closest && ev.target.closest('[data-alt]'); if (!b) return; ev.preventDefault(); ev.stopPropagation(); var w = b.getAttribute('data-alt'), t = b.getAttribute('data-t');
 if (w === 'klapp') { var n = b.getAttribute('data-l'); kiAuf = kiAuf === n ? '' : n; kiUi(); }
 else if (w === 'auf') { if (window.etcFragen && etcFragen.oeffne) etcFragen.oeffne(+t); }
+else if (w === 'frag') { if (!(window.etcFragen && etcFragen.stelle && etcFragen.stelle(t)) && window.etcSeite && etcSeite.wort) etcSeite.wort(t); }
 else if (w === 'such') { if (window.etcSeite && etcSeite.wort) etcSeite.wort(t); }
 else if (w === 'weg') { try { localStorage.setItem('etc-fragen-alt', JSON.stringify(kiAlte().filter(function (x) { return x.t !== +t; }))); } catch (e) {} kiUi(); }
 else if (w === 'alle') { if (b.classList.contains('etc-frage')) kiAlleWeg(); else { b.classList.add('etc-frage'); b.textContent = 'wirklich alle löschen?'; setTimeout(function () { b.classList.remove('etc-frage'); b.textContent = 'alle löschen'; }, 4000); } }

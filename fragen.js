@@ -266,6 +266,10 @@ if (S.auswahl() && window.etcAuswahl && window.etcAuswahl.leer) window.etcAuswah
 schreib(gemerkt().filter(function (y) { return y.f !== x.f || y.aus; }).concat([{ f: x.f, aus: '', nach: x.nach, kette: x.kette, bild: (x.bild || []).filter(function (y) { return D[y[0]]; }), themen: x.themen, v: v, n: x.n.filter(function (a) { return D[a]; }).map(function (a) { return D[a].id; }), art: x.art, gut: gut, raus: x.raus, anzahl: x.anzahl }]));
 window.etcSeite.wort(x.f); feld.value = getippt = wert = x.f; ausMerk(x.f);
 };
+window.etcFragen.stelle = function (f) {
+if (!S || !an) return false; f = f.trim(); var x = lang().filter(function (y) { return y.f.toLowerCase() === f.toLowerCase(); }).pop(); if (x) { window.etcFragen.oeffne(x.t); return true; }
+if (S.auswahl() && window.etcAuswahl && window.etcAuswahl.leer) window.etcAuswahl.leer(); letzte = null; window.etcFrage(f); return true;
+};
 function merkOffen(b) { schreib(gemerkt().map(function (x) { if (x.f === b.f && (x.aus || '') === b.aus) x.offen = true; return x; })); }
 function ausMerk(f, gefragt) {
 var m = gemerkt().filter(function (x) { return x.f === f && (x.aus || '') === wahl(); })[0]; if (!m || !an || gefragt && haengt(f) && m.nach !== (letzte ? letzte.frage : '')) return false; var D = {}; eintraege().forEach(function (e) { D[e.id] = e; });
