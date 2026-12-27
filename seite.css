@@ -890,6 +890,9 @@ transition: left .35s ease, top .35s ease, width .35s ease, height .35s ease; }
 border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.18), 0 2px 6px rgba(0,0,0,.06); font-size: 14px; line-height: 1.45; opacity: 0; transition: opacity .25s ease; }
 .nacht .etc .etc-rg-karte, .nacht .etc .etc-rg-hinweis { border: 1px solid var(--feldrand); box-shadow: none; }
 .etc .etc-rg-karte.etc-rg-da, .etc .etc-rg-hinweis.etc-rg-da { opacity: 1; }
+.etc .etc-rg-blende ~ .etc-rg-dunkel, .etc .etc-rg-blende ~ .etc-rg-karte { visibility: hidden; }
+.etc .etc-rg-blende { position: fixed; inset: 0; z-index: 3999; background: var(--grund); animation: etc-rg-blende .16s ease both; }
+@keyframes etc-rg-blende { from { opacity: 0; } }
 .etc .etc-rg.etc-rg-auftakt { visibility: hidden; }
 .etc .etc-rg.etc-rg-weg { opacity: 0; transition: opacity .25s ease; }
 .etc .etc-rg-kopf, .etc .etc-rg-fuss { display: flex; align-items: baseline; gap: 14px; }
