@@ -4441,7 +4441,7 @@ var dz = hatWolke && !ev.ctrlKey ? ev.deltaY : -ev.deltaY;
 var nz = Math.min(8, Math.max(Math.min(0.15, zFit * .4), z * Math.exp(Math.max(-120, Math.min(120, dz)) * 0.003)));
 ox = mx - (mx - ox) * nz / z; oy = my - (my - oy) * nz / z; z = nz;
 }, { passive: false });
-window.addEventListener('resize', function () { if (document.body.contains(box)) groesse(); });
+window.addEventListener('resize', function neu() { if (box._weg) { window.removeEventListener('resize', neu); return; } if (document.body.contains(box)) groesse(); });
 if (window.ResizeObserver) new ResizeObserver(function (e, o) { if (box._weg) { o.disconnect(); return; } if (document.body.contains(box)) groesse(); }).observe(host);
 var vorRest = 260;
 var lagerK = (function () { var h = 0, t = N.map(function (n) { return n.id; }).join(',') + '|' + E.length + '|' + Math.round(Math.min(2.4, Math.max(.55, (host.clientHeight || 1) / (host.clientWidth || 1))) * 10);
@@ -4687,7 +4687,7 @@ if (ob < 0) tafelEl.scrollTop = Math.max(0, tafelEl.scrollTop + ob);
 aktualisiere();
 adresseWeg(id);
 }
-function adresseWeg(id) {
+function adresseWeg(id) { if (!id && location.hash.indexOf('#ordner:') === 0) return;
 if (window.history && history.replaceState && (id ? ADR[id] && location.hash === '#' + ADR[id] : location.hash)) history.replaceState(null, '', location.pathname + location.search);
 }
 function nimmBild(bid) {
@@ -4840,22 +4840,24 @@ var hz = t.closest('.etc-herz'); if (hz) { hz.classList.toggle('etc-herz-auf', h
 var zuK = t.closest('.etc-karte-zu');
 if (zuK && zuK !== tleer) {
 var a = zuK.closest('[data-karte]'), id = a.getAttribute('data-karte');
-tafelEl.removeChild(a); aufTafel = aufTafel.filter(function (x) { return x !== id; }); aktualisiere(); return;
+tafelEl.removeChild(a); aufTafel = aufTafel.filter(function (x) { return x !== id; }); aktualisiere(); adresseWeg(id); return;
 }
 var l = t.closest('a[data-ziel]');
 if (l) { ev.preventDefault(); tafel(l.getAttribute('data-ziel')); if (ansicht === 'tafel') markiereListe(); else zurZeile(l.getAttribute('data-ziel'), true); }
 });
-function sammlungLeeren() { leerFrageZu(); tafelEl.innerHTML = ''; aufTafel = []; aktualisiere(); adresseWeg(null); }
+function sammlungLeeren() { ordnerLegt++; leerFrageZu();    tafelEl.innerHTML = ''; aufTafel = []; aktualisiere(); adresseWeg(null); }
 function sammlungStand() {
-var a = function (id) { return ADR[id] || id; };
-return { d: Array.prototype.map.call(tafelEl.querySelectorAll('.etc-karte[data-karte]'), function (k) { return a(k.getAttribute('data-karte')); }), n: aufTafel.map(a) };
+var a = function (id) { return ADR[id] || id; }, teile = {};
+Array.prototype.forEach.call(tafelEl.querySelectorAll('.etc-karte[data-karte]'), function (c) { var id = c.getAttribute('data-karte'), li = EIN[id] && EIN[id].li;
+if (c.classList.contains('etc-ohne-text') || (li && li.querySelectorAll('.etc-auf .etc-bilder figure').length !== c.querySelectorAll('.etc-bilder figure').length)) teile[a(id)] = rueckKarte(c); });
+return { d: Array.prototype.map.call(tafelEl.querySelectorAll('.etc-karte[data-karte]'), function (k) { return a(k.getAttribute('data-karte')); }), n: aufTafel.map(a), k: teile };
 }
-function sammlungHolen(st) {
+function sammlungHolen(st, vorn) {
 if (!st || !Array.isArray(st.d)) return 0;
 var nimm = function (adr) { var id = ordnerId(adr); id = id && wer(id); return id && EIN[id] && themaVon(id) ? id : null; }, neu = [];
 st.d.forEach(function (adr) {
 var id = nimm(adr); if (!id || aufTafel.indexOf(id) >= 0 || neu.indexOf(id) >= 0) return;
-var da = karte(id); if (!da) return;
+var da = st.k && st.k[adr] ? rueckKarteBau(id, st.k[adr]) : karte(id); if (!da) return;
 var leer = tafelEl.querySelector('.etc-tafel-leer'); if (leer) tafelEl.removeChild(leer);
 if (neuMehr && neuMehr.parentNode === tafelEl) tafelEl.insertBefore(da, neuMehr); else tafelEl.appendChild(da);
 neu.push(id);
@@ -4863,18 +4865,20 @@ neu.push(id);
 if (!neu.length) return 0;
 var reihe = []; (st.n || []).forEach(function (adr) { var id = nimm(adr); if (id && neu.indexOf(id) >= 0 && reihe.indexOf(id) < 0) reihe.push(id); });
 neu.forEach(function (id) { if (reihe.indexOf(id) < 0) reihe.push(id); });
-aufTafel = aufTafel.concat(reihe); tafelEl.scrollTop = 0; aktualisiere();
+aufTafel = vorn ? reihe.concat(aufTafel) : aufTafel.concat(reihe); tafelEl.scrollTop = 0; aktualisiere();
 return reihe.length;
 }
-var SAM = 'etc-sammlung-liegt', samZeit = 0;
-function angemeldet() { try { return !!localStorage.getItem('etc-schluessel') && localStorage.getItem('etc-stand-ohne') !== '1'; } catch (e) { return false; } }
+var SAM = 'etc-sammlung-liegt', samZeit = 0, samB = null;
 function sammlungMerken() {
-clearTimeout(samZeit);
-samZeit = setTimeout(function () {
-if (window.etcRundgang && etcRundgang.laeuft()) return;
-try { if (!angemeldet() && aufTafel.length) localStorage.setItem(SAM, JSON.stringify(sammlungStand())); else localStorage.removeItem(SAM); } catch (e) {}
-}, 300);
+clearTimeout(samZeit); samZeit = setTimeout(sammlungSichern, 300);
 }
+function sammlungSichern() {
+clearTimeout(samZeit); samZeit = 0;
+if (window.etcRundgang && etcRundgang.laeuft()) return;
+try { if (aufTafel.length || samB) { var st = sammlungStand(); if (samB) st.b = samB; localStorage.setItem(SAM, JSON.stringify(st)); } else localStorage.removeItem(SAM); } catch (e) {}
+}
+function samBasis(l) { if (l !== undefined) { samB = l; sammlungMerken(); } return samB; }
+window.addEventListener('pagehide', function () { if (samZeit) sammlungSichern(); });
 var leerFrage = el('span', 'etc-leer-frage'); leerFrage.hidden = true; leerFrage.setAttribute('role', 'group');
 var leerText = el('span', 'etc-leer-frage-text'), leerJa = el('button', 'etc-leeren etc-leer-ja', 'leeren'), leerNein = el('button', 'etc-leeren', 'nein');
 leerJa.type = leerNein.type = 'button'; leerFrage.appendChild(leerText); leerFrage.appendChild(leerJa); leerFrage.appendChild(leerNein);
@@ -4940,7 +4944,7 @@ if (neu !== roh) try { localStorage.setItem(ORDNER, neu); } catch (x) {}
 return o;
 } catch (e) { return []; }
 }
-function ordnerSchreiben(o) { o = ordnerNorm(o); try { localStorage.setItem(ORDNER, JSON.stringify(o)); ordnerMerk = null; } catch (e) { ordnerMerk = o; } herzStand(); rueckMerke(); }
+function ordnerSchreiben(o) { o = ordnerNorm(o); try { localStorage.setItem(ORDNER, JSON.stringify(o)); ordnerMerk = null; } catch (e) { ordnerMerk = o; ordnerMeldung = 'Dieser Browser speichert gerade nicht. Deine Mappen halten nur, bis du das Fenster schließt.'; } herzStand(); rueckMerke(); }
 function ordnerM(f) { return f.s[1] ? f.s[1].e : []; }
 function istHerz(f) { return f.i === 'herz'; }
 function herzMappe(o) { for (var i = 0; i < o.length; i++) if (istHerz(o[i])) return o[i]; return null; }
@@ -4956,7 +4960,7 @@ function herzSchalte(id) {
 var o = ordnerLesen(), f = herzMappe(o), e, drin = null;
 if (!f) { var n = 'Herzen', i = 2; while (ordnerMit(o, n)) n = 'Herzen ' + i++; f = { n: n, i: 'herz', s: [{ t: '', e: [] }] }; o.unshift(f); }
 e = ordnerE(f); e.forEach(function (a) { if (ordnerId(a) === id) drin = a; });
-if (drin !== null) e.splice(e.indexOf(drin), 1); else { e.unshift(ADR[id] || id); ordnerZeitSetze(f.n); }
+if (drin !== null) { e.splice(e.indexOf(drin), 1); if (f.s[1]) f.s[1].e = f.s[1].e.filter(function (a) { return ordnerId(a) !== id; }); } else { e.unshift(ADR[id] || id); ordnerZeitSetze(f.n); }
 if (!e.length && !ordnerM(f).length && ordnerAuf !== f.n) o.splice(o.indexOf(f), 1);
 ordnerSchreiben(o);
 if (ansicht === 'ordner' && !ablage) ordnerNeu();
@@ -5285,7 +5289,7 @@ function ordnerIds(f) { var ids = []; ordnerE(f).forEach(function (a) { var id =
 function ordnerAlleDrin(f) { var ids = ordnerIds(f); return ids.length > 0 && ids.every(function (id) { return aufTafel.indexOf(wer(id)) >= 0; }); }
 var ordnerLegt = 0;
 function ordnerAlleLegen(ids) {
-var i = 0, lauf = ++ordnerLegt;
+var i = 0, lauf = ++ordnerLegt; ids = ids.slice().reverse();
 (function schub() {
 if (lauf !== ordnerLegt) return;
 var t0 = Date.now(), n = 0;
@@ -5443,7 +5447,7 @@ try { name = ordnerName(decodeURIComponent(roh[1] || '')); } catch (e) { name = 
 var neu = [];
 roh.slice(2, 62).forEach(function (teil) {
 var p = teil.indexOf(':'); if (p < 0) return;
-teil.slice(p + 1).split(',').slice(0, 400).forEach(function (a) { try { a = decodeURIComponent(a); } catch (x) { return; } if (ordnerId(a) && neu.indexOf(a) < 0) neu.push(a); });
+teil.slice(p + 1).split(',').slice(0, 5000).forEach(function (a) { try { a = decodeURIComponent(a); } catch (x) { return; } if (ordnerId(a) && neu.indexOf(a) < 0) neu.push(a); });
 });
 if (window.history && history.replaceState) history.replaceState(null, '', location.pathname + location.search);
 if (!name || !neu.length) { ordnerMeldung = name ? 'Diese Mappe ist leer.' : 'Mappe nicht gefunden.'; return null; }
@@ -5548,7 +5552,7 @@ return d && d.url.length > 100 ? d : null;
 }
 var ARTNAME = { texte: 'text', wissen: 'wissen', referenzen: 'referenz', bauwerke: 'bauwerk', weiteres: 'weiteres', 'büros': 'büro', literatur: 'literatur', personen: 'person', bewegungen: 'bewegung', ressourcen: 'ressource', werkzeuge: 'werkzeug', orte: 'ort', bilder: 'bild', projekt: 'projekt', 'pr-projekte': 'projekt', 'pr-bilder': 'bild' };
 function eintrag(k) {
-var id = k.getAttribute('data-karte'), th = themaVon(id);
+var id = k.getAttribute('data-karte'), th = themaVon(id) || '';
 var meta = txt(k.querySelector('.etc-typ')).split(' · ');
 var tags = '', dts = k.querySelectorAll('.etc-dl dt');
 var autor = '', buero = '', ort = '';
@@ -5627,7 +5631,7 @@ var liste = aufTafel.map(function (id) { return tafelEl.querySelector('[data-kar
 loecher(); schrift(9.5);
 var y = 1.4 * CM + 9.5 * 0.8, dlh = Math.max(0.36 * CM, Math.min(LH, (PH - 3 * CM - y) / Math.max(1, liste.length)));
 liste.forEach(function (e) {
-if (y > PH - 3 * CM) return;
+if (y > PH - 3 * CM) { schrift(9.5); doc.text('et cetera', X1, FUSS); doc.addPage(); loecher(); schrift(9.5); y = 1.4 * CM + 9.5 * 0.8; }
 zeile(passe(e.titel, X2 - X1 - 10), X1, y);
 zeile(passe(e.nr, X3 - X2 - 8), X2, y);
 zeile(passe(drittes(e), PW - X3 - 1.6 * CM), X3, y);
@@ -5918,7 +5922,7 @@ return;
 if (ansicht === 'ordner' && ordnerAuf) { ordnerAuf = null; ordnerKlapp(null); return; }
 var h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
 if (ZU[h]) {
-tafel(ZU[h]);
+if (!(beimLaden === true && wieder && aufTafel.indexOf(wer(ZU[h])) >= 0)) tafel(ZU[h]);
 if (ansicht === 'tafel') { if (beimLaden === true) zeigeListe('tafel'); else markiereListe(); } else zurZeile(ZU[h], beimLaden !== true);
 var mobil = window.matchMedia && window.matchMedia('(max-width: 800px)').matches;
 if (mobil && !(beimLaden === true && wieder)) zeigeSammlung(true);
@@ -6059,7 +6063,7 @@ aufTafel = aufTafel.slice(0, vorher).concat(aufTafel.slice(vorher).reverse()); a
 ordner: ordnerLesen, ordnerSetze: ordnerSchreiben, adr: function (id) { return ADR[id] || id; }, idVon: ordnerId, lege: tafel, markiere: fremdMarken, nimm: function (id) { nimmKarte(wer(id)); }, liegt: function () { return aufTafel.slice(); }, oben: function () { var k = tafelEl.querySelector('[data-karte]'); return k ? k.getAttribute('data-karte') : null; }, wer: wer, ansicht: function () { return ansicht; }, zeige: function (k) { sucheZuJetzt = k !== '__suche'; waehle(k); sucheZuJetzt = false; }, welten: hatPr, zeichen: function (t, ms) { zeichenNach(t, hatPr || wolkeHandy, ms); }, unten: hinweisKarte,
 leeren: function () { sammlungLeeren(); },
 still: rueckStill, rueckNeu: rueckNeu,
-stand: sammlungStand, holen: sammlungHolen,
+stand: sammlungStand, holen: sammlungHolen, samBasis: samBasis,
 sammlung: function (an, still) { zeigeSammlung(!!an); if (still) root.classList.remove('etc-rein-r', 'etc-rein-l'); },
 gleite: gleite,
 vorSammlung: vorSammlung,
@@ -6118,8 +6122,7 @@ try { var m = suchMenge(q); } finally { kiMenge = alt; }
 var d = deute(q.split(/\s+/)), fr = frageAls(q.split(/\s+/)); if (fr) return { m: m, n: m.__e, lab: fr.lab };
 return { m: m, n: m.__e, lab: strengeLab(d).concat(d.fix).join(' + ') };
 };
-if (angemeldet()) { try { localStorage.removeItem(SAM); } catch (e) {} }
-else { try { sammlungHolen(JSON.parse(localStorage.getItem(SAM) || 'null')); } catch (e) {} }
+try { var samSt = JSON.parse(localStorage.getItem(SAM) || 'null'); if (samSt && Array.isArray(samSt.b)) samB = samSt.b; sammlungHolen(samSt); } catch (e) {}
 vonAdresse(true); rueckNeu();
 window.addEventListener('hashchange', vonAdresse);
 if (mqOhneGraph && mqOhneGraph.addEventListener) mqOhneGraph.addEventListener('change', function () {
@@ -8725,7 +8728,7 @@ setze();
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', los); else los();
 })();</script>
-<script>(function(){try{if(!('serviceWorker' in navigator))return;var los=function(){navigator.serviceWorker.register('sw.js').catch(function(){})};navigator.serviceWorker.addEventListener('message',function(m){if(!m.data||m.data.etc!=='neu'||document.getElementById('etc-neuer'))return;if(window.etcNeuWartet)return;window.etcNeuWartet=1;(function zeig(){if(window.etcRundgang&&window.etcRundgang.laeuft&&window.etcRundgang.laeuft()){setTimeout(zeig,3000);return}var k=document.createElement('div');k.id='etc-neuer';k.setAttribute('role','status');k.innerHTML='<span>eine neue fassung ist da</span><button type="button" class="etc-neuer-laden">neu laden</button><button type="button" class="etc-neuer-zu" aria-label="später" title="später"><svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M.5 .5l9 9M9.5 .5l-9 9" fill="none" stroke="currentColor" stroke-width="1.15"/></svg></button>';var b=k.querySelectorAll('button');b[0].onclick=function(){b[0].textContent='lädt …';location.reload()};b[1].onclick=function(){k.classList.remove('da');setTimeout(function(){k.remove()},300)};document.body.appendChild(k);k.offsetWidth;k.classList.add('da')})()});if(document.readyState==='complete')los();else window.addEventListener('load',los);if(!document.documentElement.classList.contains('etc-app'))return;try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}var weg=0;document.addEventListener('visibilitychange',function(){if(document.hidden){weg=Date.now()}else if(weg&&Date.now()-weg>3*3600*1000){weg=0;location.reload()}});}catch(e){}})();</script>
+<script>(function(){try{if(!('serviceWorker' in navigator))return;var los=function(){navigator.serviceWorker.register('sw.js').catch(function(){})};navigator.serviceWorker.addEventListener('message',function(m){if(!m.data||m.data.etc!=='neu'||document.getElementById('etc-neuer'))return;if(window.etcNeuWartet)return;window.etcNeuWartet=1;(function zeig(){if(window.etcRundgang&&window.etcRundgang.laeuft&&window.etcRundgang.laeuft()){setTimeout(zeig,3000);return}var k=document.createElement('div');k.id='etc-neuer';k.setAttribute('role','status');k.innerHTML='<span>eine neue fassung ist da</span><button type="button" class="etc-neuer-laden">neu laden</button><button type="button" class="etc-neuer-zu" aria-label="später" title="später"><svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M.5 .5l9 9M9.5 .5l-9 9" fill="none" stroke="currentColor" stroke-width="1.15"/></svg></button>';var b=k.querySelectorAll('button');b[0].onclick=function(){b[0].textContent='lädt …';location.reload()};b[1].onclick=function(){k.classList.remove('da');setTimeout(function(){k.remove()},300)};document.body.appendChild(k);k.offsetWidth;k.classList.add('da')})()});if(document.readyState==='complete')los();else window.addEventListener('load',los);if(!document.documentElement.classList.contains('etc-app'))return;try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}var weg=0;document.addEventListener('visibilitychange',function(){if(document.hidden){weg=Date.now()}else if(weg&&Date.now()-weg>3*3600*1000){weg=0;if(!document.querySelector('.etc-bearbeiten,.etc-blatt,.etc-inline'))location.reload()}});}catch(e){}})();</script>
 <script>(function () {
 var API = 'https://api.github.com/repos/etcetera-fundus/etcetera-eingang', APIJ = 'https://api.github.com/repos/etcetera-fundus/etcetera-ja', K = 'etc-schluessel', KD = 'etc-darf', KN = 'etc-name', KB = 'etc-stand-basis', BEST = ["archundkrach"];
 function darf() { try { return localStorage.getItem(KD) === '1'; } catch (e) { return false; } }
@@ -8740,7 +8743,9 @@ return api('/git/blobs/' + sha[name]).then(function (a) { if (!a.ok) throw new E
 var w = {}; try { w = JSON.parse(decodeURIComponent(escape(atob(String(b.content || '').replace(/\s/g, ''))))); } catch (e) {}
 var txt = [w.titel || '', w.nr || '', w.notiz || w.aenderung || w.anmerkung || w.grund || '', w.text_neu ? 'neuer text: ' + w.text_neu : '']
 .concat((w.angaben && w.angaben.map) ? w.angaben.map(function (x) { return x.feld + ': ' + x.vorher + ' → ' + x.neu; }) : [])
-.concat(['dateien: ' + (Object.keys(sha).length - 1)]).filter(Boolean).join('\n').slice(0, 1500);
+.concat(w.angaben && !w.angaben.map ? Object.keys(w.angaben).map(function (f) { return w.angaben[f] ? f + ': ' + w.angaben[f] : ''; }) : [])
+.concat(['schlagworte', 'schlagworte_dazu', 'schlagworte_weg', 'links', 'bilder_weg'].map(function (f) { return Array.isArray(w[f]) && w[f].length ? f.replace('_', ' ') + ': ' + w[f].join(', ') : ''; }))
+.concat(['dateien: ' + (Object.keys(sha).length - 1)]).filter(Boolean).join('\n'); if (txt.length > 1500) txt = txt.slice(0, 1500) + '\n… gekürzt';
 if (!window.confirm('Diesen Vorschlag bestätigen?\n\n' + txt)) throw new Error('');
 return sha;
 });
@@ -8811,7 +8816,7 @@ zu(); blatt = el('div', ziel ? 'etc-inline' : 'etc-blatt'); blattZu = beiZu || n
 var f = el('form'); f.setAttribute('novalidate', ''); blatt.appendChild(f);
 var stand = el('p', 'etc-blatt-stand'), kn = el('div', 'etc-blatt-knoepfe');
 var los = el('button', '', 'ablegen'); los.type = 'submit'; var ab = el('button', '', 'abbrechen'); ab.type = 'button';
-var frageZeit = 0, xVor = null, meins = blatt;
+var frageZeit = 0, xVor = null, meins = blatt, zuMeins = function () { if (blatt === meins) zu(); };
 function frage(an) {
 clearTimeout(frageZeit); ab.classList.toggle('etc-frage', an); ab.textContent = an ? 'verwerfen?' : 'abbrechen';
 var x = ziel && ziel.querySelector('.etc-neu-zu');
@@ -8843,13 +8848,13 @@ RECHTE_JA = !!(rechteBox && rechteBox.checked);
 los.disabled = true; stand.textContent = '…';
 if (beiMir) {
 Promise.resolve().then(function () { return tun.lokal(function (t) { stand.textContent = t; }); }).then(function (note) {
-zu(); if (note && window.etcSeite && etcSeite.lege) etcSeite.lege(note.id);
+zuMeins(); if (note && window.etcSeite && etcSeite.lege) etcSeite.lege(note.id);
 }, function (f) { los.disabled = false; stand.textContent = (f && f.message) || 'Das ging nicht.'; });
 return;
 }
 Promise.resolve().then(function () { return tun(function (t) { stand.textContent = t; }); }).then(function (bleibt) {
 var ft = tun.fertig != null ? tun.fertig : 'Liegt im Eingang.';
-if (!bleibt) { if (ziel && ft) { stand.textContent = ft; setTimeout(zu, 1400); } else zu(); } else { los.disabled = false; }
+if (!bleibt) { if (ziel && ft) { stand.textContent = ft; setTimeout(zuMeins, 1400); } else zuMeins(); } else { los.disabled = false; }
 }, function (f) { los.disabled = false; stand.textContent = f && f.message === 'Failed to fetch' || f && f.name === 'TypeError' ? 'Kein Netz. Bitte später noch einmal.' : (f && f.message) || 'Das ging nicht.'; });
 });
 (ziel ? ['pointerdown', 'pointerup', 'mousedown', 'click', 'dblclick'] : ['wheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'mousedown', 'click', 'dblclick'])
@@ -8880,9 +8885,9 @@ if (E.an && Date.now() - t0 > 900) { if (window.etcRundgang && etcRundgang.frage
 setTimeout(biete, 250);
 })();
 }
-function anmelden() {
+function anmelden(satz) {
 auf(function (f, los) {
-los.textContent = 'anmelden';
+los.textContent = 'anmelden'; if (satz) f.appendChild(el('p', '', satz));
 f.appendChild(el('p', '', 'Mit deinem Schlüssel öffnest du dein Profil: Dort legst du eigene Einträge an, blendest aus, was du nicht brauchst, und schlägst Neues und Korrekturen für alle vor. Der Schlüssel bleibt auf diesem Gerät.'));
 var s = feld(f, 'schluessel', 'input', 'schlüssel', 'password'); s.setAttribute('spellcheck', 'false');
 return function () {
@@ -8909,6 +8914,14 @@ function rolleUi() { var n = ''; try { n = localStorage.getItem(KN) || ''; } cat
 d.classList.toggle('etc-darf', an && darf()); if (an && /^[a-z0-9-]{1,40}$/.test(n)) d.style.setProperty('--etc-name', JSON.stringify(n)); else d.style.removeProperty('--etc-name'); kiRolle(); }
 var abmeldenNachAbgleich = function () { abmelden(); };
 function abmelden() { try { localStorage.removeItem(K); localStorage.removeItem(KD); localStorage.removeItem(KN); localStorage.removeItem(KB); } catch (e) {} lokalLeeren(true); d.classList.remove('etc-angemeldet', 'etc-warten'); rolleUi(); wartet = []; zeig(); try { if (window.etcSeite && etcSeite.ansicht && etcSeite.ansicht() === 'profil') etcSeite.zeige('ueber'); } catch (e2) {} eigenAus(); }
+function abgelaufen(mit) {
+if (!mit || schl() !== mit) return;
+if ((window.etcRundgang && window.etcRundgang.laeuft()) || document.querySelector('#etc .etc-bearbeiten, #etc .etc-blatt, #etc .etc-inline')) { clearTimeout(abgelaufen.t); abgelaufen.t = setTimeout(function () { abgelaufen(mit); }, 2000); return; }
+try { localStorage.removeItem(K); localStorage.removeItem(KD); localStorage.removeItem(KN); } catch (e) {}
+kiBleibt = true; d.classList.remove('etc-angemeldet', 'etc-warten'); rolleUi(); kiBleibt = false; wartet = []; zeig();
+try { if (window.etcSeite && etcSeite.ansicht && etcSeite.ansicht() === 'profil') etcSeite.zeige('ueber'); } catch (e2) {}
+eigenAus(); anmelden('Dein Schlüssel gilt nicht mehr. Mappen, Sammlung und eigene Einträge sind noch da; mit einem neuen Schlüssel geht es weiter.');
+}
 function bild64(datei, hoechst) {
 return new Promise(function (ok, nein) {
 var u = URL.createObjectURL(datei), im = new Image();
@@ -8933,18 +8946,19 @@ kiCode(); kiLad({ dienst: KI, code: kiCode, eigen: kiEigen });
 function kiEigen() { return !!(darf() && schl()); }
 if (KI) window.etcFragenProbe = function () { if (!schl() && !kiDa) kiLad({ probe: true }); };
 function kiLad(F) {
-if (kiDa) return; kiDa = true; window.etcFragen = F; var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'fragen.css?v=edf76877';
-l.onload = function () { var s = document.createElement('script'); s.src = 'fragen.js?v=edf76877'; document.body.appendChild(s); }; document.head.appendChild(l);
+if (kiDa) return; kiDa = true; window.etcFragen = F; var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'fragen.css?v=7ce73bb3';
+l.onload = function () { var s = document.createElement('script'); s.src = 'fragen.js?v=7ce73bb3'; s.onerror = function () { kiDa = false; }; document.body.appendChild(s); }; l.onerror = function () { kiDa = false; }; document.head.appendChild(l);
 }
-var kiMerk = null;
+var kiMerk = null, kiBleibt = false;
 function kiHol() { return fetch(darf() ? APIJ + '/contents/fragen-schalter.txt' : API + '/contents/fragen-mitglied.txt', { cache: 'no-store', headers: { Authorization: 'Bearer ' + schl(), Accept: 'application/vnd.github.raw' } }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (c) { return c.trim(); }); }
-function kiCode(geduld) {
+function kiCode(geduld, frisch) {
 if (!schl()) { kiMerk = null; return Promise.resolve(''); }
+if (frisch) kiMerk = null;
 kiMerk = kiMerk || kiHol().catch(function () { kiMerk = null; return ''; });
 return Promise.race([kiMerk, new Promise(function (ok) { setTimeout(function () { ok(''); }, geduld || 2500); })]);
 }
 var kiWar = null;
-function kiRolle() { var an = !!schl(); if (!KI || an === kiWar) return; var erst = kiWar === null; kiWar = an; kiMerk = null; if (erst) return; if (an) kiFrag(); else { kiAlleWeg(); try { sessionStorage.removeItem('etc-ki-antworten-2'); } catch (e) {} kiZeig(false); } }
+function kiRolle() { var an = !!schl(); if (!KI || an === kiWar) return; var erst = kiWar === null; kiWar = an; kiMerk = null; if (erst) return; if (an) kiFrag(); else { if (!kiBleibt) kiAlleWeg(); try { sessionStorage.removeItem('etc-ki-antworten-2'); } catch (e) {} kiZeig(false); } }
 var kiProbe = null;
 window.etcAltProbe = function (an) { kiProbe = null; if (an) { kiProbe = kiAlte().length ? null : [{ f: 'was ist ein laubengang?', t: Date.now() }]; kiAuf = 'antworten'; } else { kiProbe = null; kiAuf = ''; } kiUi(); };
 function kiAlte() { if (kiProbe) return kiProbe; try { var l = JSON.parse(localStorage.getItem('etc-fragen-alt') || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
@@ -8959,7 +8973,7 @@ var l = kiAlte(), G = {}, R = [], A = [], o = kiO || {}; l.forEach(function (x) 
 function neu(w) { return Math.max.apply(0, G[w].map(function (x) { return x.t; })); }
 R.sort(function (a, b) { return neu(b) - neu(a); }).forEach(function (w) { G[w].sort(function (a, c) { return a.t - c.t; }).forEach(function (x, i) {
 var tat = el('span', 'etc-pr-tat'), v = el('button', '', '×'); v.type = 'button'; v.title = 'löschen'; v.setAttribute('aria-label', 'löschen: ' + x.f); v.setAttribute('data-alt', 'weg'); v.setAttribute('data-t', x.t); tat.append(v);
-A.push(kiZeile(kiTag(new Date(x.t).toISOString()), x.f, tat, 'auf', x.t, i)); }); });
+A.push(kiZeile(kiTag(new Date(x.t).toISOString().slice(0, 10)), x.f, tat, 'auf', x.t, i)); }); });
 var themen = (o.aktuell || []).slice(0, 6).map(function (x) { return x[0]; }).join(', ');
 return [['antworten', A, 'Nur in diesem Browser gespeichert.'],
 ['zuletzt gefragt', (o.letzte || []).slice(0, 12).map(function (x) { return kiZeile(kiTag(x[0]), x[1], x[3] ? null : el('span', 'etc-pr-tat etc-grau', 'nichts da'), 'frag', x[1]); }),
@@ -9003,6 +9017,7 @@ kiHol()
 if (KI) {
 var kiFrag = function () { if (!schl()) return; fetch(KI).then(function (r) { return r.json(); }).then(function (o) { kiZeig(!!o.an); }).catch(function () {}); };
 if (document.readyState === 'complete') setTimeout(kiFrag, 300); else window.addEventListener('load', function () { setTimeout(kiFrag, 300); });
+var kiWieder = function () { if (!document.hidden && !kiDa && schl()) kiFrag(); }; window.addEventListener('online', kiWieder); document.addEventListener('visibilitychange', kiWieder);
 var kiUhr = setInterval(function () { if (!darf() || !schl()) return; if (kiGeholt) { clearInterval(kiUhr); return; } if ([].some.call(document.querySelectorAll('.etc-ki-stand'), function (t) { return t.closest('.etc-pr-ki').offsetParent; })) { kiGeholt = true; kiSchalter(); } }, 700);
 }
 var GROSS = 25 * 1024 * 1024;
@@ -9568,7 +9583,7 @@ function basisLesen(n) { try { return JSON.parse(localStorage.getItem(lsB(n)) ||
 function basisSchreiben(n, aus) { try { localStorage.setItem(lsB(n), JSON.stringify(aus)); } catch (e) {} }
 function holeDaten(n) {
 return apiE(n, '/contents/daten.json').then(function (a) {
-if (a.status === 404) return { dort: null, sha: null };
+if (a.status === 404) return apiE(n, '').then(function (b) { if (!b.ok) throw new Error('Daten ' + b.status); return { dort: null, sha: null }; });
 if (!a.ok) throw new Error('Daten ' + a.status);
 return a.json().then(function (j) {
 var c = String(j.content || '').replace(/\s/g, '');
@@ -9616,12 +9631,12 @@ return k.then(function () { if (fehl) R.dateiFehler = fehl + (fehl === 1 ? ' dat
 function runde(n, versuch) {
 function ok() { if (R.name !== n || !R.an) throw new Error('Abgebrochen'); }
 return holeDaten(n).then(function (r) {
-ok(); var z = zusammen(H.nimm(), r.dort, basisLesen(n)); if (H.gib(z)) H.neu(); lokalSichern();
+ok(); var z = zusammen(H.nimm(), r.dort, R.basis); if (H.gib(z)) H.neu(); R.basis = r.dort ? r.dort.aus : []; lokalSichern();
 return hochladen(n).then(function () { return hochladen(n); }).then(function () {
 ok(); var jetzt = sauber(H.nimm());
-if (r.dort && kanon(jetzt) === kanon(r.dort)) { basisSchreiben(n, jetzt.aus); return; }
+if (r.dort && kanon(jetzt) === kanon(r.dort)) { R.basis = jetzt.aus; basisSchreiben(n, jetzt.aus); return; }
 return schreibeDaten(n, jetzt, r.sha).then(function (gut) {
-if (gut) { basisSchreiben(n, jetzt.aus); return; }
+if (gut) { R.basis = jetzt.aus; basisSchreiben(n, jetzt.aus); return; }
 if (versuch < 4) return runde(n, versuch + 1);
 throw new Error('Abgleich: zu viele gleichzeitige Änderungen');
 });
@@ -9663,7 +9678,7 @@ return idbSetz(ST, name, daten).catch(function () { try { localStorage.setItem(l
 },
 start: function (n) {
 if (R.gestartet === n && R.start) return R.start;
-R.name = n; R.gestartet = n;
+R.name = n; R.gestartet = n; R.basis = basisLesen(n);
 R.start = erkennen(n).then(function (st) {
 if (R.name !== n) return;
 var gem = ''; try { gem = localStorage.getItem(lsR(n)) || ''; } catch (e) {}
@@ -9867,12 +9882,13 @@ try { localStorage.removeItem(KM); localStorage.removeItem(KE); } catch (e) {}
 d.classList.remove('etc-eigen'); if (war) anwenden(); else eigenUi();
 }
 function eigenPruefen() {
+var mit = schl();
 if (!schl()) { if (E.an) eigenAus(); return; }
 name().then(function (n) {
 n = String(n).toLowerCase(); var gemerkt = ''; try { gemerkt = localStorage.getItem(KE) || ''; } catch (e) {}
 if (BEST.indexOf(n) >= 0) return frei(true, n);
 return apiE(n, '').then(function (a) {
-if (a.status === 401) { abmelden(); return; }
+if (a.status === 401) { abgelaufen(mit); return; }
 if (a.status === 404 || a.status === 403) return frei(false, n);
 if (!a.ok) throw new Error('Repo ' + a.status);
 return frei(true, n);
@@ -9995,12 +10011,12 @@ var wartet = [], geholtUm = 0;
 function liste(frisch) {
 if (!schl()) return;
 if (!frisch && Date.now() - geholtUm < 60000) { zeig(); return; }
-geholtUm = Date.now();
+geholtUm = Date.now(); var mit = schl(), alt = wartet;
 Promise.all(['neu', 'anpassen', 'anmerken', 'geholt', 'loeschen', 'bestaetigt'].map(function (o) {
 return (o === 'bestaetigt' ? (darf() ? fetch(APIJ + '/contents/ja', { cache: 'no-store', headers: { Authorization: 'Bearer ' + schl(), Accept: 'application/vnd.github+json' } }) : Promise.resolve({ ok: false, status: 404 })) : api('/contents/' + o)).then(function (a) {
-if (a.status === 401) { abmelden(); return []; }
+if (a.status === 401) { abgelaufen(mit); return []; }
 return a.ok ? a.json() : [];
-}).then(function (j) { return (Array.isArray(j) ? j : []).map(function (x) { x.ordner = o; return x; }); }, function () { return []; });
+}).then(function (j) { return (Array.isArray(j) ? j : []).map(function (x) { x.ordner = o; return x; }); }, function () { return alt.filter(function (x) { return x.ordner === o; }); });
 })).then(function (drei) {
 var alle = [].concat.apply([], drei).filter(function (x) { return x.name !== '.gitkeep'; });
 return Promise.all(alle.map(function (x) {
@@ -10106,7 +10122,7 @@ if (schl() && n && (BEST.indexOf(n) >= 0 || g === n)) frei(true, n);
 eigenPruefen();
 })();
 
-var S = function () { return window.etcSeite; }, laeuft = false, nochmal = false, erster = true, zuletztLokal = '', rgWarte = 0;
+var S = function () { return window.etcSeite; }, laeuft = false, nochmal = false, erster = true, zuletztLokal = '', rgWarte = 0, gutZ = 0, offenA = false;
 var KV = 'etc-daten-von';
 var KO = 'etc-stand-ort', KOHNE = 'etc-stand-ohne', ohneT = 0;
 function ohneFach() { try { return localStorage.getItem(KOHNE) === '1'; } catch (e) { return false; } }
@@ -10119,7 +10135,7 @@ function lokalLeeren(sammlungAuch, fremd) {
 var s = S(); kiAlleWeg();
 if (ohneFach() && !fremd) { zuletztLokal = ''; erster = true; return; }
 try { if (s && s.ordnerSetze) s.ordnerSetze([]); localStorage.removeItem('etc-ordner-zeit'); localStorage.removeItem(KV); localStorage.removeItem(KB); } catch (e) {}
-if (sammlungAuch && s && s.leeren && s.liegt().length) s.leeren();
+if (sammlungAuch && s && s.leeren && s.liegt().length) s.leeren(); if (s && s.samBasis) s.samBasis(null);
 if (s && s.rueckNeu) s.rueckNeu();
 zuletztLokal = ''; erster = true;
 }
@@ -10161,18 +10177,20 @@ var s = S(), zu = {}, mein = {}; s.ordner().forEach(function (f) { var fk = oken
 s.ordnerSetze(z.o.map(function (f) { var fk = okenn(f), mp = mein[fk] || {}, g = { n: f.n, s: (f.s || []).map(function (sm) { if (!sm || !sm.e || !mp[sm.t]) return sm; var c = {}, k; for (k in sm) c[k] = sm[k]; c.e = sm.e.concat(mp[sm.t].filter(function (a) { return sm.e.indexOf(a) < 0; })); return c; }) }; if (f.i) g.i = f.i; if (zu[fk]) g.z = 1; return g; }));
 var liegt = s.liegt().map(s.adr);
 liegt.forEach(function (a) { if (!privat(a) && z.s.indexOf(a) < 0) { var id = s.idVon(a); if (id) s.nimm(id); } });
-z.s.forEach(function (a) { if (liegt.indexOf(a) < 0) { var id = s.idVon(a); if (id && s.liegt().indexOf(s.wer(id)) < 0) s.lege(id); } });
+var fehlt = z.s.filter(function (a) { return liegt.indexOf(a) < 0; });
+if (!s.samBasis()) { if (fehlt.length) s.holen({ d: fehlt.slice().reverse(), n: fehlt }, true); }
+else fehlt.forEach(function (a) { var id = s.idVon(a); if (id && s.liegt().indexOf(s.wer(id)) < 0) s.lege(id); });
 }
 function abgleich(sofort) {
 if (!schl() || !S() || !S().ordner) return;
 if (ohneFach() && !sofort && Date.now() - ohneT < 600000) return;
 if (rundgang()) { clearTimeout(rgWarte); rgWarte = setTimeout(abgleich, 2000); return; }
 if (laeuft) { nochmal = true; return; }
-laeuft = true;
+laeuft = true; offenA = false;
 var pfad = '/contents/stand.json', wer = '', neuHier = false;
 return name().then(function (n) {
 wer = n; var von = null; try { von = localStorage.getItem(KV); } catch (e) {}
-if (von && von !== n) { lokalLeeren(ohneFach(), true); try { localStorage.removeItem(KO); localStorage.removeItem(KOHNE); } catch (e) {} }
+if (von && von !== n) { lokalLeeren(true, true); try { localStorage.removeItem(KO); localStorage.removeItem(KOHNE); } catch (e) {} }
 try { neuHier = localStorage.getItem(KO) !== n; } catch (e) {} return apiE(n, pfad);
 }).then(function (a) {
 if (a.status === 404 || a.status === 403) return apiE(wer, '').then(function (b) {
@@ -10186,13 +10204,15 @@ return standAus(a);
 if (!schl()) return;
 ohneSetze(!!r.ohne); if (r.ohne) { try { localStorage.setItem(KV, wer); } catch (e) {} erster = false; zuletztLokal = JSON.stringify(hier()); return; }
 var h = hier(), b = neuHier ? null : basis(), dort = r.dort && Array.isArray(r.dort.o) && Array.isArray(r.dort.s) ? r.dort : null, z;
-if (erster && b) b = { o: b.o, s: h.s.length ? [] : null };
+if (r.sha && !dort) throw new Error('Stand nicht lesbar');
+if (b) b = { o: b.o, s: S().samBasis() || [] };
 if (!dort) z = h;
-else z = { o: ordnerDrei(b && b.o, h.o, dort.o), s: erster && b && b.s === null ? dort.s : drei(b && b.s, h.s, dort.s) };
+else z = { o: ordnerDrei(b && b.o, h.o, dort.o), s: drei(b && b.s, h.s, dort.s) };
+if (dort && S().samBasis()) z.s = z.s.filter(function (a) { return h.s.indexOf(a) >= 0; }).concat(z.s.filter(function (a) { return h.s.indexOf(a) < 0; }));
 erster = false;
 var zt = JSON.stringify(z);
 if (zt !== JSON.stringify(h)) S().still(function () { setze(z); });
-var gilt = function () { try { localStorage.setItem(KB, zt); localStorage.setItem(KO, wer); } catch (e) {} if (neuHier) altWeg(wer); };
+var da = hier().s, gilt = function () { gutZ = Date.now(); S().samBasis(da); try { localStorage.setItem(KB, zt); localStorage.setItem(KO, wer); } catch (e) {} if (neuHier) altWeg(wer); };
 try { localStorage.setItem(KV, wer); } catch (e) {}
 zuletztLokal = JSON.stringify(hier());
 if (r.sha && dort && zt === JSON.stringify({ o: dort.o, s: dort.s })) { gilt(); return; }
@@ -10205,16 +10225,24 @@ abmeldenNachAbgleich = function (b) {
 var fertig = false, los = function () { if (fertig) return; fertig = true; if (b) b.disabled = false; abmelden(); };
 var offen = false; try { offen = !!schl() && !!S() && !!S().ordner && !rundgang() && (laeuft || JSON.stringify(hier()) !== (localStorage.getItem(KB) || '')); } catch (e) {}
 if (!offen) { los(); return; }
-if (b) b.disabled = true; clearTimeout(spaeter); setTimeout(los, 4000);
-(function warte() { if (fertig) return; if (laeuft) { setTimeout(warte, 100); return; } var p = abgleich(); if (p && p.then) p.then(los, los); else los(); })();
+if (b) b.disabled = true; clearTimeout(spaeter); var t0 = Date.now(), ende = function () {
+if (fertig) return;
+if (gutZ >= t0 || ohneFach() || window.confirm('Die letzten Änderungen an Mappen und Sammlung sind noch nicht in deinem Konto. Trotzdem abmelden? Dann gehen sie verloren.')) { los(); return; }
+fertig = true; if (b) b.disabled = false;
+};
+setTimeout(ende, 4000);
+(function warte() { if (fertig) return; if (laeuft) { setTimeout(warte, 100); return; } var p = abgleich(); if (p && p.then) p.then(ende, ende); else ende(); })();
 };
 var spaeter = 0;
 setInterval(function () {
 if (!schl() || !S() || !S().ordner || laeuft || erster || rundgang()) return;
 var jetzt = JSON.stringify(hier());
-if (jetzt !== zuletztLokal) { zuletztLokal = jetzt; clearTimeout(spaeter); spaeter = setTimeout(abgleich, 3000); }
+if (jetzt !== zuletztLokal) { zuletztLokal = jetzt; offenA = true; clearTimeout(spaeter); spaeter = setTimeout(abgleich, 3000); }
 }, 2000);
-document.addEventListener('visibilitychange', function () { if (!document.hidden) abgleich(); });
+document.addEventListener('visibilitychange', function () {
+if (!document.hidden) { abgleich(); return; }
+if (schl() && S() && S().ordner && !erster && !rundgang() && (offenA || JSON.stringify(hier()) !== zuletztLokal)) { clearTimeout(spaeter); abgleich(); }
+});
 setTimeout(abgleich, 2500);
 })();</script>
 </body></html>

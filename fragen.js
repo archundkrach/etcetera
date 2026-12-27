@@ -135,8 +135,8 @@ function nixAngebot() { var i = document.querySelector('.etc-ihalt'), n = nix(),
 function zeigeLetzte(x) { if (flaeche()) return; var o = S.ort(), r = x.getBoundingClientRect(), q = o.getBoundingClientRect(); if (r.bottom > q.bottom - 20 || r.top < q.top) o.scrollTop += r.top - q.top - 12; }
 async function schick(b, signal) {
 var los = function (c) { var k = { 'Content-Type': 'application/json' }; if (c) k['X-Schalter'] = c; return fetch(C.dienst, { method: 'POST', headers: k, body: JSON.stringify(b), signal: signal }); };
-var c = C.code ? await C.code() : '', r = await los(c); if (r.status !== 401 && r.status !== 429 || c || !C.eigen) return r;
-c = await C.code(12000); if (!c) throw Object.assign(new Error('dienst'), { text: 'Deine Anmeldung ließ sich bei GitHub gerade nicht prüfen, und fragen können nur Mitglieder. Bitte noch einmal fragen oder neu anmelden.' });
+var c = C.code ? await C.code() : '', r = await los(c); if (r.status !== 401 && (r.status !== 429 || c) || !C.eigen) return r;
+c = await C.code(12000, r.status === 401 && !!c); if (!c) throw Object.assign(new Error('dienst'), { text: 'Deine Anmeldung ließ sich bei GitHub gerade nicht prüfen, und fragen können nur Mitglieder. Bitte noch einmal fragen oder neu anmelden.' });
 return los(c);
 }
 async function rufe(b, signal, melde) {
