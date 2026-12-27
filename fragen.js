@@ -163,6 +163,7 @@ function interesse() {
 if (ohneVorlieben()) return undefined; var D = adressen(), je = {}, l = []; eintraege().forEach(function (e) { je[e.id] = e.adresse; });
 function dazu(a) { if (a && D[a] && l.indexOf(a) < 0 && l.length < 12) l.push(a); } window.etcSeite.liegt().slice(-6).reverse().forEach(function (i) { dazu(je[i]); }); angesehen().slice(-12).reverse().forEach(dazu); return l.length > 2 ? l : undefined;
 }
+function frueher(f) { if (ohneVorlieben()) return undefined; var l = [], ab = Date.now() - 30 * 864e5; lang().slice().reverse().forEach(function (x) { if (x.f && x.f !== f && x.t > ab && l.indexOf(x.f) < 0 && l.length < 4) l.push(x.f.slice(0, 160)); }); return l.length ? l.reverse() : undefined; }
 function vorlieben(l) {
 var W = window.etcAuswahl, Z = {}, n = 0; if (!W || l.length < 3 || ohneVorlieben()) return l; function dazu(id, g) { n += g; ZUG.forEach(function (d) { W.werte(id, d).forEach(function (v) { Z[d + v] = (Z[d + v] || 0) + g; }); }); }
 window.etcSeite.liegt().forEach(function (i) { dazu(i, 2); }); (window.etcSeite.ordner() || []).forEach(function (o) { if (o.i === 'herz') ((o.s && o.s[0] || o).e || []).forEach(function (a) { var e = adressen()[a]; if (e) dazu(e.id, 3); }); }); angesehen().forEach(function (a) { var e = adressen()[a]; if (e) dazu(e.id, 1); }); if (n < 6) return l;
@@ -207,7 +208,7 @@ if (o.t) { voll += o.t; if (Date.now() - wz > 300) { wz = Date.now(); W = namenI
 warte(); try {
 var wa = S.auswahl(), al = ALLE.test(f) && S.frage(f), nur = wa && eintraege().filter(function (e) { return wa.m[e.id]; }).map(function (e) { return e.adresse; });
 if (al && al.n) { d.alle = al.lab; d.ids = eintraege().filter(function (e) { return al.m[e.id] && (!wa || wa.m[e.id]); }).map(function (e) { return e.id; }); if (!nur && d.ids.length) nur = eintraege().filter(function (e) { return al.m[e.id]; }).map(function (e) { return e.adresse; }); }
-await rufe({ schritt: 'suche', frage: f, verlauf: b.verlauf || null, gesehen: b.gesehen, vorher: neu ? vm.v : undefined, nur: nur || undefined, interesse: interesse(), bilder: true }, ab.signal, melde); if (!fehler && !(zuEnde && voll.trim())) fehler = zuEnde ? 'Es kam keine Antwort.' : 'Die Antwort ist abgebrochen.';
+await rufe({ schritt: 'suche', frage: f, verlauf: b.verlauf || null, gesehen: b.gesehen, vorher: neu ? vm.v : undefined, nur: nur || undefined, interesse: interesse(), frueher: frueher(f), bilder: true }, ab.signal, melde); if (!fehler && !(zuEnde && voll.trim())) fehler = zuEnde ? 'Es kam keine Antwort.' : 'Die Antwort ist abgebrochen.';
 } catch (e) { if (spaet && lauf === ab) fehler = voll ? 'Die Antwort ist abgebrochen.' : 'Das Fragen dauert gerade zu lange.'; else if (e.name === 'AbortError') { clearTimeout(uhr); if (!voll) { b.k.remove(); if (faden) faden.L = faden.L.filter(function (x) { return x !== b; }); } return; } else if (lauf !== ab) { clearTimeout(uhr); return; } else fehler = voll ? 'Die Antwort ist abgebrochen.' : e.text && !/unlesbar/.test(e.text) ? e.text : 'Das Fragen ist gerade nicht erreichbar.'; }
 clearTimeout(uhr); if (bild) { cancelAnimationFrame(bild); bild = 0; }
 if (lauf === ab) lauf = null; else return;

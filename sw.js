@@ -55,7 +55,8 @@ return da;
 });
 }
 function aufraeumenVor(c, schluessel) {
-var u = new URL(schluessel);
+var u = new URL(schluessel), atlas = /\/wolke-atlas-[0-9a-f]{6,}\.webp$/;
+if (atlas.test(u.pathname)) return c.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { var v = new URL(k.url); return (atlas.test(v.pathname) || /\/wolke-atlas\.webp$/.test(v.pathname)) && v.pathname !== u.pathname; }).map(function (k) { return c.delete(k); })); });
 if (!u.search) return Promise.resolve();
 return c.keys().then(function (ks) {
 return Promise.all(ks.filter(function (k) { var v = new URL(k.url); return v.pathname === u.pathname && v.search !== u.search; }).map(function (k) { return c.delete(k); }));
@@ -98,6 +99,6 @@ if (r.mode === 'navigate' || p === '' || /\/$/.test(p) || /\.html$/.test(p)) {
 e.respondWith(netzZuerst(e, ohne.replace(/index\.html$/, ''), WARTEN, true)); return;
 }
 if (/^img\//.test(p)) { e.respondWith(speicherZuerst(e, BILDER, ohne)); return; }
-if (/^fonts\//.test(p) || /^texte-[0-9a-f]+\.json$/.test(p) || /^\?v=/.test(u.search)) { e.respondWith(speicherZuerst(e, LAGER, u.href)); return; }
+if (/^fonts\//.test(p) || /^texte-[0-9a-f]+\.json$/.test(p) || /^wolke-atlas-[0-9a-f]{6,}\.webp$/.test(p) || /^\?v=/.test(u.search)) { e.respondWith(speicherZuerst(e, LAGER, u.href)); return; }
 e.respondWith(netzZuerst(e, u.href, 0, false));
 });
