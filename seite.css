@@ -1181,7 +1181,7 @@ html.etc-eigen .etc .etc-mit [data-mit=aus] { display: inline; }
 .etc .etc-eigen-liste:not(:empty) { margin-bottom: 14px; }
 .etc .etc-nur-darf { display: none; }
 html.etc-darf .etc .etc-nur-darf { display: inline; }
-html:not(.etc-darf) .etc .etc-pr-ki { display: none !important; }
+html:not(.etc-darf) .etc .etc-ki-chef, html:not(.etc-darf) .etc .etc-pr-ki:not(:has(.etc-pr-alt:not([hidden]))) { display: none !important; }
 html.etc-darf .etc .etc-nur-gast { display: none; }
 .etc .etc-karte-neu .etc-neu-kopf { color: var(--grau); }
 .etc .etc-karte-neu .etc-karte-kopf { grid-template-columns: var(--pos) minmax(0, 1fr) auto auto; }
@@ -1221,9 +1221,15 @@ html.etc-angemeldet.etc-eigen .etc .etc-karte .etc-mit > :not([data-mit=aus]) { 
 .etc .etc-konto .etc-ki-wahl > button { font: inherit; color: var(--grau); background: none; border: 0; padding: 4px 0; margin: 0; cursor: pointer; }
 .etc .etc-ki-wahl > button::after { content: " +"; } .etc .etc-ki-wahl > button[aria-expanded="true"]::after { content: " –"; }
 .etc .etc-konto .etc-ki-wahl > button[aria-expanded="true"] { color: var(--ink); } @media (hover: hover) { .etc .etc-konto .etc-ki-wahl > button:hover { color: var(--ink); } }
+.etc .etc-pr-alt[hidden], .etc .etc-alt-liste[hidden] { display: none !important; }
+.etc .etc-konto .etc-pr-alt button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; text-align: left; cursor: pointer; }
+.etc .etc-pr-alt [data-alt=klapp]::after { content: " +"; } .etc .etc-pr-alt [data-alt=klapp][aria-expanded="true"]::after { content: " –"; }
+.etc .etc-pr-alt > p { margin: 0; } html.etc-darf .etc .etc-pr-alt { margin: 14px 0; } .etc .etc-alt-liste { margin-top: 12px; } .etc .etc-alt-liste > p.etc-pr-z:first-child { border-top: 1px solid var(--linie); }
+.etc .etc-alt-folge .etc-ti { padding-left: 1.4em !important; } .etc .etc-konto .etc-pr-alt .etc-alt-ende button { color: var(--grau); }
+@media (hover: hover) { .etc .etc-konto .etc-pr-alt .etc-alt-ende button:hover { color: var(--ink); } }
 .etc .etc-ki-feld { color: var(--grau); padding-top: 8px; } .etc .etc-ki-feld[hidden] { display: none; }
 .etc .etc-pr-teil .etc-ki-feld > p { margin: 0 0 10px; }
-.etc .etc-pr-teil .etc-ki-feld > p.etc-ki-zeile { display: flex; justify-content: space-between; gap: 16px; margin: 0; padding: 6px 0; border-top: 1px solid var(--haar); }
+.etc .etc-pr-teil .etc-ki-feld > p.etc-ki-zeile { max-width: none !important;   display: flex; justify-content: space-between; gap: 16px; margin: 0; padding: 6px 0; border-top: 1px solid var(--haar); }
 .etc .etc-ki-zeile > span:first-child { min-width: 0; overflow-wrap: anywhere; } .etc .etc-ki-zeile > span:last-child { flex: 0 0 auto; }
 .etc.etc-einzel { display: block; max-width: 760px; margin: 0 auto; padding: 18px var(--rand, 16px) 60px; height: auto; overflow: visible; }
 .etc-einzel-kopf { display: flex; gap: 16px; align-items: baseline; padding: 6px 0 28px; }

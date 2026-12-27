@@ -134,8 +134,8 @@ function nixAngebot() { var i = document.querySelector('.etc-ihalt'), n = nix(),
 function zeigeLetzte(x) { if (flaeche()) return; var o = S.ort(), r = x.getBoundingClientRect(), q = o.getBoundingClientRect(); if (r.bottom > q.bottom - 20 || r.top < q.top) o.scrollTop += r.top - q.top - 12; }
 async function schick(b, signal) {
 var los = function (c) { var k = { 'Content-Type': 'application/json' }; if (c) k['X-Schalter'] = c; return fetch(C.dienst, { method: 'POST', headers: k, body: JSON.stringify(b), signal: signal }); };
-var c = C.code ? await C.code() : '', r = await los(c); if (r.status !== 429 || c || !C.eigen || !C.eigen()) return r;
-c = await C.code(12000); if (!c) throw Object.assign(new Error('dienst'), { text: 'Deine Anmeldung ließ sich bei GitHub gerade nicht prüfen, deshalb gilt die Grenze für Besucher. Bitte noch einmal fragen oder neu anmelden.' });
+var c = C.code ? await C.code() : '', r = await los(c); if (r.status !== 401 && r.status !== 429 || c || !C.eigen) return r;
+c = await C.code(12000); if (!c) throw Object.assign(new Error('dienst'), { text: 'Deine Anmeldung ließ sich bei GitHub gerade nicht prüfen, und fragen können nur Mitglieder. Bitte noch einmal fragen oder neu anmelden.' });
 return los(c);
 }
 async function rufe(b, signal, melde) {
@@ -175,22 +175,23 @@ function eins(a, c) { return (a || []).concat(c || []).filter(function (x, i, l)
 function eintrag(b) { return gemerkt().filter(function (x) { return x.f === b.f && (x.aus || '') === b.aus; })[0]; }
 window.etcFragen.neuGeht = function () { var b = jetzige(); return !!(an && b && !lauf && !b.demo && feld.value.trim() === b.f && b.aus === wahl()); };
 window.etcFragen.neu = function () { var b = jetzige(); if (window.etcFragen.neuGeht()) frage(b.fehler || !b.zeigt || !eintrag(b) ? undefined : b); };
-function vorige(b) {
-var j = eintrag(b), v = b.andere && b.andere[0]; if (!j || !v) return; var ohne = Object.assign({}, j); delete ohne.andere;
-schreib(gemerkt().filter(function (x) { return x.f !== b.f || (x.aus || '') !== b.aus; }).concat([Object.assign({}, v, { gesehen: eins(b.gesehen, b.zeigt()), andere: b.andere.slice(1).concat([ohne]) })])); ausMerk(b.f);
+function ohneListen(j) { var o = Object.assign({}, j); delete o.andere; delete o.neuere; return o; }
+function gehe(b, vor) {
+var j = eintrag(b), A = b.andere || [], N = b.neuere || [], v = vor ? N[0] : A[0]; if (!j || !v) return; var o = [ohneListen(j)];
+schreib(gemerkt().filter(function (x) { return x.f !== b.f || (x.aus || '') !== b.aus; }).concat([Object.assign({}, v, { gesehen: eins(b.gesehen, b.zeigt()), andere: vor ? o.concat(A) : A.slice(1), neuere: vor ? N.slice(1) : o.concat(N) })])); ausMerk(b.f);
 }
 async function frage(neu) {
 var f = neu ? neu.f : feld.value.trim(); if (!f) return; if (!neu && !(letzte && letzte.frage === f && NOCH.test(f)) && ausMerk(f, true)) { if (matchMedia('(hover: none)').matches) feld.blur(); return; } if (lauf) lauf.abort();
 var davor = neu ? null : letzte, b = block(f), N = [], W = [], voll = '', ab = lauf = new AbortController(), fehler = '', uhr = 0, spaet = false, bild = 0, wz = 0, zuEnde = false, d = { art: 'zeig', gut: 0 }, D = adressen(), wo = null; b.nach = davor ? davor.frage : '';
 b.verlauf = davor ? { frage: [].concat(davor.kette || davor.frage).join(' / '), kette: [].concat(davor.kette || davor.frage), antwort: davor.antwort, adressen: davor.gezeigt } : null;
-if (neu) { var vm = eintrag(neu), oa = Object.assign({}, vm); delete oa.andere; b.nach = neu.nach; b.kette = neu.kette; b.verlauf = neu.verlauf; b.gesehen = eins(neu.gesehen, neu.zeigt()); b.andere = [oa].concat(neu.andere || []).slice(0, 3); b.sucht = b.a.textContent = 'sucht noch einmal …'; }
+if (neu) { var vm = eintrag(neu); b.nach = neu.nach; b.kette = neu.kette; b.verlauf = neu.verlauf; b.gesehen = eins(neu.gesehen, neu.zeigt()); b.andere = (neu.neuere || []).slice().reverse().concat([ohneListen(vm)], neu.andere || []).slice(0, 5); b.sucht = b.a.textContent = 'sucht noch einmal …'; }
 if (matchMedia('(hover: none)').matches) feld.blur(); else if (!neu) feld.select();
 function text() { var voll2 = voll.replace(/ ?\((\d{1,2}(?:, ?\d{1,2})*)\)(?=[ .,;:]|$)/g, ' [$1]').replace(/[{}]/g, ''); return wo ? voll2.replace(/ ?\[[\d, ]+\]/g, function (t) { var l = t.match(/\d+/g).map(function (z) { return wo[z]; }).filter(Boolean); return l.length ? ' [' + l.join(', ') + ']' : ''; }) : voll2; }
 function male() { bild = 0; if (!voll.trim()) return; b.a.classList.remove('ki-warte'); zeichne(b.a, text(), N, W); }
 function warte() { clearTimeout(uhr); uhr = setTimeout(function () { spaet = true; ab.abort(); }, 100000); }
 var stapel = [], schon = {}, takt = 0;
 function lies(l) { if (voll || !l.length) return; stapel = l; if (takt) return; var s = el('span', 'ki-gerade'); s.setAttribute('aria-hidden', 'true'); b.a.textContent = 'liest gerade '; b.a.append(s); s.textContent = naechster(); takt = setInterval(function () {
-if (lauf !== ab || !b.a.classList.contains('ki-warte')) { clearInterval(takt); return; } s.classList.add('ki-weg'); setTimeout(function () { s.textContent = naechster(); s.classList.remove('ki-weg'); }, 300); }, 2000); }
+if (lauf !== ab || !b.a.classList.contains('ki-warte')) { clearInterval(takt); return; } s.classList.add('ki-weg'); setTimeout(function () { s.textContent = naechster(); s.classList.remove('ki-weg'); }, 110); }, 600); }
 function naechster() { var n = stapel.filter(function (x) { return !schon[x.id]; })[0]; if (!n) { schon = {}; n = stapel[0]; } schon[n.id] = 1; return n.titel.split(',')[0] + ' …'; }
 function melde(o) { warte();
 if (o.w) {
@@ -242,7 +243,8 @@ function sicht() { return ganz.map(function (n) { return n.id; }); }
 al.onclick = function (ev) { ev.stopPropagation(); var l = sicht(), da = window.etcSeite.liegt(), fehlt = l.filter(function (i) { return da.indexOf(i) < 0; }); if (fehlt.length) window.etcSeite.legeAlle(fehlt, al); else l.forEach(function (i) { window.etcSeite.nimm(i); }); setTimeout(al.etcZeig, 60); };
 function gezeigt() { return ganz.map(function (n) { return n.adresse; }); } letzte.gezeigt = gezeigt(); al.etcZeig(); b.k.append(al);
 if (mehr.length) { var m = el('button', 'ki-m ki-mehr', 'weitere fundstellen +' + mehr.length); m.type = 'button'; m.onclick = function (ev) { ev.stopPropagation(); m.remove(); mehr.forEach(function (n) { ix.append(zeile(n, b)); }); ganz = ganz.concat(mehr.filter(function (n) { return ganz.indexOf(n) < 0; })); b.offen = true; al.etcZeig(); if (letzte && letzte.b === b) letzte.gezeigt = gezeigt(); b.treffer = sicht(); filtere(); merkOffen(b); }; b.k.append(m); if (b.offen) m.click(); }
-if (b.andere && b.andere.length) { var va = el('button', 'ki-m ki-vor', 'vorherige antwort'); va.type = 'button'; va.onclick = function (ev) { ev.stopPropagation(); vorige(b); }; b.k.append(va); }
+var gz2 = el('div', 'ki-gehe'); [[b.andere, 'vorherige antwort', 'ki-vor', false], [b.neuere, 'nächste antwort', 'ki-nach', true]].forEach(function (x) { if (!x[0] || !x[0].length) return;
+var g = el('button', 'ki-m ' + x[2], x[1]); g.type = 'button'; g.onclick = function (ev) { ev.stopPropagation(); gehe(b, x[3]); }; gz2.append(g); }); if (gz2.firstChild) b.k.append(gz2);
 b.treffer = ganz.map(function (n) { return n.id; }); filtere();
 }
 var MERK = 'etc-ki-antworten-2';
@@ -250,12 +252,25 @@ function gemerkt() { try { return JSON.parse(sessionStorage.getItem(MERK) || '[]
 function schreib(l) { try { sessionStorage.setItem(MERK, JSON.stringify(l.slice(-10))); } catch (e) {} }
 function worte(t) { return (falt(t).match(/[a-z0-9]+/g) || []).filter(function (w) { return w.length > 2 && !/^(der|die|das|und|in|im|von|mit|aus|fur|zum|zur|den|dem|ein|eine)$/.test(w); }); }
 function haengt(f) { return NOCH.test(f) || /^\s*und\s/i.test(f) || /(^|\s)(davon|darunter|diese[rnms]?|dieselben|deren|ihnen|dort|dazu|auch|dafür|darin|dabei|solche[rnms]?|stattdessen|hier|er|sie|es|ihm|ihn|beiden?|das)(?=\s|[?.,!]|$)/i.test(f) || worte(f).length <= 2; }
-function merke(b, d, N, voll) { schreib(gemerkt().filter(function (x) { return x.f !== b.f || (x.aus || '') !== b.aus; }).concat([{ f: b.f, aus: b.aus, bild: b.bild || undefined, themen: b.themen, gesehen: b.gesehen, andere: b.andere, verlauf: b.verlauf || undefined, nach: b.nach || '', kette: b.kette, v: voll, n: N.map(function (e) { return e.id; }), art: d.art, gut: d.gut, raus: d.raus, anzahl: d.anzahl, ids: d.ids && d.ids.length < 400 ? d.ids : undefined, alle: d.ids && d.ids.length < 400 ? d.alle : undefined }])); }
+function merke(b, d, N, voll) { schreib(gemerkt().filter(function (x) { return x.f !== b.f || (x.aus || '') !== b.aus; }).concat([{ f: b.f, aus: b.aus, bild: b.bild || undefined, themen: b.themen, gesehen: b.gesehen, andere: b.andere, neuere: b.neuere, verlauf: b.verlauf || undefined, nach: b.nach || '', kette: b.kette, v: voll, n: N.map(function (e) { return e.id; }), art: d.art, gut: d.gut, raus: d.raus, anzahl: d.anzahl, ids: d.ids && d.ids.length < 400 ? d.ids : undefined, alle: d.ids && d.ids.length < 400 ? d.alle : undefined }])); merkLang(b, d, N, voll); }
+var LANG = 'etc-fragen-alt';
+function lang() { try { var l = JSON.parse(localStorage.getItem(LANG) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
+function merkLang(b, d, N, voll) {
+var l = lang().filter(function (x) { return x.f !== b.f || (x.nach || '') !== (b.nach || ''); }); l.push({ t: Date.now(), f: b.f, nach: b.nach || '', kette: b.kette, bild: b.bild || undefined, themen: b.themen, v: voll, n: N.map(function (e) { return e.adresse; }), art: d.art, gut: d.gut, raus: d.raus, anzahl: d.anzahl });
+for (l = l.slice(-80); l.length; l = l.slice(Math.ceil(l.length / 2))) try { localStorage.setItem(LANG, JSON.stringify(l)); return; } catch (e) {}
+}
+window.etcFragen.oeffne = function (t) {
+var x = lang().filter(function (y) { return y.t === t; })[0], D = adressen(), neu = {}, k = 0, gut = 0; if (!x || !S) return; x.n.forEach(function (a, i) { if (D[a]) { neu[i + 1] = ++k; if (i < x.gut) gut++; } });
+var v = x.v.replace(/ ?\[[\d, ]+\]/g, function (m) { var l = m.match(/\d+/g).map(function (z) { return neu[z]; }).filter(Boolean); return l.length ? ' [' + l.join(', ') + ']' : ''; });
+if (S.auswahl() && window.etcAuswahl && window.etcAuswahl.leer) window.etcAuswahl.leer(); letzte = null;
+schreib(gemerkt().filter(function (y) { return y.f !== x.f || y.aus; }).concat([{ f: x.f, aus: '', nach: x.nach, kette: x.kette, bild: (x.bild || []).filter(function (y) { return D[y[0]]; }), themen: x.themen, v: v, n: x.n.filter(function (a) { return D[a]; }).map(function (a) { return D[a].id; }), art: x.art, gut: gut, raus: x.raus, anzahl: x.anzahl }]));
+window.etcSeite.wort(x.f); feld.value = getippt = wert = x.f; ausMerk(x.f);
+};
 function merkOffen(b) { schreib(gemerkt().map(function (x) { if (x.f === b.f && (x.aus || '') === b.aus) x.offen = true; return x; })); }
 function ausMerk(f, gefragt) {
 var m = gemerkt().filter(function (x) { return x.f === f && (x.aus || '') === wahl(); })[0]; if (!m || !an || gefragt && haengt(f) && m.nach !== (letzte ? letzte.frage : '')) return false; var D = {}; eintraege().forEach(function (e) { D[e.id] = e; });
 var N = m.n.map(function (i) { return D[i]; }); if (N.some(function (e) { return !e; })) return false;
-if (lauf) { lauf.abort(); lauf = null; } var b = block(f); b.offen = m.offen; b.nach = m.nach; b.kette = m.kette; b.bild = m.bild; b.themen = m.themen; b.gesehen = m.gesehen; b.andere = m.andere; b.verlauf = m.verlauf;
+if (lauf) { lauf.abort(); lauf = null; } var b = block(f); b.offen = m.offen; b.nach = m.nach; b.kette = m.kette; b.bild = m.bild; b.themen = m.themen; b.gesehen = m.gesehen; b.andere = m.andere; b.neuere = m.neuere; b.verlauf = m.verlauf;
 fertig(b, { art: m.art, gut: m.gut || 0, raus: m.raus, anzahl: m.anzahl, ids: m.ids, alle: m.alle }, N, m.v, ''); return true;
 }
 function hinweis() { var h = an ? 'suchen und fragen' : 'suchen'; feld.placeholder = h; taste.textContent = h; if (window.etcWolke && etcWolke.sucheName) etcWolke.sucheName(h); }

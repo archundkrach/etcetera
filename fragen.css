@@ -9,8 +9,8 @@ html.ki-frage .etc mark.etc-treffer { background: none !important; color: inheri
 .etc .ki .ki-a { white-space: pre-wrap; max-width: 62ch; hyphens: auto; -webkit-hyphenate-limit-before: 3; -webkit-hyphenate-limit-after: 3; hyphenate-limit-chars: 6 3 3; }
 .etc .ki .ki-warte, .etc .ki .ki-fehler { color: var(--grau); }
 .etc .ki .ki-a.ki-warte { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.etc .ki .ki-neu { color: var(--grau); margin-bottom: 14px; } .etc .ki .ki-m.ki-vor { display: block; }
-.etc .ki .ki-gerade { transition: opacity .3s; } .etc .ki .ki-gerade.ki-weg { opacity: 0; }
+.etc .ki .ki-neu { color: var(--grau); margin-bottom: 14px; } .etc .ki .ki-gehe { display: flex; gap: 20px; } html.ki-flaeche .etc .ki .ki-gehe { display: none; }
+.etc .ki .ki-gerade { transition: opacity .1s; } .etc .ki .ki-gerade.ki-weg { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .etc .ki .ki-gerade { transition: none; } }
 .etc .ki button { font: inherit; color: var(--ink); background: none; border: 0; padding: 8px 0; cursor: pointer; }
 .etc .ki > .ki-los { display: block; margin: 0 var(--rand, 18px); }
