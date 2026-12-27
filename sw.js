@@ -7,7 +7,7 @@ return Promise.all(GRUND.map(function (u) {
 var ziel = new URL(u, WURZEL).href;
 return (u === './' ? Promise.resolve(null) : c.match(ziel)).then(function (da) {
 if (da) return;
-return fetch(ziel, u === './' ? { cache: 'reload' } : {}).then(function (a) { if (a.ok && !a.redirected) return c.put(ziel, a); });
+return fetch(ziel, u === './' ? { cache: 'no-cache' } : {}).then(function (a) { if (a.ok && !a.redirected) return c.put(ziel, a); });
 }).catch(function () {});
 }));
 }).then(function () { return self.skipWaiting(); }));
@@ -24,9 +24,8 @@ return Promise.all(alt.slice(0, Math.max(0, alt.length - 1)).map(function (k) { 
 });
 }).then(function () { return self.clients.claim(); }));
 });
-var gezaehlt = 0;
 function stutzen() {
-if (++gezaehlt % 40) return Promise.resolve();
+if (Math.random() > 1 / 40) return Promise.resolve();
 return caches.open(BILDER).then(function (c) {
 return c.keys().then(function (ks) {
 return Promise.all(ks.slice(0, Math.max(0, ks.length - BILDER_MAX)).map(function (k) { return c.delete(k); }));
@@ -74,9 +73,9 @@ if (!da) return netz.catch(function (f) { if (seite) return ohneNetz(); throw f;
 var netzDa = false, altGezeigt = false;
 e.waitUntil(netz.then(function (a) {
 netzDa = true;
-if (altGezeigt && seite && a.ok) return self.clients.matchAll({ type: 'window' }).then(function (cs) { cs.forEach(function (c) { c.postMessage({ etc: 'neu' }); }); });
+if (altGezeigt && seite && a.ok && (a.headers.get('etag') || 1) !== (da.headers.get('etag') || 2)) return self.clients.matchAll({ type: 'window' }).then(function (cs) { cs.forEach(function (c) { c.postMessage({ etc: 'neu' }); }); });
 }).catch(function () {}));
-var wege = [netz.catch(function () { return da; })];
+var wege = [netz.then(function (a) { return a.status === 429 || a.status >= 500 ? da : a; }, function () { return da; })];
 if (zeit) wege.push(new Promise(function (ok) { setTimeout(function () { if (!netzDa) altGezeigt = true; ok(da); }, zeit); }));
 return Promise.race(wege);
 });
