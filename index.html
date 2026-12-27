@@ -8184,25 +8184,28 @@ return phase === 'wolke' && !AUF && !bau && !zieht && !flink && sel < 0 && hov <
 }
 function runde() { lauf = requestAnimationFrame(runde); try { if (phase !== 'aus') { var t = performance.now(); if (leerlauf(t) && (halbBild = !halbBild)) return; zeichne(0); } } catch (e) { schluss(); frei(); } }
 
-var AUF = null, AT = { logo: .3, logoDa: .95, stern: .8, sternDa: 1.4, linien: 1.25, bilder: 1.5, ende: 2.55 };
+var AUF = null, AT = { etc: .25, etcDa: .8, logo: .7, logoDa: 1.35, stern: 1.22, sternDa: 1.82, linien: 1.7, bilder: 1.98, ende: 3.1 };
 var AF = null;
 function aufForm() {
 var G = Math.PI / 180, R = 50, B = 19.5, n = 81, Z = window.etcZeichenForm, U = Z.v[Z.v.length - 1], NG = Math.atan2(Z.v[0][0] - U[0], U[1] - Z.v[0][1]) / G;
 (function () { var q = Z.r.concat(Z.a, Z.v), x = q.map(function (p) { return p[0]; }), y = q.map(function (p) { return p[1]; }), a = Math.min.apply(0, x), b = Math.max.apply(0, x), c = Math.min.apply(0, y), d = Math.max.apply(0, y), s = 223 / (d - c), o = { pfad: Z.pfad }; ['r', 'a', 'v'].forEach(function (k) { o[k] = Z[k].map(function (p) { return [(p[0] - (a + b) / 2) * s, (p[1] - (c + d) / 2) * s, p[2]]; }); }); Z = o; })();
 function gleich(P, n) { var L = [0], i, j = 0, o = []; for (i = 1; i < P.length; i++) L.push(L[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); for (i = 0; i < n; i++) { var t = L[L.length - 1] * i / (n - 1); while (j < P.length - 2 && L[j + 1] < t) j++; var f = (t - L[j]) / (L[j + 1] - L[j] || 1); o.push([P[j][0] + (P[j + 1][0] - P[j][0]) * f, P[j][1] + (P[j + 1][1] - P[j][1]) * f]); } return o; }
 function bogen(cx, cy, rx, ry, a, b) { var o = []; for (var i = 0; i <= 80; i++) { var w = (a + (b - a) * i / 80) * G; o.push([cx + rx * Math.cos(w), cy + ry * Math.sin(w)]); } return o; }
-var BU = { e: [bogen(0, 0, R, R, 13, -312), [[-R + 2, 3], [R - 3, 3]]], c: [bogen(0, 0, R, R, -48, -312)], t: [[[0, -98], [0, 22]].concat(bogen(28, 22, 28, 28, 180, 90), [[41, 50]]), [[-27, -R], [37, -R]]] };
-var W = [], x = 0;
-'etc'.split('').forEach(function (b, nr) {
+var BU = { e: [bogen(0, 0, R, R, 13, -312), [[-R + 2, 3], [R - 3, 3]]], c: [bogen(0, 0, R, R, -48, -312)], t: [[[0, -98], [0, 22]].concat(bogen(28, 22, 28, 28, 180, 90), [[41, 50]]), [[-27, -R], [37, -R]]],
+r: [[[0, -61], [0, 61]], bogen(37, -6, 37, 44, 180, 288)], a: [bogen(0, 0, R, R, 0, -360), [[R, -61], [R, 61]]] };
+var AB = { et: 24.5, tc: 24.5, te: 24.5, ce: 31.5, er: 38.5, ra: 20.5 }, W = [], x = 0, vor = '', nr = 0;
+'et cetera'.split('').forEach(function (b) {
+if (b === ' ') { x += 80; vor = ''; return; }
 var K = BU[b].map(function (P) { return P.map(function (p) { return [p[0] + (R - p[1]) * Math.tan(NG * G), p[1]]; }); }), l = 1e9, r = -1e9; K.forEach(function (P) { P.forEach(function (p) { l = Math.min(l, p[0]); r = Math.max(r, p[0]); }); });
-if (nr) x += 24.5; K.forEach(function (P) { W.push(gleich(P.map(function (p) { return [p[0] + x - l, p[1]]; }), n)); }); x += r - l;
+if (vor) x += AB[vor + b]; K.forEach(function (P) { W.push({ nr: nr, l: x, r: x + r - l, P: gleich(P.map(function (p) { return [p[0] + x - l, p[1]]; }), n) }); }); x += r - l; vor = b; nr++;
 });
-W.forEach(function (P) { P.forEach(function (p) { p[0] -= x / 2; }); });
+var breit = x, luecke = W[4].l - W[2].r - AB.tc, mitteE = (W[4].r - luecke) / 2;
+W.forEach(function (w) { w.wx = -breit / 2; w.ex = -mitteE - (w.nr > 1 ? luecke : 0); });
 function naeh(w, z) { while (w - z > Math.PI) w -= 2 * Math.PI; while (w - z < -Math.PI) w += 2 * Math.PI; return w; }
-function form(P, aus) { var w = [], v = aus * G, l = 0, mx = 0, my = 0, i; for (i = 1; i < P.length; i++) { v = naeh(Math.atan2(P[i][1] - P[i - 1][1], P[i][0] - P[i - 1][0]), v); w.push(v); l += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); } P.forEach(function (p) { mx += p[0]; my += p[1]; }); return { w: w, l: l / (P.length - 1), m: [mx / P.length, my / P.length] }; }
+function form(P, aus, dx) { var w = [], v = aus * G, l = 0, mx = 0, my = 0, i; for (i = 1; i < P.length; i++) { v = naeh(Math.atan2(P[i][1] - P[i - 1][1], P[i][0] - P[i - 1][0]), v); w.push(v); l += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); } P.forEach(function (p) { mx += p[0]; my += p[1]; }); return { w: w, l: l / (P.length - 1), m: [mx / P.length + (dx || 0), my / P.length] }; }
 function strahl(w) { return gleich([[-Math.cos(w * G) * 123, -Math.sin(w * G) * 123], [Math.cos(w * G) * 123, Math.sin(w * G) * 123]], n); }
-return { W: W, dick: B, gleich: gleich, pfad: Z.pfad, stark: B, neig: NG,
-drei: [[form(W[0], -90), form(gleich(Z.r, n), -150), form(strahl(NG + 30), NG - 330)], [form(W[2], 90), form(gleich(Z.v, n), 90), form(strahl(NG + 90), 90)], [form(W[4], -135), form(gleich(Z.a, n), -380), form(strahl(NG - 30), NG - 390)]] };
+return { W: W, breit: breit, dick: B, gleich: gleich, pfad: Z.pfad, stark: B, neig: NG,
+drei: [[form(W[0].P, -90, W[0].ex), form(gleich(Z.r, n), -150), form(strahl(NG + 30), NG - 330)], [form(W[2].P, 90, W[2].ex), form(gleich(Z.v, n), 90), form(strahl(NG + 90), 90)], [form(W[4].P, -135, W[4].ex), form(gleich(Z.a, n), -380), form(strahl(NG - 30), NG - 390)]] };
 }
 function aufMisch(A, B, C, f, g) {
 function mi(a, b, c) { a += (b - a) * f; return a + (c - a) * g; }
@@ -8229,9 +8232,9 @@ setTimeout(function () { huelle.classList.remove('auftakt-aus'); }, 800);
 }
 function aufTakt(jetzt, dt) {
 if (phase !== 'wolke') { aufEnde(); return; }
-var warten = !atlasDa && jetzt - AUF.da < 4000; AUF.t = Math.min(AUF.t + Math.min(dt * .0167, .05), warten ? AT.logo : 99);
+var warten = !atlasDa && jetzt - AUF.da < 4000; AUF.t = Math.min(AUF.t + Math.min(dt * .0167, .05), warten ? AT.etc : 99);
 AUF.w = AUF.weg ? sanft(kl((jetzt - AUF.weg) / 380, 0, 1)) : 0; if (AUF.t >= AT.ende || AUF.w >= 1) { aufEnde(); return; }
-hov = -1; AUF.mass = .34;
+hov = -1; AUF.mass = .34 * Math.min(1, W * .6 / (AF.breit * .34));
 }
 function aufLinie(k, lw, al, a, b) {
 if (AUF.t < 0) { linie(lw, al * Math.max(aufAus(), AUF.w), a.sx, a.sy, (a.sx + b.sx) / 2, (a.sy + b.sy) / 2, b.sx, b.sy); return; }
@@ -8244,12 +8247,15 @@ linie(lw, al * da + (AUF.w ? 0 : .13 * Math.sin(Math.PI * f)), x0, y0, (x0 + x1)
 function aufBild(n) { var v = AT.bilder + Math.min(1, Math.hypot(n.sx - W / 2, n.sy - mitteY()) / (.45 * Math.max(W, H))) * .35 + aufZahl(n.i) * .2; return Math.max(AUF.w, aufAus(), aufZw(v, v + .45)); }
 function aufZeichen() {
 var t = AUF.t, weg = (1 - aufZw(AT.linien + .2, AT.linien + .55)) * (1 - AUF.w); if (weg <= 0 || t <= 0) return;
-var fl = aufZw(AT.logo, AT.logoDa), fs = aufZw(AT.stern, AT.sternDa), m = AUF.mass, dick = Math.max(1.5, (AF.dick + (AF.stark - AF.dick) * fl) * (1 - aufZw(AT.linien - .05, AT.linien + .5)));
+var fe = aufZw(AT.etc, AT.etcDa), fl = aufZw(AT.logo, AT.logoDa), fs = aufZw(AT.stern, AT.sternDa), m = AUF.mass, dick = Math.max(1.5, (AF.dick + (AF.stark - AF.dick) * fl) * (1 - aufZw(AT.linien - .05, AT.linien + .5)));
 function zug(P, teil) { var d = dick * Math.min(1, Math.sqrt(teil / .45)); if (teil < .999) { if (teil < .015) return; P = AF.gleich(P, 160).slice(0, Math.max(3, Math.round(160 * teil))); } P = P.map(function (p) { return [p[0], p[1], d]; });    ctx.fill(new Path2D(AF.pfad(P))); }
 ctx.save(); ctx.translate(W / 2, mitteY()); ctx.scale(m, m); ctx.fillStyle = farbe(TINTE, 1); ctx.globalAlpha = weg * Math.min(1, t / .2);
-AF.drei.forEach(function (o) { zug(aufMisch(o[0], o[1], o[2], fl, fs), 1); });
-[1, 3].forEach(function (i) {
-var o = AF.drei[(i - 1) / 2], teil = 1 - aufZw(AT.logo, AT.logo + .3); if (teil > 0) { ctx.save(); ctx.translate((o[1].m[0] - o[0].m[0]) * fl, 0); zug(AF.W[i], teil); ctx.restore(); }
+AF.drei.forEach(function (o, i) { var w = AF.W[i * 2]; ctx.save(); ctx.translate((w.wx - w.ex) * (1 - fe), 0); zug(aufMisch(o[0], o[1], o[2], fl, fs), 1); ctx.restore(); });
+if (fl < 1) AF.W.forEach(function (w, i) {
+if (i === 0 || i === 2 || i === 4) return; var teil = 1, al = 1, dx = w.wx + (w.ex - w.wx) * fe;
+if (i < 5) { var o = AF.drei[i === 1 ? 0 : 1]; teil = 1 - aufZw(AT.logo, AT.logo + .3); dx += (o[1].m[0] - o[0].m[0]) * fl; }
+else { var v = AT.etc + (7 - w.nr) * .035; al = 1 - aufZw(v, v + .32); dx -= 42 * (1 - al); }
+if (teil > 0 && al > 0) { ctx.save(); ctx.translate(dx, 0); ctx.globalAlpha *= al; zug(w.P, teil); ctx.restore(); }
 });
 ctx.restore();
 }
