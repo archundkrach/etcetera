@@ -1,5 +1,5 @@
 (function () {
-var C = window.etcFragen || {}, H = document.documentElement, feld, taste, S, faden = null, lauf = null, zuletzt = '', wert = '', letzte = null, an = true, E = null, NAM = null;
+var C = window.etcFragen || {}, H = document.documentElement, feld, taste, S, faden = null, lauf = null, zuletzt = '', wert = '', letzte = null, an = !C.probe, E = null, NAM = null;
 function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
 function falt(s) { return (s || '').toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ø/g, 'o').replace(/æ/g, 'ae').replace(/ł/g, 'l').replace(/đ/g, 'd'); }
 function istFrage(s) { s = s.trim(); return /\?$/.test(s) || /^(wer|was|wie|wo|wann|warum|wieso|weshalb|womit|wodurch|wozu|wofür|worin|woran|woraus|woher|wohin|welche[rsnm]?|und|gibt es|hat|haben|ist|sind|kann|kannst|nenn|nenne|erklär|erkläre|vergleich|vergleiche|empfiehl|zeig|zeige|such|suche|finde|gib|stell|liste|alle|ich)\s+\S/i.test(s) || s.split(/\s+/).length >= 5; }
@@ -104,8 +104,9 @@ if (faden.nextSibling !== griff) faden.after(griff); teile(teil); if (faden.etcM
 }
 function zeilen() { return faden && H.classList.contains('ki-an') && !H.classList.contains('ki-ruht') && !flaeche() ? Array.prototype.slice.call(faden.querySelectorAll('.ki-ix a')) : []; }
 function markiert() { return zeilen().filter(function (l) { return l.classList.contains('ki-wahl'); })[0]; }
+function steht(e) { var l = faden && faden.L[faden.L.length - 1]; return !!(e.target === feld && !e.isComposing && !e.metaKey && !e.ctrlKey && !e.altKey && l && !lauf && !l.fehler && !zu() && feld.value.trim() === l.f && l.aus === wahl() && !NOCH.test(feld.value)); }
 function tasten(e) {
-if (e.isComposing || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || !/^(Enter|ArrowUp|ArrowDown)$/.test(e.key) || !faden || zu()) return false;
+if (e.isComposing || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || !/^(Enter|ArrowUp|ArrowDown)$/.test(e.key) || !faden || zu() || S.reihe()) return false;
 var z = e.target; if (z !== feld && z && z.closest && z.closest('input, textarea, select, [contenteditable], .ki-griff' + (e.key === 'Enter' ? ', button, a, summary' : ''))) return false;
 var l = zeilen(), m = markiert(); if (!l.length || z === feld && feld.value.trim() !== jetzige().f) return false;
 if (e.key === 'Enter') { if (!m) return false; var i = m.etcId; if (window.etcSeite.liegt().indexOf(i) >= 0) window.etcSeite.nimm(i); else window.etcSeite.legeAlle([i], m); setTimeout(function () { if (m.parentNode) schwarz(m.parentNode); }, 60); return true; }
@@ -292,7 +293,7 @@ hinweis(); merkAnsehen(); window.addEventListener('hashchange', merkAnsehen);
 new MutationObserver(oben).observe(document.querySelector('.etc-ihalt'), { childList: true });
 feld.addEventListener('input', function () { getippt = feld.value; angebot(); });
 feld.addEventListener('focus', function () { var l = faden && faden.L[faden.L.length - 1]; if (l && feld.value.trim() === l.f) setTimeout(function () { feld.select(); }, 0); });
-document.addEventListener('keydown', function (e) { if (tasten(e)) { e.preventDefault(); e.stopImmediatePropagation(); return; } if (e.key === 'Enter' && S.markiert()) return; if (e.target !== feld || e.key !== 'Enter' || e.isComposing || !(fragt(feld.value) || nix())) return; e.preventDefault(); e.stopImmediatePropagation(); var l = faden && faden.L[faden.L.length - 1]; if (!l || feld.value.trim() !== l.f || l.aus !== wahl() || !lauf && (l.fehler || letzte && NOCH.test(feld.value))) frage(); }, true);
+document.addEventListener('keydown', function (e) { if (tasten(e)) { e.preventDefault(); e.stopImmediatePropagation(); return; } if (e.key === 'Enter' && S.markiert()) return; if (e.key === 'Enter' && steht(e)) { e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) S.reihe(true); return; } if (e.target !== feld || e.key !== 'Enter' || e.isComposing || !(fragt(feld.value) || nix())) return; e.preventDefault(); e.stopImmediatePropagation(); var l = faden && faden.L[faden.L.length - 1]; if (!l || feld.value.trim() !== l.f || l.aus !== wahl() || !lauf && (l.fehler || letzte && NOCH.test(feld.value))) frage(); }, true);
 var gewaehlt = wahl();
 setInterval(function () { if (document.hidden || !faden && zu()) return;
 if (feld.value !== wert) { wert = feld.value; var l0 = faden && faden.L[faden.L.length - 1]; if (!wert && zu()) weg(); else if (!(wert && wert !== getippt && !(l0 && l0.f === wert.trim()) && ausMerk(wert.trim()))) angebot(); }
