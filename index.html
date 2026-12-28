@@ -2220,8 +2220,9 @@ function suche(q) { if (awSeite && awSeite.offen()) q = '';
 var t0 = Date.now(); gesucht = sucheFeld.value; sucheJetzt(q); sucheDauer = Date.now() - t0; if (window.etcSeite && window.etcSeite.nachSuche) window.etcSeite.nachSuche(); }
 var FINGER = window.matchMedia && matchMedia('(pointer: coarse)');
 function sucheBald(getippt) {
-clearTimeout(sucheZeit);
-if (getippt && sucheFeld.value && FINGER && FINGER.matches) { sucheZeit = setTimeout(function () { suche(sucheFeld.value); }, 220); return; }
+clearTimeout(sucheZeit); if (getippt) listeBald(450);
+if (getippt && sucheFeld.value && FINGER && FINGER.matches) { sucheZeit = setTimeout(function () { suche(sucheFeld.value); }, 90); return; }
+if (getippt && sucheFeld.value && sucheDauer <= 40) { requestAnimationFrame(function () { clearTimeout(sucheZeit); sucheZeit = setTimeout(function () { if (sucheFeld.value !== gesucht) suche(sucheFeld.value); }, 0); }); return; }
 if (sucheDauer <= 24) suche(sucheFeld.value); else sucheZeit = setTimeout(function () { suche(sucheFeld.value); }, 90);
 }
 var begriffSuche = false, funde = null;
@@ -2255,7 +2256,10 @@ if (ansicht === 'graph' || ansicht === 'karte' || ansicht === 'tafel') {
 var mv = suchMenge(q); if (mv && !mv.__e && /[^\s][-–\/.][^\s]/.test(q)) letzteSuche = q = q.replace(/[-–\/.]+/g, ' ').trim();
 filterAnsicht(q); return;
 }
-if (!q) { zeigeListe('index'); zahl.textContent = ''; return; }
+if (!q) {
+if (ansicht === 'index' && ihaltFuer === 'index|' + welt && !AW.menge() && !AW.ord() && ihalt.querySelector('.etc-thema')) { if (ihalt.scrollTop) ihalt.scrollTop = 0; } else zeigeListe('index');
+zahl.textContent = ''; return;
+}
 var qw = q.split(/\s+/);
 zeigeListe('index', qw);
 if (!listeTreffer && /[^\s][-–\/.][^\s]/.test(q)) { letzteSuche = q = q.replace(/[-–\/.]+/g, ' ').trim(); qw = q.split(/\s+/); zeigeListe('index', qw); }
@@ -2618,13 +2622,13 @@ if (an && !ohneTastatur) { sucheFeld.focus(); sucheFeld.select(); }
 else if (document.activeElement === sucheFeld) sucheFeld.blur();
 if (!an) { trefferMarken(); AW.wort(''); begriffSuche = false; fundeWeg(); window.etcSucheVonLeiste = false; }
 }
-window.addEventListener('keydown', function (ev) { if (ev.target !== sucheFeld || ev.isComposing || !/^(Enter|ArrowDown|ArrowUp)$/.test(ev.key) || !sucheAn || !FINGER || !FINGER.matches || sucheFeld.value === gesucht) return; clearTimeout(sucheZeit); suche(sucheFeld.value); }, true);
+window.addEventListener('keydown', function (ev) { if (ev.target !== sucheFeld || ev.isComposing || !/^(Enter|ArrowDown|ArrowUp)$/.test(ev.key) || !sucheAn || sucheFeld.value === gesucht) return; clearTimeout(sucheZeit); suche(sucheFeld.value); }, true);
 sucheFeld.addEventListener('input', function (ev) {
 AW.wort(awSeite && awSeite.offen() ? sucheFeld.value : '');
 suchZeichen(); sucheBald(ev.isTrusted);
 });
 var suchWahl = null, letzteSuche = '';
-function suchTreffer() {
+function suchTreffer() { listeFertig();
 return Array.prototype.filter.call(ihalt.querySelectorAll('.etc-thema li[data-id]'), function (li) { return li.offsetParent !== null; });
 }
 function legeOderNimm(li) {
@@ -3064,7 +3068,7 @@ wechselt = awWechselt = false; ihalt.animate([{ opacity: 0 }, { opacity: 1 }], {
 function tausche(a) {
 if (a === 'f') { etcFragen.neu(); return; }
 if (a === 'm') { zeigeListe('tafel'); return; }
-var se = Array.prototype.slice.call(ihalt.querySelectorAll(':scope > .etc-thema')); if (se.length < 2) return; var k = 1 + Math.floor(Math.random() * (se.length - 1));
+listeFertig(); var se = Array.prototype.slice.call(ihalt.querySelectorAll(':scope > .etc-thema')); if (se.length < 2) return; var k = 1 + Math.floor(Math.random() * (se.length - 1));
 se.slice(0, k).forEach(function (x) { ihalt.appendChild(x); }); ihalt.scrollTop = 0;
 }
 var y0 = null, x0 = 0, basis = 0, zieht = false;
@@ -3508,6 +3512,21 @@ es.forEach(function (e) { if (e.isIntersecting) { e.target.loading = 'eager'; ta
 }, { root: ihalt, rootMargin: '0px 0px 150% 0px' });
 }
 var listeTreffer = 0, ihaltFuer = '';
+var LISTE_ERST = 40, listeRest = null, listeZeit = 0;
+function listeNach(zahl) {
+var st = listeRest; if (!st) return; var neu = [];
+while (zahl > 0 && st.b < st.l.length) {
+var g = st.l[st.b]; if (!g.i) ihalt.insertBefore(g.c, st.ende && st.ende.parentNode === ihalt ? st.ende : null);
+var f = document.createDocumentFragment();
+for (; zahl > 0 && g.i < g.z.length; g.i++, zahl--) { var x = g.z[g.i], l = x[0].cloneNode(true); if (x[1]) fundZeigen(l, x[1], st.worte); f.appendChild(l); neu.push(l); }
+g.ol.appendChild(f); if (g.i >= g.z.length) st.b++;
+}
+if (st.b >= st.l.length) listeRest = null;
+markiereListe(neu);
+}
+function listeFertig() { clearTimeout(listeZeit); if (listeRest) listeNach(1e9); }
+function listeBald(ms) { clearTimeout(listeZeit); if (listeRest) listeZeit = setTimeout(function () { listeNach(120); listeBald(30); }, ms); }
+ihalt.addEventListener('scroll', function () { if (listeRest && ihalt.scrollTop > 4) { listeNach(120); listeBald(30); } }, { passive: true });
 var STELLEN = {}, stelleFuer = '', ordnerZuletzt = null;
 function stelleName(k) {
 if (k === 'ordner') return 'ordner|' + (ordnerAuf ? ordnerAuf.toLowerCase() + '|' + ordnerDarst() : '');
@@ -3518,13 +3537,13 @@ if (!stelleFuer) return;
 var ka = stelleFuer.split('|'), istKarte = ka[0] === 'karte' || (ka[0] === 'ordner' && ka[2] === 'karte');
 if (istKarte) { if (karteBox && karteBox._sicht) STELLEN[stelleFuer] = { sicht: karteBox._sicht() }; return; }
 var ir = ihalt.getBoundingClientRect(), alt = STELLEN[stelleFuer]; if (!ir.height) return;
-var l = ihalt.querySelectorAll('li[data-id], .etc-raster-bild'), a = 0, b = l.length, m;
+listeFertig(); var l = ihalt.querySelectorAll('li[data-id], .etc-raster-bild'), a = 0, b = l.length, m;
 while (a < b) { m = (a + b) >> 1; if (l[m].getBoundingClientRect().bottom > ir.top + 1) b = m; else a = m + 1; }
 STELLEN[stelleFuer] = { top: ihalt.scrollTop, i: a, id: l[a] ? l[a].getAttribute('data-id') : null, ab: l[a] ? l[a].getBoundingClientRect().top - ir.top : 0, oben: obersteKarte(), bl: tafelReihe, sam: alt && alt.sam };
 }
 function stelleZurueck(name) {
 var s = STELLEN[name]; if (!s || !(s.top > 8)) return false;
-var l = ihalt.querySelectorAll('li[data-id], .etc-raster-bild'), z = l[s.i] && l[s.i].getAttribute('data-id') === s.id ? l[s.i] : null;
+listeFertig(); var l = ihalt.querySelectorAll('li[data-id], .etc-raster-bild'), z = l[s.i] && l[s.i].getAttribute('data-id') === s.id ? l[s.i] : null;
 for (var i = 0; !z && i < l.length; i++) if (l[i].getAttribute('data-id') === s.id) z = l[i];
 ihalt.scrollTop = s.top; if (!z) return true;
 var runde = 0, stell = function () {
@@ -3577,7 +3596,7 @@ if (!worte && !am && !ao && k === 'index' && ihaltFuer === stand && ihalt.firstE
 markiereListe(); if (!merk || merk.oben !== obersteKarte() || !stelleZurueck(stelleName(k))) zurZeile(obersteKarte()); return;
 }
 ihaltFuer = worte || am || ao || k === 'tafel' || k === 'ordner' ? '' : stand;
-tafelRest = tafelStand = null;
+tafelRest = tafelStand = listeRest = null; clearTimeout(listeZeit);
 ihalt.innerHTML = '';
 ihalt.scrollTop = 0;
 if (k === 'tafel') {
@@ -3602,30 +3621,29 @@ var welche = k === 'index' ? listenReiheVon(welt) : [k === 'ueber' || k === 'pro
 var alles = document.createDocumentFragment(), tw = worte ? markWorte(deute(worte)) : null, reihe = []; listeTreffer = 0;
 var alleLi = ao && k !== 'ueber' && k !== 'profil' ? [] : null;
 welche.forEach(function (x) {
-var vor = leicht(x), c, imTitel = null;
+var vor = leicht(x), c, imTitel = null, zeilen = null, ol = null;
 if (EG && EG.an && x !== schl('ueber') && !vor.querySelector('li[data-id]')) return;
 if (!worte && !am && !alleLi) c = vor.cloneNode(true);
 else {
 var ol0 = vor.querySelector('ol'); if (!ol0) return;
-var ol = ol0.cloneNode(false), imText = [], n = 0; imTitel = [[], []];
+ol = ol0.cloneNode(false); var imText = [], normal = [], n = 0; imTitel = [[], []];
 for (var li = ol0.firstElementChild; li; li = li.nextElementSibling) {
 var lid = li.getAttribute('data-id'), e = EIN[lid], st = e ? (worte ? trifftEin(e, worte) : 1) : 0; if (st && am && !am[lid]) st = 0; if (!st) continue;
-var l2 = li.cloneNode(true); n++;
+n++; if (tw && !alleLi) { if (st === 2) imText.push([li, e]); else { var tr = titelRang(e, tw); (tr < 2 ? imTitel[tr] : normal).push([li, null]); } continue; }
+var l2 = li.cloneNode(true);
 if (alleLi) { if (st === 2) fundZeigen(l2, e, worte); alleLi.push([lid, l2, st]); continue; }
-if (st === 2) { fundZeigen(l2, e, worte); imText.push(l2); }
-else { var tr = tw ? titelRang(e, tw) : 2; if (tr < 2) imTitel[tr].push(l2); else ol.appendChild(l2); }
+ol.appendChild(l2);
 }
 if (alleLi) { listeTreffer += n; return; }
 if (!n) return;
-for (var q = 0; q < imText.length; q++) ol.appendChild(imText[q]);
-ol.prepend.apply(ol, imTitel[0].concat(imTitel[1]));
+zeilen = imTitel[0].concat(imTitel[1], normal, imText);
 c = vor.cloneNode(false); var h0 = vor.querySelector('h2'); if (h0) c.appendChild(h0.cloneNode(true));
 c.appendChild(ol); var z = c.querySelector('h2 .etc-grau'); if (z) z.textContent = n; listeTreffer += n;
 }
 if (k !== 'index') { var h = c.querySelector('h2'); if (h) h.parentNode.removeChild(h); }
-if (tw) reihe.push([imTitel && imTitel[0].length ? 0 : imTitel && imTitel[1].length ? 1 : 2, reihe.length, c]); else alles.appendChild(c);
+if (tw) reihe.push([imTitel && imTitel[0].length ? 0 : imTitel && imTitel[1].length ? 1 : 2, reihe.length, { c: c, ol: ol, z: zeilen, i: 0 }]); else alles.appendChild(c);
 });
-reihe.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).forEach(function (r) { alles.appendChild(r[2]); });
+if (reihe.length) listeRest = { l: reihe.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (r) { return r[2]; }), b: 0, worte: worte };
 if (alleLi) {
 var proto = leicht(welche[0]), h00 = proto && proto.querySelector('h2'), ol00 = proto && proto.querySelector('ol'), nach = {};
 alleLi.forEach(function (x) { nach[x[0]] = x; });
@@ -3638,9 +3656,9 @@ spaet.forEach(function (l) { ol.appendChild(l); });
 c.appendChild(ol); alles.appendChild(c);
 });
 }
-ihalt.appendChild(alles);
+ihalt.appendChild(alles); if (listeRest) { listeNach(LISTE_ERST); listeBald(450); }
 if (am && !worte && !listeTreffer) ihalt.appendChild(el('p', 'etc-nichts', 'nichts in dieser Auswahl'));
-markiereListe();
+if (!worte || alleLi) markiereListe();
 if (merk && merk.oben === obersteKarte() && stelleZurueck(stelleName(k))) {   }
 else if (vorher === 'graph' || vorher === 'karte' || vorher === 'tafel') zurZeile(obersteKarte());
 if ((k === 'ueber' || k === 'profil') && typeof modusAnwenden === 'function') modusAnwenden();
@@ -4628,7 +4646,7 @@ sammlungMerken(); rueckMerke();
 }
 function zurZeile(id, sanft) {
 if (!id || ansicht === 'graph' || ansicht === 'karte' || ansicht === 'ueber' || ansicht === 'profil' || ansicht === 'ordner') return;
-id = wer(id);
+id = wer(id); listeFertig();
 var z = ihalt.querySelector('li[data-id="' + id + '"]');
 if (!z) { var rb = ihalt.querySelectorAll('.etc-raster-bild'); for (var q = 0; q < rb.length && !z; q++) if (wer(rb[q].getAttribute('data-id')) === id) z = rb[q]; }
 if (!z) return;
@@ -4779,7 +4797,7 @@ AW.sammlung(aufTafel); sucheZuJetzt = true; waehle('index'); sucheZuJetzt = fals
 function samZu() {
 var v = samVor; samVor = null; if (!v) { AW.stelle(AW.pfad().filter(function (f) { return f[0] !== 'sammlung'; }), AW.ord()); return; }
 if (ansicht !== 'index') { AW.stelle(v.p, v.o); return; }
-if (v.a !== bereich) waehle(v.a); AW.stelle(v.p, v.o); if (v.w) wortSetze(v.w); ihalt.scrollTop = v.y;
+if (v.a !== bereich) waehle(v.a); AW.stelle(v.p, v.o); if (v.w) wortSetze(v.w); listeFertig(); ihalt.scrollTop = v.y;
 function stelle() { var z = v.id && ihalt.querySelector('li[data-id="' + v.id + '"]'); for (var i = 0; z && i < 3; i++) { var d = z.getBoundingClientRect().top - v.oben; if (Math.abs(d) < 1) break; ihalt.scrollTop += d; } }
 stelle();
 if (window.ResizeObserver) { var ro = new ResizeObserver(stelle); Array.prototype.forEach.call(ihalt.querySelectorAll('.etc-thema'), function (t) { ro.observe(t); }); setTimeout(function () { ro.disconnect(); }, 250); }
@@ -7493,9 +7511,9 @@ if (trefferL.length > 1 && suchWolke !== suchWort) { weiter.blur(); suchWolkeAuf
 }
 function sucheLeer() { weiter.value = ''; suche(''); if (AW && AW.wort) AW.wort(''); if (typeof loeschW !== 'undefined') loeschW.hidden = true; }
 var tippZeit = 0, tipptBis = 0;
-function tippJetzt() { if (!tippZeit) return; clearTimeout(tippZeit); tippZeit = 0; tipptBis = 0; if (phase === 'wolke') eingabe(); }
+function tippJetzt() { if (!tippZeit) return; clearTimeout(tippZeit); tippZeit = 0; if (phase === 'wolke') eingabe(); }
 function sucheTaste(ev) {
-if (/^(Enter|ArrowDown|ArrowUp)$/.test(ev.key)) tippJetzt();
+if (/^(Enter|ArrowDown|ArrowUp)$/.test(ev.key)) { tippJetzt(); tipptBis = 0; }
 var k = ev.key;
 if (k === 'Escape') { if (weiter.value) sucheLeer(); else if (suchWolke) suchWolkeZu(); else if (AW && AW.an()) AW.schritt(); else weiter.blur(); }
 else if (k === 'ArrowDown' || k === 'ArrowUp') { if (trefferL.length) { var p = trefferL.indexOf(tast); tast = k === 'ArrowDown' ? trefferL[(p + 1) % trefferL.length] : trefferL[p <= 0 ? trefferL.length - 1 : p - 1]; } }
@@ -8601,8 +8619,8 @@ fahre(kl((s - gMass) * 1060, -400, 400), ev.clientX || MX, ev.clientY || mitteY(
 function fachSucht() { return !!(awW && awW.offen && awW.offen()); }
 weiter.addEventListener('input', function (ev) {
 clearTimeout(tippZeit); tippZeit = 0; tipptBis = 0;
-if (!HANDY || !ev.isTrusted || !weiter.value) { eingabe(); return; }
-loeschW.hidden = false; tipptBis = performance.now() + 260; tippZeit = setTimeout(tippJetzt, 220);
+if (!ev.isTrusted || !weiter.value) { eingabe(); return; }
+loeschW.hidden = false; tipptBis = performance.now() + (HANDY ? 420 : 160); tippZeit = setTimeout(tippJetzt, HANDY ? 90 : 20);
 });
 weiter.addEventListener('keydown', function (ev) { if (phase === 'wolke') sucheTaste(ev); ev.stopPropagation(); });
 weiter.addEventListener('pointerdown', function (ev) { ev.stopPropagation(); });
