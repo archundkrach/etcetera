@@ -124,7 +124,7 @@ background: linear-gradient(currentColor, currentColor) 50% 100% / 1px 100% no-r
 .etc .etc-vergleich-knopf[hidden] { display: none; }
 .etc .etc-vergleich-symbol { display: none; }
 .etc .etc-ueber { padding: 20px var(--rand) 20px calc(var(--rand) + var(--spalte) + 16px); }
-.etc .etc-ueber p:not(.etc-pr-z):not(.etc-pr-zeile):not(.etc-meins-zeile), .etc .etc-ueber .etc-pr-kopf { max-width: calc(55.5ch + 160px - var(--rand) - var(--spalte) - 16px - var(--rand)); }
+.etc .etc-ueber p:not(.etc-pr-z):not(.etc-pr-zeile):not(.etc-meins-zeile), .etc .etc-ueber .etc-pr-kopf { max-width: calc(64ch + 160px - var(--rand) - var(--spalte) - 16px - var(--rand)); }
 .etc .etc-ueber p, .etc .etc-tafel-leer p { font-size: 14px; line-height: 1.45; margin: 0 0 0.9em; }
 .etc .etc-ueber .etc-intro-hinweis, .etc .etc-tafel-leer .etc-intro-hinweis { color: var(--grau); margin-top: 1.6em; }
 .etc .etc-nur-mobil { display: none; }
@@ -150,7 +150,8 @@ linear-gradient(var(--linie), var(--linie)) 0 calc(var(--kh) - 1px) / 100% 1px n
 .etc .etc-zug-an::-webkit-scrollbar { display: none; }
 .etc .etc-zug-oben .etc-ihalt { overflow-y: hidden; }
 .etc .etc-zug-an > .etc-zug-weg { display: block; height: calc(100% + 3000px); }
-.etc .etc-zug-an .etc-ihalt { position: sticky; top: 0; height: calc(100% - 3000px); box-sizing: border-box; }
+.etc .etc-zug-an:has(> .etc-zug-weg > .etc-ordner-k), .etc .etc-zug-an > .etc-zug-weg:has(> .etc-ordner-k) { display: contents; }
+.etc .etc-zug-an .etc-ihalt:not(.etc-ordner-k) { position: sticky; top: 0; height: calc(100% - 3000px); box-sizing: border-box; }
 }
 .etc .etc-ihalt, .etc .etc-tafel { scrollbar-width: none; -ms-overflow-style: none; }
 .etc .etc-ihalt::-webkit-scrollbar, .etc .etc-tafel::-webkit-scrollbar { display: none; }
@@ -567,7 +568,7 @@ border: 1px solid var(--feldrand); border-radius: 6px; padding: 3px 8px; }
 .etc .etc-ordner-z:hover .etc-ordner-vor { color: var(--grau); }
 .etc .etc-ordner-dat { display: inline-block; min-width: 6ch; margin-right: 10px; text-align: right; }
 .etc .etc-ordner-anz { display: inline-block; min-width: 3ch; text-align: right; font-variant-numeric: tabular-nums; }
-.etc .etc-ordner-ik, .etc .etc-ordner-zk, .etc .etc-ordner-klapp { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .36s cubic-bezier(.3,.7,.2,1), opacity .3s ease; }
+.etc .etc-ordner-ik, .etc .etc-ordner-zk, .etc .etc-ordner-klapp { display: grid; grid-template-columns: minmax(0, 1fr);   grid-template-rows: 1fr; transition: grid-template-rows .36s cubic-bezier(.3,.7,.2,1), opacity .3s ease; }
 .etc .etc-ordner-ik > *, .etc .etc-ordner-zi, .etc .etc-ordner-klapp-in { min-height: 0; overflow: hidden; }
 .etc .etc-ordner-ik, .etc .etc-ordner-zk { transition: grid-template-rows .36s cubic-bezier(.3,.7,.2,1), opacity .3s ease, visibility .36s; }
 .etc .etc-ordner-offen .etc-ordner-ik, .etc .etc-o-auf > .etc-ordner-zk, .etc .etc-ordner-offen .etc-ordner-f:not(.etc-o-auf) > .etc-ordner-zk { visibility: hidden; }
@@ -5105,6 +5106,7 @@ function ordnerKarteAus() {
 clearTimeout(ordnerKarteZeit); ordnerKarteZeit = 0; if (ansicht !== 'ordner') { clearTimeout(ordnerKlappZeit); ordnerKlappZeit = 0; } kbereich.classList.remove('etc-ordner-k-weg');
 if (!ordnerKarteAn) return;
 ordnerKarteAn = false; ihalt.classList.remove('etc-ordner-k'); kbereich.classList.remove('etc-im-ordner');
+zugH.scrollTop = zugH.scrollHeight;
 if (ansicht === 'ordner') kbereich.style.display = 'none';
 if (karteBox && karteBox._filter) { karteBox._nur(false); karteBox._filter(null); }
 }
@@ -9004,8 +9006,8 @@ kiCode(); kiLad({ dienst: KI, code: kiCode, eigen: kiEigen });
 function kiEigen() { return !!(darf() && schl()); }
 if (KI) window.etcFragenProbe = function () { if (!schl() && !kiDa) kiLad({ probe: true }); };
 function kiLad(F) {
-if (kiDa) return; kiDa = true; window.etcFragen = F; var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'fragen.css?v=695486b0';
-l.onload = function () { var s = document.createElement('script'); s.src = 'fragen.js?v=695486b0'; s.onerror = function () { kiDa = false; }; document.body.appendChild(s); }; l.onerror = function () { kiDa = false; }; document.head.appendChild(l);
+if (kiDa) return; kiDa = true; window.etcFragen = F; var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'fragen.css?v=7b418e00';
+l.onload = function () { var s = document.createElement('script'); s.src = 'fragen.js?v=7b418e00'; s.onerror = function () { kiDa = false; }; document.body.appendChild(s); }; l.onerror = function () { kiDa = false; }; document.head.appendChild(l);
 }
 var kiMerk = null, kiBleibt = false;
 function kiHol() { return fetch(darf() ? APIJ + '/contents/fragen-schalter.txt' : API + '/contents/fragen-mitglied.txt', { cache: 'no-store', headers: { Authorization: 'Bearer ' + schl(), Accept: 'application/vnd.github.raw' } }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (c) { return c.trim(); }); }

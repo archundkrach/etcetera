@@ -187,7 +187,7 @@ async function frage(neu) {
 var f = neu ? neu.f : feld.value.trim(); if (!f) return; if (!neu && !(letzte && letzte.frage === f && NOCH.test(f)) && ausMerk(f, true)) { if (matchMedia('(hover: none)').matches) feld.blur(); return; } if (lauf) lauf.abort();
 var davor = neu ? null : letzte, b = block(f), N = [], W = [], voll = '', ab = lauf = new AbortController(), fehler = '', uhr = 0, spaet = false, bild = 0, wz = 0, zuEnde = false, d = { art: 'zeig', gut: 0 }, D = adressen(), wo = null; b.nach = davor ? davor.frage : '';
 b.verlauf = davor ? { frage: [].concat(davor.kette || davor.frage).join(' / '), kette: [].concat(davor.kette || davor.frage), antwort: davor.antwort, adressen: davor.gezeigt } : null;
-if (neu) { var vm = eintrag(neu); b.nach = neu.nach; b.kette = neu.kette; b.verlauf = neu.verlauf; b.gesehen = eins(neu.gesehen, neu.zeigt()); b.andere = (neu.neuere || []).slice().reverse().concat([ohneListen(vm)], neu.andere || []).slice(0, 5); b.sucht = b.a.textContent = 'sucht noch einmal …'; }
+if (neu) { var vm = eintrag(neu); b.nach = neu.nach; b.kette = neu.kette; b.verlauf = neu.verlauf; b.offen = neu.offen; b.gesehen = eins(neu.gesehen, neu.zeigt()); b.andere = (neu.neuere || []).slice().reverse().concat([ohneListen(vm)], neu.andere || []).slice(0, 5); b.sucht = b.a.textContent = 'sucht noch einmal …'; }
 if (matchMedia('(hover: none)').matches) feld.blur(); else if (!neu) feld.select();
 function text() { var voll2 = voll.replace(/ ?\((\d{1,2}(?:, ?\d{1,2})*)\)(?=[ .,;:]|$)/g, ' [$1]').replace(/[{}]/g, ''); return wo ? voll2.replace(/ ?\[[\d, ]+\]/g, function (t) { var l = t.match(/\d+/g).map(function (z) { return wo[z]; }).filter(Boolean); return l.length ? ' [' + l.join(', ') + ']' : ''; }) : voll2; }
 function male() { bild = 0; if (!voll.trim()) return; b.a.classList.remove('ki-warte'); zeichne(b.a, text(), N, W); }
@@ -251,11 +251,13 @@ b.fehler = true; var nm = el('button', 'ki-m', 'noch einmal fragen'); nm.type = 
 if (/^Dazu (steht nichts|hat sich) in dieser Auswahl/.test(voll) && S.auswahl() && window.etcAuswahl && window.etcAuswahl.leer) { var gz = el('button', 'ki-m', 'im ganzen fundus fragen'); gz.type = 'button'; gz.onclick = function (ev) { ev.stopPropagation(); var f = b.f; window.etcAuswahl.leer(); feld.value = getippt = wert = f; frage(); }; b.k.append(gz); }
 if (!N.length || !voll || !thema) return; var fo = folge(voll, N); W.forEach(function (w) { N.forEach(function (n, i) { if (n.adresse === w[1] && fo.indexOf(i + 1) < 0) fo.push(i + 1); }); });
 (b.bild || []).forEach(function (x) { var i = N.map(function (n) { return n.adresse; }).indexOf(x[0]); if (i >= 0 && fo.indexOf(i + 1) < 0) fo.push(i + 1); });
+var imText = fo.map(function (z) { return N[z - 1].adresse; });
 var raus = d.raus || [], passt = function (n) { return raus.indexOf(n.adresse) < 0; };
 var genug = d.art === 'liste' ? d.anzahl || 12 : ZEILEN[d.art] || 0; for (var gi = 1; gi <= d.gut && fo.length < genug; gi++) if (fo.indexOf(gi) < 0 && passt(N[gi - 1])) fo.push(gi);
+if (d.art === 'zeig' && (b.gesehen || []).length) N.forEach(function (n, i) { if (fo.length < genug && fo.indexOf(i + 1) < 0 && passt(n) && b.gesehen.indexOf(n.adresse) >= 0) fo.push(i + 1); });
 letzte = { b: b, frage: b.f, kette: b.kette, antwort: voll };
 var ix = el('div', 'ki-ix'), mehr = vorlieben(N.filter(function (n, i) { return fo.indexOf(i + 1) < 0 && passt(n); })), da = {}; N.forEach(function (n) { da[n.id] = 1; });
-var genannt = fo.map(function (z) { return N[z - 1].adresse; }); b.zeigt = function () { return d.alle ? genannt : gezeigt(); };
+var genannt = fo.map(function (z) { return N[z - 1].adresse; }); b.zeigt = function () { return imText.length ? imText : d.alle ? genannt : gezeigt(); };
 if (d.ids) eintraege().forEach(function (e) { if (!da[e.id] && d.ids.indexOf(e.id) >= 0) mehr.push(e); });
 fo.forEach(function (z) { ix.append(zeile(N[z - 1], b)); }); b.k.append(ix);
 var ganz = fo.map(function (z) { return N[z - 1]; }); if (d.alle) { ganz = ganz.filter(function (n) { return d.ids.indexOf(n.id) >= 0; }).concat(mehr.filter(function (n) { return d.ids.indexOf(n.id) >= 0; })); b.k.insertBefore(el('p', 'ki-s', 'alle ' + ganz.length + ' einträge zu ' + d.alle), ix); if (ganz.length <= 60) { ix.textContent = ''; ganz.forEach(function (n) { ix.append(zeile(n, b)); }); mehr = []; } }
@@ -265,7 +267,10 @@ al.onclick = function (ev) { ev.stopPropagation(); var l = sicht(), da = window.
 function gezeigt() { return ganz.map(function (n) { return n.adresse; }); } letzte.gezeigt = gezeigt(); al.etcZeig(); b.k.append(al);
 if (mehr.length) { var m = el('button', 'ki-m ki-mehr', 'weitere fundstellen +' + mehr.length); m.type = 'button'; m.onclick = function (ev) { ev.stopPropagation(); m.remove(); mehr.forEach(function (n) { ix.append(zeile(n, b)); }); ganz = ganz.concat(mehr.filter(function (n) { return ganz.indexOf(n) < 0; })); b.offen = true; al.etcZeig(); if (letzte && letzte.b === b) letzte.gezeigt = gezeigt(); b.treffer = sicht(); filtere(); merkOffen(b); }; b.k.append(m); if (b.offen) m.click(); }
 var gz2 = el('div', 'ki-gehe'); [[b.andere, 'vorherige antwort', 'ki-vor', false], [b.neuere, 'nächste antwort', 'ki-nach', true]].forEach(function (x) { if (!x[0] || !x[0].length) return;
-var g = el('button', 'ki-m ' + x[2], x[1]); g.type = 'button'; g.onclick = function (ev) { ev.stopPropagation(); gehe(b, x[3]); }; gz2.append(g); }); if (gz2.firstChild) b.k.append(gz2);
+var g = el('button', 'ki-m ' + x[2], x[1]); g.type = 'button'; g.onclick = function (ev) { ev.stopPropagation(); gehe(b, x[3]); }; gz2.append(g); });
+if (an && !b.demo) { var ne = el('button', 'ki-m ki-noch', 'antwort neu erstellen'); ne.type = 'button'; ne.onclick = function (ev) { ev.stopPropagation(); if (lauf) return; if (feld.value.trim() !== b.f) feld.value = getippt = wert = b.f; window.etcFragen.neu(); };
+var inf = el('button', 'ki-m ki-info', 'info zur antwort'), it = el('p', 'ki-s ki-infotext', 'Ein Sprachmodell schreibt die Antwort aus den Einträgen im Fundus, die zu deiner Frage passen. Einzelne Sätze können Allgemeinwissen sein, und Fehler kommen vor. Genauer und mit Quellen steht es in den Einträgen selbst.'); inf.type = 'button'; it.hidden = true; inf.setAttribute('aria-expanded', 'false'); inf.onclick = function (ev) { ev.stopPropagation(); it.hidden = !it.hidden; inf.setAttribute('aria-expanded', String(!it.hidden)); }; gz2.append(ne, inf); }
+if (gz2.firstChild) b.k.append(gz2); if (it) b.k.append(it);
 b.treffer = ganz.map(function (n) { return n.id; }); filtere();
 }
 var MERK = 'etc-ki-antworten-2';

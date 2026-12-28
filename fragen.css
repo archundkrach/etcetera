@@ -9,7 +9,7 @@ html.ki-frage .etc mark.etc-treffer { background: none !important; color: inheri
 .etc .ki .ki-a { white-space: pre-wrap; max-width: var(--satz); hyphens: auto; -webkit-hyphenate-limit-before: 3; -webkit-hyphenate-limit-after: 3; hyphenate-limit-chars: 6 3 3; }
 .etc .ki .ki-warte, .etc .ki .ki-fehler { color: var(--grau); }
 .etc .ki .ki-a.ki-warte { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.etc .ki .ki-neu { color: var(--grau); margin-bottom: 14px; } .etc .ki .ki-gehe { display: flex; gap: 20px; } html.ki-flaeche .etc .ki .ki-gehe { display: none; }
+.etc .ki .ki-neu { color: var(--grau); margin-bottom: 14px; } .etc .ki .ki-gehe { display: flex; flex-wrap: wrap; gap: 0 20px; } .etc .ki .ki-infotext.ki-infotext { margin: 0; padding: 0; } .etc .ki .ki-infotext[hidden], html.ki-flaeche .etc .ki .ki-gehe, html.ki-flaeche .etc .ki .ki-infotext { display: none; }
 .etc .ki .ki-a.ki-warte.ki-liest { display: flex; }
 .etc .ki .ki-gerade { flex: 1; min-width: 0; display: grid; overflow: hidden; margin-left: .3em; }
 .etc .ki .ki-gerade > span { grid-area: 1 / 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; transition: transform var(--ms, .2s) cubic-bezier(.3, .7, .2, 1), opacity var(--ms, .2s); }
