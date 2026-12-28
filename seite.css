@@ -841,6 +841,7 @@ background: linear-gradient(var(--linie), var(--linie)) 0 calc(var(--kh) - 1px) 
 .etc .etc-welt-knopf svg { display: block; width: 100%; height: 100%; flex: 0 0 auto; }
 .etc .etc-welt-knopf { position: relative; }
 .etc-z, .etc-z span { position: absolute; inset: 0; pointer-events: none; }
+.etc-z { scale: .92; }
 .etc-z span { will-change: transform, opacity; }
 .etc-z svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .etc .etc-kopf .etc-welt-knopf svg * { vector-effect: none; stroke-width: 7px; }
