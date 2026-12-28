@@ -25,7 +25,7 @@ html.ki-frage .etc mark.etc-treffer { background: none !important; color: inheri
 .etc .ki > .ki-los { display: block; margin: 0 var(--rand, 18px); }
 .etc .ki .ki-los small { color: var(--grau); margin-left: 10px; font-size: 12.5px; }
 .etc .ki a { color: inherit !important; text-decoration: none !important; background: none; border-bottom: 0; }
-.etc .ki a.ki-w { text-decoration: underline !important; text-decoration-color: var(--grau) !important; text-decoration-thickness: 1px !important; text-underline-offset: 3px; }
+.etc .ki a.ki-w { border-bottom: 1px solid var(--strich); }
 .etc .ki .ki-h:not(:empty), .etc .ki .ki-m, .etc .ki .ki-s { color: var(--grau); font-size: 13px; }
 .etc .ki .ki-h:not(:empty), .etc .ki .ki-s { margin-top: 10px; }
 .etc .ki .ki-ix { margin: 3em calc(-1 * var(--rand, 18px)) 6px; }
@@ -41,7 +41,7 @@ html.ki-frage .etc mark.etc-treffer { background: none !important; color: inheri
 .etc .ki .ki-ix a.ki-drin, .etc .ki .ki-ix a.ki-drin:hover { background: var(--ink); color: var(--grund) !important; }
 .etc .ki .ki-ix a.ki-drin > .etc-nr, .etc .ki .ki-ix a.ki-drin > .etc-typ { color: rgba(255,255,255,.62); } .nacht .etc .ki .ki-ix a.ki-drin > .etc-nr, .nacht .etc .ki .ki-ix a.ki-drin > .etc-typ { color: rgba(0,0,0,.55); }
 .etc .ki .ki-alle { display: block; } .etc .ki .ki-alle[hidden] { display: none; } .etc .ki .ki-m.ki-alle { color: var(--ink); }
-@media (hover: hover) { .etc .ki .ki-bild:hover span { color: var(--ink); } .etc .ki a.ki-w:hover { text-decoration-color: var(--ink) !important; } .etc .ki .ki-m:hover { color: var(--ink) !important; } .etc .ki .ki-ix a:hover { background: var(--ueber); } }
+@media (hover: hover) { .etc .ki .ki-bild:hover span { color: var(--ink); } .etc .ki a.ki-w:hover { border-bottom-color: var(--ink); } .etc .ki .ki-m:hover { color: var(--ink) !important; } .etc .ki .ki-ix a:hover { background: var(--ueber); } }
 @media (max-width: 800px) {
 .etc .ki .ki-los small { display: none; }
 .etc .ki .ki-ix a { grid-template-columns: var(--spalte) minmax(0, 1fr); column-gap: 12px; } .etc .ki .ki-ix .etc-typ { display: none; }
