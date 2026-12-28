@@ -182,6 +182,7 @@ function gehe(b, vor) {
 var j = eintrag(b), A = b.andere || [], N = b.neuere || [], v = vor ? N[0] : A[0]; if (!j || !v) return; var o = [ohneListen(j)];
 schreib(gemerkt().filter(function (x) { return x.f !== b.f || (x.aus || '') !== b.aus; }).concat([Object.assign({}, v, { gesehen: eins(b.gesehen, b.zeigt()), andere: vor ? o.concat(A) : A.slice(1), neuere: vor ? N.slice(1) : o.concat(N) })])); ausMerk(b.f);
 }
+var SCHREIBT = 8000;
 async function frage(neu) {
 var f = neu ? neu.f : feld.value.trim(); if (!f) return; if (!neu && !(letzte && letzte.frage === f && NOCH.test(f)) && ausMerk(f, true)) { if (matchMedia('(hover: none)').matches) feld.blur(); return; } if (lauf) lauf.abort();
 var davor = neu ? null : letzte, b = block(f), N = [], W = [], voll = '', ab = lauf = new AbortController(), fehler = '', uhr = 0, spaet = false, bild = 0, wz = 0, zuEnde = false, d = { art: 'zeig', gut: 0 }, D = adressen(), wo = null; b.nach = davor ? davor.frage : '';
@@ -191,19 +192,36 @@ if (matchMedia('(hover: none)').matches) feld.blur(); else if (!neu) feld.select
 function text() { var voll2 = voll.replace(/ ?\((\d{1,2}(?:, ?\d{1,2})*)\)(?=[ .,;:]|$)/g, ' [$1]').replace(/[{}]/g, ''); return wo ? voll2.replace(/ ?\[[\d, ]+\]/g, function (t) { var l = t.match(/\d+/g).map(function (z) { return wo[z]; }).filter(Boolean); return l.length ? ' [' + l.join(', ') + ']' : ''; }) : voll2; }
 function male() { bild = 0; if (!voll.trim()) return; b.a.classList.remove('ki-warte'); zeichne(b.a, text(), N, W); }
 function warte() { clearTimeout(uhr); uhr = setTimeout(function () { spaet = true; ab.abort(); }, 100000); }
-var stapel = [], schon = {}, takt = 0;
-function lies(l) { if (voll || !l.length) return; stapel = l; if (takt) return; var s = el('span', 'ki-gerade'); s.setAttribute('aria-hidden', 'true'); b.a.textContent = 'liest gerade '; b.a.append(s); s.textContent = naechster(); takt = setInterval(function () {
-if (lauf !== ab || !b.a.classList.contains('ki-warte')) { clearInterval(takt); return; } s.classList.add('ki-weg'); setTimeout(function () { s.textContent = naechster(); s.classList.remove('ki-weg'); }, 110); }, 600); }
-function naechster() { var n = stapel.filter(function (x) { return !schon[x.id]; })[0]; if (!n) { schon = {}; n = stapel[0]; } schon[n.id] = 1; return n.titel.split(',')[0] + ' …'; }
+var reihe = [], schon = {}, takt = 0, zeile0 = null, seit = 0, waehlt = false;
+function kurz(n) { return n.titel.split(',')[0]; }
+function lies(l, w) {
+if (voll || takt < 0 || !l.length && !w) return;
+reihe = l.filter(function (n) { return !schon[kurz(n)]; }); waehlt = !!w; seit = Date.now();
+if (!w && reihe.length > 30) reihe = reihe.slice(20).concat(reihe.slice(0, 20));
+if (!takt) naechster();
+}
+function naechster() {
+if (lauf !== ab || voll || !b.a.classList.contains('ki-warte')) return;
+var n = reihe.shift(); while (n && schon[kurz(n)]) n = reihe.shift();
+if (!n && waehlt) { takt = -1; b.a.classList.remove('ki-liest'); b.a.textContent = 'schreibt die antwort …'; return; }
+var ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches, p = Math.max(ruhig ? 1200 : 380, Math.min(1600, ((waehlt ? SCHREIBT : 4500) - (Date.now() - seit)) / (reihe.length + 1)));
+if (n) { schon[kurz(n)] = 1; rolle(kurz(n) + ' …', Math.min(320, p * .6)); }
+takt = setTimeout(naechster, p);
+}
+function rolle(s, ms) {
+if (!zeile0) { zeile0 = el('span', 'ki-gerade'); zeile0.setAttribute('aria-hidden', 'true'); b.a.textContent = 'liest gerade '; b.a.classList.add('ki-liest'); b.a.append(zeile0); }
+var alt = zeile0.lastChild, neu = el('span', alt ? 'ki-unten' : '', s); zeile0.style.setProperty('--ms', Math.round(ms) + 'ms'); while (zeile0.childNodes.length > 1) zeile0.firstChild.remove();
+zeile0.append(neu); if (!alt) return; void neu.offsetWidth; neu.classList.remove('ki-unten'); alt.classList.add('ki-oben');
+}
 function melde(o) { warte();
 if (o.w) {
 var l = (o.n || []).concat(o.v || []); d.art = o.w.art; d.anzahl = o.w.anzahl; b.themen = o.w.themen || []; if (o.w.bezug && davor) { var ke = [].concat(davor.kette || davor.frage, f); b.kette = ke.length > 4 ? ke.slice(0, 1).concat(ke.slice(-3)) : ke; }    if (l.some(function (a) { return !D[a]; })) { wo = {}; var k = 0; l.forEach(function (a, i) { if (D[a]) wo[i + 1] = ++k; }); }
 N = l.map(function (a) { return D[a]; }).filter(Boolean); d.gut = (o.n || []).filter(function (a) { return D[a]; }).length;
-lies(N);
+lies(N, true);
 }
 if (o.l) lies(o.l.map(function (a) { return D[a]; }).filter(Boolean));
 if (o.b) { b.bild = o.b; zeigeBilder(b); }
-if (o.t) { voll += o.t; if (Date.now() - wz > 300) { wz = Date.now(); W = namenIn(text(), N); } if (!bild) bild = requestAnimationFrame(male); } if (o.raus) d.raus = o.raus; if (o.fehler) fehler = o.fehler; if (o.ende) zuEnde = true;
+if (o.t) { if (!voll && waehlt) SCHREIBT = Math.max(3000, Math.min(16000, (SCHREIBT + Date.now() - seit) / 2)); voll += o.t; if (Date.now() - wz > 300) { wz = Date.now(); W = namenIn(text(), N); } if (!bild) bild = requestAnimationFrame(male); } if (o.raus) d.raus = o.raus; if (o.fehler) fehler = o.fehler; if (o.ende) zuEnde = true;
 }
 warte(); try {
 var wa = S.auswahl(), al = ALLE.test(f) && S.frage(f), nur = wa && eintraege().filter(function (e) { return wa.m[e.id]; }).map(function (e) { return e.adresse; });

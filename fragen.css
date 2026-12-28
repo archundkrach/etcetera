@@ -10,8 +10,11 @@ html.ki-frage .etc mark.etc-treffer { background: none !important; color: inheri
 .etc .ki .ki-warte, .etc .ki .ki-fehler { color: var(--grau); }
 .etc .ki .ki-a.ki-warte { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .etc .ki .ki-neu { color: var(--grau); margin-bottom: 14px; } .etc .ki .ki-gehe { display: flex; gap: 20px; } html.ki-flaeche .etc .ki .ki-gehe { display: none; }
-.etc .ki .ki-gerade { transition: opacity .1s; } .etc .ki .ki-gerade.ki-weg { opacity: 0; }
-@media (prefers-reduced-motion: reduce) { .etc .ki .ki-gerade { transition: none; } }
+.etc .ki .ki-a.ki-warte.ki-liest { display: flex; }
+.etc .ki .ki-gerade { flex: 1; min-width: 0; display: grid; overflow: hidden; margin-left: .3em; }
+.etc .ki .ki-gerade > span { grid-area: 1 / 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; transition: transform var(--ms, .2s) cubic-bezier(.3, .7, .2, 1), opacity var(--ms, .2s); }
+.etc .ki .ki-gerade > .ki-unten { transform: translateY(80%); opacity: 0; } .etc .ki .ki-gerade > .ki-oben { transform: translateY(-80%); opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .etc .ki .ki-gerade > span { transition: none; } }
 .etc .ki button { font: inherit; color: var(--ink); background: none; border: 0; padding: 8px 0; cursor: pointer; }
 .etc .ki > .ki-los { display: block; margin: 0 var(--rand, 18px); }
 .etc .ki .ki-los small { color: var(--grau); margin-left: 10px; font-size: 12.5px; }
