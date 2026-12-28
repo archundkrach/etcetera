@@ -68,8 +68,10 @@ ab.split(/(\s*\[[\d, ]+\]|\*\*[^*]+\*\*)/).forEach(function (t) {
 if (!/^\s*\[[\d, ]+\]$/.test(t)) mitNamen(p, t.replace(/\*/g, ''), W, schon); }); });
 }
 function schwarz(ix) { var da = window.etcSeite.liegt(); Array.prototype.forEach.call(ix.children, function (l) { l.classList.toggle('ki-drin', da.indexOf(l.etcId) >= 0); }); }
-function zeile(n, b) { var l = el('a'), t = el('span', 'etc-ti', n.zeile[1]); l.href = '#' + n.adresse; l.etcId = n.id;
-l.onclick = function (ev) { geoeffnet(b, n); if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return; if (window.etcSeite.liegt().indexOf(n.id) >= 0) { ev.preventDefault(); window.etcSeite.nimm(n.id); } else if (location.hash === l.hash) { ev.preventDefault(); window.dispatchEvent(new Event('hashchange')); } };
+function zeile(n, b) { var l = el('a'), t = el('span', 'etc-ti', n.zeile[1]); l.href = '#' + n.adresse; l.etcId = n.id; l.etcAuf = function () { geoeffnet(b, n); };
+l.onclick = function (ev) { geoeffnet(b, n); if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+if (matchMedia('(max-width: 800px)').matches && window.etcSeite.liegt().indexOf(n.id) < 0) { ev.preventDefault(); window.etcSeite.lege(n.id); setTimeout(function () { if (l.parentNode) schwarz(l.parentNode); }, 60); return; }
+if (window.etcSeite.liegt().indexOf(n.id) >= 0) { ev.preventDefault(); window.etcSeite.nimm(n.id); } else if (location.hash === l.hash) { ev.preventDefault(); window.dispatchEvent(new Event('hashchange')); } };
 l.append(el('span', 'etc-nr', n.zeile[0]), t, el('span', 'etc-typ', n.zeile[2])); return l; }
 
 function zeigeBilder(b) {
@@ -269,8 +271,10 @@ if (mehr.length) { var m = el('button', 'ki-m ki-mehr', 'weitere fundstellen +' 
 var gz2 = el('div', 'ki-gehe'); [[b.andere, 'vorherige antwort', 'ki-vor', false], [b.neuere, 'nächste antwort', 'ki-nach', true]].forEach(function (x) { if (!x[0] || !x[0].length) return;
 var g = el('button', 'ki-m ' + x[2], x[1]); g.type = 'button'; g.onclick = function (ev) { ev.stopPropagation(); gehe(b, x[3]); }; gz2.append(g); });
 if (an && !b.demo) { var ne = el('button', 'ki-m ki-noch', 'antwort neu erstellen'); ne.type = 'button'; ne.onclick = function (ev) { ev.stopPropagation(); if (lauf) return; if (feld.value.trim() !== b.f) feld.value = getippt = wert = b.f; window.etcFragen.neu(); };
-var inf = el('button', 'ki-m ki-info', 'info zur antwort'), it = el('p', 'ki-s ki-infotext', 'Ein Sprachmodell schreibt die Antwort aus den Einträgen im Fundus, die zu deiner Frage passen. Einzelne Sätze können Allgemeinwissen sein, und Fehler kommen vor. Genauer und mit Quellen steht es in den Einträgen selbst.'); inf.type = 'button'; it.hidden = true; inf.setAttribute('aria-expanded', 'false'); inf.onclick = function (ev) { ev.stopPropagation(); it.hidden = !it.hidden; inf.setAttribute('aria-expanded', String(!it.hidden)); }; gz2.append(ne, inf); }
-if (gz2.firstChild) b.k.append(gz2); if (it) b.k.append(it);
+var inf = el('button', 'ki-m ki-info', 'info zur antwort'), it = el('p', 'ki-infotext', 'Ein Sprachmodell schreibt die Antwort aus den Einträgen im Fundus, die zu deiner Frage passen. Einzelne Sätze können Allgemeinwissen sein, und Fehler kommen vor. Genauer und mit Quellen steht es in den Einträgen selbst.'); inf.type = 'button'; it.hidden = true; inf.setAttribute('aria-expanded', 'false'); inf.onclick = function (ev) { ev.stopPropagation(); it.hidden = !it.hidden; inf.setAttribute('aria-expanded', String(!it.hidden));
+var ro = it.closest('.etc-ihalt'), pu = document.querySelector('.etc .etc-seiten'), pr = pu && pu.offsetHeight ? pu.getBoundingClientRect().top : innerHeight; if (it.hidden || !ro) return;
+var zu = it.getBoundingClientRect().bottom + 16 - Math.min(pr, innerHeight); if (zu > 0) ro.scrollBy({ top: zu, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }; gz2.append(ne, inf); }
+if (gz2.firstChild) { var um = el('div', 'ki-um'); um.append(gz2); b.k.append(um); }    if (it) b.k.append(it);
 b.treffer = ganz.map(function (n) { return n.id; }); filtere();
 }
 var MERK = 'etc-ki-antworten-2';

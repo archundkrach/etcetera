@@ -9,7 +9,13 @@ html.ki-frage .etc mark.etc-treffer { background: none !important; color: inheri
 .etc .ki .ki-a { white-space: pre-wrap; max-width: var(--satz); hyphens: auto; -webkit-hyphenate-limit-before: 3; -webkit-hyphenate-limit-after: 3; hyphenate-limit-chars: 6 3 3; }
 .etc .ki .ki-warte, .etc .ki .ki-fehler { color: var(--grau); }
 .etc .ki .ki-a.ki-warte { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.etc .ki .ki-neu { color: var(--grau); margin-bottom: 14px; } .etc .ki .ki-gehe { display: flex; flex-wrap: wrap; gap: 0 20px; } .etc .ki .ki-infotext.ki-infotext { margin: 0; padding: 0; } .etc .ki .ki-infotext[hidden], html.ki-flaeche .etc .ki .ki-gehe, html.ki-flaeche .etc .ki .ki-infotext { display: none; }
+.etc .ki .ki-neu { color: var(--grau); margin-bottom: 14px; } .etc .ki .ki-gehe { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.etc .ki .ki-um { container-type: inline-size; }
+@container (max-width: 430px) { .etc .ki .ki-gehe { flex-direction: column; align-items: flex-start; flex-wrap: nowrap; } }
+@container (max-width: 560px) { .etc .ki .ki-gehe:has(> :nth-child(4)) { flex-direction: column; align-items: flex-start; flex-wrap: nowrap; } }
+.etc .ki .ki-m.ki-alle, .etc .ki .ki-m.ki-mehr, .etc .ki .ki-gehe .ki-m { display: block; padding: 7px 0; margin: 0; line-height: 20px; }
+.etc .ki .ki-m.ki-alle[hidden] { display: none; }
+.etc .ki .ki-infotext.ki-infotext { margin: 2px 0 0; padding: 0; color: var(--grau); font-size: 13px; max-width: var(--satz); } .etc .ki .ki-infotext[hidden], html.ki-flaeche .etc .ki .ki-gehe, html.ki-flaeche .etc .ki .ki-infotext { display: none; }
 .etc .ki .ki-a.ki-warte.ki-liest { display: flex; }
 .etc .ki .ki-gerade { flex: 1; min-width: 0; display: grid; overflow: hidden; margin-left: .3em; }
 .etc .ki .ki-gerade > span { grid-area: 1 / 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; transition: transform var(--ms, .2s) cubic-bezier(.3, .7, .2, 1), opacity var(--ms, .2s); }
@@ -30,9 +36,11 @@ html.ki-frage .etc mark.etc-treffer { background: none !important; color: inheri
 .etc .ki .ki-s { margin-top: 42px !important; } .etc .ki .ki-s ~ .ki-ix { margin-top: 10px; }
 .etc .ki .ki-ix:not(:empty) { border-top: 1px solid var(--linie); }
 .etc .ki .ki-ix a { display: grid; grid-template-columns: var(--spalte) minmax(0, 1fr) auto; gap: 0 16px; padding: 7px var(--rand, 18px); border-bottom: 1px solid var(--linie); }
+@media (max-width: 800px) { .etc .ki .ki-ix a { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; } }
+.etc .ki .ki-ix a.etc-lang { background-image: linear-gradient(rgba(128,128,128,.32), rgba(128,128,128,.32)); background-size: 0 100%; background-repeat: no-repeat; animation: etc-lang .9s linear forwards; }
 .etc .ki .ki-ix a.ki-drin, .etc .ki .ki-ix a.ki-drin:hover { background: var(--ink); color: var(--grund) !important; }
 .etc .ki .ki-ix a.ki-drin > .etc-nr, .etc .ki .ki-ix a.ki-drin > .etc-typ { color: rgba(255,255,255,.62); } .nacht .etc .ki .ki-ix a.ki-drin > .etc-nr, .nacht .etc .ki .ki-ix a.ki-drin > .etc-typ { color: rgba(0,0,0,.55); }
-.etc .ki .ki-alle { display: block; } .etc .ki .ki-alle[hidden] { display: none; } .etc .ki .ki-m.ki-alle { color: var(--ink); } .etc .ki .ki-alle + .ki-m { padding-top: 0; }
+.etc .ki .ki-alle { display: block; } .etc .ki .ki-alle[hidden] { display: none; } .etc .ki .ki-m.ki-alle { color: var(--ink); }
 @media (hover: hover) { .etc .ki .ki-bild:hover span { color: var(--ink); } .etc .ki a.ki-w:hover { text-decoration-color: var(--ink) !important; } .etc .ki .ki-m:hover { color: var(--ink) !important; } .etc .ki .ki-ix a:hover { background: var(--ueber); } }
 @media (max-width: 800px) {
 .etc .ki .ki-los small { display: none; }
