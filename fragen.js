@@ -192,20 +192,21 @@ if (matchMedia('(hover: none)').matches) feld.blur(); else if (!neu) feld.select
 function text() { var voll2 = voll.replace(/ ?\((\d{1,2}(?:, ?\d{1,2})*)\)(?=[ .,;:]|$)/g, ' [$1]').replace(/[{}]/g, ''); return wo ? voll2.replace(/ ?\[[\d, ]+\]/g, function (t) { var l = t.match(/\d+/g).map(function (z) { return wo[z]; }).filter(Boolean); return l.length ? ' [' + l.join(', ') + ']' : ''; }) : voll2; }
 function male() { bild = 0; if (!voll.trim()) return; b.a.classList.remove('ki-warte'); zeichne(b.a, text(), N, W); }
 function warte() { clearTimeout(uhr); uhr = setTimeout(function () { spaet = true; ab.abort(); }, 100000); }
-var reihe = [], schon = {}, takt = 0, zeile0 = null, seit = 0, waehlt = false;
+var reihe = [], rest = [], schon = {}, takt = 0, zeile0 = null, seit = 0, waehlt = false;
 function kurz(n) { return n.titel.split(',')[0]; }
 function lies(l, w) {
 if (voll || takt < 0 || !l.length && !w) return;
-reihe = l.filter(function (n) { return !schon[kurz(n)]; }); waehlt = !!w; seit = Date.now();
+rest = eins(reihe, rest); reihe = l.filter(function (n) { return !schon[kurz(n)]; }); waehlt = !!w; seit = Date.now();
 if (!w && reihe.length > 30) reihe = reihe.slice(20).concat(reihe.slice(0, 20));
 if (!takt) naechster();
 }
 function naechster() {
 if (lauf !== ab || voll || !b.a.classList.contains('ki-warte')) return;
-var n = reihe.shift(); while (n && schon[kurz(n)]) n = reihe.shift();
+var n = reihe.shift(), alt = false; while (n && schon[kurz(n)]) n = reihe.shift();
+if (!n) { while (rest.length && (!n || schon[kurz(n)])) n = rest.shift(); if (n && schon[kurz(n)]) n = null; alt = !!n && waehlt; }
 if (!n && waehlt) { takt = -1; b.a.classList.remove('ki-liest'); b.a.textContent = 'schreibt die antwort …'; return; }
-var ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches, p = Math.max(ruhig ? 1200 : 380, Math.min(1600, ((waehlt ? SCHREIBT : 4500) - (Date.now() - seit)) / (reihe.length + 1)));
-if (n) { schon[kurz(n)] = 1; rolle(kurz(n) + ' …', Math.min(320, p * .6)); }
+var ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches, p = alt ? (ruhig ? 1600 : 850) : waehlt ? Math.max(ruhig ? 1200 : 700, Math.min(1600, (SCHREIBT - (Date.now() - seit)) / (reihe.length + 1))) : ruhig ? 1200 : 450;
+if (n) { schon[kurz(n)] = 1; rolle(kurz(n) + ' …', Math.min(320, p * .6)); var vor = alt ? 'durchgesehen: ' : 'liest gerade '; if (b.a.firstChild.data !== vor) b.a.firstChild.data = vor; }
 takt = setTimeout(naechster, p);
 }
 function rolle(s, ms) {
