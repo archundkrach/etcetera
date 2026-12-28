@@ -124,8 +124,8 @@ background: linear-gradient(currentColor, currentColor) 50% 100% / 1px 100% no-r
 .etc .etc-nur-mobil { display: none; }
 @media (max-width: 800px), (hover: none) { .etc .etc-nur-rechner { display: none; } }
 @media (max-width: 800px) { .etc .etc-nur-mobil { display: block; } }
-.etc .etc-kurz { display: none; }
-@media (max-width: 800px) { .etc .etc-lang { display: none; } .etc .etc-kurz { display: block; } }
+@media (max-width: 800px) { .etc .etc-nur-breit { display: none; } }
+@media (max-width: 800px) and (max-height: 720px) { .etc .etc-ihalt:not(.etc-als-profil):not(.etc-ordner-offen) .etc-ueber { padding-bottom: 0; margin-bottom: -12px; } }
 .etc.etc-js .etc-quelle { display: none; }
 html.js #etc:not(.etc-js) .etc-quelle { display: none; }
 html.js.etc-langsam body::after { content: "lädt …"; position: fixed; left: 18px; top: 78px; z-index: 941; color: #727272; font: 300 14px/1.4 "Commissioner Flare", "Helvetica Neue", Helvetica, Arial, sans-serif; font-variation-settings: "FLAR" 100; }
