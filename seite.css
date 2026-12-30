@@ -935,6 +935,14 @@ box-shadow: 0 -6px 28px rgba(0,0,0,.12); }
 .etc .etc-rg-hinweis .etc-rg-hinweis-zu { position: static; flex: none; padding: 10px; margin: -10px -8px -10px -6px; }
 .etc .etc-rg-hinweis.etc-rg-ruht { visibility: hidden; }
 }
+html:has(.etc-rg-karte) #etc-wolke .ew-hinweis { opacity: 0; }
+.etc .etc-rg-absatz { display: block; }
+.etc .etc-rg-absatz + .etc-rg-absatz { margin-top: .8em; }
+@media (min-width: 801px) {
+.etc .etc-rg-karte, .etc .etc-rg-hinweis { width: 350px; padding: 16px 20px; font-size: 15.5px; }
+.etc .etc-rg-hinweis { width: 330px; padding-right: 46px; }
+.etc .etc-rg-hinweis-zu { top: 18px; right: 18px; }
+}
 html:not(.js) .etc .etc-rundgang-wo { display: none; }
 @media (prefers-reduced-motion: reduce) { .etc .etc-rg-licht, .etc .etc-rg-karte, .etc .etc-rg-hinweis, .etc .etc-rg.etc-rg-weg { transition: none; } }
 @media (max-width: 800px) { .etc .etc-rg-hinweis.etc-rg-seite { bottom: calc(62px + env(safe-area-inset-bottom)) !important; } }
