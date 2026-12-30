@@ -6,12 +6,16 @@ html.nacht body { background: #000; }
 src: url("fonts/commissioner-latin-full-normal.woff2") format("woff2-variations"); }
 :root { --kl: 14px; --kh: 57px;   --feldrand: #c8c8c8; --ueber: rgba(128,128,128,.16); }
 html.nacht { --feldrand: rgba(255,255,255,.46); }
-.etc { --grund: #fff; --ink: #000; --grau: #727272; --linie: rgba(0,0,0,.6); --haar: rgba(0,0,0,.14); --strich: rgba(0,0,0,.3);
+.etc { --grund: #fff; --ink: #000; --grau: #727272; --linie: rgba(0,0,0,.6); --haar: rgba(0,0,0,.14);
 --feld: rgba(0,0,0,.015); --pfeil: #333; --spalte: 10ch; --pos: 3ch; --rand: 18px; --satz: 71ch;
 font: 300 14px/1.45 "Commissioner Flare", "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: 0.005em; color: var(--ink); background: var(--grund);
 -webkit-font-smoothing: antialiased; }
 .etc * { box-sizing: border-box; }
 .etc p, .etc h2, .etc ol, .etc figure, .etc dl, .etc dd { margin: 0; padding: 0; }
+html { --strich: rgba(0,0,0,.45); }
+html.nacht { --strich: rgba(255,255,255,.52); }
+.etc *, #etc-wolke *, #etc-neuer * { text-decoration-color: var(--strich) !important; text-decoration-thickness: 1px !important; text-underline-offset: 3px !important; text-decoration-skip-ink: none; }
+@media (hover: hover) { .etc button:hover, #etc-wolke button:hover, #etc-neuer button:hover { text-decoration-color: currentColor !important; } }
 .etc a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--strich); }
 @media (hover: hover) { .etc a:hover { border-bottom-color: var(--ink); } }
 .etc .etc-grau { color: var(--grau); }
@@ -895,7 +899,7 @@ html, .etc, .etc .etc-raster, .etc .etc-tafel { touch-action: pan-y; }
 .etc .etc-weltwechsel .etc-ihalt { animation: etc-welt .4s ease-out; }
 @media (hover: hover) and (min-width: 801px) { .etc .etc-weltwechsel .etc-ihalt { animation-duration: .22s; } }
 
-.nacht .etc { --grund: #000; --ink: #fff; --grau: #8f8f8f; --linie: rgba(255,255,255,.5); --haar: rgba(255,255,255,.2); --strich: rgba(255,255,255,.36);
+.nacht .etc { --grund: #000; --ink: #fff; --grau: #8f8f8f; --linie: rgba(255,255,255,.5); --haar: rgba(255,255,255,.2);
 --feld: rgba(255,255,255,.13); --pfeil: #ddd; }
 .nacht .etc .etc-auf-tafel > details > summary .etc-typ, .nacht .etc .etc-auf-tafel > details > summary .etc-nr { color: rgba(0,0,0,.55); }
 .nacht .etc .etc-wahl-liste { background: #2a2a2a; color: #fff; box-shadow: 0 0 0 .5px rgba(255,255,255,.2), 0 10px 30px rgba(0,0,0,.6); }
