@@ -1,4 +1,4 @@
-var LAGER = 'etc-app-1', BILDER = 'etc-bilder-1', GRUND = ["./", "fonts/commissioner-latin-full-normal.woff2", "fonts/jspdf.umd.min.js", "texte-1cd36ab19e.json", "projekte-apple-touch-icon.png?v=a8a44f15", "projekte-favicon-192.png?v=a8a44f15"], TEXTE = "texte-1cd36ab19e.json";
+var LAGER = 'etc-app-1', BILDER = 'etc-bilder-1', GRUND = ["./", "fonts/commissioner-latin-full-normal.woff2", "fonts/jspdf.umd.min.js", "texte-d4eaed8d81.json", "projekte-apple-touch-icon.png?v=a8a44f15", "projekte-favicon-192.png?v=a8a44f15"], TEXTE = "texte-d4eaed8d81.json";
 var BILDER_MAX = 800, WARTEN = 4000, ALT = 14 * 864e5;
 var WURZEL = new URL('./', self.location).href;
 self.addEventListener('install', function (e) {
@@ -57,6 +57,8 @@ return da;
 function aufraeumenVor(c, schluessel) {
 var u = new URL(schluessel), atlas = /\/wolke-atlas-[0-9a-f]{6,}\.webp$/;
 if (atlas.test(u.pathname)) return c.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { var v = new URL(k.url); return (atlas.test(v.pathname) || /\/wolke-atlas\.webp$/.test(v.pathname)) && v.pathname !== u.pathname; }).map(function (k) { return c.delete(k); })); });
+var bogen = /^(.*\/wolke-plaene\dk?)-[0-9a-f]{6,}\.webp$/.exec(u.pathname);
+if (bogen) return c.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { var v = new URL(k.url).pathname; return v.indexOf(bogen[1] + '-') === 0 && v !== u.pathname; }).map(function (k) { return c.delete(k); })); });
 if (!u.search) return Promise.resolve();
 return c.keys().then(function (ks) {
 return Promise.all(ks.filter(function (k) { var v = new URL(k.url); return v.pathname === u.pathname && v.search !== u.search; }).map(function (k) { return c.delete(k); }));
@@ -99,6 +101,6 @@ if (r.mode === 'navigate' || p === '' || /\/$/.test(p) || /\.html$/.test(p)) {
 e.respondWith(netzZuerst(e, ohne.replace(/index\.html$/, ''), WARTEN, true)); return;
 }
 if (/^img\//.test(p)) { e.respondWith(speicherZuerst(e, BILDER, ohne)); return; }
-if (/^fonts\//.test(p) || /^texte-[0-9a-f]+\.json$/.test(p) || /^wolke-atlas-[0-9a-f]{6,}\.webp$/.test(p) || /^\?v=/.test(u.search)) { e.respondWith(speicherZuerst(e, LAGER, u.href)); return; }
+if (/^fonts\//.test(p) || /^texte-[0-9a-f]+\.json$/.test(p) || /^wolke-(atlas|plaene\dk?)-[0-9a-f]{6,}\.webp$/.test(p) || /^\?v=/.test(u.search)) { e.respondWith(speicherZuerst(e, LAGER, u.href)); return; }
 e.respondWith(netzZuerst(e, u.href, 0, false));
 });
