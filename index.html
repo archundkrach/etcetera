@@ -1006,10 +1006,10 @@ html.nacht { --glas: rgba(34,34,36,.74); --glasrand: rgba(255,255,255,.2); --gla
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { :root { --glas: rgba(255,255,255,.95); } html.nacht { --glas: rgba(30,30,32,.96); } }
 @media (prefers-reduced-transparency: reduce) { :root { --glas: rgba(255,255,255,.97); } html.nacht { --glas: rgba(30,30,32,.98); } }
 @media (max-width: 800px) {
-:root { --lr: 14px; --lu: max(14px, calc(env(safe-area-inset-bottom) - 8px)); --leiste: calc(56px + var(--lu)); --so: env(safe-area-inset-top); }
+:root { --leer: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Cpath fill-rule=%27evenodd%27 d=%27M0 0h20v20H0zM7.2 6.3 6.3 7.2 9.1 10l-2.8 2.8.9.9L10 10.9l2.8 2.8.9-.9L10.9 10l2.8-2.8-.9-.9L10 9.1z%27/%3E%3C/svg%3E"); --lr: 14px; --lu: max(14px, calc(env(safe-area-inset-bottom) - 8px)); --leiste: calc(56px + var(--lu)); --so: env(safe-area-inset-top); }
 html body :is(.etc, #u#u#u#u) .etc-liste-bereich, html body :is(.etc, #u#u#u#u) .etc-tafel-bereich { position: relative; }
-html body :is(.etc, #u#u#u#u) .etc-kopf { position: absolute; left: var(--lr); right: var(--lr); bottom: calc(var(--lu) + var(--tast, 0px)); z-index: 15; display: flex; flex-flow: row wrap-reverse !important; align-items: center; align-content: flex-start !important; gap: 0 !important;
-min-height: 56px; padding: 6px 57px 6px 6px !important; border: 0; background: none; pointer-events: none; transition: bottom .28s cubic-bezier(.2,.8,.2,1); }
+html body :is(.etc, #u#u#u#u) .etc-kopf { position: absolute; left: var(--lr); right: var(--lr); bottom: max(var(--lu), var(--tast, 0px)); z-index: 15; display: flex; flex-flow: row wrap-reverse !important; align-items: center; align-content: flex-start !important; gap: 0 !important;
+min-height: 56px; padding: 6px 57px 6px 6px !important; border: 0; background: none; pointer-events: none; transition: bottom .45s cubic-bezier(.38,.7,.125,1); }
 html body :is(.etc, #u#u#u#u) .etc-kopf > * { pointer-events: auto; }
 html body :is(.etc, #u#u#u#u) .etc-kopf.etc-belegt { padding-right: 6px !important; }
 html body :is(.etc, #u#u#u#u) .etc-glas { display: block; position: absolute; z-index: -1; left: 0; bottom: 0; width: 100%; height: 56px; border-radius: 28px; pointer-events: auto; background: var(--glas); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
@@ -1030,6 +1030,18 @@ html body :is(.etc, #u#u#u#u) .etc-kopf > .etc-such-taste { order: 2; position: 
 html body :is(.etc, #u#u#u#u) .etc-kopf > .etc-such-taste::before, html body :is(.etc, #u#u#u#u) .etc-seiten::before, html body :is(.etc, #u#u#u#u) .etc-kopf.etc-menu-auf > .etc-aw-knopf-s::before { content: ""; position: absolute; left: 0; top: 12px; width: 1px; height: 20px; transform: scaleX(.5); background: var(--ink); opacity: .2; transition: opacity .2s; }
 html body :is(.etc, #u#u#u#u) .etc-kopf.etc-menu-auf > .etc-aw-knopf-s::before { left: -4px; }
 html body :is(.etc, #u#u#u#u) .etc-kopf:has(.etc-aw-knopf-s.etc-aw-offen) > .etc-such-taste { padding-left: 14px; }
+
+html body :is(.etc, #u#u#u#u) .etc-kopf.etc-teil > .etc-glas:not(.etc-glas-r) { width: calc(100% - 64px); }
+html body :is(.etc, #u#u#u#u) .etc-kopf > .etc-glas-r { transform: scale(.6); transition: opacity .22s, transform .42s cubic-bezier(.3,1.3,.45,1), width .42s; }
+html body :is(.etc, #u#u#u#u) .etc-kopf.etc-teil > .etc-glas-r { width: 56px; visibility: visible; opacity: 1; transform: none; }
+html body :is(.etc, #u#u#u#u) .etc-kopf.etc-klein > .etc-glas-r { transform: none; }
+html body :is(.etc, #u#u#u#u) .etc-kopf.etc-teil > .etc-suche-fertig, html body :is(.etc, #u#u#u#u) .etc-kopf.etc-teil > .etc-aw-knopf-s.etc-aw-offen { margin-left: 14px !important; }
+html body :is(.etc, #u#u#u#u) .etc-kopf .etc-such-leer { display: block; flex: 0 0 40px; width: 40px; height: 44px; margin: 0 -4px 0 0; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+html body :is(.etc, #u#u#u#u) .etc-kopf .etc-such-leer::before { content: ""; display: block; width: 20px; height: 20px; margin: 0 auto; border-radius: 10px; background: currentColor; opacity: .55; -webkit-mask: var(--leer) center / 20px no-repeat; mask: var(--leer) center / 20px no-repeat; }
+html body :is(.etc, #u#u#u#u) .etc-kopf .etc-suche-kopf::placeholder { color: var(--grau); opacity: 1; }
+html body :is(.etc, #u#u#u#u) .etc-kopf .etc-suche-kopf:placeholder-shown ~ .etc-such-leer { display: none; }
+html body :is(.etc, #u#u#u#u) .etc-liste-bereich::after { transition: height .45s cubic-bezier(.38,.7,.125,1); }
+html body :is(.etc.etc-tippt.etc-tippt, #u#u#u#u) .etc-liste-bereich.etc-liste-bereich::after { height: calc(var(--tast, 0px) + 56px + var(--pillen, 0px) + 34px); background: linear-gradient(to top, var(--grund) calc(var(--tast, 0px) + 12px + var(--pillen, 0px)), transparent); }
 
 html body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-liste:not([hidden]) { order: 1; flex: 1 1 0 !important; height: 44px !important; margin: 0 !important; gap: 0; }
 html body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-liste .etc-wahl-reihe { height: 44px; flex: 1 1 0 !important; }
@@ -1134,7 +1146,7 @@ html body :is(.etc, #u#u#u#u) .etc-ordner-um-zeiger { border-radius: 16px; }
 #etc-neuer { bottom: calc(var(--leiste) + 10px); }
 html body :is(.etc, #u#u#u#u) .etc-graph-bereich > .ki { top: var(--so); }
 }
-@media (min-width: 801px) { html body .etc .etc-kopf .etc-sam-welt { display: none; } }
+@media (min-width: 801px) { html .etc .etc-such-leer { display: none; } html body .etc .etc-kopf .etc-sam-welt { display: none; } }
 @media (max-width: 800px) and (prefers-reduced-motion: reduce) { html body :is(.etc, #u#u#u#u) .etc-kopf, html body :is(.etc, #u#u#u#u) .etc-kopf *, html body :is(.etc, #u#u#u#u) .etc-seiten { transition: none !important; } :is(.etc .etc-kopf, #etc-wolke, #u#u#u) > .etc-aw-fach.etc-aw-reihen.etc-aw-reihen.etc-aw-reihen.etc-aw-reihen:not([hidden]) { animation: none !important; } }
 html.etc-app, html.etc-app body { height: 100%; }
 html.etc-app .etc .etc-buehne { position: fixed; left: 0; top: 0; right: 0; bottom: 0; height: auto; }
@@ -1655,9 +1667,13 @@ var sucheBox = el('div', 'etc-suche-box'); sucheBox.hidden = true;
 var lupe = el('span', 'etc-lupe'); lupe.setAttribute('aria-hidden', 'true');
 lupe.innerHTML = '<svg viewBox="0 0 16 16" width="13" height="13"><circle cx="6.6" cy="6.6" r="4.9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.2 10.2 14.5 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
 var sucheFeld = el('input', 'etc-suche-kopf'); sucheFeld.type = 'text'; sucheFeld.placeholder = 'suchen'; sucheFeld.setAttribute('enterkeyhint', 'search'); sucheFeld.setAttribute('aria-label', 'suchen');
-sucheFeld.setAttribute('autocomplete', 'off'); sucheFeld.setAttribute('spellcheck', 'false');
+sucheFeld.setAttribute('autocomplete', 'off'); sucheFeld.setAttribute('autocorrect', 'off'); sucheFeld.setAttribute('spellcheck', 'false');
 var zahl = el('span', 'etc-suche-zahl', '');
 sucheBox.appendChild(lupe); sucheBox.appendChild(sucheFeld); sucheBox.appendChild(zahl);
+var leerX = el('button', 'etc-such-leer'); leerX.type = 'button'; leerX.title = 'leeren'; leerX.setAttribute('aria-label', 'leeren'); sucheBox.appendChild(leerX);
+leerX.addEventListener('pointerdown', function (ev) { ev.preventDefault(); });
+leerX.addEventListener('mousedown', function (ev) { ev.preventDefault(); });
+leerX.addEventListener('click', function (ev) { ev.stopPropagation(); sucheFeld.value = ''; sucheFeld.dispatchEvent(new Event('input', { bubbles: true })); sucheFeld.focus({ preventScroll: true }); });
 var fertig = el('button', 'etc-suche-fertig'); fertig.type = 'button'; fertig.hidden = true; fertig.title = 'Suche schließen';
 fertig.appendChild(el('span', 'etc-fertig-text', 'Fertig')); var fertigX = el('span', 'etc-fertig-x'); fertigX.innerHTML = KREUZ; fertig.appendChild(fertigX);
 var suchTaste = el('button', 'etc-such-taste', 'suchen'); suchTaste.type = 'button'; suchTaste.title = 'oder einfach lostippen';
@@ -3603,12 +3619,12 @@ var samWelt = el('button', 'etc-welt-knopf etc-sam-welt'); samWelt.type = 'butto
 weltKnopf.etcZeichne(samWelt); tkopf.appendChild(samWelt); samWelt.addEventListener('click', function (ev) { ev.stopPropagation(); weltKnopf.click(); });
 var probe = el('i'); probe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:var(--so);visibility:hidden;pointer-events:none'; root.appendChild(probe);
 var fuss = el('i'); fuss.style.cssText = 'position:fixed;top:0;left:0;width:0;height:var(--lu);visibility:hidden;pointer-events:none'; root.appendChild(fuss);
-window.etcUntenEnde = function () { return window.innerHeight - fuss.offsetHeight - (tast ? Math.max(0, tast - 6) : 0); };
+window.etcUntenEnde = function () { return window.innerHeight - fuss.offsetHeight - Math.max(0, tast - fuss.offsetHeight); };
 window.etcUntenOben = function () { return probe.offsetHeight || 0; };
 
 function stand() {
 var b = !wahlListe.hidden || sucheAn || !!(awSeite && awSeite.offen()), s = root.classList.contains('etc-zeige-sammlung');
-kopf.classList.toggle('etc-belegt', b); seiten.classList.toggle('etc-ruht', s ? rechts.classList.contains('etc-recht-an') : b); if (b) leisteGross();
+kopf.classList.toggle('etc-belegt', b); kopf.classList.toggle('etc-teil', sucheAn || !!(awSeite && awSeite.offen())); seiten.classList.toggle('etc-ruht', s ? rechts.classList.contains('etc-recht-an') : b); if (b) leisteGross();
 var z = awSeite && awSeite.zeile, h = z && !z.hidden && z.childNodes.length ? '52px' : '0px'; if (root.style.getPropertyValue('--pillen') !== h) root.style.setProperty('--pillen', h); bewege();
 }
 if (window.MutationObserver) { var mo = new MutationObserver(stand), at = { attributes: true, attributeFilter: ['hidden', 'class'] };
@@ -3658,7 +3674,7 @@ var vv = window.visualViewport, IOS = 'standalone' in navigator, tast = 0, merk 
 try { merk = +localStorage.getItem('etc-tastatur') || 0; } catch (e) {}
 function feldDa() { var a = document.activeElement; return !!a && (a === sucheFeld || a.classList.contains('ew-weiter')); }
 function setze(px) {
-px = Math.max(0, Math.round(px)); if (px === tast) return; tast = px; kopf.style.setProperty('--tast', (px ? Math.max(0, px - 6) : 0) + 'px');
+px = Math.max(0, Math.round(px)); if (px === tast) return; tast = px; root.style.setProperty('--tast', px + 'px'); root.classList.toggle('etc-tippt', !!px);
 if (window.etcWolke && window.etcWolke.sichtbar() && window.etcWolke.masse) window.etcWolke.masse(); if (awSeite) setTimeout(awSeite.hoehe, 300);
 }
 function miss() {
@@ -7052,7 +7068,7 @@ var N = D.n, Z = D.zelle, SP = D.spalten, F = 900;
 var BER = ['wissen', 'bauwerke', 'büros', 'literatur', 'personen', 'bewegungen', 'weiteres'];
 var FONT = '"Commissioner Flare", system-ui, sans-serif', NAH = 420;
 var huelle = document.createElement('div'); huelle.id = 'etc-wolke';
-huelle.innerHTML = '<canvas><\/canvas><div class="ew-blende"><\/div><div class="ew-bau"><\/div><div class="ew-glas"><\/div><button type="button" class="ew-welt"><\/button><input type="text" class="ew-weiter" placeholder="suchen" aria-label="in der wolke suchen" enterkeyhint="search" autocomplete="off" spellcheck="false"><span class="ew-treffer"><\/span><button type="button" class="ew-sammlung" hidden title="zur Sammlung auf der Seite"><\/button><div class="ew-abgelegt"><\/div><div class="ew-spur"><\/div>'
+huelle.innerHTML = '<canvas><\/canvas><div class="ew-blende"><\/div><div class="ew-bau"><\/div><div class="ew-glas"><\/div><div class="ew-glas ew-glas-r"><\/div><button type="button" class="ew-welt"><\/button><input type="text" class="ew-weiter" placeholder="suchen" aria-label="in der wolke suchen" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false"><span class="ew-treffer"><\/span><button type="button" class="ew-sammlung" hidden title="zur Sammlung auf der Seite"><\/button><div class="ew-abgelegt"><\/div><div class="ew-spur"><\/div>'
 + '<div class="ew-hinweis">' + (HANDY ? 'ziehen dreht · tippen zeigt verbindungen, zweites tippen sammelt · lange drücken öffnet · lange daneben leert alles'
 : 'ziehen dreht · klick zeigt verbindungen, zweiter klick sammelt · lange drücken öffnet · lange daneben leert alles')    + '<\/div>';
 var stil = document.createElement('style');
@@ -7110,6 +7126,9 @@ var UG = 'html body #etc-wolke.unten', GLAS = 'background:var(--glas)!important;
 if (HANDY) stil.textContent += '#etc-wolke .ew-glas,#etc-wolke .ew-blende{display:none}'
 + UG + ' .ew-glas{display:block;position:absolute;z-index:1;border-radius:28px;' + GLAS + ';background-image:linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor)}'.replace(/;background-image:[^}]*/, '')
 + UG + ' .ew-glas::before,' + UG + ' .ew-glas::after{content:"";position:absolute;top:18px;left:53px;width:1px;height:20px;transform:scaleX(.5);background:currentColor;opacity:.2;transition:opacity .2s}' + UG + ' .ew-glas::after{left:auto;right:53px}'
++ UG + ' .ew-glas-r{opacity:0;transform:scale(.6);transition:opacity .22s,transform .42s cubic-bezier(.3,1.3,.45,1)}' + UG + '.ew-teil .ew-glas-r{opacity:1;transform:none}' + UG + ' .ew-glas-r::before,' + UG + ' .ew-glas-r::after{display:none}'
++ UG + ' .ew-leer{position:absolute;z-index:4;width:40px;height:44px;padding:0;border:0;background:none;color:inherit;cursor:pointer}' + UG + ' .ew-leer[hidden]{display:none}#etc-wolke:not(.unten) .ew-leer{display:none}' + UG + ' .ew-leer::before{content:"";position:absolute;left:10px;top:12px;width:20px;height:20px;border-radius:10px;background:currentColor;opacity:.55;-webkit-mask:var(--leer) center/20px no-repeat;mask:var(--leer) center/20px no-repeat}'
++ UG + '.ew-tippt .ew-blende{opacity:1;height:calc(var(--lb,70px) + 34px);background:linear-gradient(to top,rgb(255,255,255) calc(var(--lb,70px) - 44px),rgba(255,255,255,0))}html.nacht body #etc-wolke.unten.ew-tippt .ew-blende{background:linear-gradient(to top,#000 calc(var(--lb,70px) - 44px),rgba(0,0,0,0))}'
 + UG + '.ew-sucht .ew-glas::after,' + UG + '.ew-fach .ew-glas::after,' + UG + '.ew-fach .ew-glas::before,' + UG + '.ew-tippt .ew-glas::before,' + UG + '.bau .ew-glas::before{opacity:0}'
 + UG + ' .ew-blende{display:block;position:absolute;left:0;right:0;bottom:0;height:calc(var(--lb,70px) + 30px);z-index:1;pointer-events:none;opacity:0;transition:opacity .35s;background:linear-gradient(to top,rgb(255,255,255) 18%,rgba(255,255,255,0))}html.nacht body #etc-wolke.unten .ew-blende{background:linear-gradient(to top,#000 18%,rgba(0,0,0,0))}' + UG + '.bau .ew-blende{opacity:1}'
 + UG + ' .ew-welt,' + UG + ' .ew-weiter,' + UG + ' .ew-awk,' + UG + ' .ew-sammlung,' + UG + ' .ew-loesch{z-index:3;border:0!important;background:none!important;border-radius:22px!important;color:inherit!important;box-shadow:none!important}'
@@ -7119,7 +7138,7 @@ if (HANDY) stil.textContent += '#etc-wolke .ew-glas,#etc-wolke .ew-blende{displa
 + UG + ' .ew-sammlung .ew-zahl{position:absolute;left:32px;top:6px;margin:0;font-size:9.5px;overflow:visible}'
 + UG + ' .ew-treffer{z-index:3;height:44px;line-height:44px!important;padding:0 16px;border-radius:22px;font-size:14px;' + GLAS + '}' + UG + ' .ew-treffer.drin{padding:0 2px;background:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none!important}'
 + UG + ' .ew-awz,' + UG + ' .etc-aw-fach{z-index:3}' + UG + ' .etc-aw-fach.etc-aw-reihen.etc-aw-reihen{margin:0!important}' + UG + ' .ew-abgelegt{z-index:3;border-radius:22px;padding:10px 16px;font-size:13px;left:50%;right:auto;width:max-content;transform:translateX(-50%);text-align:center;' + GLAS + '}'
-+ UG + '.ew-lauf:not(.bau) .ew-weiter,' + UG + '.ew-lauf:not(.bau) .ew-awk{transition:left .38s cubic-bezier(.25,.9,.25,1),width .38s cubic-bezier(.25,.9,.25,1),top .28s cubic-bezier(.2,.8,.2,1),opacity .25s}' + UG + '.ew-lauf:not(.bau) .etc-aw-fach{transition:bottom .38s cubic-bezier(.25,.9,.25,1)}' + UG + '.ew-lauf:not(.bau) .ew-glas,' + UG + '.ew-lauf:not(.bau) .ew-welt,' + UG + '.ew-lauf:not(.bau) .ew-sammlung,' + UG + '.ew-lauf:not(.bau) .ew-awz{transition:top .28s cubic-bezier(.2,.8,.2,1),opacity .2s}'
++ UG + '.ew-lauf:not(.bau) .ew-weiter,' + UG + '.ew-lauf:not(.bau) .ew-awk{transition:left .38s cubic-bezier(.25,.9,.25,1),width .38s cubic-bezier(.25,.9,.25,1),top .45s cubic-bezier(.38,.7,.125,1),opacity .25s}' + UG + '.ew-lauf:not(.bau) .etc-aw-fach{transition:bottom .45s cubic-bezier(.38,.7,.125,1)}' + UG + '.ew-lauf:not(.bau) .ew-glas:not(.ew-glas-r){transition:top .45s cubic-bezier(.38,.7,.125,1),width .42s cubic-bezier(.3,.8,.2,1)}' + UG + '.ew-lauf:not(.bau) .ew-glas-r{transition:top .45s cubic-bezier(.38,.7,.125,1),opacity .22s,transform .42s cubic-bezier(.3,1.3,.45,1)}' + UG + '.ew-lauf:not(.bau) .ew-loesch,' + UG + '.ew-lauf:not(.bau) .ew-leer,' + UG + '.ew-lauf:not(.bau) .ew-treffer.drin,' + UG + '.ew-lauf:not(.bau) .ew-welt,' + UG + '.ew-lauf:not(.bau) .ew-sammlung,' + UG + '.ew-lauf:not(.bau) .ew-awz{transition:top .45s cubic-bezier(.38,.7,.125,1),opacity .2s}'
 + '@media (prefers-reduced-motion:reduce){' + UG + ' *{transition:none!important}}'
 + UG + '.bau .ew-awk,' + UG + '.bau .ew-sammlung{opacity:1!important}' + UG + ' .ew-bau>.ew-stapel{z-index:16}';
 document.head.appendChild(stil);
@@ -7984,6 +8003,9 @@ inselZeit = setTimeout(function () { if (phase === 'aus') return; if (phase === 
 var loeschW = document.createElement('button'); loeschW.type = 'button'; loeschW.className = 'ew-loesch'; loeschW.textContent = '×'; loeschW.title = 'Suche leeren'; loeschW.hidden = true; huelle.appendChild(loeschW);
 loeschW.addEventListener('pointerdown', function (ev) { ev.stopPropagation(); ev.preventDefault(); });
 loeschW.addEventListener('click', function (ev) { ev.stopPropagation(); sucheLeer(); loeschW.hidden = true; if (UNT) { weiter.blur(); leisteLegen(); return; }    weiter.focus(); });
+var leerW = document.createElement('button'); leerW.type = 'button'; leerW.className = 'ew-leer'; leerW.title = 'leeren'; leerW.setAttribute('aria-label', 'leeren'); leerW.hidden = true; huelle.appendChild(leerW);
+['pointerdown', 'mousedown'].forEach(function (t) { leerW.addEventListener(t, function (ev) { ev.stopPropagation(); ev.preventDefault(); }); });
+leerW.addEventListener('click', function (ev) { ev.stopPropagation(); sucheLeer(); weiter.focus({ preventScroll: true }); leisteLegen(); });
 ['focus', 'blur', 'input'].forEach(function (t) { weiter.addEventListener(t, function () { if (UNT) setTimeout(leisteLegen, 0); }); });
 var breitAn = false;
 function suchAusbreiten(an) {
@@ -8064,17 +8086,18 @@ huelle.classList.toggle('ew-tippt', tippt); huelle.classList.toggle('ew-sucht', 
 if (phase === 'wolke' && !ZS.an) hilfe(hinweis.textContent); if (phase !== 'wolke' || tippt || offen) { if (hilfeZ || weiter.placeholder !== ruheWort) hilfeAus(); }
 huelle.classList.toggle('ew-lauf', phase === 'wolke');
 huelle.style.setProperty('--lb', (H - o) + 'px');
-setz(glasK, l, o, r - l, 56); setz(weltK, l + 6, k, 44, 44); setz(samK, r - 50, k, 44, 44);
-var wl = ohneZ ? l + 6 : l + 57, wr = offen || sucht ? r - 50 : r - 101; setz(weiter, wl, k, wr - wl, 44);
+var teil = offen || sucht, glasR = huelle.querySelector('.ew-glas-r'); huelle.classList.toggle('ew-teil', teil);
+setz(glasK, l, o, r - l - (teil ? 64 : 0), 56); setz(glasR, r - 56, o, 56, 56); setz(weltK, l + 6, k, 44, 44); setz(samK, r - 50, k, 44, 44);
+var wl = ohneZ ? l + 6 : l + 57, wr = teil ? r - 64 - (wort ? 40 : 8) : r - 101; setz(weiter, wl, k, wr - wl, 44);
 if (awW) { awW.knopf.hidden = !!weltPr || sucht; awW.zeile.hidden = !!weltPr; setz(awW.knopf, offen ? r - 50 : r - 101, k, 44, 44); setz(awW.zeile, l, o - 52, null, 44); awW.zeile.style.maxWidth = (r - l - (phase === 'wolke' ? 108 : 0)) + 'px';    }
-setz(loeschW, r - 50, k, 44, 44); loeschW.hidden = !sucht;
+setz(loeschW, r - 50, k, 44, 44); loeschW.hidden = !sucht; setz(leerW, r - 64 - 42, k, 40, 44); leerW.hidden = !(teil && wort);
 var kurz = /^\d+ treffer$|^keine treffer$/.test(trefferK.textContent); trefferK.classList.toggle('drin', kurz); trefferK.style.visibility = offen ? 'hidden' : '';
-if (kurz) { trefferK.style.left = 'auto'; trefferK.style.right = (W - r + 54) + 'px'; trefferK.style.top = k + 'px'; weiter.style.paddingRight = '84px'; }
+if (kurz) { trefferK.style.left = 'auto'; trefferK.style.right = (W - r + 64 + 42) + 'px'; trefferK.style.top = k + 'px'; weiter.style.paddingRight = '84px'; }
 else { trefferK.style.right = 'auto'; trefferK.style.left = l + 'px'; trefferK.style.top = (o - 52 - (awW && !awW.zeile.hidden && awW.zeile.childNodes.length ? 52 : 0)) + 'px'; weiter.style.paddingRight = '4px'; }
 abgelegt.style.top = 'auto'; abgelegt.style.bottom = 'calc(var(--lb) + 8px)';
 }
 function masseJetzt() {
-if (unten()) { masseUnten(); return; } if (UNT) { hilfeAus(); UNT = null; huelle.classList.remove('unten', 'ew-lauf', 'ew-tippt', 'ew-sucht', 'ew-fach'); trefferK.classList.remove('drin'); zsKnopf(); ['left', 'top', 'right', 'bottom', 'width', 'height', 'paddingRight', 'visibility'].forEach(function (p) { [weltK, weiter, samK, trefferK, loeschW, abgelegt].concat(awW ? [awW.knopf, awW.zeile, awW.fach] : []).forEach(function (e) { e.style[p] = ''; }); }); zaehler(false); }
+if (unten()) { masseUnten(); return; } if (UNT) { hilfeAus(); UNT = null; huelle.classList.remove('unten', 'ew-lauf', 'ew-tippt', 'ew-sucht', 'ew-fach', 'ew-teil'); leerW.hidden = true; trefferK.classList.remove('drin'); zsKnopf(); ['left', 'top', 'right', 'bottom', 'width', 'height', 'paddingRight', 'visibility'].forEach(function (p) { [weltK, weiter, samK, trefferK, loeschW, abgelegt].concat(awW ? [awW.knopf, awW.zeile, awW.fach] : []).forEach(function (e) { e.style[p] = ''; }); }); zaehler(false); }
 var links = 64;
 if (orig && !orig.hidden) {
 var r = orig.getBoundingClientRect(), cs = getComputedStyle(orig);

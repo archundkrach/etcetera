@@ -980,10 +980,10 @@ html.nacht { --glas: rgba(34,34,36,.74); --glasrand: rgba(255,255,255,.2); --gla
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { :root { --glas: rgba(255,255,255,.95); } html.nacht { --glas: rgba(30,30,32,.96); } }
 @media (prefers-reduced-transparency: reduce) { :root { --glas: rgba(255,255,255,.97); } html.nacht { --glas: rgba(30,30,32,.98); } }
 @media (max-width: 800px) {
-:root { --lr: 14px; --lu: max(14px, calc(env(safe-area-inset-bottom) - 8px)); --leiste: calc(56px + var(--lu)); --so: env(safe-area-inset-top); }
+:root { --leer: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Cpath fill-rule=%27evenodd%27 d=%27M0 0h20v20H0zM7.2 6.3 6.3 7.2 9.1 10l-2.8 2.8.9.9L10 10.9l2.8 2.8.9-.9L10.9 10l2.8-2.8-.9-.9L10 9.1z%27/%3E%3C/svg%3E"); --lr: 14px; --lu: max(14px, calc(env(safe-area-inset-bottom) - 8px)); --leiste: calc(56px + var(--lu)); --so: env(safe-area-inset-top); }
 html body :is(.etc, #u#u#u#u) .etc-liste-bereich, html body :is(.etc, #u#u#u#u) .etc-tafel-bereich { position: relative; }
-html body :is(.etc, #u#u#u#u) .etc-kopf { position: absolute; left: var(--lr); right: var(--lr); bottom: calc(var(--lu) + var(--tast, 0px)); z-index: 15; display: flex; flex-flow: row wrap-reverse !important; align-items: center; align-content: flex-start !important; gap: 0 !important;
-min-height: 56px; padding: 6px 57px 6px 6px !important; border: 0; background: none; pointer-events: none; transition: bottom .28s cubic-bezier(.2,.8,.2,1); }
+html body :is(.etc, #u#u#u#u) .etc-kopf { position: absolute; left: var(--lr); right: var(--lr); bottom: max(var(--lu), var(--tast, 0px)); z-index: 15; display: flex; flex-flow: row wrap-reverse !important; align-items: center; align-content: flex-start !important; gap: 0 !important;
+min-height: 56px; padding: 6px 57px 6px 6px !important; border: 0; background: none; pointer-events: none; transition: bottom .45s cubic-bezier(.38,.7,.125,1); }
 html body :is(.etc, #u#u#u#u) .etc-kopf > * { pointer-events: auto; }
 html body :is(.etc, #u#u#u#u) .etc-kopf.etc-belegt { padding-right: 6px !important; }
 html body :is(.etc, #u#u#u#u) .etc-glas { display: block; position: absolute; z-index: -1; left: 0; bottom: 0; width: 100%; height: 56px; border-radius: 28px; pointer-events: auto; background: var(--glas); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
@@ -1003,6 +1003,17 @@ html body :is(.etc, #u#u#u#u) .etc-kopf > .etc-such-taste { order: 2; position: 
 html body :is(.etc, #u#u#u#u) .etc-kopf > .etc-such-taste::before, html body :is(.etc, #u#u#u#u) .etc-seiten::before, html body :is(.etc, #u#u#u#u) .etc-kopf.etc-menu-auf > .etc-aw-knopf-s::before { content: ""; position: absolute; left: 0; top: 12px; width: 1px; height: 20px; transform: scaleX(.5); background: var(--ink); opacity: .2; transition: opacity .2s; }
 html body :is(.etc, #u#u#u#u) .etc-kopf.etc-menu-auf > .etc-aw-knopf-s::before { left: -4px; }
 html body :is(.etc, #u#u#u#u) .etc-kopf:has(.etc-aw-knopf-s.etc-aw-offen) > .etc-such-taste { padding-left: 14px; }
+html body :is(.etc, #u#u#u#u) .etc-kopf.etc-teil > .etc-glas:not(.etc-glas-r) { width: calc(100% - 64px); }
+html body :is(.etc, #u#u#u#u) .etc-kopf > .etc-glas-r { transform: scale(.6); transition: opacity .22s, transform .42s cubic-bezier(.3,1.3,.45,1), width .42s; }
+html body :is(.etc, #u#u#u#u) .etc-kopf.etc-teil > .etc-glas-r { width: 56px; visibility: visible; opacity: 1; transform: none; }
+html body :is(.etc, #u#u#u#u) .etc-kopf.etc-klein > .etc-glas-r { transform: none; }
+html body :is(.etc, #u#u#u#u) .etc-kopf.etc-teil > .etc-suche-fertig, html body :is(.etc, #u#u#u#u) .etc-kopf.etc-teil > .etc-aw-knopf-s.etc-aw-offen { margin-left: 14px !important; }
+html body :is(.etc, #u#u#u#u) .etc-kopf .etc-such-leer { display: block; flex: 0 0 40px; width: 40px; height: 44px; margin: 0 -4px 0 0; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+html body :is(.etc, #u#u#u#u) .etc-kopf .etc-such-leer::before { content: ""; display: block; width: 20px; height: 20px; margin: 0 auto; border-radius: 10px; background: currentColor; opacity: .55; -webkit-mask: var(--leer) center / 20px no-repeat; mask: var(--leer) center / 20px no-repeat; }
+html body :is(.etc, #u#u#u#u) .etc-kopf .etc-suche-kopf::placeholder { color: var(--grau); opacity: 1; }
+html body :is(.etc, #u#u#u#u) .etc-kopf .etc-suche-kopf:placeholder-shown ~ .etc-such-leer { display: none; }
+html body :is(.etc, #u#u#u#u) .etc-liste-bereich::after { transition: height .45s cubic-bezier(.38,.7,.125,1); }
+html body :is(.etc.etc-tippt.etc-tippt, #u#u#u#u) .etc-liste-bereich.etc-liste-bereich::after { height: calc(var(--tast, 0px) + 56px + var(--pillen, 0px) + 34px); background: linear-gradient(to top, var(--grund) calc(var(--tast, 0px) + 12px + var(--pillen, 0px)), transparent); }
 html body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-liste:not([hidden]) { order: 1; flex: 1 1 0 !important; height: 44px !important; margin: 0 !important; gap: 0; }
 html body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-liste .etc-wahl-reihe { height: 44px; flex: 1 1 0 !important; }
 html body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-liste .etc-wahl-ws.etc-wahl-ws { height: 44px; flex: 1 1 auto; justify-content: flex-start; gap: var(--mg) !important; column-gap: var(--mg) !important; --mg: clamp(0px, calc((100vw - 310px) / 4), 20px); }
@@ -1099,7 +1110,7 @@ html body :is(.etc, #u#u#u#u) .etc-ordner-um-zeiger { border-radius: 16px; }
 #etc-neuer { bottom: calc(var(--leiste) + 10px); }
 html body :is(.etc, #u#u#u#u) .etc-graph-bereich > .ki { top: var(--so); }
 }
-@media (min-width: 801px) { html body .etc .etc-kopf .etc-sam-welt { display: none; } }
+@media (min-width: 801px) { html .etc .etc-such-leer { display: none; } html body .etc .etc-kopf .etc-sam-welt { display: none; } }
 @media (max-width: 800px) and (prefers-reduced-motion: reduce) { html body :is(.etc, #u#u#u#u) .etc-kopf, html body :is(.etc, #u#u#u#u) .etc-kopf *, html body :is(.etc, #u#u#u#u) .etc-seiten { transition: none !important; } :is(.etc .etc-kopf, #etc-wolke, #u#u#u) > .etc-aw-fach.etc-aw-reihen.etc-aw-reihen.etc-aw-reihen.etc-aw-reihen:not([hidden]) { animation: none !important; } }
 html.etc-app, html.etc-app body { height: 100%; }
 html.etc-app .etc .etc-buehne { position: fixed; left: 0; top: 0; right: 0; bottom: 0; height: auto; }
