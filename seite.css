@@ -3,7 +3,7 @@ src: url("fonts/commissioner-latin-full-normal.woff2") format("woff2-variations"
 :root { --kl: 14px; --kh: 57px;   --feldrand: #c8c8c8; --ueber: rgba(128,128,128,.16); }
 html.nacht { --feldrand: rgba(255,255,255,.46); }
 .etc { --grund: #fff; --ink: #000; --grau: #727272; --linie: rgba(0,0,0,.6); --haar: rgba(0,0,0,.14);
---feld: rgba(0,0,0,.015); --pfeil: #333; --spalte: 10ch; --pos: 3ch; --rand: 18px; --satz: 71ch;
+--feld: rgba(0,0,0,.015); --spalte: 10ch; --pos: 3ch; --rand: 18px; --satz: 71ch;
 font: 300 14px/1.45 "Commissioner Flare", "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: 0.005em; color: var(--ink); background: var(--grund);
 -webkit-font-smoothing: antialiased; }
 .etc * { box-sizing: border-box; }
@@ -25,7 +25,7 @@ html.nacht { --strich: rgba(255,255,255,.52); }
 .etc .etc-ti { min-width: 0; }
 .etc summary .etc-fund { grid-column: 2 / -1; display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.4; color: var(--grau); }
 .etc mark.etc-treffer { background: var(--ink); color: var(--grund); border-radius: 1px; box-shadow: 0 0 0 1px var(--ink); }
-.etc summary .etc-fund mark { background: none; color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+.etc summary .etc-fund mark { background: none; color: var(--ink); text-decoration: underline; }
 .etc .etc-nr, .etc .etc-typ, .etc .etc-pos { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .etc .etc-typ { color: var(--grau); }
 .etc summary:hover .etc-ti { color: var(--grau); }
@@ -44,7 +44,6 @@ html.nacht { --strich: rgba(255,255,255,.52); }
 .etc details > .etc-auf { padding: 4px var(--rand) 24px calc(var(--rand) + var(--spalte) + 16px); }
 .etc .etc-dl { display: grid; grid-template-columns: var(--spalte) minmax(0, 1fr); gap: 3px 16px; }
 .etc .etc-dl dt { color: var(--grau); }
-.etc .etc-bez { }
 .etc .etc-text { max-width: var(--satz); font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
 .etc .etc-text > :first-child { margin-top: 0; }
 .etc .etc-text p { margin: 0 0 0.75em; }
@@ -116,7 +115,7 @@ background: linear-gradient(currentColor, currentColor) 50% 100% / 1px 100% no-r
 .etc .etc-vergleich-legende li { display: flex; align-items: baseline; gap: 4px; }
 .etc .etc-vergleich-legende .etc-nord { margin-left: 8px; padding: 0; align-self: center; font-size: 11px; line-height: 1; }
 .etc .etc-vergleich-aus { margin: 14px 0 0; font-size: 12px; line-height: 1.5; color: var(--grau); }
-.etc .etc-vergleich-dazu { font: inherit; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+.etc .etc-vergleich-dazu { font: inherit; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
 .etc .etc-vergleich-knopf { font: inherit; font-size: 13px; background: none; border: 0; padding: 0; color: var(--grau); cursor: pointer; white-space: nowrap; }
 .etc .etc-vergleich-knopf:hover, .etc .etc-vergleich-an .etc-vergleich-knopf { color: var(--ink); }
 .etc .etc-vergleich-knopf[hidden] { display: none; }
@@ -126,7 +125,6 @@ background: linear-gradient(currentColor, currentColor) 50% 100% / 1px 100% no-r
 .etc .etc-ueber p, .etc .etc-tafel-leer p { font-size: 14px; line-height: 1.45; margin: 0 0 0.9em; }
 .etc .etc-ueber .etc-intro-hinweis, .etc .etc-tafel-leer .etc-intro-hinweis { color: var(--grau); margin-top: 1.6em; }
 .etc .etc-nur-mobil { display: none; }
-@media (max-width: 800px), (hover: none) { .etc .etc-nur-rechner { display: none; } }
 @media (max-width: 800px) { .etc .etc-nur-mobil { display: block; } }
 @media (max-width: 800px) { .etc .etc-nur-breit { display: none; } }
 @media (max-width: 800px) and (max-height: 720px) { .etc .etc-ihalt:not(.etc-als-profil):not(.etc-ordner-offen) .etc-ueber { padding-bottom: 0; margin-bottom: -12px; } }
@@ -157,7 +155,7 @@ linear-gradient(var(--linie), var(--linie)) 0 calc(var(--kh) - 1px) / 100% 1px n
 @media (pointer: fine) { .etc .etc-ihalt li.etc-lang > details > summary { animation-duration: .55s; } }
 @keyframes etc-lang { from { background-size: 0 100%; background-color: transparent; } to { background-size: 100% 100%; } }
 .etc-aw-nichts { color: var(--grau, #727272); align-self: center; line-height: 35px; }
-@media (pointer: coarse) { .etc .etc-raster-bild, .etc .etc-raster-bild *, .etc .etc-karte-box canvas, .etc canvas { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; } .etc .etc-raster-bild.etc-lang { transition: opacity .7s; opacity: .55; } }
+@media (pointer: coarse) { .etc .etc-raster-bild, .etc .etc-raster-bild *, .etc canvas { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; } .etc .etc-raster-bild.etc-lang { transition: opacity .7s; opacity: .55; } }
 @media (pointer: coarse) { .etc .etc-ihalt .etc-thema li[data-id] summary, .etc .etc-ihalt .etc-thema li[data-id] summary * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; } }
 .etc-aw-seite[hidden] { display: none !important; }
 .etc .etc-rueck { margin: 0 !important; } .etc .etc-rueck h3 { margin: 0 !important; } .etc :not(.etc-rueck) + .etc-rueck { margin-top: 1.4em !important; } .etc .etc-rueck + .etc-rueck { margin-top: .55em !important; } .etc .etc-rueck > summary h3 { font-weight: inherit !important; }
@@ -170,6 +168,7 @@ color: var(--ink); background: var(--feld) no-repeat right 9px center / 8px 12px
 .etc button, .etc input { -webkit-tap-highlight-color: transparent; }
 .etc button:focus { outline: none; }
 .etc button:focus-visible { outline: 1px solid currentColor; outline-offset: 2px; }
+@media (hover: none) { .etc button.etc-wahl-punkt.etc-wahl-punkt:focus-visible, .etc button:focus-visible { outline: none; } }
 .etc .etc-wahl-liste { position: absolute; top: 10px; left: calc(var(--rand) - 11px); right: var(--rand); z-index: 30; padding: 5px 5px 10px;
 background: #f4f4f4; color: #000; border-radius: 6px; box-shadow: 0 0 0 .5px rgba(0,0,0,.25), 0 10px 30px rgba(0,0,0,.18); font-size: 14px; line-height: 1.25; }
 .etc .etc-wahl-trenner { height: 1px; margin: 5px 9px; background: rgba(0,0,0,.14); }
@@ -192,7 +191,7 @@ border-radius: 6px; cursor: pointer; box-shadow: 0 .5px 1px rgba(0,0,0,.08); }
 .etc .etc-nichts { padding: 18px var(--rand); color: var(--grau); }
 .etc .etc-wahl-punkt { position: relative; display: block; width: 100%; font: inherit; color: inherit; background: none; border: 0; border-radius: 4px;
 padding: 3px 10px 3px 10px; text-align: left; cursor: default; }
-.etc .etc-wahl-punkt.etc-aktiv { text-decoration: underline; text-underline-offset: 2px; }
+.etc .etc-wahl-punkt.etc-aktiv { text-decoration: underline; }
 .etc .etc-wahl-punkt:hover, .etc .etc-wahl-punkt.etc-fokus { background: #2a6ee8; color: #fff; }
 .etc .etc-wahl-liste.etc-tasten .etc-wahl-punkt:hover:not(.etc-fokus) { color: inherit; }
 .etc .etc-wahl-punkt:focus { outline: none; }
@@ -201,30 +200,17 @@ html:not(.etc-angemeldet) .etc .etc-wahl-punkt.etc-nur-angemeldet { display: non
 .etc .etc-als-profil .etc-ueber > :not(.etc-konto), .etc .etc-als-profil .etc-nur-info { display: none !important; }
 .etc .etc-nur-profil { display: none !important; }
 .etc .etc-als-profil .etc-nur-profil { display: block !important; }
-.etc .etc-wahl-auf { flex: 0 0 38px; display: flex; align-items: center; justify-content: center; color: inherit; opacity: .5; background: none; border: 0; border-radius: 4px; padding: 0; cursor: pointer; }
-.etc .etc-wahl-auf:hover, .etc .etc-wahl-auf:focus-visible { opacity: 1; background: rgba(0,0,0,.09); outline: none; }
-.nacht .etc .etc-wahl-auf:hover, .nacht .etc .etc-wahl-auf:focus-visible { background: rgba(255,255,255,.14); }
-.etc .etc-wahl-auf svg { display: block; transition: transform .15s; }
-.etc .etc-wahl-auf.etc-offen svg { transform: rotate(90deg); }
-.etc .etc-wahl-punkt.etc-wahl-unter { padding-left: 26px; }
 .etc .etc-wahl-liste { flex-wrap: wrap; align-items: center; gap: 0 4px; }
-.etc .etc-wahl-liste > .etc-wahl-punkt { width: auto; flex: 0 0 auto; }
-.etc .etc-wahl-liste > .etc-wahl-punkt[data-wert="__suche"] { flex: 0 0 100%; }
 .etc .etc-wahl-liste > .etc-wahl-trenner { flex: 0 0 calc(100% - 18px); }
-.etc .etc-wahl-liste > .etc-wahl-trenner ~ .etc-wahl-trenner { flex: 0 0 1px; width: 1px; height: 16px; margin: 0 8px; }
-.etc .etc-wahl-liste > .etc-wahl-punkt[data-wert="ueber"], .etc .etc-wahl-liste > .etc-wahl-punkt[data-wert="ordner"], .etc .etc-wahl-liste > .etc-wahl-punkt[data-wert="profil"] { color: #6f6f6f; }
-.nacht .etc .etc-wahl-liste > .etc-wahl-punkt[data-wert="ueber"], .nacht .etc .etc-wahl-liste > .etc-wahl-punkt[data-wert="ordner"], .nacht .etc .etc-wahl-liste > .etc-wahl-punkt[data-wert="profil"] { color: #9a9a9a; }
-.etc .etc-wahl-liste > .etc-wahl-punkt.etc-wahl-unter { order: 2; flex: 0 0 100%; padding-left: 9px; }
 .etc .etc-wahl-liste .etc-wahl-punkt:hover, .etc .etc-wahl-liste .etc-wahl-punkt.etc-fokus { background: rgba(0,0,0,.08); color: #000; }
 .nacht .etc .etc-wahl-liste .etc-wahl-punkt:hover, .nacht .etc .etc-wahl-liste .etc-wahl-punkt.etc-fokus { background: rgba(255,255,255,.14); color: #fff; }
 .etc .etc-wahl-liste.etc-tasten .etc-wahl-punkt:hover:not(.etc-fokus) { background: none; }
 .etc .etc-kopf > .etc-wahl-liste { position: relative; top: auto; left: auto !important; right: auto !important; order: 9; flex: 0 0 100%; box-sizing: border-box; margin: 2px 0 12px; padding: 7px 4px 9px; background: rgba(255,255,255,.97); border: 1px solid rgba(0,0,0,.12); border-radius: 6px; box-shadow: 0 10px 28px rgba(0,0,0,.08); font-size: 12.5px; }
 .nacht .etc .etc-kopf > .etc-wahl-liste { background: rgba(24,24,24,.97); border-color: rgba(255,255,255,.14); color: #fff; }
-.etc .etc-kopf > .etc-wahl-liste > [data-wert="__suche"], .etc .etc-kopf > .etc-wahl-liste > .etc-wahl-trenner:first-of-type { display: none; }
+.etc .etc-kopf > .etc-wahl-liste > .etc-wahl-trenner:first-of-type { display: none; }
 .etc .etc-kopf:has(> .etc-wahl-liste:not([hidden])) .etc-wahl-knopf { position: relative; color: transparent; cursor: text; }
 @media (min-width: 801px) {
 .etc .etc-kopf > .etc-aw-fach, .etc .etc-kopf > .etc-wahl-liste { max-width: none !important; font-size: 14px; }
-.etc .etc-kopf > .etc-aw-fach .etc-aw-lab { flex: 0 0 calc(var(--spalte) - 5px); width: calc(var(--spalte) - 5px); font-size: 14px; text-align: left; padding-left: 0; }
 .etc .etc-kopf > .etc-aw-fach .etc-aw-w { font-size: 14px !important; }
 .etc .etc-kopf > .etc-aw-fach .etc-aw-w small { font-size: 11.5px !important; }
 }
@@ -274,12 +260,11 @@ html .etc .etc-ihalt .etc-ueber { padding-top: var(--oben) !important; }
 @media (max-width: 800px) {
 html .etc .etc-kopf > .etc-wahl-liste > .etc-wahl-tausch { display: none !important; }
 }
-@media (max-width: 800px) { html .etc .etc-liste-bereich > .etc-kopf { align-content: flex-start !important; padding-top: 13.5px !important; } }
 html .etc .etc-ihalt.etc-ordner-offen .etc-ordner-ik .etc-ueber { padding-top: 0 !important; }
-html .etc .etc-aw-chip, html .etc .etc-aw-zeile button, html #etc-wolke .etc-aw-chip, html #etc-wolke .etc-aw-zeile button, html .etc .etc-ordner-pille, html .etc .etc-ordner-neu, html .etc .etc-pr-pille, html .etc .etc-pr-neu, html .etc .etc-ordner-titel, html .etc [class*="-pille"]:not(.etc-wahl-punkt), html #etc-wolke .ew-ganz { border-radius: 6px !important; }
+html .etc .etc-aw-chip, html .etc .etc-aw-zeile button, html #etc-wolke .etc-aw-chip, html #etc-wolke .etc-aw-zeile button, html .etc .etc-pr-pille, html .etc .etc-pr-neu, html .etc .etc-ordner-titel, html .etc [class*="-pille"]:not(.etc-wahl-punkt), html #etc-wolke .ew-ganz { border-radius: 6px !important; }
 .etc .etc-mablage { position: sticky; top: 0; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: var(--oben) var(--rand) 14px; background: var(--grund); border-bottom: 1px solid var(--haar); animation: etc-feld-rein .4s cubic-bezier(.22,1,.36,1) both; }
 .etc .etc-mablage-text { flex: 1 1 280px; text-wrap: balance; }
-.etc .etc-mablage-knopf { font: inherit; color: var(--grau); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.etc .etc-mablage-knopf { font: inherit; color: var(--grau); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
 .etc .etc-mablage-knopf:hover { color: var(--ink); }
 .etc .etc-mablage-neu { flex: 0 1 150px; min-width: 0; height: 28px; box-sizing: border-box; padding: 0 9px; font: inherit; color: inherit; background: none; border: 1px dashed var(--feldrand); border-radius: 6px; outline: 0; }
 .etc .etc-mablage-neu:focus { border-style: solid; }
@@ -344,7 +329,6 @@ html body .etc .etc-kopf > .etc-such-taste { flex: 1 1 0; min-width: 0; box-sizi
 html body .etc .etc-kopf > .etc-such-taste[hidden], html body .etc .etc-kopf:has(> .etc-wahl-liste:not([hidden])) > .etc-such-taste, html body .etc .etc-kopf:has(> .etc-wahl-liste:not([hidden])) > .etc-suche-box, html body .etc .etc-kopf:has(> .etc-wahl-liste:not([hidden])) > .etc-suche-fertig { display: none !important; }
 @media (hover: hover) { html body .etc .etc-kopf > .etc-such-taste:hover { background: var(--ueber); } }
 @media (min-width: 801px) { html body .etc .etc-kopf > .etc-wahl-knopf:not([hidden]) ~ .etc-suche-box { margin-left: -8px !important; } }
-@media (max-width: 800px) { html body .etc .etc-kopf > .etc-such-taste { height: 32px; } }
 @media (max-width: 800px) { html body .etc .etc-kopf.etc-menu-auf, html body .etc .etc-kopf.etc-menu-auf * { touch-action: pan-y; } }
 html .etc .etc-kopf > .etc-wahl-liste .etc-wahl-reihe.etc-wahl-r1 { flex: 4 1 auto; }
 html .etc .etc-kopf > .etc-wahl-liste .etc-wahl-reihe + .etc-wahl-reihe { flex: 3 1 auto; }
@@ -361,10 +345,9 @@ html .etc .etc-kopf > .etc-wahl-liste > .etc-wahl-tausch { display: none; }
 @media (max-width: 800px) {
 html .etc .etc-kopf > .etc-wahl-liste > .etc-wahl-tausch { flex: 0 0 auto; align-items: center; justify-content: center; box-sizing: border-box; width: 32px; padding: 0; margin: 0 0 0 3px;
 font: inherit; font-size: 16px; line-height: 1; color: var(--grau); background: none; border: 1px dashed var(--feldrand); border-radius: 6px; cursor: pointer; }
-html .etc .etc-kopf > .etc-wahl-liste:not([hidden]) { height: 32px !important; }
 html .etc .etc-kopf > .etc-wahl-liste .etc-wahl-ws .etc-wahl-punkt, html .etc .etc-kopf > .etc-wahl-liste > .etc-wahl-tausch { height: 32px !important; }
-html .etc .etc-kopf > .etc-wahl-liste .etc-wahl-reihe, html .etc .etc-kopf > .etc-wahl-liste .etc-wahl-ws { height: 32px; align-items: center; }
-html .etc .etc-kopf > .etc-wahl-liste .etc-wahl-reihe { flex: 1 1 0 !important; min-width: 0; }
+html .etc .etc-kopf > .etc-wahl-liste .etc-wahl-reihe, html .etc .etc-kopf > .etc-wahl-liste .etc-wahl-ws { align-items: center; }
+html .etc .etc-kopf > .etc-wahl-liste .etc-wahl-reihe { min-width: 0; }
 html .etc .etc-kopf > .etc-wahl-liste .etc-wahl-ws .etc-wahl-punkt { flex: 1 1 auto; min-width: 0; padding: 0 4px; }
 }
 html .etc .etc-kopf > .etc-wahl-knopf { background-color: transparent !important; }
@@ -373,34 +356,15 @@ html .etc .etc-kopf > .etc-wahl-knopf { animation: etc-feld-rein .5s cubic-bezie
 @keyframes etc-feld-rein { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { html .etc .etc-kopf > .etc-wahl-liste .etc-wahl-punkt, html .etc .etc-kopf > .etc-wahl-liste .etc-wahl-reihe::before, html .etc .etc-kopf > .etc-wahl-knopf { animation: none !important; } }
 .etc .etc-graph-bereich { flex: 1 1 auto; min-height: 0; position: relative; overflow: hidden; }
-.etc .etc-karte-filter[hidden] { display: none !important; }
-.etc .etc-karte-filter { position: absolute; top: 0; left: 0; right: 0; padding: 10px var(--rand) 14px; display: flex; flex-wrap: wrap; gap: 2px 12px; pointer-events: none; }
-.etc .etc-karte-filter button { pointer-events: auto; font: inherit; font-size: 13px; color: var(--grau); background: none; border: 0; padding: 2px 0; cursor: pointer; }
-.etc .etc-karte-filter button.etc-aktiv { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-.etc .etc-karte-zeit { flex-basis: 100%; display: flex; align-items: center; gap: 12px; pointer-events: auto; margin-top: 4px; }
-.etc .etc-karte-zeit-spur { position: relative; width: min(260px, 60%); height: 18px; }
-.etc .etc-karte-zeit-spur::before { content: ""; position: absolute; left: 0; right: 0; top: 8px; height: 1px; background: var(--grau); }
-.etc .etc-karte-zeit-spur input { position: absolute; left: 0; width: 100%; top: 0; height: 18px; margin: 0; background: none; pointer-events: none; -webkit-appearance: none; appearance: none; }
-.etc .etc-karte-zeit-spur input::-webkit-slider-thumb { -webkit-appearance: none; pointer-events: auto; width: 11px; height: 11px; border-radius: 50%; background: var(--ink); border: 0; cursor: pointer; }
-.etc .etc-karte-zeit-spur input::-moz-range-thumb { pointer-events: auto; width: 11px; height: 11px; border-radius: 50%; background: var(--ink); border: 0; cursor: pointer; }
-.etc .etc-karte-zeit-spur input::-webkit-slider-runnable-track { background: none; }
-.etc .etc-karte-zeit-spur input::-moz-range-track { background: none; }
-.etc .etc-karte-zeit-text { font-size: 13px; color: var(--grau); font-variant-numeric: tabular-nums; }
 .etc .etc-graph { position: relative; }
 .etc .etc-graph canvas { display: block; touch-action: none; cursor: grab; }
-.etc .etc-meins-g[hidden] { display: none; }
-.etc .etc-meins-g { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 28px; height: 28px; margin: 0 0 0 -8px; padding: 0; border: 1px solid var(--feldrand); border-radius: 6px; background: none; color: var(--ink); cursor: pointer; }
-.etc .etc-meins-g i { display: block; width: 9px; height: 9px; box-sizing: border-box; border: 1.2px solid currentColor; opacity: .7; }
-.etc .etc-meins-g[aria-pressed=true] i { background: currentColor; opacity: 1; }
-.etc .etc-meins-g[aria-pressed=true] { border-color: var(--ink); }
-.etc .etc-meins-g:hover { background: var(--ueber); }
-@media (max-width: 800px) { .etc .etc-meins-g { width: 32px; height: 32px; } }
+@media (max-width: 800px) { }
 .etc .etc-graph-info { position: absolute; left: var(--rand); right: var(--rand); bottom: 14px; color: var(--grau); pointer-events: none; }
 .etc .etc-karte .etc-graph-info { font-size: .82em; }
 @media (max-height: 500px) and (pointer: coarse) and (hover: none) {
 .etc .etc-karte .etc-graph-info { font-size: 11px; line-height: 1.25; bottom: 6px; }
 }
-.etc .etc-graph-info, .etc .etc-karte-filter button, .etc .etc-karte-zeit-text { text-shadow: 0 0 2px var(--grund), 0 0 4px var(--grund), 0 0 6px var(--grund); }
+.etc .etc-graph-info{ text-shadow: 0 0 2px var(--grund), 0 0 4px var(--grund), 0 0 6px var(--grund); }
 .etc .etc-raster { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; padding: 18px var(--rand) 0; }
 .etc .etc-raster-bild { position: relative; display: block; max-width: 100%; margin: 0; padding: 0; font: inherit; color: inherit; text-align: left;
 background: none; border: 0; cursor: pointer; }
@@ -464,25 +428,16 @@ grid-auto-flow: row dense; align-content: start; }
 .etc .etc-karte .etc-auf { padding: 3px var(--rand) 26px calc(var(--rand) + var(--pos) + 16px); }
 .etc .etc-karte-bild .etc-auf { padding: 0 var(--rand) var(--rand); }
 .etc .etc-neu-da { animation: etc-da .6s ease-out; }
-.etc .etc-neu-knopf { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.etc .etc-neu-knopf { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
 .etc .etc-neu-knopf:hover { color: var(--grau); }
 .etc .etc-neu-zeile { margin-top: 1.6em; }
 .etc .etc-neu-start { color: var(--grau); text-decoration: none; transition: color .15s; }
 .etc .etc-neu-start::after { content: "+"; display: inline-block; margin-left: .3em; transition: transform .15s; }
-.etc .etc-neu-start:hover, .etc .etc-neu-start:focus-visible { color: var(--ink); text-decoration: underline; text-decoration-color: var(--grau); }
+.etc .etc-neu-start:hover, .etc .etc-neu-start:focus-visible { color: var(--ink); text-decoration: underline; }
 .etc .etc-neu-start:hover::after { transform: scale(1.15); }
 .etc .etc-neu-mehr { display: block; margin: 18px auto 40px; }
 .etc .etc-neu-satz { margin-top: 1.2em; } .etc .etc-neu-satz + .etc-neu-satz { margin-top: .6em; }
-.etc .etc-neu-titel { text-decoration-color: var(--grau); text-align: left; }
-.etc .etc-neu-misch { text-decoration: none; color: var(--grau); }
 .etc-flug { position: fixed; z-index: 99999; width: 32px; height: 32px; background: #c8c8c8 center / cover no-repeat; pointer-events: none; box-shadow: 0 0 0 1px rgba(255,255,255,.85), 0 3px 10px rgba(0,0,0,.18); will-change: transform, opacity; }
-.etc-ring { position: fixed; z-index: 99998; width: 56px; height: 56px; margin: -28px 0 0 -28px; pointer-events: none; animation: etc-ring-an .18s ease-out; }
-.etc-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
-.etc-ring circle { fill: none; stroke-width: 2.5; }
-.etc-ring .etc-ring-g { stroke: rgba(128,128,128,.28); }
-.etc-ring .etc-ring-z { stroke: var(--ink, #000); stroke-linecap: round; stroke-dasharray: 138.3; stroke-dashoffset: 138.3; animation: etc-ring-zu var(--ms, 700ms) linear forwards; }
-.etc-ring.etc-ring-voll { animation: etc-ring-voll .38s ease-out forwards; }
-.etc-ring.etc-ring-voll .etc-ring-z { stroke-dashoffset: 0; animation: none; fill: var(--ink, #000); fill-opacity: .12; }
 @keyframes etc-ring-zu { to { stroke-dashoffset: 0; } }
 @keyframes etc-ring-an { from { transform: scale(.6); opacity: 0; } }
 @keyframes etc-ring-voll { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.7); opacity: 0; } }
@@ -539,11 +494,11 @@ html.nacht .etc .etc-ordner-f.etc-o-auf .etc-ordner-zurueck .etc-ordner-titel { 
 .etc .etc-karte-bereich > .etc-ordner-leiste { position: absolute; top: 0; left: 0; right: 0; z-index: 3; pointer-events: none; }
 .etc .etc-karte-bereich > .etc-ordner-leiste > * { pointer-events: auto; }
 .etc .etc-karte-bereich > .etc-ordner-leiste .etc-ordner-zurueck, .etc .etc-karte-bereich > .etc-ordner-leiste .etc-leeren { text-shadow: 0 0 2px var(--grund), 0 0 4px var(--grund), 0 0 6px var(--grund); }
-.etc .etc-leeren.etc-frage { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+.etc .etc-leeren.etc-frage { color: var(--ink); text-decoration: underline; }
 .etc .etc-leer-frage { display: inline-flex; align-items: baseline; gap: 12px; font-size: 14px; font-weight: 250; color: var(--grau); white-space: nowrap; }
 .etc .etc-leer-frage[hidden] { display: none; }
 html .etc .etc-tafel-knoepfe.etc-fragt .etc-profil-knopf { display: none !important; }
-.etc .etc-leer-frage .etc-leer-ja { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+.etc .etc-leer-frage .etc-leer-ja { color: var(--ink); text-decoration: underline; }
 .etc .etc-leer-frage .etc-leeren:focus-visible { outline: 1px solid var(--grau); outline-offset: 3px; border-radius: 2px; }
 .etc .etc-fragt .etc-gen, .etc .etc-fragt .etc-ordner-plus { display: none; }
 @media (max-width: 800px) { .etc .etc-fragt-kopf .etc-tafel-titel { display: none; } .etc .etc-fragt-kopf .etc-tafel-knoepfe { margin-left: auto; } }
@@ -631,7 +586,7 @@ border: 0; border-bottom: 1px dashed var(--feldrand); border-radius: 0; outline:
 .etc .etc-o-tat button:hover, .etc .etc-o-tat .etc-an { opacity: 1; }
 .etc .etc-o-tat i { display: block; box-sizing: border-box; width: 11px; height: 11px; border: 1.15px solid currentColor; border-radius: 50%; transition: background-color .2s; }
 .etc .etc-o-tat .etc-an i { background: currentColor; }
-.etc .etc-o-fertig { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+.etc .etc-o-fertig { color: var(--ink); text-decoration: underline; }
 @media (min-width: 801px) { .etc .etc-ordner-f .etc-ordner-leiste { row-gap: 10px; } .etc .etc-ordner-leiste .etc-ordner-um { order: 1; } .etc .etc-ordner-leiste .etc-ordner-knoepfe { order: 3; flex-basis: 100%; } }
 .etc .etc-hinweis-karte { grid-column: 1 / -1; position: relative; padding: 20px calc(var(--rand) + 34px) 12px calc(var(--rand) + var(--pos) + 16px); border-bottom: 1px solid var(--linie); }
 .etc .etc-hinweis-text { max-width: var(--satz); }
@@ -642,17 +597,16 @@ border: 0; border-bottom: 1px dashed var(--feldrand); border-radius: 0; outline:
 .etc .etc-hinweis-zu svg { display: block; }
 .etc .etc-gen.etc-laeuft { opacity: .45; }
 @keyframes etc-puls { 0% { background: var(--ink); color: var(--grund); } 100% { background: var(--feld); color: var(--ink); } }
-@keyframes etc-puls-mobil { 0% { transform: translateX(-50%) scale(1); box-shadow: 0 0 0 0 color-mix(in srgb, var(--ink) 28%, transparent); } 22% { transform: translateX(-50%) scale(1.2); } 60% { transform: translateX(-50%) scale(1.2); box-shadow: 0 0 0 11px color-mix(in srgb, var(--ink) 0%, transparent); } 100% { transform: translateX(-50%) scale(1); box-shadow: 0 0 0 0 transparent; } }
 .etc .etc-sammel-knopf.etc-puls { animation: etc-puls .7s ease-out; }
 #etc-neuer { --k: #000; --g: #6f6f6f; position: fixed; z-index: 3900; left: 18px; bottom: 18px; box-sizing: border-box; display: flex; align-items: center; gap: 16px; padding: 11px 14px 11px 16px; color: var(--k); background: #fff;
 border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.18), 0 2px 6px rgba(0,0,0,.06); font-family: "Commissioner Flare", system-ui, sans-serif; font-size: 14px; line-height: 1.45; opacity: 0; transform: translate3d(0,10px,0); transition: opacity .3s ease, transform .45s cubic-bezier(.2,.8,.2,1); }
 #etc-neuer.da { opacity: 1; transform: none; }
 .nacht #etc-neuer { --k: #fff; --g: #9a9a9a; background: #000; border: 1px solid rgba(255,255,255,.28); box-shadow: none; }
 #etc-neuer button { font: inherit; color: inherit; background: none; border: 0; margin: 0; padding: 0; cursor: pointer; }
-#etc-neuer .etc-neuer-laden { text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+#etc-neuer .etc-neuer-laden { text-decoration: underline; white-space: nowrap; }
 #etc-neuer .etc-neuer-zu { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; margin: -5px -6px -5px -8px; color: var(--g); }
 #etc-neuer .etc-neuer-zu:hover { color: var(--k); }
-@media (max-width: 800px) { #etc-neuer { left: 12px; right: 12px; bottom: calc(66px + env(safe-area-inset-bottom)); } #etc-neuer span { margin-right: auto; } #etc-neuer .etc-neuer-zu { width: 40px; height: 40px; margin: -11px -12px -11px -12px; } }
+@media (max-width: 800px) { #etc-neuer { left: 12px; right: 12px; } #etc-neuer span { margin-right: auto; } #etc-neuer .etc-neuer-zu { width: 40px; height: 40px; margin: -11px -12px -11px -12px; } }
 @media (prefers-reduced-motion: reduce) { #etc-neuer { transition: none; } }
 @media (max-width: 800px) {
 .etc { --rand: 18px; }
@@ -661,20 +615,17 @@ border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.18), 0 2px 6px rgba(0,0,
 .etc .etc-tafel-bereich { display: none; height: 100%; }
 .etc.etc-zeige-sammlung .etc-links { display: none; }
 .etc.etc-zeige-sammlung .etc-tafel-bereich { display: flex; }
-.etc .etc-kopf { min-height: 60px; }
 .etc .etc-wahl-knopf { line-height: 24px; }
 .etc .etc-sammel-knopf, .etc .etc-sammel-knopf:not([hidden]), .etc .etc-zurueck { display: none; }
-.etc .etc-seiten { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 20;
-display: flex; align-items: center; gap: 5px; height: 34px; padding: 0 10px;
-background: var(--grund); border: 1px solid var(--feldrand); font-variant-numeric: tabular-nums; }
+.etc .etc-seiten { position: fixed; z-index: 20;
+align-items: center; gap: 5px; font-variant-numeric: tabular-nums; }
 .etc .etc-punkt { display: block; width: 24px; height: 30px; padding: 0; border: 0; background: none; cursor: pointer; position: relative; }
 .etc .etc-punkt::after { content: ""; position: absolute; left: 7px; top: 10px; width: 10px; height: 10px; box-sizing: border-box;
 border: 1px solid var(--ink); border-radius: 50%; transition: background-color .2s; }
 .etc .etc-punkt.etc-an::after { background: var(--ink); }
 .etc .etc-seiten-zahl { min-width: 0; padding-right: 3px; font-size: 14px; color: var(--ink); }
 .etc .etc-seiten-zahl:empty { display: none; }
-.etc .etc-seiten.etc-puls { animation: etc-puls-mobil 1.3s ease-in-out; }
-.etc .etc-graph-info { bottom: calc(64px + env(safe-area-inset-bottom)); line-height: 1.3; }
+.etc .etc-graph-info { line-height: 1.3; }
 @keyframes etc-rein-r { from { transform: translateX(28%); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes etc-rein-l { from { transform: translateX(-35%); opacity: 0; } to { transform: none; opacity: 1; } }
 .etc.etc-rein-r .etc-tafel-bereich { animation: etc-rein-r .28s ease-out; }
@@ -682,10 +633,9 @@ border: 1px solid var(--ink); border-radius: 50%; transition: background-color .
 .etc.etc-zwei-gleit .etc-buehne { position: relative; will-change: transform; }
 .etc.etc-zwei-gleit .etc-ihalt, .etc.etc-zwei-gleit .etc-tafel { will-change: transform; }
 .etc.etc-zwei-gleit.etc-zeige-sammlung .etc-links { display: block; }
-.etc.etc-zwei-gleit .etc-tafel-bereich { position: absolute; top: 0; left: 100%; width: 100%; }
+.etc.etc-zwei-gleit .etc-tafel-bereich { top: 0; left: 100%; width: 100%; }
 .etc.etc-wischt .etc-tafel-bereich { display: flex; height: 100%; } .etc.etc-wischt .etc-links { display: block; }
 .etc.etc-wischt .etc-ihalt, .etc.etc-wischt .etc-tafel { overflow: hidden !important; }
-.etc.etc-zwei-gleit .etc-tafel-bereich { box-shadow: -1px 0 0 var(--linie); }
 .etc .etc-hinweis-zwei { padding: 16px calc(var(--rand) + 34px) 4px var(--rand); }
 .etc .etc-suche-box { height: 32px; }
 .etc .etc-suche-fertig { display: flex; align-items: center; justify-content: center; width: 52px; height: 32px; padding: 0; border-radius: 6px; }
@@ -695,7 +645,7 @@ border: 1px solid var(--ink); border-radius: 50%; transition: background-color .
 .etc .etc-fertig-x svg { width: 15px; height: 15px; }
 .etc .etc-tafel-kopf { display: flex; gap: 16px; }
 .etc .etc-tafel-titel { flex: 1 1 auto; min-width: 0; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.etc .etc-tafel-kopf .etc-tafel-knoepfe { flex: 0 0 auto; justify-content: flex-end; align-items: center; gap: 22px; }
+.etc .etc-tafel-kopf .etc-tafel-knoepfe { flex: 0 0 auto; justify-content: flex-end; align-items: center; }
 .etc .etc-gen { display: flex; align-items: center; justify-content: flex-end; height: 30px; padding: 0; color: var(--ink); }
 .etc .etc-gen-text { display: none; }
 .etc .etc-gen-symbol { display: flex; }
@@ -738,15 +688,14 @@ border: 1px solid var(--ink); border-radius: 50%; transition: background-color .
 .etc .etc-bild-zu { opacity: 1; }
 .etc .etc-tafel-leer, .etc .etc-ueber { padding: 20px var(--rand); }
 }
-.etc .etc-entwurf, .etc .etc-grau, .etc .etc-typ, .etc .etc-thema h2, .etc .etc-dl dt, .etc .etc-intro-hinweis, .etc .etc-graph-info,
-.etc .etc-leeren { font-weight: 250; }
+.etc .etc-grau, .etc .etc-typ, .etc .etc-thema h2, .etc .etc-dl dt, .etc .etc-intro-hinweis, .etc .etc-graph-info, .etc .etc-leeren { font-weight: 250; }
 .etc .etc-text strong { font-weight: 500; }
 .etc, .etc * { font-variation-settings: "FLAR" 100; }
 .etc .etc-darstellung { margin-top: 2em; }
 .etc .etc-darstellung p { margin: 0 0 0.3em; }
 .etc .etc-darstellung button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin-right: 12px; cursor: pointer; }
 .etc .etc-darstellung button:hover { color: var(--grau); }
-.etc .etc-darstellung button.etc-aktiv { text-decoration: underline; text-underline-offset: 3px; }
+.etc .etc-darstellung button.etc-aktiv { text-decoration: underline; }
 .etc .etc-kopf svg *, .etc .etc-karte-zu svg *, .etc .etc-bild-zu svg *, .etc .etc-text-zu svg *, .etc .etc-hinweis-zu svg * { vector-effect: non-scaling-stroke; stroke-width: 1.15px; }
 .etc .etc-textblock { position: relative; padding-right: 30px; }
 .etc .etc-text-zu { position: absolute; top: 2px; right: 0; display: flex; padding: 3px; color: var(--ink); background: none; border: 0; cursor: pointer; }
@@ -755,36 +704,28 @@ color: var(--ink); background: var(--grund); border: 1px solid var(--feldrand); 
 transition: width .2s, margin .2s, opacity .2s, border-color .2s; }
 .etc .etc-welt-knopf[hidden] { display: none; }
 .etc .etc-aw-knopf-s { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 28px; height: 28px; padding: 0; margin-left: -8px;
-color: var(--ink); background: var(--grund); border: 1px solid var(--feldrand); border-radius: 6px; cursor: pointer; --aw-grund: var(--grund); }
+color: var(--ink); background: var(--grund); border: 1px solid var(--feldrand); border-radius: 6px; cursor: pointer; }
 @media (hover: hover) { .etc .etc-aw-knopf-s:hover { background: var(--ueber); } }
 .etc .etc-aw-seite { position: relative; flex: 0 0 auto; flex-basis: calc(100% + 2 * var(--rand)); order: 9; margin: 0 calc(-1 * var(--rand)); padding: 0 var(--rand) 0 calc(var(--rand) + var(--spalte) + 16px) !important; box-sizing: border-box;
 min-height: 35px; gap: 0 6px; font-size: inherit; background: repeating-linear-gradient(to bottom, var(--haar) 0 1px, transparent 1px 35px); }
-.etc .etc-ihalt > .etc-aw-seite, .etc .etc-ihalt > .etc-aw-fach.etc-aw-fach-in { margin: 0; max-height: none; overflow: visible; }
-.etc .etc-ihalt > .etc-aw-fach.etc-aw-fach-in:not([hidden]) { border-bottom: 1px solid var(--linie); }
-.etc .etc-aw-fach.etc-aw-fach-in:empty { display: none; }
-.etc .etc-ihalt > .etc-aw-seite, .etc .etc-ihalt > .etc-aw-fach-in .etc-aw-reihe { background: repeating-linear-gradient(to bottom, transparent 0 34px, var(--haar) 34px 35px); }
-.etc .etc-ihalt > .etc-aw-fach-in .etc-aw-reihe:last-child { margin-bottom: -1px; clip-path: inset(0 0 1px 0); }
+.etc .etc-ihalt > .etc-aw-seite { margin: 0; max-height: none; overflow: visible; }
+.etc .etc-ihalt > .etc-aw-seite { background: repeating-linear-gradient(to bottom, transparent 0 34px, var(--haar) 34px 35px); }
 .etc .etc-aw-seite { padding-left: var(--awx, calc(var(--rand) + var(--spalte) + 16px)) !important; }
 @media (max-width: 800px) { .etc .etc-aw-seite { padding-left: var(--awx, calc(var(--rand) + var(--spalte) + 12px)) !important; } }
-.etc .etc-aw-fach.etc-aw-fach-in .etc-aw-reihe { grid-template-columns: calc(var(--awx, calc(var(--rand) + var(--spalte) + 16px)) - var(--rand) - 16px) minmax(0, 1fr); }
-.etc .etc-ihalt > .etc-aw-seite, .etc .etc-ihalt > .etc-aw-fach-in { width: auto; max-width: 100%; box-sizing: border-box; }
+.etc .etc-ihalt > .etc-aw-seite { width: auto; max-width: 100%; box-sizing: border-box; }
 .etc .etc-ihalt { overflow-x: hidden; }
 .etc .etc-zieh-tipp svg { display: none !important; }
 .etc .etc-zieh-tipp svg { flex: 0 0 auto; transition: transform .2s; }
 .etc .etc-zieh-tipp.etc-zieh-voll { color: var(--ink); }
 .etc .etc-zieh-tipp.etc-zieh-voll svg { transform: scale(1.12); }
-.etc .etc-zieh-tipp { flex-direction: column; gap: 6px; height: 0; overflow: hidden; opacity: 0; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; color: var(--grau); font-size: 12.5px; line-height: 30px; margin-bottom: 0; pointer-events: none; }
+.etc .etc-zieh-tipp { flex-direction: column; gap: 6px; opacity: 0; flex: 0 0 auto; align-items: center; justify-content: center; color: var(--grau); font-size: 12.5px; line-height: 30px; margin-bottom: 0; pointer-events: none; }
 .etc .etc-zieh-tipp { position: relative; display: block; height: 0; overflow: visible; }
 .etc .etc-zieh-tipp span { position: absolute; top: 0; left: 0; right: 0; height: 30px; text-align: center; white-space: nowrap; }
 .etc .etc-aw-zkopf { margin: 0; }
 .etc .etc-aw-zkopf svg { width: 10px; height: 10px; }
-.etc .etc-kopf.etc-aw-mit .etc-aw-fach-in { margin-top: -9px; }
-@media (max-width: 800px) { .etc .etc-kopf.etc-aw-mit .etc-aw-fach-in { margin-top: -14px; } }
 html, body { overscroll-behavior: none; }
-@media (pointer: coarse) { .etc .etc-kopf { touch-action: none; } .etc .etc-kopf .etc-aw-fach-in { touch-action: pan-y; } }
+@media (pointer: coarse) { .etc .etc-kopf { touch-action: none; }  }
 .etc .etc-aw-seite .etc-aw-chip i { line-height: 1; vertical-align: -1px; }
-.etc .etc-kopf:has(> .etc-aw-fach-in:not([hidden])) { align-content: flex-start; row-gap: 9px; padding-top: var(--kl); }
-@media (max-width: 800px) { .etc .etc-kopf:has(> .etc-aw-fach-in:not([hidden])) { padding-top: 14px; row-gap: 14px; } }
 html .etc .etc-kopf .etc-suche-box { border: 1px solid var(--feldrand); border-radius: 6px; box-shadow: none; padding: 0 8px 0 10px; }
 html .etc .etc-kopf .etc-suche-kopf { color: var(--ink); }
 html .etc .etc-kopf .etc-lupe { color: var(--grau); }
@@ -796,51 +737,29 @@ html .etc .etc-kopf .etc-suche-fertig[hidden] { display: none; }
 html .etc .etc-kopf .etc-fertig-text { display: none; }
 html .etc .etc-kopf .etc-fertig-x { display: flex; }
 html .etc .etc-kopf .etc-fertig-x svg { width: 13px; height: 13px; }
-@media (max-width: 800px) { html .etc .etc-kopf .etc-suche-fertig { width: 32px; height: 32px; } }
-.etc .etc-aw-fach.etc-aw-fach-in { position: static; order: 10; flex: 0 0 auto; width: auto; margin: 0 calc(-1 * var(--rand)); flex-basis: calc(100% + 2 * var(--rand)); padding: 0; max-height: 55vh;
-background: none; border: 0; border-radius: 0; box-shadow: none; font-size: inherit; color: inherit; }
 .etc .etc-aw-zkopf { position: absolute; left: var(--rand) !important; top: 0 !important; width: auto !important; height: auto !important; color: var(--grau) !important; line-height: 35px !important; border: 0 !important; background: none !important; font-size: inherit !important; }
 .etc .etc-aw-allet { font: inherit; color: var(--grau); background: none; border: 0; padding: 0; height: 35px; line-height: 35px; cursor: pointer; margin-left: 4px; }
-.etc .etc-aw-allet:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-.etc .etc-aw-seite .etc-aw-chip, .etc .etc-aw-seite .etc-aw-chip.etc-aw-o { text-underline-offset: 4px; }
+.etc .etc-aw-allet:hover { color: var(--ink); text-decoration: underline; }
 .etc .etc-aw-seite .etc-aw-chip i { display: inline-block; text-decoration: none; }
 .etc .etc-aw-seite .etc-aw-chip small { font-size: 10.5px !important; opacity: .5; color: inherit !important; margin-left: 4px; }
 .etc .etc-aw-seite .etc-aw-chip i { font-size: 12.5px !important; margin-left: 6px !important; opacity: .4; color: inherit !important; }
 .etc .etc-aw-seite .etc-aw-chip:hover i { opacity: 1; }
-html.nacht .etc .etc-aw-seite .etc-aw-chip.etc-aw-rein { background: none !important; }
 .etc .etc-aw-fach .etc-aw-w { font-size: 12.5px !important; }
 .etc .etc-aw-fach .etc-aw-w small { font-size: 10.5px !important; }
 .etc .etc-aw-seite { column-gap: 8px !important; }
 .etc a.etc-filt { color: inherit !important; border: 0 !important; text-decoration: none !important; background: none; border-radius: 4px; margin: 0 -3px; padding: 1px 3px; cursor: pointer; transition: background-color .15s; }
 .etc a.etc-filt:hover, .etc a.etc-filt:active { background: rgba(128,128,128,.2); }
-.etc .etc-aw-fach-in .etc-aw-w[hidden] { display: none !important; }
-.etc .etc-aw-fach-in .etc-aw-w { height: 35px !important; line-height: 35px !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; }
-.etc .etc-aw-fach-in .etc-aw-w:hover { text-decoration: underline; text-underline-offset: 4px; }
-.etc .etc-aw-fach-in .etc-aw-ws { column-gap: 16px !important; margin-left: 0 !important; }
-.etc .etc-aw-fach-in .etc-aw-mehr { color: var(--grau) !important; }
-.etc .etc-aw-fach-in .etc-aw-reihe { --zh: 35px; display: grid; grid-template-columns: var(--spalte) minmax(0, 1fr); gap: 0 16px; padding: 0 var(--rand); border: 0;
-background: repeating-linear-gradient(to bottom, var(--haar) 0 1px, transparent 1px var(--zh)); }
-.etc .etc-aw-fach-in .etc-aw-lab { font-size: inherit; color: var(--grau); height: var(--zh); line-height: var(--zh); padding: 0; align-self: start; }
-.etc .etc-aw-fach-in .etc-aw-lab:hover, .etc .etc-aw-fach-in .etc-aw-lab.etc-aw-o { color: var(--ink); }
-.etc .etc-aw-fach-in .etc-aw-ws { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0 6px; }
-.etc .etc-aw-fach-in .etc-aw-w { display: inline-block; box-sizing: border-box; font-size: inherit; color: var(--ink); }
-.etc .etc-aw-fach-in .etc-aw-w small { font-size: 11px; color: var(--grau); margin-left: 4px; }
-.etc .etc-aw-fach-in .etc-aw-mehr { border-style: dashed; }
 .etc .etc-kopf.etc-aw-mit { align-content: flex-start; row-gap: 9px; padding-top: var(--kl); }
 .etc .etc-kopf .etc-wahl-knopf, .etc .etc-kopf .etc-suche-box { flex-basis: 0; min-width: 0; }
 .etc .etc-aw-tafelkopf { font: inherit; color: var(--grau); padding: 20px var(--rand) 8px; }
-@media (min-width: 801px) { .etc .etc-kopf > .etc-aw-fach-in:not([hidden]) { padding-top: 14px !important; padding-bottom: 14px !important; margin-right: -12px !important; flex-basis: calc(100% + var(--rand) + 12px) !important; width: calc(100% + var(--rand) + 12px) !important; } }
 @media (min-width: 801px) { .etc .etc-liste-bereich > .etc-kopf .etc-welt-knopf { margin-right: -8px !important; } }
-@media (max-width: 800px) { .etc .etc-aw-knopf-s { width: 32px; height: 32px; } .etc .etc-kopf.etc-aw-mit { padding-top: 14px; row-gap: 14px; } }
+@media (max-width: 800px) { .etc .etc-aw-knopf-s { width: 32px; height: 32px; }  }
 @media (max-width: 800px) { .etc .etc-liste-bereich > .etc-kopf.etc-aw-mit > .etc-aw-seite { clip-path: inset(1px 0 0 0); } }
 @media (min-width: 801px) { .etc .etc-liste-bereich > .etc-kopf { align-content: flex-start; padding-top: var(--kl); row-gap: calc(var(--kh) - var(--kl) - 28px) !important; } }
 @media (min-width: 801px) {
-.etc .etc-liste-bereich > .etc-kopf:has(> .etc-aw-fach-in:not([hidden])), .etc .etc-liste-bereich > .etc-kopf.etc-aw-mit {
+.etc .etc-liste-bereich > .etc-kopf.etc-aw-mit {
 background: linear-gradient(var(--linie), var(--linie)) 0 calc(var(--kh) - 1px) / 100% 1px no-repeat; }
 .etc .etc-liste-bereich > .etc-kopf.etc-aw-mit > .etc-aw-seite { margin-top: 14px !important; margin-bottom: 14px !important; clip-path: inset(1px 0 0 0); }
-.etc .etc-liste-bereich > .etc-kopf.etc-aw-mit:has(> .etc-aw-fach-in:not([hidden])) > .etc-aw-seite { margin-bottom: 0 !important; }
-.etc .etc-liste-bereich > .etc-kopf.etc-aw-mit > .etc-aw-fach-in:not([hidden]) { padding-top: 0 !important; }
-.etc .etc-liste-bereich > .etc-kopf:not(.etc-aw-mit) > .etc-aw-fach-in .etc-aw-reihe:first-child { clip-path: inset(1px 0 0 0); }
 }
 .etc .etc-welt-knopf svg { display: block; width: 100%; height: 100%; flex: 0 0 auto; }
 .etc .etc-welt-knopf { position: relative; }
@@ -857,7 +776,6 @@ background: linear-gradient(var(--linie), var(--linie)) 0 calc(var(--kh) - 1px) 
 }
 @media (max-width: 800px) {
 html, body { overflow-x: hidden; overscroll-behavior-x: none; }
-.etc .etc-karte-filter { gap: 2px 7px; }
 .etc { overflow-x: clip; }
 html, .etc, .etc .etc-raster, .etc .etc-tafel { touch-action: pan-y; }
 .etc img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
@@ -874,7 +792,7 @@ html, .etc, .etc .etc-raster, .etc .etc-tafel { touch-action: pan-y; }
 .etc .etc-weltwechsel .etc-ihalt { animation: etc-welt .4s ease-out; }
 @media (hover: hover) and (min-width: 801px) { .etc .etc-weltwechsel .etc-ihalt { animation-duration: .22s; } }
 .nacht .etc { --grund: #000; --ink: #fff; --grau: #8f8f8f; --linie: rgba(255,255,255,.5); --haar: rgba(255,255,255,.2);
---feld: rgba(255,255,255,.13); --pfeil: #ddd; }
+--feld: rgba(255,255,255,.13); }
 .nacht .etc .etc-auf-tafel > details > summary .etc-typ, .nacht .etc .etc-auf-tafel > details > summary .etc-nr { color: rgba(0,0,0,.55); }
 .nacht .etc .etc-wahl-liste { background: #2a2a2a; color: #fff; box-shadow: 0 0 0 .5px rgba(255,255,255,.2), 0 10px 30px rgba(0,0,0,.6); }
 .nacht .etc .etc-wahl-trenner { background: rgba(255,255,255,.18); }
@@ -887,7 +805,7 @@ html, .etc, .etc .etc-raster, .etc .etc-tafel { touch-action: pan-y; }
 .etc .etc-rg-tipp { position: fixed; z-index: 4003; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; background: rgba(0,0,0,.16); border: 2px solid rgba(0,0,0,.5); pointer-events: none; animation: etc-rg-tipp .85s ease-out forwards; }
 .nacht .etc .etc-rg-tipp { background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.7); }
 @keyframes etc-rg-tipp { 0% { transform: scale(1.7); opacity: 0; } 35% { transform: scale(.75); opacity: 1; } 100% { transform: scale(1.25); opacity: 0; } }
-.etc a.etc-rg-verweis { text-decoration-thickness: 2px; background: rgba(0,0,0,.07); border-radius: 3px; }
+.etc a.etc-rg-verweis { background: rgba(0,0,0,.07); border-radius: 3px; }
 .nacht .etc a.etc-rg-verweis { background: rgba(255,255,255,.12); }
 .etc .etc-rg-dunkel { position: fixed; inset: 0; z-index: 4001; overflow: hidden; pointer-events: none; will-change: transform; }
 .etc .etc-rg-licht { position: absolute; border-radius: 8px; pointer-events: none; box-shadow: 0 0 0 200vmax rgba(0,0,0,.38);
@@ -912,7 +830,7 @@ border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.18), 0 2px 6px rgba(0,0,
 .etc .etc-rg button, .etc .etc-rg-hinweis button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 .etc .etc-rg-zu, .etc .etc-rg-zurueck { color: var(--grau); }
 .etc .etc-rg-zu:hover, .etc .etc-rg-zurueck:hover { color: var(--ink); }
-.etc .etc-rg-weiter, .etc .etc-rg .etc-rg-mail { text-decoration: underline; text-underline-offset: 3px; }
+.etc .etc-rg-weiter, .etc .etc-rg .etc-rg-mail { text-decoration: underline; }
 .etc .etc-rg [hidden] { display: none; }
 .etc .etc-rg.etc-rg-frei .etc-rg-licht { opacity: 0; }
 .etc .etc-rg-blatt.etc-rg-schwebt { left: 8px; right: 8px; border-radius: 6px; padding-bottom: 18px; }
@@ -920,9 +838,7 @@ border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.18), 0 2px 6px rgba(0,0,
 .etc .etc-rg-hinweis { z-index: 4002; }
 .etc .etc-rg-blatt { left: 0; right: 0; bottom: 0; width: auto; border-radius: 6px 12px 0 0; padding: 14px var(--rand) calc(18px + env(safe-area-inset-bottom));
 box-shadow: 0 -6px 28px rgba(0,0,0,.12); }
-.etc .etc-rg-blatt.etc-rg-oben { top: 0; bottom: auto; border-radius: 0 0 12px 12px; padding: calc(14px + env(safe-area-inset-top)) var(--rand) 16px; }
 .nacht .etc .etc-rg-blatt { border-width: 1px 0 0; }
-.nacht .etc .etc-rg-blatt.etc-rg-oben { border-width: 0 0 1px; }
 .etc .etc-rg-hinweis { left: var(--rand); bottom: 18px; width: 280px; padding: 12px 40px 12px 16px; }
 .etc .etc-rg-hinweis p { margin: 0; }
 .etc .etc-rg-hinweis-z { margin-top: 8px !important; }
@@ -995,7 +911,7 @@ html body :is(.etc, #u#u#u#u) .etc-glas-r { left: auto; right: 0; width: 100px; 
 html body :is(.etc, #u#u#u#u) .etc-liste-bereich::after, html body :is(.etc, #u#u#u#u) .etc-tafel-bereich::after { content: ""; position: absolute; z-index: 10; left: 0; right: 0; bottom: 0; height: calc(var(--leiste) + var(--pillen, 0px) + 34px); pointer-events: none; background: linear-gradient(to top, var(--grund) calc(20px + var(--pillen, 0px)), transparent); transition: height .3s; }
 html body #etc-wolke .ew-bau :is(.etc-liste-bereich, .etc-tafel-bereich)::after, html body #etc-wolke .ew-bau :is(.etc-liste-bereich, .etc-tafel-bereich)::before { display: none; }
 html body :is(.etc, #u#u#u#u) .etc-liste-bereich:has(> .etc-graph-bereich:not([style*="none"]))::after { background: none; }
-html body :is(.etc, #u#u#u#u) .etc-kopf .etc-welt-knopf, html body :is(.etc, #u#u#u#u) .etc-kopf .etc-aw-knopf-s, html body :is(.etc, #u#u#u#u) .etc-kopf .etc-suche-fertig { flex: 0 0 44px; width: 44px; height: 44px; margin: 0 !important; padding: 0; border: 0 !important; border-radius: 22px; background: none !important; box-shadow: none; color: var(--ink); --aw-grund: transparent; }
+html body :is(.etc, #u#u#u#u) .etc-kopf .etc-welt-knopf, html body :is(.etc, #u#u#u#u) .etc-kopf .etc-aw-knopf-s, html body :is(.etc, #u#u#u#u) .etc-kopf .etc-suche-fertig { flex: 0 0 44px; width: 44px; height: 44px; margin: 0 !important; padding: 0; border: 0 !important; border-radius: 22px; background: none !important; box-shadow: none; color: var(--ink); }
 html body :is(.etc, #u#u#u#u) .etc-kopf .etc-suche-fertig[hidden], html body :is(.etc, #u#u#u#u) .etc-kopf .etc-welt-knopf[hidden] { display: none; }
 html body :is(.etc, #u#u#u#u) .etc-kopf .etc-welt-knopf { order: -1; }
 html body :is(.etc, #u#u#u#u) .etc-kopf .etc-welt-knopf .etc-z { inset: 11px; }
@@ -1017,10 +933,11 @@ html body :is(.etc, #u#u#u#u) .etc-kopf .etc-suche-kopf::placeholder { color: va
 html body :is(.etc, #u#u#u#u) .etc-kopf .etc-suche-kopf:placeholder-shown ~ .etc-such-leer { display: none; }
 html body :is(.etc, #u#u#u#u) .etc-liste-bereich::after { transition: height .45s cubic-bezier(.38,.7,.125,1); }
 html body :is(.etc.etc-tippt.etc-tippt, #u#u#u#u) .etc-liste-bereich.etc-liste-bereich::after { height: calc(var(--tast, 0px) + 56px + var(--pillen, 0px) + 34px); background: linear-gradient(to top, var(--grund) calc(var(--tast, 0px) + 12px + var(--pillen, 0px)), transparent); }
-html body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-liste:not([hidden]) { order: 1; flex: 1 1 0 !important; height: 44px !important; margin: 0 0 0 7px !important; gap: 0; }
+html body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-liste:not([hidden]) { flex: 1 1 0 !important; height: 44px !important; margin: 0 !important; gap: 0; }
 html body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-liste .etc-wahl-reihe { height: 44px; flex: 1 1 0 !important; }
-html body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-liste .etc-wahl-ws.etc-wahl-ws { height: 44px; flex: 1 1 auto; justify-content: flex-start; gap: var(--mg) !important; column-gap: var(--mg) !important; --mg: clamp(0px, calc((100vw - 289px - 2 * var(--lr)) / 4), 20px); }
-html body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-liste .etc-wahl-ws.etc-wahl-ws.etc-wahl-ws .etc-wahl-punkt:not([hidden]) { flex: 0 0 auto !important; height: 44px !important; border: 0; border-radius: 22px; padding: 0 14px; font-size: 14px; animation: none !important; }
+html body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-liste .etc-wahl-ws.etc-wahl-ws { height: 44px; flex: 1 1 auto; justify-content: space-evenly; gap: 0 !important; column-gap: 0 !important; padding: 0 var(--fr); box-sizing: border-box; }
+html { --kn: clamp(34px, 9.7vw, 38px); --fb: min(72px, calc((100vw - 2 * var(--lr) - 101px) / 3 - 8px)); --fr: min(2.5vw, 10px); }
+html body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-liste .etc-wahl-ws.etc-wahl-ws.etc-wahl-ws .etc-wahl-punkt:not([hidden]) { flex: 0 0 auto !important; min-width: var(--fb) !important; justify-content: center; height: 44px !important; border: 0; border-radius: 22px; padding: 0 8px; font-size: 14px; animation: none !important; }
 html body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-liste .etc-wahl-reihe + .etc-wahl-reihe .etc-wahl-punkt:not(.etc-aktiv) { color: var(--ink); }
 html body :is(.etc, #u#u#u#u) .etc-kopf.etc-menu-auf > .etc-aw-knopf-s { position: relative; overflow: visible; }
 html body :is(.etc, #u#u#u#u) .etc-kopf .etc-suche-box { order: 2; flex: 1 1 0; height: 44px; margin: 0 !important; padding: 0 4px 0 14px; border: 0 !important; border-radius: 22px; background: none !important; }
@@ -1084,10 +1001,8 @@ html body :is(.etc, #u#u#u#u) .etc-seiten.etc-puls { animation: etc-stapel-puls 
 html body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-titel { order: 1; flex: 1 1 0; height: 44px; line-height: 44px; margin: 0 0 0 3px; padding-left: 18px; position: relative; text-transform: lowercase; }
 html body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-titel .etc-uhr { display: none; }
 html body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-knoepfe { order: 2; gap: 0 !important; transition: opacity .2s; }
-html body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-knoepfe > button:not([hidden]) { width: 36px; height: 44px; justify-content: center; }
+html body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-knoepfe > button:not([hidden]):not(.etc-vergleich-knopf) { width: var(--kn); height: 44px; margin: 0; padding: 0; justify-content: center; }
 html body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-knoepfe > button::before { display: none; }
-html body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-knoepfe > .etc-profil-knopf { display: none; }
-html.etc-angemeldet body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-knoepfe > .etc-profil-knopf:not([hidden]) { display: inline-flex; }
 html body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-recht-titel { line-height: 44px; padding-left: 21px; }
 html body :is(.etc, #u#u#u#u) .etc-recht-an .etc-tafel-kopf .etc-recht-zu { width: 44px; height: 44px; margin-right: 0; }
 html body :is(.etc, #u#u#u#u) .etc-tafel-kopf.etc-klein > .etc-tafel-knoepfe { opacity: 0; visibility: hidden; pointer-events: none; }
@@ -1095,8 +1010,8 @@ html body :is(.etc, #u#u#u#u) .etc-tafel-kopf.etc-klein > .etc-glas-r { width: 5
 html body :is(.etc, #u#u#u#u) .etc-tafel-kopf.etc-klein > .etc-tafel-titel { pointer-events: none; }
 html body :is(.etc, #u#u#u#u).etc-zeige-sammlung:not(.etc-zwei-gleit) .etc-seiten { opacity: 0; visibility: hidden; pointer-events: none; }
 html body :is(.etc, #u#u#u#u) .etc-tafel-kopf { padding-right: 6px !important; }
-html body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-knoepfe > .etc-sam-leer:not([hidden]) { position: relative; width: 44px; margin-left: 7px; }
-html body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-knoepfe > .etc-sam-leer.etc-sam-leer::before { content: ""; display: block; position: absolute; inset: auto; left: -1px; top: 12px; width: 1px; height: 20px; transform: scaleX(.5); background: var(--ink); opacity: .2; }
+html body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-knoepfe > .etc-sam-leer:not([hidden]) { position: relative; margin-right: calc((44px - var(--kn)) / 2); }
+html body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-knoepfe > .etc-sam-leer.etc-sam-leer::before { content: ""; display: block; position: absolute; inset: auto; left: 0; top: 12px; width: 1px; height: 20px; transform: scaleX(.5); background: var(--ink); opacity: .2; }
 html body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-titel { cursor: pointer; outline: 0; }
 html body :is(.etc, #u#u#u#u) .etc-tafel-kopf.etc-klein > .etc-glas-r { visibility: hidden; opacity: 0; }
 html body :is(.etc, #u#u#u#u).etc-zwei-gleit .etc-tafel-bereich { position: absolute; background: var(--grund); box-shadow: -1px 0 0 var(--linie), -14px 0 34px rgba(0,0,0,.09); }
@@ -1105,14 +1020,13 @@ html body :is(.etc, #u#u#u#u).etc-zwei-gleit :is(.etc-kopf, .etc-seiten), html b
 html body :is(.etc, #u#u#u#u) .etc-ihalt, html body :is(.etc, #u#u#u#u) .etc-tafel { padding-bottom: calc(var(--leiste) + var(--pillen, 0px) + 28px); }
 html body :is(.etc, #u#u#u#u) .etc-recht-ueber { padding-bottom: calc(var(--leiste) + 28px); }
 html body :is(.etc, #u#u#u#u) .etc-liste-bereich, html body :is(.etc, #u#u#u#u) .etc-tafel-bereich { padding-top: var(--so); }
-html body :is(.etc, #u#u#u#u) .etc-graph-bereich:not(.etc-karte-k) { margin-top: calc(-1 * var(--so)); }
+html body :is(.etc, #u#u#u#u) .etc-graph-bereich{ margin-top: calc(-1 * var(--so)); }
 html body :is(.etc, #u#u#u#u) .etc-karte-bereich > .etc-ordner-leiste { top: var(--so); }
 html body :is(.etc, #u#u#u#u) .etc-liste-bereich::before, html body :is(.etc, #u#u#u#u) .etc-tafel-bereich::before { content: ""; position: absolute; z-index: 10; left: 0; right: 0; top: var(--so); height: min(14px, var(--so)); pointer-events: none; background: linear-gradient(to bottom, var(--grund), transparent); }
 html body :is(.etc, #u#u#u#u) .etc-liste-bereich:has(> .etc-graph-bereich:not([style*="none"]))::before { display: none; }
 html body :is(.etc, #u#u#u#u) .etc-vergleich { padding-bottom: calc(var(--leiste) + 28px); }
 html body :is(.etc, #u#u#u#u) .etc-ihalt.etc-ordner-k { padding-bottom: 0; }
 html body :is(.etc, #u#u#u#u) .etc-graph-info { bottom: calc(var(--leiste) + var(--pillen, 0px) + 12px); }
-html body :is(.etc, #u#u#u#u) .etc-karte-filter { top: var(--so); }
 html body :is(.etc, #u#u) .etc-rg-karte.etc-rg-blatt.etc-rg-schwebt { left: var(--lr); right: var(--lr); padding: 14px 18px 16px; border: 0; border-radius: 28px; box-shadow: inset 0 0 0 .5px var(--glasrand), var(--glastief); }
 html body :is(.etc, #u#u) .etc-rg-karte.etc-rg-blatt.etc-rg-obenan { top: calc(var(--so) + 10px); bottom: auto !important; }
 html body :is(.etc, #u#u) .etc-rg-licht.etc-rg-rund { border-radius: 28px; }
@@ -1138,7 +1052,7 @@ html.etc-app body :is(.etc, #u#u#u#u) .etc-glas-r { left: auto; right: 0; width:
 html.etc-app body :is(.etc, #u#u#u#u) .etc-liste-bereich::after, html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-bereich::after { content: ""; position: absolute; z-index: 10; left: 0; right: 0; bottom: 0; height: calc(var(--leiste) + var(--pillen, 0px) + 34px); pointer-events: none; background: linear-gradient(to top, var(--grund) calc(20px + var(--pillen, 0px)), transparent); transition: height .3s; }
 html.etc-app body #etc-wolke .ew-bau :is(.etc-liste-bereich, .etc-tafel-bereich)::after, html.etc-app body #etc-wolke .ew-bau :is(.etc-liste-bereich, .etc-tafel-bereich)::before { display: none; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-liste-bereich:has(> .etc-graph-bereich:not([style*="none"]))::after { background: none; }
-html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf .etc-welt-knopf, html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf .etc-aw-knopf-s, html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf .etc-suche-fertig { flex: 0 0 44px; width: 44px; height: 44px; margin: 0 !important; padding: 0; border: 0 !important; border-radius: 22px; background: none !important; box-shadow: none; color: var(--ink); --aw-grund: transparent; }
+html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf .etc-welt-knopf, html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf .etc-aw-knopf-s, html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf .etc-suche-fertig { flex: 0 0 44px; width: 44px; height: 44px; margin: 0 !important; padding: 0; border: 0 !important; border-radius: 22px; background: none !important; box-shadow: none; color: var(--ink); }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf .etc-suche-fertig[hidden], html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf .etc-welt-knopf[hidden] { display: none; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf .etc-welt-knopf { order: -1; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf .etc-welt-knopf .etc-z { inset: 11px; }
@@ -1160,10 +1074,11 @@ html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf .etc-suche-kopf::placeholder { c
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf .etc-suche-kopf:placeholder-shown ~ .etc-such-leer { display: none; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-liste-bereich::after { transition: height .45s cubic-bezier(.38,.7,.125,1); }
 html.etc-app body :is(.etc.etc-tippt.etc-tippt, #u#u#u#u) .etc-liste-bereich.etc-liste-bereich::after { height: calc(var(--tast, 0px) + 56px + var(--pillen, 0px) + 34px); background: linear-gradient(to top, var(--grund) calc(var(--tast, 0px) + 12px + var(--pillen, 0px)), transparent); }
-html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-liste:not([hidden]) { order: 1; flex: 1 1 0 !important; height: 44px !important; margin: 0 0 0 7px !important; gap: 0; }
+html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-liste:not([hidden]) { flex: 1 1 0 !important; height: 44px !important; margin: 0 !important; gap: 0; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-liste .etc-wahl-reihe { height: 44px; flex: 1 1 0 !important; }
-html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-liste .etc-wahl-ws.etc-wahl-ws { height: 44px; flex: 1 1 auto; justify-content: flex-start; gap: var(--mg) !important; column-gap: var(--mg) !important; --mg: clamp(0px, calc((100vw - 289px - 2 * var(--lr)) / 4), 20px); }
-html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-liste .etc-wahl-ws.etc-wahl-ws.etc-wahl-ws .etc-wahl-punkt:not([hidden]) { flex: 0 0 auto !important; height: 44px !important; border: 0; border-radius: 22px; padding: 0 14px; font-size: 14px; animation: none !important; }
+html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-liste .etc-wahl-ws.etc-wahl-ws { height: 44px; flex: 1 1 auto; justify-content: space-evenly; gap: 0 !important; column-gap: 0 !important; padding: 0 var(--fr); box-sizing: border-box; }
+html.etc-app html { --kn: clamp(34px, 9.7vw, 38px); --fb: min(72px, calc((100vw - 2 * var(--lr) - 101px) / 3 - 8px)); --fr: min(2.5vw, 10px); }
+html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-liste .etc-wahl-ws.etc-wahl-ws.etc-wahl-ws .etc-wahl-punkt:not([hidden]) { flex: 0 0 auto !important; min-width: var(--fb) !important; justify-content: center; height: 44px !important; border: 0; border-radius: 22px; padding: 0 8px; font-size: 14px; animation: none !important; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-liste .etc-wahl-reihe + .etc-wahl-reihe .etc-wahl-punkt:not(.etc-aktiv) { color: var(--ink); }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf.etc-menu-auf > .etc-aw-knopf-s { position: relative; overflow: visible; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf .etc-suche-box { order: 2; flex: 1 1 0; height: 44px; margin: 0 !important; padding: 0 4px 0 14px; border: 0 !important; border-radius: 22px; background: none !important; }
@@ -1227,10 +1142,8 @@ html.etc-app body :is(.etc, #u#u#u#u) .etc-seiten.etc-puls { animation: etc-stap
 html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-titel { order: 1; flex: 1 1 0; height: 44px; line-height: 44px; margin: 0 0 0 3px; padding-left: 18px; position: relative; text-transform: lowercase; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-titel .etc-uhr { display: none; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-knoepfe { order: 2; gap: 0 !important; transition: opacity .2s; }
-html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-knoepfe > button:not([hidden]) { width: 36px; height: 44px; justify-content: center; }
+html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-knoepfe > button:not([hidden]):not(.etc-vergleich-knopf) { width: var(--kn); height: 44px; margin: 0; padding: 0; justify-content: center; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-knoepfe > button::before { display: none; }
-html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-knoepfe > .etc-profil-knopf { display: none; }
-html.etc-app html.etc-angemeldet body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-knoepfe > .etc-profil-knopf:not([hidden]) { display: inline-flex; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-recht-titel { line-height: 44px; padding-left: 21px; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-recht-an .etc-tafel-kopf .etc-recht-zu { width: 44px; height: 44px; margin-right: 0; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-kopf.etc-klein > .etc-tafel-knoepfe { opacity: 0; visibility: hidden; pointer-events: none; }
@@ -1238,8 +1151,8 @@ html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-kopf.etc-klein > .etc-glas-r { 
 html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-kopf.etc-klein > .etc-tafel-titel { pointer-events: none; }
 html.etc-app body :is(.etc, #u#u#u#u).etc-zeige-sammlung:not(.etc-zwei-gleit) .etc-seiten { opacity: 0; visibility: hidden; pointer-events: none; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-kopf { padding-right: 6px !important; }
-html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-knoepfe > .etc-sam-leer:not([hidden]) { position: relative; width: 44px; margin-left: 7px; }
-html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-knoepfe > .etc-sam-leer.etc-sam-leer::before { content: ""; display: block; position: absolute; inset: auto; left: -1px; top: 12px; width: 1px; height: 20px; transform: scaleX(.5); background: var(--ink); opacity: .2; }
+html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-knoepfe > .etc-sam-leer:not([hidden]) { position: relative; margin-right: calc((44px - var(--kn)) / 2); }
+html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-knoepfe > .etc-sam-leer.etc-sam-leer::before { content: ""; display: block; position: absolute; inset: auto; left: 0; top: 12px; width: 1px; height: 20px; transform: scaleX(.5); background: var(--ink); opacity: .2; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-titel { cursor: pointer; outline: 0; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-kopf.etc-klein > .etc-glas-r { visibility: hidden; opacity: 0; }
 html.etc-app body :is(.etc, #u#u#u#u).etc-zwei-gleit .etc-tafel-bereich { position: absolute; background: var(--grund); box-shadow: -1px 0 0 var(--linie), -14px 0 34px rgba(0,0,0,.09); }
@@ -1248,14 +1161,13 @@ html.etc-app .etc .etc-leiste-ort { position: fixed; left: var(--lr); right: var
 html.etc-app body :is(.etc, #u#u#u#u) .etc-ihalt, html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel { padding-bottom: calc(var(--leiste) + var(--pillen, 0px) + 28px); }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-recht-ueber { padding-bottom: calc(var(--leiste) + 28px); }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-liste-bereich, html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-bereich { padding-top: var(--so); }
-html.etc-app body :is(.etc, #u#u#u#u) .etc-graph-bereich:not(.etc-karte-k) { margin-top: calc(-1 * var(--so)); }
+html.etc-app body :is(.etc, #u#u#u#u) .etc-graph-bereich { margin-top: calc(-1 * var(--so)); }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-karte-bereich > .etc-ordner-leiste { top: var(--so); }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-liste-bereich::before, html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-bereich::before { content: ""; position: absolute; z-index: 10; left: 0; right: 0; top: var(--so); height: min(14px, var(--so)); pointer-events: none; background: linear-gradient(to bottom, var(--grund), transparent); }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-liste-bereich:has(> .etc-graph-bereich:not([style*="none"]))::before { display: none; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-vergleich { padding-bottom: calc(var(--leiste) + 28px); }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-ihalt.etc-ordner-k { padding-bottom: 0; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-graph-info { bottom: calc(var(--leiste) + var(--pillen, 0px) + 12px); }
-html.etc-app body :is(.etc, #u#u#u#u) .etc-karte-filter { top: var(--so); }
 html.etc-app body :is(.etc, #u#u) .etc-rg-karte.etc-rg-blatt.etc-rg-schwebt { left: var(--lr); right: var(--lr); padding: 14px 18px 16px; border: 0; border-radius: 28px; box-shadow: inset 0 0 0 .5px var(--glasrand), var(--glastief); }
 html.etc-app body :is(.etc, #u#u) .etc-rg-karte.etc-rg-blatt.etc-rg-obenan { top: calc(var(--so) + 10px); bottom: auto !important; }
 html.etc-app body :is(.etc, #u#u) .etc-rg-licht.etc-rg-rund { border-radius: 28px; }
@@ -1275,7 +1187,7 @@ html.etc-app .etc .etc-links { border-right: 0; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-seiten.etc-seiten.etc-seiten, html.etc-app body :is(.etc, #u#u#u#u) .etc-leiste-ort { display: none !important; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-links .etc-kopf { left: max(24px, calc(50% - 280px)); right: max(24px, calc(50% - 280px)); padding-right: 6px !important; transition: none; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-knopf:not([hidden]) { cursor: pointer; border-radius: 22px; }
-html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-liste .etc-wahl-ws.etc-wahl-ws { --mg: 6px; }
+html.etc-app { --kn: 44px; --fb: clamp(56px, calc((50vw - 148px) / 4 - 10px), 94px); --fr: clamp(4px, calc(2vw - 14px), 14px); }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-liste .etc-wahl-reihe.etc-wahl-r1 .etc-wahl-ws .etc-wahl-punkt:not([hidden]) { flex: 0 0 auto !important; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf :is(.etc-welt-knopf, .etc-aw-knopf-s, .etc-suche-fertig):hover { background: var(--ueber) !important; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-knopf:hover { opacity: .55; }
@@ -1308,7 +1220,6 @@ html.etc-app body :is(.etc, #u#u#u#u) .etc-karte-bereich .etc-graph-info, html.e
 html.etc-app body :is(.etc, #u#u#u#u) .etc-graph-bereich:not(.etc-karte-bereich) .etc-graph-info { right: var(--rand); }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf button:focus-visible { border-radius: 22px; outline-offset: -2px; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-raster-nr { top: 9px; left: 9px; padding: 1px 8px; border-radius: 11px; }
-html.etc-app body :is(.etc, #u#u#u#u) .etc-karte-bereich .etc-karte-filter { right: 50vw; }
 html.etc-app body :is(.etc, #u#u#u#u) :is(.etc-raster-bild img, .etc-raster-bild.etc-laedt::before) { border-radius: 14px; }
 html.etc-app body :is(.etc, #u#u#u#u) :is(.etc-karte, .etc-recht-an) .etc-recht-schalter { border-radius: 17px; }
 }
@@ -1341,7 +1252,7 @@ font: inherit; font-size: 16px; color: var(--ink); background: var(--feld); bord
 .etc .etc-blatt input[type=file], .etc .etc-inline input[type=file] { font: inherit; color: var(--grau); }
 .etc .etc-blatt .etc-blatt-knoepfe, .etc .etc-inline .etc-blatt-knoepfe { display: flex; gap: 18px; margin-top: 20px; }
 .etc .etc-blatt button, .etc .etc-inline button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
-.etc .etc-blatt button[type=submit], .etc .etc-inline button[type=submit] { text-decoration: underline; text-underline-offset: 3px; }
+.etc .etc-blatt button[type=submit], .etc .etc-inline button[type=submit] { text-decoration: underline; }
 .etc .etc-blatt button:disabled, .etc .etc-inline button:disabled { color: var(--grau); cursor: default; }
 .etc .etc-blatt .etc-blatt-stand, .etc .etc-inline .etc-blatt-stand { color: var(--grau); min-height: 1.45em; margin-top: 10px; }
 .etc .etc-blatt p, .etc .etc-inline p { margin: 0 0 .6em; }
@@ -1355,7 +1266,7 @@ font: inherit; font-size: 16px; color: var(--ink); background: var(--feld); bord
 .etc .etc-karte.etc-bearbeiten .etc-bild-zu, .etc .etc-karte.etc-bearbeiten .etc-text-zu { display: none !important; }
 .etc .etc-karte.etc-bearbeiten figure { position: relative; }
 .etc .etc-karte .etc-bild-raus { position: absolute; top: 0; right: 0; font: inherit; font-size: 13px; line-height: 1; padding: 5px 7px; color: var(--ink); background: var(--grund); border: 0; cursor: pointer; }
-.etc .etc-karte .etc-bild-raus:hover { text-decoration: underline; text-underline-offset: 3px; }
+.etc .etc-karte .etc-bild-raus:hover { text-decoration: underline; }
 .etc .etc-karte figure.etc-raus .etc-datei { opacity: .3; }
 .etc .etc-karte figure.etc-raus img { opacity: .2; }
 .etc .etc-karte .etc-bild-neu { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px; min-height: 120px; width: 220px; max-width: 100%;
@@ -1386,7 +1297,7 @@ border: 1px dashed var(--feldrand); color: var(--grau); cursor: pointer; margin:
 .etc .etc-los:hover { color: var(--ink); }
 .etc .etc-vorschlag { position: fixed; z-index: 3500; display: grid; min-width: 240px; max-width: 420px; background: var(--grund); border: 1px solid var(--feldrand); box-shadow: 0 6px 24px rgba(0,0,0,.12); }
 .etc .etc-vorschlag button { font: inherit; text-align: left; background: none; border: 0; padding: 5px 10px; color: var(--ink); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.etc .etc-vorschlag button.etc-an, .etc .etc-vorschlag button:hover { background: var(--feld); text-decoration: underline; text-underline-offset: 3px; }
+.etc .etc-vorschlag button.etc-an, .etc .etc-vorschlag button:hover { background: var(--feld); text-decoration: underline; }
 .etc .etc-inline label:first-child { margin-top: 0; }
 .etc .etc-karte-neu .etc-ti input { font: inherit; color: var(--ink); background: none; border: 0; border-bottom: 1px dashed var(--feldrand); padding: 0; width: 100%; outline: 0; }
 .etc .etc-karte-neu .etc-ti input:focus { border-bottom-color: var(--ink); }
@@ -1399,10 +1310,6 @@ background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 .etc .etc-karte-neu .etc-tags-bearb > .etc-tags-alle:first-child { margin-top: 0; }
 .etc .etc-karte-neu .etc-text:has(> p:only-child:empty)::before { content: attr(data-leer); color: var(--grau); display: block; }
 .etc .etc-karte-neu .etc-text > p:only-child:empty { margin: 0; }
-.etc .etc-ablage { border: 1px dashed var(--feldrand); padding: 14px 12px; color: var(--grau); }
-.etc .etc-ablage.etc-zieht { border-color: var(--ink); color: var(--ink); background: var(--feld); }
-.etc .etc-ablage input[type=file] { display: none; }
-.etc .etc-ablage button { text-decoration: underline; text-underline-offset: 3px; color: var(--ink); }
 .etc .etc-ablage-liste p { display: flex; gap: 10px; margin: 6px 0 0; color: var(--ink); }
 .etc .etc-ablage-liste p span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .etc .etc-ablage-liste button { text-decoration: none; color: var(--grau); }
@@ -1415,14 +1322,12 @@ html.etc-eigen .etc .etc-eigen-an { display: block; }
 html.etc-eigen .etc .etc-nur-eigen { display: inline; }
 html.etc-eigen .etc .etc-pr-teil.etc-pr-eigen { padding-bottom: 0; }
 .etc .etc-pr-teil.etc-pr-neu-teil > p:first-child { margin-top: 0; }
-html.etc-eigen .etc .etc-pr-teil.etc-pr-neu-teil > p:first-child { margin-top: .8em; }
 .etc .etc-eigen-an button, .etc .etc-meins-knopf { font: inherit; color: var(--grau); background: none; border: 0; padding: 0; cursor: pointer; }
 .etc .etc-eigen-an button:hover { color: var(--ink); }
-.etc .etc-meins-zeile { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; }
 .etc .etc-meins-knopf { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); line-height: 1.4; }
 .etc .etc-eigen-an .etc-meins-knopf, .etc .etc-eigen-an .etc-meins-knopf:hover { color: var(--ink); }
-.etc .etc-schalter { position: relative; flex: 0 0 38px; width: 38px; height: 21px; box-sizing: border-box; border: 1px solid var(--feldrand); border-radius: 6px; background: transparent; transition: background-color .2s ease, border-color .2s ease; }
-.etc .etc-schalter::after { content: ""; position: absolute; top: 2px; left: 2px; width: 15px; height: 15px; border-radius: 50%; background: var(--grau); transition: transform .2s ease, background-color .2s ease; }
+.etc .etc-schalter { position: relative; flex: 0 0 38px; width: 38px; height: 21px; box-sizing: border-box; border: 1px solid var(--feldrand); background: transparent; transition: background-color .2s ease, border-color .2s ease; }
+.etc .etc-schalter::after { content: ""; position: absolute; top: 2px; left: 2px; width: 15px; height: 15px; background: var(--grau); transition: transform .2s ease, background-color .2s ease; }
 .etc .etc-meins-knopf[aria-checked=true] .etc-schalter { background: var(--ink); border-color: var(--ink); }
 .etc .etc-meins-knopf[aria-checked=true] .etc-schalter::after { transform: translateX(17px); background: var(--grund); }
 .etc .etc-meins-knopf:hover .etc-schalter { border-color: var(--ink); }
@@ -1438,33 +1343,33 @@ html.etc-eigen .etc .etc-pr-teil.etc-pr-neu-teil > p:first-child { margin-top: .
 .etc .etc-pr-teil { padding: 0 0 30px; }
 .etc .etc-pr-teil .etc-pr-zeile { padding-bottom: 16px !important; }
 .etc .etc-konto p.etc-pr-info { text-wrap: pretty; }
-.etc .etc-konto .etc-pr-tour { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.etc .etc-konto .etc-pr-tour { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; text-decoration: underline; }
 .etc .etc-konto .etc-pr-tour:hover { color: var(--ink); }
 .etc .etc-pr-teil:first-child { border-top: 0; padding-top: 0; }
 .etc .etc-pr-kopf { color: var(--grau); margin: 0 0 .5em; }
 .etc .etc-pr-teil p { margin: 0 0 .45em; }
-.etc .etc-pr-klein { color: var(--grau); font-size: .92em; line-height: 1.45; }
+.etc .etc-pr-klein { color: var(--grau); line-height: 1.45; }
 .etc .etc-eigen-zahl { display: flex; flex-direction: column; align-items: flex-end; text-align: right; line-height: 1.35; }
 .etc .etc-eigen-zahl[hidden] { display: none; }
-.etc .etc-meins-zeile { flex-wrap: nowrap !important; justify-content: space-between !important; align-items: flex-start !important; }
+.etc .etc-meins-zeile { flex-wrap: nowrap !important; }
 .etc .etc-meins-zeile .etc-eigen-zahl { flex: 0 0 auto; align-items: flex-end; text-align: right; padding-left: 0; }
 .etc .etc-nur-profil > .etc-pr-teil + .etc-pr-teil:not(.etc-pr-eigen) { border-top: 1px solid var(--linie); margin: 0 calc(-1 * var(--rand)) 0 calc(-1 * (var(--rand) + var(--spalte) + 16px)); padding: 22px var(--rand) 30px calc(var(--rand) + var(--spalte) + 16px); }
 @media (max-width: 800px) { .etc .etc-nur-profil > .etc-pr-teil + .etc-pr-teil:not(.etc-pr-eigen) { margin-left: calc(-1 * var(--rand)); padding-left: var(--rand); } }
 .etc .etc-pr-teil:has(> .etc-konto-wartet:empty) { display: none !important; }
 .etc .etc-pr-teil p.etc-pr-klein { margin: .8em 0; }
 .etc .etc-pr-zeile { display: flex; justify-content: space-between; gap: 1em; }
-.etc .etc-pr-zeile button { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; color: var(--ink); }
+.etc .etc-pr-zeile button { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 .etc .etc-pr-zeile button { color: var(--grau); }
 .etc .etc-pr-zeile button:hover { color: var(--ink); }
-.etc .etc-meins-zeile { display: flex; align-items: center; justify-content: space-between; gap: 1em; }
+.etc .etc-meins-zeile { display: flex; }
 .etc .etc-pr-liste { margin: 0 0 .2em; }
-.etc .etc-pr-teil p.etc-pr-z { display: grid; grid-template-columns: var(--spalte) minmax(0, 1fr) auto; gap: 0 16px; align-items: baseline; margin: 0 0 0 calc(-1 * (var(--spalte) + 16px)); padding: 3px 0; }
+.etc .etc-pr-teil p.etc-pr-z { display: grid; grid-template-columns: var(--spalte) minmax(0, 1fr) auto; gap: 0 16px; align-items: baseline; }
 .etc .etc-pr-z .etc-nr { color: var(--grau); overflow: hidden; text-overflow: ellipsis; }
 .etc .etc-pr-z .etc-ti { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .etc .etc-pr-tat { display: inline-flex; align-items: baseline; gap: 14px; white-space: nowrap; }
 .etc .etc-konto .etc-pr-tat button { margin: 0; font: inherit; color: var(--grau); background: none; border: 0; padding: 0; cursor: pointer; }
 .etc .etc-konto .etc-pr-tat button:hover { color: var(--ink); }
-.etc .etc-konto .etc-pr-tat .etc-pr-ja { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.etc .etc-konto .etc-pr-tat .etc-pr-ja { color: var(--ink); text-decoration: underline; }
 .etc .etc-pr-liste:not(:empty) + .etc-pr-leer { display: none; }
 .etc .etc-pr-z.etc-pr-zeig { cursor: pointer; }
 html.etc-warten .etc .etc-wahl-punkt[data-wert=profil]::after { content: " · " var(--etc-warten); }
@@ -1472,7 +1377,7 @@ html.etc-warten .etc .etc-profil-knopf { position: relative; }
 html.etc-warten .etc .etc-profil-knopf::after { content: ""; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
 .etc .etc-pr-z.etc-pr-zeig:hover .etc-ti { color: var(--grau); }
 .etc .etc-pr-teil p.etc-pr-leer { margin: 0; }
-.etc .etc-konto .etc-pr-neu { margin: 0; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 38px; height: 21px; padding: 0 10px; font: inherit; line-height: 1; color: var(--ink); background: transparent; border: 1px dashed var(--feldrand); border-radius: 6px; cursor: pointer; overflow: hidden; white-space: nowrap; transition: border-color .22s ease, background-color .22s ease, color .22s ease; }
+.etc .etc-konto .etc-pr-neu { margin: 0; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 38px; height: 21px; padding: 0 10px; font: inherit; line-height: 1; color: var(--ink); background: transparent; border: 1px dashed var(--feldrand); cursor: pointer; overflow: hidden; white-space: nowrap; transition: border-color .22s ease, background-color .22s ease, color .22s ease; }
 .etc .etc-pr-neu .etc-pr-neu-plus { display: inline-block; transition: max-width .5s cubic-bezier(.25,.8,.25,1), opacity .3s ease; max-width: 1em; }
 .etc .etc-pr-neu .etc-pr-neu-wort { display: inline-block; max-width: 0; opacity: 0; transition: max-width .6s cubic-bezier(.25,.8,.25,1), opacity .25s ease; }
 .etc .etc-pr-neu:hover .etc-pr-neu-wort, .etc .etc-pr-neu:focus-visible .etc-pr-neu-wort { transition: max-width .6s cubic-bezier(.25,.8,.25,1), opacity .45s ease .15s; }
@@ -1483,21 +1388,20 @@ html.etc-warten .etc .etc-profil-knopf::after { content: ""; position: absolute;
 @media (prefers-reduced-motion: reduce) { .etc .etc-konto .etc-pr-neu, .etc .etc-pr-neu span { transition: none; } }
 .etc .etc-pr-neu .etc-pr-neu-plus { color: var(--ink); }
 .etc .etc-pr-teil p:has(> .etc-pr-neu) { margin: .3em 0 0; height: 22px; display: flex; align-items: center; }
-@media (max-width: 800px) { .etc .etc-pr-teil p.etc-pr-z { margin-left: 0; } }
-.etc .etc-pr-teil p.etc-pr-pillen { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0; height: auto; }
+.etc .etc-pr-teil p.etc-pr-pillen { display: flex; align-items: center; margin: 0; height: auto; }
 .etc .etc-pr-teil p.etc-pr-pillen { flex-wrap: nowrap !important; gap: 8px !important; }
 .etc .etc-pr-teil p.etc-pr-pillen > * { flex: 0 0 auto; white-space: nowrap; }
 .etc .etc-konto .etc-pr-pillen.etc-eng .etc-pr-neu .etc-pr-neu-wort { max-width: 0 !important; opacity: 0 !important; margin-left: 0 !important; }
 .etc .etc-pr-teil p.etc-pr-pillen + p.etc-pr-info { margin-top: 20px !important; }
 .etc .etc-pr-teil p.etc-pr-info + p.etc-pr-info { margin-top: 10px !important; }
 .etc .etc-pr-neu-teil { padding-top: 4px !important; }
-.etc .etc-konto .etc-pr-pille { margin: 0; display: inline-flex; align-items: center; box-sizing: border-box; height: 21px; padding: 0 10px; font: inherit; line-height: 1; color: var(--ink); background: transparent; border: 1px solid var(--feldrand); border-radius: 6px; cursor: pointer; white-space: nowrap; transition: background-color .22s ease, color .22s ease, border-color .22s ease; }
+.etc .etc-konto .etc-pr-pille { margin: 0; display: inline-flex; align-items: center; box-sizing: border-box; height: 21px; padding: 0 10px; font: inherit; line-height: 1; color: var(--ink); background: transparent; border: 1px solid var(--feldrand); cursor: pointer; white-space: nowrap; transition: background-color .22s ease, color .22s ease, border-color .22s ease; }
 .etc .etc-konto .etc-pr-pille[hidden], html:not(.etc-eigen) .etc .etc-konto .etc-pr-pille.etc-eigen-an { display: none; }
 .etc .etc-konto .etc-pr-pille.etc-auf { background: var(--ink); color: var(--grund); border-color: var(--ink); }
 .etc .etc-konto .etc-pr-neu .etc-pr-neu-plus, .etc .etc-konto .etc-pr-neu:hover .etc-pr-neu-plus, .etc .etc-konto .etc-pr-neu:focus-visible .etc-pr-neu-plus { display: inline-block; max-width: 1em; opacity: 1; color: inherit; }
 .etc .etc-konto .etc-pr-neu .etc-pr-neu-wort, .etc .etc-konto .etc-pr-neu:hover .etc-pr-neu-wort { max-width: 9em; opacity: 1; margin-left: .35em; }
 .etc .etc-nur-profil > .etc-pr-teil.etc-pr-klapp:not(.etc-auf), .etc .etc-pr-teil.etc-pr-klapp:not(.etc-auf) { display: none !important; }
-html.etc-eigen .etc .etc-nur-profil > .etc-pr-teil.etc-pr-neu-teil { border-top: 0; padding-top: 0; }
+html.etc-eigen .etc .etc-nur-profil > .etc-pr-teil.etc-pr-neu-teil { border-top: 0; }
 html.etc-eigen .etc .etc-pr-teil.etc-pr-neu-teil > p:first-child { margin-top: 0; }
 .etc .etc-meins-zeile { justify-content: flex-start !important; align-items: center !important; gap: 8px !important; }
 .etc .etc-meins-zeile .etc-meins-knopf { flex: 0 0 auto !important; width: auto !important; margin-right: 0 !important; padding-right: 0 !important; }
@@ -1537,8 +1441,8 @@ html.etc-darf .etc .etc-nur-gast { display: none; }
 .etc .etc-karte-neu .etc-karte-kopf { grid-template-columns: var(--pos) minmax(0, 1fr) auto auto; }
 .etc .etc-karte-neu .etc-neu-zu { margin-left: auto; background: none; border: 0; padding: 4px 0 4px 4px;    color: var(--ink); cursor: pointer; line-height: 0; position: relative; top: 1.5px;    }
 .etc .etc-karte-neu .etc-neu-zu:hover { color: var(--grau); }
-.etc .etc-karte-neu .etc-neu-zu.etc-frage { top: 0; font: inherit; line-height: inherit; padding: 0; color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
-.etc .etc-blatt .etc-blatt-knoepfe button.etc-frage, .etc .etc-inline .etc-blatt-knoepfe button.etc-frage { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.etc .etc-karte-neu .etc-neu-zu.etc-frage { top: 0; font: inherit; line-height: inherit; padding: 0; color: var(--ink); text-decoration: underline; }
+.etc .etc-blatt .etc-blatt-knoepfe button.etc-frage, .etc .etc-inline .etc-blatt-knoepfe button.etc-frage { color: var(--ink); text-decoration: underline; }
 .etc .etc-karte-neu .etc-dl dt[hidden], .etc .etc-karte-neu .etc-dl dd[hidden] { display: none; }
 .etc .etc-karte-neu .etc-dl .etc-ti { display: block; }
 .etc .etc-karte-neu .etc-dl .etc-ti input.etc-angabe { font: inherit; color: var(--ink); background: none; border: 0; border-bottom: 1px dashed var(--feldrand); padding: 0 0 1px; width: 100%; outline: 0; }
@@ -1556,10 +1460,10 @@ border-bottom: 1.5px dashed var(--ink); background-color: var(--haar); }
 .etc .etc-karte.etc-bearbeiten .etc-dl input.etc-angabe.etc-fehlt::placeholder, .etc .etc-karte-neu .etc-ti input.etc-fehlt::placeholder { color: var(--ink); opacity: .6; }
 .etc .etc-nur-handy, html.etc-angemeldet .etc .etc-konto-an.etc-nur-handy { display: none; }
 @media (max-width: 800px), (hover: none) {
-html.etc-angemeldet .etc .etc-karte .etc-mit, .etc .etc-bild-raus, .etc .etc-inline-teil, .etc [data-konto=neu], .etc .etc-karte-neu, .etc .etc-karte > .etc-inline { display: none !important; }
+html.etc-angemeldet .etc .etc-karte .etc-mit, .etc .etc-bild-raus, .etc [data-konto=neu], .etc .etc-karte-neu, .etc .etc-karte > .etc-inline { display: none !important; }
 html.etc-angemeldet .etc .etc-konto-an.etc-nur-handy { display: block; }
 .etc .etc-pr-teil p.etc-nur-handy { display: block; }
-.etc .etc-nur-rechner, .etc .etc-pr-teil p.etc-pr-neu-z { display: none !important; }
+.etc .etc-nur-rechner { display: none !important; }
 html.etc-eigen .etc .etc-pr-teil.etc-pr-neu-teil > p.etc-nur-handy { margin-top: .8em; }
 html.etc-angemeldet.etc-eigen .etc .etc-karte:not(.etc-karte-bild) .etc-mit:has(> [data-mit=aus]) { display: flex !important; }
 html.etc-angemeldet.etc-eigen .etc .etc-karte .etc-mit > :not([data-mit=aus]) { display: none !important; }
@@ -1573,7 +1477,7 @@ html.etc-darf .etc .etc-pr-alt { margin-top: 20px; }
 .etc .etc-alt-liste:not(:empty) { margin-top: 16px; } .etc .etc-alt-liste > p.etc-pr-z:first-child { border-top: 1px solid var(--linie); }
 .etc .etc-konto .etc-alt-liste button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; text-align: left; cursor: pointer; }
 .etc .etc-konto .etc-alt-liste .etc-ti { white-space: normal; overflow-wrap: anywhere; } .etc .etc-konto .etc-alt-liste .etc-alt-folge .etc-ti { padding-left: 1.4em; }
-.etc .etc-konto .etc-alt-liste .etc-pr-tat { color: var(--grau); } .etc .etc-konto .etc-alt-ende button { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.etc .etc-konto .etc-alt-liste .etc-pr-tat { color: var(--grau); } .etc .etc-konto .etc-alt-ende button { text-decoration: underline; }
 @media (hover: hover) { .etc .etc-konto .etc-alt-liste .etc-pr-zeig:hover .etc-ti { color: var(--grau); } .etc .etc-konto .etc-alt-liste .etc-pr-tat button:hover, .etc .etc-konto .etc-alt-ende button:hover { color: var(--ink); } }
 .etc.etc-einzel { display: block; max-width: 760px; margin: 0 auto; padding: 18px var(--rand, 16px) 60px; height: auto; overflow: visible; }
 .etc-einzel-kopf { display: flex; gap: 16px; align-items: baseline; padding: 6px 0 28px; }
