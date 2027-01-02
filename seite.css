@@ -133,7 +133,7 @@ html.js #etc:not(.etc-js) .etc-quelle { display: none; }
 html.js.etc-langsam body::after { content: "lädt …"; position: fixed; left: 18px; top: 78px; z-index: 941; color: #727272; font: 300 14px/1.4 "Commissioner Flare", "Helvetica Neue", Helvetica, Arial, sans-serif; font-variation-settings: "FLAR" 100; }
 html.js #etc:not(.etc-js) { height: 100vh; background: linear-gradient(var(--linie), var(--linie)) 50% 0 / 1px 100% no-repeat,
 linear-gradient(var(--linie), var(--linie)) 0 calc(var(--kh) - 1px) / 100% 1px no-repeat var(--grund); }
-@media (max-width: 800px) { html.js #etc:not(.etc-js) { background: linear-gradient(var(--linie), var(--linie)) 0 59px / 100% 1px no-repeat var(--grund); } }
+@media (max-width: 800px) { html.js #etc:not(.etc-js) { background: var(--grund); } }
 .etc .etc-buehne { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); height: 100vh; }
 .etc .etc-links { min-height: 0; border-right: 1px solid var(--linie); background: var(--grund); color: var(--ink); transition: background-color .25s, color .25s; }
 .etc .etc-liste-bereich { height: 100%; display: flex; flex-direction: column; min-height: 0; }
@@ -588,6 +588,13 @@ border: 0; border-bottom: 1px dashed var(--feldrand); border-radius: 0; outline:
 .etc .etc-o-tat .etc-an i { background: currentColor; }
 .etc .etc-o-fertig { color: var(--ink); text-decoration: underline; }
 @media (min-width: 801px) { .etc .etc-ordner-f .etc-ordner-leiste { row-gap: 10px; } .etc .etc-ordner-leiste .etc-ordner-um { order: 1; } .etc .etc-ordner-leiste .etc-ordner-knoepfe { order: 3; flex-basis: 100%; } }
+.etc .etc-ordner-leer { padding-left: calc(var(--rand) + var(--spalte) + 16px); }
+@media (max-width: 800px) { .etc .etc-ordner-leer { padding-left: var(--rand); } }
+.etc .etc-ordner-neufeld { display: block; box-sizing: border-box; width: 190px; max-width: calc(100% - 2 * var(--rand)); height: 28px; margin: 14px var(--rand) 0 calc(var(--rand) + var(--spalte) + 16px); padding: 0 9px; font: inherit; color: inherit; background: none; border: 1px dashed var(--feldrand); border-radius: 14px; outline: 0; }
+.etc .etc-ordner-neufeld:focus { border-style: solid; }
+.etc .etc-ordner-neufeld::placeholder { color: var(--grau); opacity: 1; }
+.etc.etc-ablage-an .etc-ordner-neufeld, .etc .etc-ordner-offen .etc-ordner-neufeld { display: none; }
+@media (max-width: 800px) { .etc .etc-ordner-neufeld { margin-left: var(--rand); height: 32px; border-radius: 16px; font-size: 16px; } }
 .etc .etc-hinweis-karte { grid-column: 1 / -1; position: relative; padding: 20px calc(var(--rand) + 34px) 12px calc(var(--rand) + var(--pos) + 16px); border-bottom: 1px solid var(--linie); }
 .etc .etc-hinweis-text { max-width: var(--satz); }
 .etc .etc-hinweis-text p { font-size: 14px; line-height: 1.45; margin: 0 0 0.9em; }
@@ -696,7 +703,7 @@ border: 1px solid var(--ink); border-radius: 50%; transition: background-color .
 .etc .etc-darstellung button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin-right: 12px; cursor: pointer; }
 .etc .etc-darstellung button:hover { color: var(--grau); }
 .etc .etc-darstellung button.etc-aktiv { text-decoration: underline; }
-.etc .etc-kopf svg *, .etc .etc-karte-zu svg *, .etc .etc-bild-zu svg *, .etc .etc-text-zu svg *, .etc .etc-hinweis-zu svg * { vector-effect: non-scaling-stroke; stroke-width: 1.15px; }
+.etc .etc-kopf svg *, .etc .etc-karte-zu svg *, .etc .etc-bild-zu svg *, .etc .etc-text-zu svg *, .etc .etc-hinweis-zu svg *, .etc .etc-o-raus svg *, .etc .etc-neu-zu svg *, .etc .etc-rg-hinweis-zu svg *, .etc .etc-ordner-um svg * { vector-effect: non-scaling-stroke; stroke-width: 1.15px; }
 .etc .etc-textblock { position: relative; padding-right: 30px; }
 .etc .etc-text-zu { position: absolute; top: 2px; right: 0; display: flex; padding: 3px; color: var(--ink); background: none; border: 0; cursor: pointer; }
 .etc .etc-welt-knopf { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 28px; height: 28px; padding: 0;
@@ -763,6 +770,7 @@ background: linear-gradient(var(--linie), var(--linie)) 0 calc(var(--kh) - 1px) 
 }
 .etc .etc-welt-knopf svg { display: block; width: 100%; height: 100%; flex: 0 0 auto; }
 .etc .etc-welt-knopf { position: relative; }
+.etc-welt-wort { display: none; }
 .etc-z, .etc-z span { position: absolute; inset: 0; pointer-events: none; }
 .etc-z { scale: .92; }
 .etc-z span { will-change: transform, opacity; }
@@ -817,10 +825,8 @@ transition: left .35s ease, top .35s ease, width .35s ease, height .35s ease; }
 border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.18), 0 2px 6px rgba(0,0,0,.06); font-size: 14px; line-height: 1.45; opacity: 0; transition: opacity .25s ease; }
 .nacht .etc .etc-rg-karte, .nacht .etc .etc-rg-hinweis { border: 1px solid var(--feldrand); box-shadow: none; }
 .etc .etc-rg-karte.etc-rg-da, .etc .etc-rg-hinweis.etc-rg-da { opacity: 1; }
-.etc .etc-rg-blende ~ .etc-rg-dunkel, .etc .etc-rg-blende ~ .etc-rg-karte { visibility: hidden; }
 .etc .etc-rg-blende { position: fixed; inset: 0; z-index: 3999; background: var(--grund); animation: etc-rg-blende .16s ease both; }
 @keyframes etc-rg-blende { from { opacity: 0; } }
-.etc .etc-rg.etc-rg-auftakt { visibility: hidden; }
 .etc .etc-rg.etc-rg-weg { opacity: 0; transition: opacity .25s ease; }
 .etc .etc-rg-kopf, .etc .etc-rg-fuss { display: flex; align-items: baseline; gap: 14px; }
 .etc .etc-rg-kopf { color: var(--grau); margin-bottom: 6px; }
@@ -848,7 +854,7 @@ box-shadow: 0 -6px 28px rgba(0,0,0,.12); }
 .etc .etc-rg-hinweis { left: 12px; right: 12px; width: auto; bottom: calc(44px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 14px; padding: 8px 12px 8px 14px; }
 .etc .etc-rg-hinweis p:first-child { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .etc .etc-rg-hinweis .etc-rg-hinweis-z { margin: 0 !important; flex: none; }
-.etc .etc-rg-hinweis .etc-rg-hinweis-zu { position: static; flex: none; padding: 10px; margin: -10px -8px -10px -6px; }
+.etc .etc-rg-hinweis .etc-rg-hinweis-zu { position: static; flex: none; padding: 16px; margin: -16px -14px -16px -12px; }
 .etc .etc-rg-hinweis.etc-rg-ruht { visibility: hidden; }
 }
 html:has(.etc-rg-karte) #etc-wolke .ew-hinweis { opacity: 0; }
@@ -861,25 +867,28 @@ html:has(.etc-rg-karte) #etc-wolke .ew-hinweis { opacity: 0; }
 }
 html:not(.js) .etc .etc-rundgang-wo { display: none; }
 @media (prefers-reduced-motion: reduce) { .etc .etc-rg-licht, .etc .etc-rg-karte, .etc .etc-rg-hinweis, .etc .etc-rg.etc-rg-weg { transition: none; } }
-@media (max-width: 800px) { .etc .etc-rg-hinweis.etc-rg-seite { bottom: calc(62px + env(safe-area-inset-bottom)) !important; } }
+html:has(.etc-blatt) .etc .etc-rg-hinweis { visibility: hidden; }
 @media (max-width: 800px), (hover: none) {
 .etc .etc-tafel-kopf .etc-recht-zu, .etc .etc-karte-kopf .etc-karte-zu, .etc .etc-tafel-knoepfe > button,
 .etc .etc-rg button, .etc .etc-ordner-leiste button { position: relative; }
 .etc .etc-tafel-kopf .etc-recht-zu::before, .etc .etc-karte-kopf .etc-karte-zu::before, .etc .etc-text-zu::before,
 .etc .etc-tafel-knoepfe > button::before, .etc .etc-seiten .etc-punkt::before, .etc .etc-rg button::before, .etc .etc-ordner-leiste button::before { content: ""; position: absolute; }
 .etc .etc-tafel-kopf .etc-recht-zu::before { inset: -14px; }
-.etc .etc-karte-kopf .etc-karte-zu::before { inset: -11px -11px -11px -8px; }
-.etc .etc-karte-kopf .etc-herz::before { content: ""; position: absolute; inset: -12px -8px -12px -14px; }
-.etc .etc-text-zu::before { inset: -10px; }
+.etc .etc-karte-kopf .etc-karte-zu::before { inset: -13px -18px -13px -11px; }
+.etc .etc-karte-kopf .etc-herz::before { content: ""; position: absolute; inset: -13px -11px -13px -15px; }
+.etc .etc-text-zu::before { inset: -13px; }
+.etc .etc-bild-zu::before { content: ""; position: absolute; inset: 0 0 -21px -21px; }
+.etc .etc-ordner-leiste .etc-ordner-x::before { inset: -9px -12px -9px -6px; }
+.etc .etc-o-tat { right: calc(var(--rand) - 14px); } .etc .etc-o-tat button { width: 44px; }
 .etc .etc-tafel-knoepfe > button::before { inset: -5px -8px; }
 .etc .etc-tafel-knoepfe > .etc-gen::before { inset: -5px -11px -5px -8px; }
 .etc .etc-tafel-knoepfe > .etc-ordner-plus::before { inset: -5px -11px; }
 .etc .etc-tafel-knoepfe > .etc-karte-zu:last-child::before { inset: -5px -18px -5px -11px; }
 .etc .etc-seiten .etc-punkt::before { inset: -5px -2px; }
 .etc .etc-seiten .etc-punkt:first-child::before { left: -10px; }
-.etc .etc-rg button::before { inset: -10px -7px; }
-.etc .etc-ordner-leiste .etc-ordner-knoepfe button::before { inset: -4px -8px -10px; }
-.etc .etc-ordner-leiste .etc-ordner-zurueck::before, .etc .etc-ordner-leiste .etc-ordner-um button::before { inset: -8px 0 -4px; }
+.etc .etc-rg button::before { inset: -12px -7px; }
+.etc .etc-ordner-leiste .etc-ordner-knoepfe button::before { inset: -12px -8px; }
+.etc .etc-ordner-leiste .etc-ordner-zurueck::before { inset: -8px 0 -4px; } .etc .etc-ordner-leiste .etc-ordner-um button::before { inset: -9px 0; }
 .etc .etc-ordner-um { overflow: visible; }
 .etc .etc-ordner-um button:first-child { border-radius: 5px 0 0 5px; } .etc .etc-ordner-um button:last-child { border-radius: 0 5px 5px 0; }
 .etc .etc-wahl-punkt { padding-top: 5px; padding-bottom: 5px; }
@@ -890,9 +899,14 @@ html:not(.js) .etc .etc-rundgang-wo { display: none; }
 .etc .etc-karte .etc-textblock { padding-right: 0; }
 .etc .etc-karte .etc-text-zu { top: -28px; background: var(--grund); }
 }
+@media (min-width: 801px) and (hover: hover) {
+.etc .etc-konto .etc-alt-liste .etc-pr-tat button, .etc .etc-karte-kopf .etc-karte-zu, .etc .etc-karte-kopf .etc-herz { position: relative; }
+.etc .etc-konto .etc-alt-liste .etc-pr-tat button::before, .etc .etc-rg-hinweis-zu::before, .etc .etc-karte-kopf .etc-karte-zu::before, .etc .etc-karte-kopf .etc-herz::before { content: ""; position: absolute; inset: -6px -8px; }
+.etc .etc-bild-zu:hover, .etc .etc-ordner-um button:not(.etc-aktiv):hover { color: var(--grau); }
+}
 .etc .etc-glas { display: none; }
-:root { --glas: rgba(255,255,255,.7); --glasrand: rgba(0,0,0,.1); --glaslicht: rgba(255,255,255,.9); --glastief: 0 10px 30px rgba(0,0,0,.14), 0 2px 8px rgba(0,0,0,.06); }
-html.nacht { --glas: rgba(0,0,0,.72); --glasrand: rgba(255,255,255,.34); --glaslicht: transparent; --glastief: 0 10px 30px rgba(0,0,0,.6); }
+:root { --glas: rgba(255,255,255,.84); --glasrand: rgba(0,0,0,.1); --glaskante: inset 0 0 0 .5px rgba(0,0,0,.13), inset 0 1px 1px rgba(255,255,255,.95), inset 0 -1px 1px rgba(255,255,255,.45); --glastief: 0 8px 24px rgba(0,0,0,.12), 0 1px 4px rgba(0,0,0,.06); }
+html.nacht { --glas: rgba(0,0,0,.82); --glasrand: rgba(255,255,255,.34); --glaskante: inset 0 0 0 .5px rgba(255,255,255,.34); --glastief: 0 8px 24px rgba(0,0,0,.6); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { :root { --glas: rgba(255,255,255,.95); } html.nacht { --glas: rgba(0,0,0,.95); } }
 @media (prefers-reduced-transparency: reduce) { :root { --glas: rgba(255,255,255,.97); } html.nacht { --glas: rgba(0,0,0,.98); } }
 @media (max-width: 800px) {
@@ -905,8 +919,8 @@ html body :is(.etc, #u#u#u#u) .etc-kopf { position: absolute; left: var(--lr); r
 min-height: 56px; padding: 6px 57px 6px 6px !important; border: 0; background: none; pointer-events: none; transition: bottom .45s cubic-bezier(.38,.7,.125,1), left .45s cubic-bezier(.38,.7,.125,1), right .45s cubic-bezier(.38,.7,.125,1); }
 html body :is(.etc, #u#u#u#u) .etc-kopf > * { pointer-events: auto; }
 html body :is(.etc, #u#u#u#u) .etc-kopf.etc-belegt { padding-right: 6px !important; }
-html body :is(.etc, #u#u#u#u) .etc-glas { display: block; position: absolute; z-index: -1; left: 0; bottom: 0; width: 100%; height: 56px; border-radius: 28px; pointer-events: auto; background: var(--glas); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
-box-shadow: inset 0 0 0 .5px var(--glasrand), inset 0 1px 0 var(--glaslicht), var(--glastief); transition: width .42s cubic-bezier(.3,.8,.2,1); }
+html body :is(.etc, #u#u#u#u) .etc-glas { display: block; position: absolute; z-index: -1; left: 0; bottom: 0; width: 100%; height: 56px; border-radius: 28px; pointer-events: auto; background: var(--glas); -webkit-backdrop-filter: blur(8px) saturate(1.8); backdrop-filter: blur(8px) saturate(1.8);
+box-shadow: var(--glaskante), var(--glastief); transition: width .42s cubic-bezier(.3,.8,.2,1); }
 html body :is(.etc, #u#u#u#u) .etc-glas-r { left: auto; right: 0; width: 100px; visibility: hidden; opacity: 0; }
 html body :is(.etc, #u#u#u#u) .etc-liste-bereich::after, html body :is(.etc, #u#u#u#u) .etc-tafel-bereich::after { content: ""; position: absolute; z-index: 10; left: 0; right: 0; bottom: 0; height: calc(var(--leiste) + var(--pillen, 0px) + 34px); pointer-events: none; background: linear-gradient(to top, var(--grund) calc(20px + var(--pillen, 0px)), transparent); transition: height .3s; }
 html body #etc-wolke .ew-bau :is(.etc-liste-bereich, .etc-tafel-bereich)::after, html body #etc-wolke .ew-bau :is(.etc-liste-bereich, .etc-tafel-bereich)::before { display: none; }
@@ -916,9 +930,9 @@ html body :is(.etc, #u#u#u#u) .etc-kopf .etc-suche-fertig[hidden], html body :is
 html body :is(.etc, #u#u#u#u) .etc-kopf .etc-welt-knopf { order: -1; }
 html body :is(.etc, #u#u#u#u) .etc-kopf .etc-welt-knopf .etc-z { inset: 11px; }
 html body :is(.etc, #u#u#u#u) .etc-kopf .etc-aw-knopf-s { order: 3; transition: width .3s cubic-bezier(.3,.8,.2,1), flex-basis .3s cubic-bezier(.3,.8,.2,1), opacity .2s; overflow: hidden; }
-html body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-knopf:not([hidden]) { flex: 0 0 auto !important; width: auto !important; min-width: 0; height: 44px; line-height: 44px; margin: 0 0 0 3px; padding: 0 18px !important; position: relative; animation: none !important; border: 0 !important; border-radius: 0; background: none !important; text-align: left; overflow: visible; }
+html body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-knopf:not([hidden]) { flex: 0 1 auto !important; width: auto !important; min-width: 0; max-width: calc(100% - 136px); white-space: nowrap; text-overflow: ellipsis; height: 44px; line-height: 44px; margin: 0 0 0 3px; padding: 0 21px !important; position: relative; animation: none !important; border: 0 !important; border-radius: 0; background: none !important; text-align: left; overflow: hidden; }
 html body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-knopf::after { display: none; }
-html body :is(.etc, #u#u#u#u) .etc-kopf > .etc-such-taste { order: 2; position: relative; flex: 1 1 0; height: 44px; margin: 0 !important; padding: 0 0 0 18px; border: 0; border-radius: 0; background: none !important; color: var(--grau); transition: color .2s; }
+html body :is(.etc, #u#u#u#u) .etc-kopf > .etc-such-taste { order: 2; position: relative; flex: 1 1 0; min-width: 44px; height: 44px; margin: 0 !important; padding: 0 0 0 18px; border: 0; border-radius: 0; background: none !important; color: var(--grau); white-space: nowrap; overflow: hidden; transition: color .2s; }
 html body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-knopf::before, html body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-knopf:not([hidden]) ~ .etc-suche-box::before, html body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-titel::before, html body :is(.etc, #u#u#u#u) .etc-kopf > .etc-such-taste::before, html body :is(.etc, #u#u#u#u) .etc-seiten::before, html body :is(.etc, #u#u#u#u) .etc-kopf.etc-menu-auf > .etc-aw-knopf-s::before { content: ""; position: absolute; left: 0; top: 12px; width: 1px; height: 20px; transform: scaleX(.5); background: var(--ink); opacity: .2; transition: opacity .2s; }
 html body :is(.etc, #u#u#u#u) .etc-kopf.etc-menu-auf > .etc-aw-knopf-s::before { left: -4px; }
 html body :is(.etc, #u#u#u#u) .etc-kopf:has(.etc-aw-knopf-s.etc-aw-offen) > .etc-such-taste { padding-left: 14px; }
@@ -945,11 +959,11 @@ html body :is(.etc, #u#u#u#u) .etc-kopf .etc-suche-fertig { order: 4; display: f
 html body :is(.etc, #u#u#u#u) .etc-kopf .etc-welt-knopf:not([hidden]) ~ .etc-suche-box { padding-left: 21px; }
 html body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-knopf:not([hidden]) ~ .etc-suche-box { padding-left: 18px; position: relative; }
 html body :is(.etc, #u#u#u#u) .etc-kopf .etc-suche-zahl { font-size: 14px; }
-html body :is(.etc, #u#u#u#u) .etc-kopf .etc-fertig-x svg { width: 12px; height: 12px; }
+html body :is(.etc, #u#u#u#u) .etc-kopf .etc-fertig-x svg { width: 13px; height: 13px; }
 html body :is(.etc, #u#u#u#u) .etc-kopf:has(.etc-aw-knopf-s.etc-aw-offen) .etc-welt-knopf, html body :is(.etc, #u#u#u#u) .etc-kopf:has(.etc-aw-knopf-s.etc-aw-offen) > .etc-wahl-knopf { display: none !important; }
 html body :is(.etc, #u#u#u#u) .etc-kopf:has(.etc-aw-knopf-s.etc-aw-offen) > .etc-such-taste::before { opacity: 0; }
-:is(.etc .etc-kopf, #etc-wolke, #u#u#u) > .etc-aw-fach.etc-aw-reihen.etc-aw-reihen.etc-aw-reihen.etc-aw-reihen:not([hidden]) { --awh: 32px; box-sizing: border-box !important; padding: 15px 16px 6px !important; border: 0 !important; border-radius: 28px !important; background: var(--glas) !important; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
-box-shadow: inset 0 0 0 .5px var(--glasrand), inset 0 1px 0 var(--glaslicht), var(--glastief) !important; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; animation: etc-aufstieg .34s cubic-bezier(.2,.9,.2,1) both !important; touch-action: pan-y; }
+:is(.etc .etc-kopf, #etc-wolke, #u#u#u) > .etc-aw-fach.etc-aw-reihen.etc-aw-reihen.etc-aw-reihen.etc-aw-reihen:not([hidden]) { --awh: 32px; box-sizing: border-box !important; padding: 15px 16px 6px !important; border: 0 !important; border-radius: 28px !important; background: var(--glas) !important; -webkit-backdrop-filter: blur(8px) saturate(1.8); backdrop-filter: blur(8px) saturate(1.8);
+box-shadow: var(--glaskante), var(--glastief) !important; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; animation: etc-aufstieg .34s cubic-bezier(.2,.9,.2,1) both !important; touch-action: pan-y; }
 :is(.etc .etc-kopf, #etc-wolke, #u#u#u) > .etc-aw-fach.etc-aw-reihen::-webkit-scrollbar { display: none; }
 html body :is(.etc, #u#u#u#u) .etc-kopf > .etc-aw-fach.etc-aw-reihen:not([hidden]) { position: relative; order: 12; flex: 0 0 calc(100% + 12px); width: calc(100% + 12px); margin: 0 -6px 14px !important; }
 html body :is(.etc, #u#u#u#u) .etc-kopf.etc-aw-mit > .etc-aw-fach.etc-aw-reihen:not([hidden]) { margin-bottom: 8px !important; }
@@ -959,34 +973,36 @@ html body :is(.etc, #u#u#u#u) .etc-kopf.etc-aw-mit > .etc-aw-fach.etc-aw-reihen:
 :is(.etc .etc-kopf, #etc-wolke, #u#u#u) .etc-aw-reihen .etc-aw-zr > .etc-aw-d { height: 32px !important; text-shadow: none !important; }
 html body :is(.etc, #u#u#u#u) .etc-kopf .etc-aw-reihen .etc-aw-zr > .etc-aw-d { flex: 0 0 66px !important; justify-content: flex-start !important; text-align: left !important; padding: 0 !important; }
 html body :is(.etc, #u#u#u#u) .etc-kopf .etc-aw-reihen .etc-aw-w.etc-aw-mehr { flex: 0 0 auto !important; width: auto !important; min-width: 0 !important; padding: 0 9px !important; }
-html body :is(.etc .etc-kopf, #etc-wolke.unten) :is(.etc-aw-knopf-s, .ew-awk).etc-aw-offen::after, html body :is(.etc, #u#u#u#u) .etc-kopf.etc-menu-auf > .etc-aw-knopf-s::after, html body #etc-wolke.unten .ew-loesch::after { content: "" !important; display: block; width: 20px; height: 20px; margin: auto; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Cpath d=%27M5.4 5.4l9.2 9.2M14.6 5.4l-9.2 9.2%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.25%27/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Cpath d=%27M5.4 5.4l9.2 9.2M14.6 5.4l-9.2 9.2%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.25%27/%3E%3C/svg%3E") center / contain no-repeat; }
-html body :is(.etc, #u#u#u#u) .etc-kopf.etc-menu-auf > .etc-aw-knopf-s:not(.etc-aw-offen)::after { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Cpath d=%27M10 3.6v12.8M3.6 10h12.8%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.25%27/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Cpath d=%27M10 3.6v12.8M3.6 10h12.8%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.25%27/%3E%3C/svg%3E"); }
-html body :is(.etc, #u#u#u#u) .etc-kopf.etc-menu-auf.etc-menu-mehr > .etc-aw-knopf-s:not(.etc-aw-offen)::after { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Cpath d=%27M3.6 10h12.8%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.25%27/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Cpath d=%27M3.6 10h12.8%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.25%27/%3E%3C/svg%3E"); }
+html body :is(.etc .etc-kopf, #etc-wolke.unten) :is(.etc-aw-knopf-s, .ew-awk).etc-aw-offen::after, html body :is(.etc, #u#u#u#u) .etc-kopf.etc-menu-auf > .etc-aw-knopf-s::after, html body #etc-wolke.unten .ew-loesch::after { content: "" !important; display: block; width: 20px; height: 20px; margin: auto; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Cpath d=%27M4.9 4.9l10.2 10.2M15.1 4.9l-10.2 10.2%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.25%27/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Cpath d=%27M4.9 4.9l10.2 10.2M15.1 4.9l-10.2 10.2%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.25%27/%3E%3C/svg%3E") center / contain no-repeat; }
+html body :is(.etc, #u#u#u#u) .etc-kopf.etc-menu-auf > .etc-aw-knopf-s:not(.etc-aw-offen)::after { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Cpath d=%27M10 4.25v11.5M4.25 10h11.5%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.25%27/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Cpath d=%27M10 4.25v11.5M4.25 10h11.5%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.25%27/%3E%3C/svg%3E"); }
+html body :is(.etc, #u#u#u#u) .etc-kopf.etc-menu-auf.etc-menu-mehr > .etc-aw-knopf-s:not(.etc-aw-offen)::after { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Cpath d=%27M4.25 10h11.5%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.25%27/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Cpath d=%27M4.25 10h11.5%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.25%27/%3E%3C/svg%3E"); }
 html body :is(.etc .etc-kopf, #etc-wolke.unten, #u#u#u#u) :is(.etc-aw-knopf-s, .ew-awk, .ew-sammlung, .etc-suche-fertig, .etc-tafel-knoepfe, .etc-recht-zu) svg :is(path, rect, circle) { vector-effect: non-scaling-stroke; stroke-width: 1.25px !important; }
 html body :is(.etc .etc-kopf, #etc-wolke.unten, #u#u#u#u) :is(.etc-aw-knopf-s, .ew-awk) svg { width: 21px !important; height: 21px !important; }
 html body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-knoepfe svg[viewBox="0 0 16 16"] { width: 18px; height: 18px; }
 html body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-knoepfe svg[viewBox="0 0 14 14"], html body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-recht-zu svg { width: 13px; height: 13px; }
-html body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-karte-zu svg, html body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-recht-zu svg { width: 12px; height: 12px; }
+html body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-karte-zu svg, html body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-recht-zu svg { width: 13px; height: 13px; }
 :is(.etc .etc-kopf, #etc-wolke, #u#u#u) .etc-aw-reihen .etc-aw-zs { row-gap: 10px; }
 :is(.etc .etc-kopf, #etc-wolke, #u#u#u) .etc-aw-reihen .etc-aw-w.etc-aw-jetzt { background: var(--ink, currentColor) !important; }
-html body :is(.etc, #u#u#u#u) .etc-kopf > .etc-aw-funde:not([hidden]) { --awh: 32px; order: 11; flex: 0 0 calc(100% + 12px) !important; margin: 0 -6px 14px !important; padding: 15px 16px !important; gap: 10px 8px; border: 0; border-radius: 28px; max-height: 46vh; overflow-y: auto; background: var(--glas); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: inset 0 0 0 .5px var(--glasrand), inset 0 1px 0 var(--glaslicht), var(--glastief); }
-@keyframes etc-aufstieg { from { translate: 0 14px; scale: .985; } to { translate: 0 0; scale: 1; } }
-:is(.etc .etc-kopf, #etc-wolke, #u#u#u) > .etc-aw-zeile.etc-aw-zeile.etc-aw-zeile:not([hidden]):not(:empty) { display: flex !important; flex-flow: row nowrap !important; align-items: center !important; box-sizing: border-box !important; gap: 6px !important; width: max-content !important; max-width: 100%; min-height: 0 !important; height: 44px !important; padding: 0 6px !important; margin: 0 !important; border: 0 !important; border-radius: 22px !important; clip-path: none !important;
-background: var(--glas) !important; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: inset 0 0 0 .5px var(--glasrand), inset 0 1px 0 var(--glaslicht), var(--glastief) !important; overflow-x: auto !important; overflow-y: hidden !important; scrollbar-width: none; overscroll-behavior-x: contain; touch-action: pan-x; }
+html body :is(.etc, #u#u#u#u) .etc-kopf > .etc-aw-funde:not([hidden]) { --awh: 32px; order: 11; flex: 0 0 calc(100% + 12px) !important; margin: 0 -6px 14px !important; padding: 15px 16px !important; gap: 10px 8px; border: 0; border-radius: 28px; max-height: 46vh; overflow-y: auto; background: var(--glas); -webkit-backdrop-filter: blur(8px) saturate(1.8); backdrop-filter: blur(8px) saturate(1.8); box-shadow: var(--glaskante), var(--glastief); }
+@keyframes etc-aufstieg { from { translate: 0 14px; opacity: 0; } to { translate: 0 0; opacity: 1; } }
+.etc.etc-unter :is(.etc-glas, .etc-aw-zeile, .etc-aw-fach, .etc-aw-funde) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+:is(.etc .etc-kopf, #etc-wolke, #u#u#u) > .etc-aw-zeile.etc-aw-zeile.etc-aw-zeile:not([hidden]):not(:empty) { display: flex !important; flex-flow: row nowrap !important; align-items: center !important; box-sizing: border-box !important; gap: 8px !important; width: max-content !important; max-width: 100%; min-height: 0 !important; height: 44px !important; padding: 0 6px !important; margin: 0 !important; border: 0 !important; border-radius: 22px !important; clip-path: none !important;
+background: var(--glas) !important; -webkit-backdrop-filter: blur(8px) saturate(1.8); backdrop-filter: blur(8px) saturate(1.8); box-shadow: var(--glaskante), var(--glastief) !important; overflow-x: auto !important; overflow-y: hidden !important; scrollbar-width: none; overscroll-behavior-x: contain; touch-action: pan-x; }
 :is(.etc .etc-kopf, #etc-wolke, #u#u#u) > .etc-aw-zeile::-webkit-scrollbar { display: none; }
 html body :is(.etc, #u#u#u#u) .etc-kopf > .etc-aw-seite.etc-aw-zeile.etc-aw-zeile.etc-aw-zeile.etc-aw-zeile:not([hidden]):not(:empty) { position: relative; order: 10; flex: 0 0 auto !important; max-width: calc(100% + 63px); margin: 0 0 14px -6px !important; }
 html body :is(.etc, #u#u#u#u) .etc-kopf.etc-belegt > .etc-aw-seite.etc-aw-zeile.etc-aw-zeile.etc-aw-zeile.etc-aw-zeile:not([hidden]):not(:empty) { max-width: calc(100% + 12px); }
 html body :is(.etc, #u#u#u#u) .etc-kopf::after { content: ""; order: 9; flex: 0 0 100%; height: 0; }
 :is(.etc .etc-kopf, #etc-wolke, #u#u#u) > .etc-aw-zeile .etc-aw-chip.etc-aw-chip { flex: 0 0 auto; height: 32px !important; padding: 0 12px !important; border-radius: 16px !important; font-size: 14px !important; white-space: nowrap; }
-:is(.etc .etc-kopf, #etc-wolke, #u#u#u) > .etc-aw-zeile .etc-aw-allet { flex: 0 0 auto; height: 32px !important; line-height: 32px !important; margin: 0 8px 0 4px !important; white-space: nowrap; }
+:is(.etc .etc-kopf, #etc-wolke, #u#u#u) > .etc-aw-zeile .etc-aw-allet { flex: 0 0 auto; height: 32px !important; line-height: 32px !important; margin: 0 8px 0 0 !important; white-space: nowrap; }
 html body :is(.etc, #u#u#u#u) .etc-kopf.etc-klein > .etc-glas:not(.etc-glas-r) { width: var(--kw, 120px); }
 html body :is(.etc, #u#u#u#u) .etc-kopf.etc-klein > .etc-glas-r { visibility: visible; opacity: 1; }
 html body :is(.etc, #u#u#u#u) .etc-kopf.etc-klein > .etc-aw-knopf-s { flex-basis: 0; width: 0; opacity: 0; pointer-events: none; }
 html body :is(.etc, #u#u#u#u) .etc-kopf.etc-klein { padding-right: 50px !important; }
 html body :is(.etc, #u#u#u#u) .etc-kopf.etc-klein > .etc-such-taste::before, html body :is(.etc, #u#u#u#u) .etc-seiten.etc-klein::before { opacity: 0; }
 html body :is(.etc, #u#u#u#u) .etc-kopf.etc-klein > .etc-such-taste { color: transparent; pointer-events: none; }
+html body :is(.etc, #u#u#u#u) .etc-kopf > .etc-such-taste.etc-knapp { color: transparent; }
 html body :is(.etc, #u#u#u#u) .etc-kopf > .etc-such-taste::after { content: ""; position: absolute; right: 0; top: 0; width: 44px; height: 44px; background: var(--ink); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Ccircle cx=%278.5%27 cy=%278.5%27 r=%276%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.25%27/%3E%3Cpath d=%27M13 13l5 5%27 stroke=%27%23000%27 stroke-width=%271.25%27 stroke-linecap=%27round%27/%3E%3C/svg%3E") center / 20px no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Ccircle cx=%278.5%27 cy=%278.5%27 r=%276%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.25%27/%3E%3Cpath d=%27M13 13l5 5%27 stroke=%27%23000%27 stroke-width=%271.25%27 stroke-linecap=%27round%27/%3E%3C/svg%3E") center / 20px no-repeat; opacity: 0; transition: opacity .2s; pointer-events: none; }
-html body :is(.etc, #u#u#u#u) .etc-kopf.etc-klein > .etc-such-taste::after { opacity: 1; pointer-events: auto; }
+html body :is(.etc, #u#u#u#u) .etc-kopf.etc-klein > .etc-such-taste::after, html body :is(.etc, #u#u#u#u) .etc-kopf > .etc-such-taste.etc-knapp::after { opacity: 1; pointer-events: auto; }
 html body :is(.etc, #u#u#u#u) .etc-seiten.etc-seiten.etc-seiten { left: auto; right: calc(var(--lr) + 6px); bottom: calc(var(--lu) + 6px); transform: none; display: block; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 22px !important; background: none; transition: opacity .2s; }
 html body :is(.etc, #u#u#u#u) .etc-seiten.etc-ruht { opacity: 0; pointer-events: none; visibility: hidden; }
 html body :is(.etc, #u#u#u#u) .etc-seiten::before { left: -4px; }
@@ -996,9 +1012,12 @@ html body :is(.etc, #u#u#u#u) .etc-seiten .etc-punkt::before { display: none; }
 html body :is(.etc, #u#u#u#u) .etc-seiten .etc-punkt::after { left: 12px; top: 12px; width: 20px; height: 20px; border: 0; border-radius: 0; background: var(--ink); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.25%27%3E%3Crect x=%272%27 y=%276%27 width=%2712%27 height=%2712%27/%3E%3Cpath d=%27M6 3h11v11%27/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.25%27%3E%3Crect x=%272%27 y=%276%27 width=%2712%27 height=%2712%27/%3E%3Cpath d=%27M6 3h11v11%27/%3E%3C/svg%3E") center / contain no-repeat; }
 html body :is(.etc, #u#u#u#u) .etc-seiten .etc-punkt:first-child { background: var(--ueber); }
 html body :is(.etc, #u#u#u#u) .etc-seiten .etc-seiten-zahl { position: absolute; left: 32px; top: 6px; padding: 0; font-size: 9.5px; line-height: 1; pointer-events: none; }
-html body :is(.etc, #u#u#u#u) .etc-seiten.etc-puls { animation: etc-stapel-puls 1.1s ease-in-out; }
-@keyframes etc-stapel-puls { 0%, 100% { scale: 1; box-shadow: 0 0 0 0 transparent; } 25%, 55% { scale: 1.16; } 60% { box-shadow: 0 0 0 9px color-mix(in srgb, var(--ink) 0%, transparent); } 1% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ink) 26%, transparent); } }
-html body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-titel { order: 1; flex: 1 1 0; height: 44px; line-height: 44px; margin: 0 0 0 3px; padding-left: 18px; position: relative; text-transform: lowercase; }
+html body :is(.etc, #u#u#u#u) .etc-seiten.etc-puls { animation: etc-stapel-puls .5s ease-out; }
+html body :is(.etc, #u#u#u#u) .etc-seiten::after { content: ""; position: absolute; left: 14px; top: 18px; width: 12px; height: 12px; background: var(--ink); opacity: 0; pointer-events: none; }
+html body :is(.etc, #u#u#u#u) .etc-seiten.etc-puls::after { animation: etc-blatt-voll 1.2s ease-in; }
+@keyframes etc-blatt-voll { 0%, 55% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes etc-stapel-puls { 0%, 100% { scale: 1; } 40% { scale: 1.05; } }
+html body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-titel { order: 1; flex: 1 1 0; height: 44px; line-height: 44px; margin: 0 0 0 3px; padding-left: 21px; position: relative; text-transform: lowercase; }
 html body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-titel .etc-uhr { display: none; }
 html body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-knoepfe { order: 2; gap: 0 !important; transition: opacity .2s; }
 html body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-knoepfe > button:not([hidden]):not(.etc-vergleich-knopf) { width: var(--kn); height: 44px; margin: 0; padding: 0; justify-content: center; }
@@ -1007,7 +1026,7 @@ html body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-recht-titel { line-height: 44
 html body :is(.etc, #u#u#u#u) .etc-recht-an .etc-tafel-kopf .etc-recht-zu { width: 44px; height: 44px; margin-right: 0; }
 html body :is(.etc, #u#u#u#u) .etc-tafel-kopf.etc-klein > .etc-tafel-knoepfe { opacity: 0; visibility: hidden; pointer-events: none; }
 html body :is(.etc, #u#u#u#u) .etc-tafel-kopf.etc-klein > .etc-glas-r { width: 56px; }
-html body :is(.etc, #u#u#u#u) .etc-tafel-kopf.etc-klein > .etc-tafel-titel { pointer-events: none; }
+html body :is(.etc, #u#u#u#u) .etc-tafel-kopf.etc-klein > .etc-tafel-titel { flex: 0 0 auto; width: calc(var(--kw, 160px) - 53px); margin-right: auto; }
 html body :is(.etc, #u#u#u#u).etc-zeige-sammlung:not(.etc-zwei-gleit) .etc-seiten { opacity: 0; visibility: hidden; pointer-events: none; }
 html body :is(.etc, #u#u#u#u) .etc-tafel-kopf { padding-right: 6px !important; }
 html body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-knoepfe > .etc-sam-leer:not([hidden]) { position: relative; margin-right: calc((44px - var(--kn)) / 2); }
@@ -1031,23 +1050,26 @@ html body :is(.etc, #u#u) .etc-rg-karte.etc-rg-blatt.etc-rg-schwebt { left: var(
 html body :is(.etc, #u#u) .etc-rg-karte.etc-rg-blatt.etc-rg-obenan { top: calc(var(--so) + 10px); bottom: auto !important; }
 html body :is(.etc, #u#u) .etc-rg-licht.etc-rg-rund { border-radius: 28px; }
 html body :is(.etc, #u#u) .etc-rg-hinweis.etc-rg-seite { bottom: calc(var(--leiste) + 10px); }
-html body :is(.etc, #u#u#u#u) .etc-mablage-neu, html body :is(.etc, #u#u#u#u) .etc-pr-pille, html body :is(.etc, #u#u#u#u) .etc-darstellung [data-modus], html body :is(.etc, #u#u#u#u) .etc-ordner-leiste :is(button, a, input, .etc-ordner-um):not(.etc-ordner-um *) { border-radius: 16px; }
+html body :is(.etc, #u#u#u#u) .etc-mablage-neu, html body :is(.etc, #u#u#u#u) .etc-pr-pille, html body :is(.etc, #u#u#u#u) .etc-darstellung [data-modus], html body :is(.etc, #u#u#u#u) .etc-ordner-leiste :is(button, a, input, .etc-ordner-um):not(.etc-ordner-um *) { border-radius: 16px !important; }
+html body :is(.etc, #u#u#u#u) :is(.etc-ordner-leiste .etc-ordner-titel, .etc-pr-neu, .etc-tags-alle .etc-chip, .etc-tag-plus) { border-radius: 16px !important; }
+html body :is(.etc, #u#u#u#u) .etc-schalter { border-radius: 11px !important; }
+html body :is(.etc, #u#u#u#u) .etc-schalter::after { border-radius: 8px !important; }
 html body :is(.etc, #u#u#u#u) .etc-ordner-um-zeiger { border-radius: 16px; }
 #etc-neuer, html body :is(.etc, #u#u#u#u) .etc-rg-hinweis { border-radius: 22px !important; }
 #etc-neuer { bottom: calc(var(--leiste) + 10px); }
 html body :is(.etc, #u#u#u#u) .etc-graph-bereich > .ki { top: var(--so); }
 }
 @media (min-width: 801px) { html .etc .etc-such-leer { display: none; } .etc .etc-leiste-ort { display: none; } html body .etc .etc-kopf .etc-sam-welt { display: none; } }
-@media (max-width: 800px) and (prefers-reduced-motion: reduce) { html body :is(.etc, #u#u#u#u) .etc-kopf, html body :is(.etc, #u#u#u#u) .etc-kopf *, html body :is(.etc, #u#u#u#u) .etc-seiten { transition: none !important; } :is(.etc .etc-kopf, #etc-wolke, #u#u#u) > .etc-aw-fach.etc-aw-reihen.etc-aw-reihen.etc-aw-reihen.etc-aw-reihen:not([hidden]) { animation: none !important; } }
-@media (min-width: 801px) and (min-height: 501px) {
+@media (max-width: 800px) and (prefers-reduced-motion: reduce) { html body :is(.etc, #u#u#u#u) .etc-seiten.etc-puls, html body :is(.etc, #u#u#u#u) .etc-seiten.etc-puls::after { animation: none; } html body :is(.etc, #u#u#u#u) .etc-kopf, html body :is(.etc, #u#u#u#u) .etc-kopf *, html body :is(.etc, #u#u#u#u) .etc-seiten { transition: none !important; } :is(.etc .etc-kopf, #etc-wolke, #u#u#u) > .etc-aw-fach.etc-aw-reihen.etc-aw-reihen.etc-aw-reihen.etc-aw-reihen:not([hidden]) { animation: none !important; } }
+@media (min-width: 801px) {
 html.etc-app { --leer: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Cpath fill-rule=%27evenodd%27 d=%27M0 0h20v20H0zM7.2 6.3 6.3 7.2 9.1 10l-2.8 2.8.9.9L10 10.9l2.8 2.8.9-.9L10.9 10l2.8-2.8-.9-.9L10 9.1z%27/%3E%3C/svg%3E"); --lr: 16px; --lu: max(22px, calc(env(safe-area-inset-bottom) + 2px)); --leiste: calc(56px + var(--lu)); --so: env(safe-area-inset-top); }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-liste-bereich, html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-bereich { position: relative; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf { position: absolute; left: var(--lr); right: var(--lr); bottom: max(var(--lu), var(--tast, 0px)); z-index: 15; display: flex; flex-flow: row wrap-reverse !important; align-items: center; align-content: flex-start !important; gap: 0 !important;
 min-height: 56px; padding: 6px 57px 6px 6px !important; border: 0; background: none; pointer-events: none; transition: bottom .45s cubic-bezier(.38,.7,.125,1), left .45s cubic-bezier(.38,.7,.125,1), right .45s cubic-bezier(.38,.7,.125,1); }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf > * { pointer-events: auto; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf.etc-belegt { padding-right: 6px !important; }
-html.etc-app body :is(.etc, #u#u#u#u) .etc-glas { display: block; position: absolute; z-index: -1; left: 0; bottom: 0; width: 100%; height: 56px; border-radius: 28px; pointer-events: auto; background: var(--glas); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
-box-shadow: inset 0 0 0 .5px var(--glasrand), inset 0 1px 0 var(--glaslicht), var(--glastief); transition: width .42s cubic-bezier(.3,.8,.2,1); }
+html.etc-app body :is(.etc, #u#u#u#u) .etc-glas { display: block; position: absolute; z-index: -1; left: 0; bottom: 0; width: 100%; height: 56px; border-radius: 28px; pointer-events: auto; background: var(--glas); -webkit-backdrop-filter: blur(8px) saturate(1.8); backdrop-filter: blur(8px) saturate(1.8);
+box-shadow: var(--glaskante), var(--glastief); transition: width .42s cubic-bezier(.3,.8,.2,1); }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-glas-r { left: auto; right: 0; width: 100px; visibility: hidden; opacity: 0; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-liste-bereich::after, html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-bereich::after { content: ""; position: absolute; z-index: 10; left: 0; right: 0; bottom: 0; height: calc(var(--leiste) + var(--pillen, 0px) + 34px); pointer-events: none; background: linear-gradient(to top, var(--grund) calc(20px + var(--pillen, 0px)), transparent); transition: height .3s; }
 html.etc-app body #etc-wolke .ew-bau :is(.etc-liste-bereich, .etc-tafel-bereich)::after, html.etc-app body #etc-wolke .ew-bau :is(.etc-liste-bereich, .etc-tafel-bereich)::before { display: none; }
@@ -1057,9 +1079,9 @@ html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf .etc-suche-fertig[hidden], html.
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf .etc-welt-knopf { order: -1; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf .etc-welt-knopf .etc-z { inset: 11px; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf .etc-aw-knopf-s { order: 3; transition: width .3s cubic-bezier(.3,.8,.2,1), flex-basis .3s cubic-bezier(.3,.8,.2,1), opacity .2s; overflow: hidden; }
-html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-knopf:not([hidden]) { flex: 0 0 auto !important; width: auto !important; min-width: 0; height: 44px; line-height: 44px; margin: 0 0 0 3px; padding: 0 18px !important; position: relative; animation: none !important; border: 0 !important; border-radius: 0; background: none !important; text-align: left; overflow: visible; }
+html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-knopf:not([hidden]) { flex: 0 1 auto !important; width: auto !important; min-width: 0; max-width: calc(100% - 136px); white-space: nowrap; text-overflow: ellipsis; height: 44px; line-height: 44px; margin: 0 0 0 3px; padding: 0 21px !important; position: relative; animation: none !important; border: 0 !important; border-radius: 0; background: none !important; text-align: left; overflow: hidden; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-knopf::after { display: none; }
-html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf > .etc-such-taste { order: 2; position: relative; flex: 1 1 0; height: 44px; margin: 0 !important; padding: 0 0 0 18px; border: 0; border-radius: 0; background: none !important; color: var(--grau); transition: color .2s; }
+html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf > .etc-such-taste { order: 2; position: relative; flex: 1 1 0; min-width: 44px; height: 44px; margin: 0 !important; padding: 0 0 0 18px; border: 0; border-radius: 0; background: none !important; color: var(--grau); white-space: nowrap; overflow: hidden; transition: color .2s; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-knopf::before, html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-knopf:not([hidden]) ~ .etc-suche-box::before, html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-titel::before, html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf > .etc-such-taste::before, html.etc-app body :is(.etc, #u#u#u#u) .etc-seiten::before, html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf.etc-menu-auf > .etc-aw-knopf-s::before { content: ""; position: absolute; left: 0; top: 12px; width: 1px; height: 20px; transform: scaleX(.5); background: var(--ink); opacity: .2; transition: opacity .2s; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf.etc-menu-auf > .etc-aw-knopf-s::before { left: -4px; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf:has(.etc-aw-knopf-s.etc-aw-offen) > .etc-such-taste { padding-left: 14px; }
@@ -1086,11 +1108,11 @@ html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf .etc-suche-fertig { order: 4; di
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf .etc-welt-knopf:not([hidden]) ~ .etc-suche-box { padding-left: 21px; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-knopf:not([hidden]) ~ .etc-suche-box { padding-left: 18px; position: relative; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf .etc-suche-zahl { font-size: 14px; }
-html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf .etc-fertig-x svg { width: 12px; height: 12px; }
+html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf .etc-fertig-x svg { width: 13px; height: 13px; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf:has(.etc-aw-knopf-s.etc-aw-offen) .etc-welt-knopf, html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf:has(.etc-aw-knopf-s.etc-aw-offen) > .etc-wahl-knopf { display: none !important; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf:has(.etc-aw-knopf-s.etc-aw-offen) > .etc-such-taste::before { opacity: 0; }
-html.etc-app :is(.etc .etc-kopf, #etc-wolke, #u#u#u) > .etc-aw-fach.etc-aw-reihen.etc-aw-reihen.etc-aw-reihen.etc-aw-reihen:not([hidden]) { --awh: 32px; box-sizing: border-box !important; padding: 15px 16px 6px !important; border: 0 !important; border-radius: 28px !important; background: var(--glas) !important; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
-box-shadow: inset 0 0 0 .5px var(--glasrand), inset 0 1px 0 var(--glaslicht), var(--glastief) !important; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; animation: etc-aufstieg .34s cubic-bezier(.2,.9,.2,1) both !important; touch-action: pan-y; }
+html.etc-app :is(.etc .etc-kopf, #etc-wolke, #u#u#u) > .etc-aw-fach.etc-aw-reihen.etc-aw-reihen.etc-aw-reihen.etc-aw-reihen:not([hidden]) { --awh: 32px; box-sizing: border-box !important; padding: 15px 16px 6px !important; border: 0 !important; border-radius: 28px !important; background: var(--glas) !important; -webkit-backdrop-filter: blur(8px) saturate(1.8); backdrop-filter: blur(8px) saturate(1.8);
+box-shadow: var(--glaskante), var(--glastief) !important; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; animation: etc-aufstieg .34s cubic-bezier(.2,.9,.2,1) both !important; touch-action: pan-y; }
 html.etc-app :is(.etc .etc-kopf, #etc-wolke, #u#u#u) > .etc-aw-fach.etc-aw-reihen::-webkit-scrollbar { display: none; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf > .etc-aw-fach.etc-aw-reihen:not([hidden]) { position: relative; order: 12; flex: 0 0 calc(100% + 12px); width: calc(100% + 12px); margin: 0 -6px 14px !important; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf.etc-aw-mit > .etc-aw-fach.etc-aw-reihen:not([hidden]) { margin-bottom: 8px !important; }
@@ -1100,34 +1122,36 @@ html.etc-app :is(.etc .etc-kopf, #etc-wolke, #u#u#u) .etc-aw-reihen .etc-aw-w { 
 html.etc-app :is(.etc .etc-kopf, #etc-wolke, #u#u#u) .etc-aw-reihen .etc-aw-zr > .etc-aw-d { height: 32px !important; text-shadow: none !important; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf .etc-aw-reihen .etc-aw-zr > .etc-aw-d { flex: 0 0 66px !important; justify-content: flex-start !important; text-align: left !important; padding: 0 !important; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf .etc-aw-reihen .etc-aw-w.etc-aw-mehr { flex: 0 0 auto !important; width: auto !important; min-width: 0 !important; padding: 0 9px !important; }
-html.etc-app body :is(.etc .etc-kopf, #etc-wolke.unten) :is(.etc-aw-knopf-s, .ew-awk).etc-aw-offen::after, html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf.etc-menu-auf > .etc-aw-knopf-s::after, html.etc-app body #etc-wolke.unten .ew-loesch::after { content: "" !important; display: block; width: 20px; height: 20px; margin: auto; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Cpath d=%27M5.4 5.4l9.2 9.2M14.6 5.4l-9.2 9.2%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.25%27/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Cpath d=%27M5.4 5.4l9.2 9.2M14.6 5.4l-9.2 9.2%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.25%27/%3E%3C/svg%3E") center / contain no-repeat; }
-html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf.etc-menu-auf > .etc-aw-knopf-s:not(.etc-aw-offen)::after { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Cpath d=%27M10 3.6v12.8M3.6 10h12.8%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.25%27/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Cpath d=%27M10 3.6v12.8M3.6 10h12.8%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.25%27/%3E%3C/svg%3E"); }
-html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf.etc-menu-auf.etc-menu-mehr > .etc-aw-knopf-s:not(.etc-aw-offen)::after { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Cpath d=%27M3.6 10h12.8%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.25%27/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Cpath d=%27M3.6 10h12.8%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.25%27/%3E%3C/svg%3E"); }
+html.etc-app body :is(.etc .etc-kopf, #etc-wolke.unten) :is(.etc-aw-knopf-s, .ew-awk).etc-aw-offen::after, html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf.etc-menu-auf > .etc-aw-knopf-s::after, html.etc-app body #etc-wolke.unten .ew-loesch::after { content: "" !important; display: block; width: 20px; height: 20px; margin: auto; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Cpath d=%27M4.9 4.9l10.2 10.2M15.1 4.9l-10.2 10.2%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.25%27/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Cpath d=%27M4.9 4.9l10.2 10.2M15.1 4.9l-10.2 10.2%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.25%27/%3E%3C/svg%3E") center / contain no-repeat; }
+html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf.etc-menu-auf > .etc-aw-knopf-s:not(.etc-aw-offen)::after { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Cpath d=%27M10 4.25v11.5M4.25 10h11.5%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.25%27/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Cpath d=%27M10 4.25v11.5M4.25 10h11.5%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.25%27/%3E%3C/svg%3E"); }
+html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf.etc-menu-auf.etc-menu-mehr > .etc-aw-knopf-s:not(.etc-aw-offen)::after { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Cpath d=%27M4.25 10h11.5%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.25%27/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Cpath d=%27M4.25 10h11.5%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.25%27/%3E%3C/svg%3E"); }
 html.etc-app body :is(.etc .etc-kopf, #etc-wolke.unten, #u#u#u#u) :is(.etc-aw-knopf-s, .ew-awk, .ew-sammlung, .etc-suche-fertig, .etc-tafel-knoepfe, .etc-recht-zu) svg :is(path, rect, circle) { vector-effect: non-scaling-stroke; stroke-width: 1.25px !important; }
 html.etc-app body :is(.etc .etc-kopf, #etc-wolke.unten, #u#u#u#u) :is(.etc-aw-knopf-s, .ew-awk) svg { width: 21px !important; height: 21px !important; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-knoepfe svg[viewBox="0 0 16 16"] { width: 18px; height: 18px; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-knoepfe svg[viewBox="0 0 14 14"], html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-recht-zu svg { width: 13px; height: 13px; }
-html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-karte-zu svg, html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-recht-zu svg { width: 12px; height: 12px; }
+html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-karte-zu svg, html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-recht-zu svg { width: 13px; height: 13px; }
 html.etc-app :is(.etc .etc-kopf, #etc-wolke, #u#u#u) .etc-aw-reihen .etc-aw-zs { row-gap: 10px; }
 html.etc-app :is(.etc .etc-kopf, #etc-wolke, #u#u#u) .etc-aw-reihen .etc-aw-w.etc-aw-jetzt { background: var(--ink, currentColor) !important; }
-html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf > .etc-aw-funde:not([hidden]) { --awh: 32px; order: 11; flex: 0 0 calc(100% + 12px) !important; margin: 0 -6px 14px !important; padding: 15px 16px !important; gap: 10px 8px; border: 0; border-radius: 28px; max-height: 46vh; overflow-y: auto; background: var(--glas); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: inset 0 0 0 .5px var(--glasrand), inset 0 1px 0 var(--glaslicht), var(--glastief); }
-@keyframes etc-aufstieg { from { translate: 0 14px; scale: .985; } to { translate: 0 0; scale: 1; } }
-html.etc-app :is(.etc .etc-kopf, #etc-wolke, #u#u#u) > .etc-aw-zeile.etc-aw-zeile.etc-aw-zeile:not([hidden]):not(:empty) { display: flex !important; flex-flow: row nowrap !important; align-items: center !important; box-sizing: border-box !important; gap: 6px !important; width: max-content !important; max-width: 100%; min-height: 0 !important; height: 44px !important; padding: 0 6px !important; margin: 0 !important; border: 0 !important; border-radius: 22px !important; clip-path: none !important;
-background: var(--glas) !important; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: inset 0 0 0 .5px var(--glasrand), inset 0 1px 0 var(--glaslicht), var(--glastief) !important; overflow-x: auto !important; overflow-y: hidden !important; scrollbar-width: none; overscroll-behavior-x: contain; touch-action: pan-x; }
+html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf > .etc-aw-funde:not([hidden]) { --awh: 32px; order: 11; flex: 0 0 calc(100% + 12px) !important; margin: 0 -6px 14px !important; padding: 15px 16px !important; gap: 10px 8px; border: 0; border-radius: 28px; max-height: 46vh; overflow-y: auto; background: var(--glas); -webkit-backdrop-filter: blur(8px) saturate(1.8); backdrop-filter: blur(8px) saturate(1.8); box-shadow: var(--glaskante), var(--glastief); }
+@keyframes etc-aufstieg { from { translate: 0 14px; opacity: 0; } to { translate: 0 0; opacity: 1; } }
+html.etc-app .etc.etc-unter :is(.etc-glas, .etc-aw-zeile, .etc-aw-fach, .etc-aw-funde) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html.etc-app :is(.etc .etc-kopf, #etc-wolke, #u#u#u) > .etc-aw-zeile.etc-aw-zeile.etc-aw-zeile:not([hidden]):not(:empty) { display: flex !important; flex-flow: row nowrap !important; align-items: center !important; box-sizing: border-box !important; gap: 8px !important; width: max-content !important; max-width: 100%; min-height: 0 !important; height: 44px !important; padding: 0 6px !important; margin: 0 !important; border: 0 !important; border-radius: 22px !important; clip-path: none !important;
+background: var(--glas) !important; -webkit-backdrop-filter: blur(8px) saturate(1.8); backdrop-filter: blur(8px) saturate(1.8); box-shadow: var(--glaskante), var(--glastief) !important; overflow-x: auto !important; overflow-y: hidden !important; scrollbar-width: none; overscroll-behavior-x: contain; touch-action: pan-x; }
 html.etc-app :is(.etc .etc-kopf, #etc-wolke, #u#u#u) > .etc-aw-zeile::-webkit-scrollbar { display: none; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf > .etc-aw-seite.etc-aw-zeile.etc-aw-zeile.etc-aw-zeile.etc-aw-zeile:not([hidden]):not(:empty) { position: relative; order: 10; flex: 0 0 auto !important; max-width: calc(100% + 63px); margin: 0 0 14px -6px !important; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf.etc-belegt > .etc-aw-seite.etc-aw-zeile.etc-aw-zeile.etc-aw-zeile.etc-aw-zeile:not([hidden]):not(:empty) { max-width: calc(100% + 12px); }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf::after { content: ""; order: 9; flex: 0 0 100%; height: 0; }
 html.etc-app :is(.etc .etc-kopf, #etc-wolke, #u#u#u) > .etc-aw-zeile .etc-aw-chip.etc-aw-chip { flex: 0 0 auto; height: 32px !important; padding: 0 12px !important; border-radius: 16px !important; font-size: 14px !important; white-space: nowrap; }
-html.etc-app :is(.etc .etc-kopf, #etc-wolke, #u#u#u) > .etc-aw-zeile .etc-aw-allet { flex: 0 0 auto; height: 32px !important; line-height: 32px !important; margin: 0 8px 0 4px !important; white-space: nowrap; }
+html.etc-app :is(.etc .etc-kopf, #etc-wolke, #u#u#u) > .etc-aw-zeile .etc-aw-allet { flex: 0 0 auto; height: 32px !important; line-height: 32px !important; margin: 0 8px 0 0 !important; white-space: nowrap; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf.etc-klein > .etc-glas:not(.etc-glas-r) { width: var(--kw, 120px); }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf.etc-klein > .etc-glas-r { visibility: visible; opacity: 1; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf.etc-klein > .etc-aw-knopf-s { flex-basis: 0; width: 0; opacity: 0; pointer-events: none; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf.etc-klein { padding-right: 50px !important; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf.etc-klein > .etc-such-taste::before, html.etc-app body :is(.etc, #u#u#u#u) .etc-seiten.etc-klein::before { opacity: 0; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf.etc-klein > .etc-such-taste { color: transparent; pointer-events: none; }
+html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf > .etc-such-taste.etc-knapp { color: transparent; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf > .etc-such-taste::after { content: ""; position: absolute; right: 0; top: 0; width: 44px; height: 44px; background: var(--ink); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Ccircle cx=%278.5%27 cy=%278.5%27 r=%276%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.25%27/%3E%3Cpath d=%27M13 13l5 5%27 stroke=%27%23000%27 stroke-width=%271.25%27 stroke-linecap=%27round%27/%3E%3C/svg%3E") center / 20px no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Ccircle cx=%278.5%27 cy=%278.5%27 r=%276%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.25%27/%3E%3Cpath d=%27M13 13l5 5%27 stroke=%27%23000%27 stroke-width=%271.25%27 stroke-linecap=%27round%27/%3E%3C/svg%3E") center / 20px no-repeat; opacity: 0; transition: opacity .2s; pointer-events: none; }
-html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf.etc-klein > .etc-such-taste::after { opacity: 1; pointer-events: auto; }
+html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf.etc-klein > .etc-such-taste::after, html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf > .etc-such-taste.etc-knapp::after { opacity: 1; pointer-events: auto; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-seiten.etc-seiten.etc-seiten { left: auto; right: calc(var(--lr) + 6px); bottom: calc(var(--lu) + 6px); transform: none; display: block; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 22px !important; background: none; transition: opacity .2s; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-seiten.etc-ruht { opacity: 0; pointer-events: none; visibility: hidden; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-seiten::before { left: -4px; }
@@ -1137,9 +1161,12 @@ html.etc-app body :is(.etc, #u#u#u#u) .etc-seiten .etc-punkt::before { display: 
 html.etc-app body :is(.etc, #u#u#u#u) .etc-seiten .etc-punkt::after { left: 12px; top: 12px; width: 20px; height: 20px; border: 0; border-radius: 0; background: var(--ink); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.25%27%3E%3Crect x=%272%27 y=%276%27 width=%2712%27 height=%2712%27/%3E%3Cpath d=%27M6 3h11v11%27/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%271.25%27%3E%3Crect x=%272%27 y=%276%27 width=%2712%27 height=%2712%27/%3E%3Cpath d=%27M6 3h11v11%27/%3E%3C/svg%3E") center / contain no-repeat; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-seiten .etc-punkt:first-child { background: var(--ueber); }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-seiten .etc-seiten-zahl { position: absolute; left: 32px; top: 6px; padding: 0; font-size: 9.5px; line-height: 1; pointer-events: none; }
-html.etc-app body :is(.etc, #u#u#u#u) .etc-seiten.etc-puls { animation: etc-stapel-puls 1.1s ease-in-out; }
-@keyframes etc-stapel-puls { 0%, 100% { scale: 1; box-shadow: 0 0 0 0 transparent; } 25%, 55% { scale: 1.16; } 60% { box-shadow: 0 0 0 9px color-mix(in srgb, var(--ink) 0%, transparent); } 1% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ink) 26%, transparent); } }
-html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-titel { order: 1; flex: 1 1 0; height: 44px; line-height: 44px; margin: 0 0 0 3px; padding-left: 18px; position: relative; text-transform: lowercase; }
+html.etc-app body :is(.etc, #u#u#u#u) .etc-seiten.etc-puls { animation: etc-stapel-puls .5s ease-out; }
+html.etc-app body :is(.etc, #u#u#u#u) .etc-seiten::after { content: ""; position: absolute; left: 14px; top: 18px; width: 12px; height: 12px; background: var(--ink); opacity: 0; pointer-events: none; }
+html.etc-app body :is(.etc, #u#u#u#u) .etc-seiten.etc-puls::after { animation: etc-blatt-voll 1.2s ease-in; }
+@keyframes etc-blatt-voll { 0%, 55% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes etc-stapel-puls { 0%, 100% { scale: 1; } 40% { scale: 1.05; } }
+html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-titel { order: 1; flex: 1 1 0; height: 44px; line-height: 44px; margin: 0 0 0 3px; padding-left: 21px; position: relative; text-transform: lowercase; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-titel .etc-uhr { display: none; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-knoepfe { order: 2; gap: 0 !important; transition: opacity .2s; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-knoepfe > button:not([hidden]):not(.etc-vergleich-knopf) { width: var(--kn); height: 44px; margin: 0; padding: 0; justify-content: center; }
@@ -1148,7 +1175,7 @@ html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-recht-titel { line-he
 html.etc-app body :is(.etc, #u#u#u#u) .etc-recht-an .etc-tafel-kopf .etc-recht-zu { width: 44px; height: 44px; margin-right: 0; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-kopf.etc-klein > .etc-tafel-knoepfe { opacity: 0; visibility: hidden; pointer-events: none; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-kopf.etc-klein > .etc-glas-r { width: 56px; }
-html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-kopf.etc-klein > .etc-tafel-titel { pointer-events: none; }
+html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-kopf.etc-klein > .etc-tafel-titel { flex: 0 0 auto; width: calc(var(--kw, 160px) - 53px); margin-right: auto; }
 html.etc-app body :is(.etc, #u#u#u#u).etc-zeige-sammlung:not(.etc-zwei-gleit) .etc-seiten { opacity: 0; visibility: hidden; pointer-events: none; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-kopf { padding-right: 6px !important; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-knoepfe > .etc-sam-leer:not([hidden]) { position: relative; margin-right: calc((44px - var(--kn)) / 2); }
@@ -1172,15 +1199,16 @@ html.etc-app body :is(.etc, #u#u) .etc-rg-karte.etc-rg-blatt.etc-rg-schwebt { le
 html.etc-app body :is(.etc, #u#u) .etc-rg-karte.etc-rg-blatt.etc-rg-obenan { top: calc(var(--so) + 10px); bottom: auto !important; }
 html.etc-app body :is(.etc, #u#u) .etc-rg-licht.etc-rg-rund { border-radius: 28px; }
 html.etc-app body :is(.etc, #u#u) .etc-rg-hinweis.etc-rg-seite { bottom: calc(var(--leiste) + 10px); }
-html.etc-app body :is(.etc, #u#u#u#u) .etc-mablage-neu, html.etc-app body :is(.etc, #u#u#u#u) .etc-pr-pille, html.etc-app body :is(.etc, #u#u#u#u) .etc-darstellung [data-modus], html.etc-app body :is(.etc, #u#u#u#u) .etc-ordner-leiste :is(button, a, input, .etc-ordner-um):not(.etc-ordner-um *) { border-radius: 16px; }
+html.etc-app body :is(.etc, #u#u#u#u) .etc-mablage-neu, html.etc-app body :is(.etc, #u#u#u#u) .etc-pr-pille, html.etc-app body :is(.etc, #u#u#u#u) .etc-darstellung [data-modus], html.etc-app body :is(.etc, #u#u#u#u) .etc-ordner-leiste :is(button, a, input, .etc-ordner-um):not(.etc-ordner-um *) { border-radius: 16px !important; }
+html.etc-app body :is(.etc, #u#u#u#u) :is(.etc-ordner-leiste .etc-ordner-titel, .etc-pr-neu, .etc-tags-alle .etc-chip, .etc-tag-plus) { border-radius: 16px !important; }
+html.etc-app body :is(.etc, #u#u#u#u) .etc-schalter { border-radius: 11px !important; }
+html.etc-app body :is(.etc, #u#u#u#u) .etc-schalter::after { border-radius: 8px !important; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-ordner-um-zeiger { border-radius: 16px; }
 html.etc-app #etc-neuer, html.etc-app body :is(.etc, #u#u#u#u) .etc-rg-hinweis { border-radius: 22px !important; }
 html.etc-app #etc-neuer { bottom: calc(var(--leiste) + 10px); }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-graph-bereich > .ki { top: var(--so); }
 }
-.etc .etc-stilwahl { display: none; }
-@media (min-width: 801px) and (min-height: 501px) {
-.etc .etc-darstellung .etc-stilwahl { display: block; margin-top: .5em; }
+@media (min-width: 801px) {
 html.etc-app { --lr: 24px; --lu: 16px; --leiste: 72px; --so: 0px; --blatt: 16px; }
 html.etc-app.js #etc:not(.etc-js) { background: var(--grund); }
 html.etc-app .etc .etc-links { border-right: 0; }
@@ -1189,10 +1217,15 @@ html.etc-app body :is(.etc, #u#u#u#u) .etc-links .etc-kopf { left: max(24px, cal
 html.etc-app body :is(.etc .etc-kopf, #etc-wolke, #u#u#u#u#u) > .etc-aw-zeile.etc-aw-zeile.etc-aw-zeile.etc-aw-zeile.etc-aw-zeile.etc-aw-zeile:not([hidden]):not(:empty) { flex-wrap: wrap !important; height: auto !important; min-height: 44px !important; padding: 6px !important; }
 html.etc-app body :is(.etc, #u#u#u#u#u) .etc-links .etc-kopf > .etc-aw-seite.etc-aw-zeile.etc-aw-zeile.etc-aw-zeile.etc-aw-zeile:not([hidden]):not(:empty) { max-width: calc(100% + 12px); }
 html.etc-app body :is(.etc, #u#u#u#u#u) .etc-links .etc-kopf > .etc-aw-fach.etc-aw-reihen:not([hidden]) { flex: 0 0 calc(100% + 12px) !important; width: calc(100% + 12px) !important; max-width: none !important; }
-html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-knopf:not([hidden]) { cursor: pointer; border-radius: 22px; }
+html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-knopf:not([hidden]) { cursor: pointer; }
 html.etc-app { --kn: 44px; --fb: clamp(56px, calc((50vw - 148px) / 4 - 10px), 94px); --fr: clamp(4px, calc(2vw - 14px), 14px); }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-liste .etc-wahl-reihe.etc-wahl-r1 .etc-wahl-ws .etc-wahl-punkt:not([hidden]) { flex: 0 0 auto !important; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf :is(.etc-welt-knopf, .etc-aw-knopf-s, .etc-suche-fertig):hover { background: var(--ueber) !important; }
+@media (min-width: 1000px) {
+html.etc-app body :is(.etc, #u#u#u#u#u) .etc-kopf:not(.etc-menu-auf):not(:has(.etc-suche-box:not([hidden]))) .etc-welt-knopf:not([hidden]) { flex: 0 0 auto; width: auto; padding: 0 15px 0 41px; justify-content: flex-start; font: inherit; }
+html.etc-app body :is(.etc, #u#u#u#u#u) .etc-kopf:not(.etc-menu-auf):not(:has(.etc-suche-box:not([hidden]))) .etc-welt-wort { display: inline; font-size: 14px; line-height: 44px; white-space: nowrap; }
+html.etc-app body :is(.etc, #u#u#u#u#u) .etc-kopf .etc-welt-knopf .etc-z { right: auto; width: 22px; }
+}
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-knopf:hover { opacity: .55; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf > .etc-such-taste:hover { color: var(--ink); }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf .etc-such-leer { display: block; }
@@ -1202,6 +1235,7 @@ html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf:has(.etc-suche-box:not([hidden])
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf .etc-fertig-text { display: none; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf .etc-fertig-x { display: flex; margin: auto; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-bereich { position: relative; z-index: 20; margin: var(--blatt) var(--blatt) var(--blatt) 0; padding: 0; border-radius: 28px; overflow: hidden; --rand: 22px; background: var(--grund); box-shadow: 0 0 0 .5px var(--glasrand), 0 14px 44px rgba(0,0,0,.13), 0 2px 8px rgba(0,0,0,.05); }
+html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-bereich.etc-fort { opacity: 0 !important; }
 html.etc-app.nacht body :is(.etc, #u#u#u#u) .etc-tafel-bereich { box-shadow: 0 0 0 .5px var(--glasrand), 0 14px 44px rgba(0,0,0,.6); }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-bereich::before, html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-bereich::after { display: none; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-kopf { position: relative; left: auto; right: auto; bottom: auto; order: 9; flex: 0 0 56px; height: 56px; padding: 0 6px 0 0 !important; margin: 0 !important; align-items: center !important; align-content: center; flex-wrap: nowrap !important; box-shadow: inset 0 1px 0 var(--haar); transition: none; }
@@ -1214,18 +1248,48 @@ html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-recht-titel { padding
 html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-titel::before { display: none; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-tafel-knoepfe > button:not([hidden]):hover, html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel-kopf .etc-recht-zu:hover { background: var(--ueber); border-radius: 22px; color: var(--ink); }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-tafel { padding-top: 6px; padding-bottom: 28px; }
-html.etc-app body :is(.etc, #u#u#u#u) .etc-karte:last-child { border-bottom-color: transparent; }
+html.etc-app body :is(.etc, #u#u#u#u) .etc-karte.etc-karte:last-child { border-bottom-color: transparent !important; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-recht-ueber, html.etc-app body :is(.etc, #u#u#u#u) .etc-vergleich { padding-bottom: 28px; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-thema > ol > li { border-bottom-color: var(--haar); }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-ihalt .etc-auf-tafel > details > summary { clip-path: inset(2px 8px round 16px); }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-liste-bereich > .etc-karte-bereich { position: absolute; left: 0; top: 0; bottom: 0; width: 100vw; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-karte-bereich .etc-graph-info, html.etc-app body :is(.etc, #u#u#u#u) .etc-graph-bereich .etc-graph-info { left: var(--rand); right: calc(50vw + var(--rand)); }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-graph-bereich:not(.etc-karte-bereich) .etc-graph-info { right: var(--rand); }
+html.etc-app body :is(.etc, #u#u#u#u) .etc-rg-hinweis { bottom: calc(var(--leiste) + 16px); }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf button:focus-visible { border-radius: 22px; outline-offset: -2px; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-raster-nr { top: 9px; left: 9px; padding: 1px 8px; border-radius: 11px; }
 html.etc-app body :is(.etc, #u#u#u#u) :is(.etc-raster-bild img, .etc-raster-bild.etc-laedt::before) { border-radius: 14px; }
 html.etc-app body :is(.etc, #u#u#u#u) :is(.etc-karte, .etc-recht-an) .etc-recht-schalter { border-radius: 17px; }
 }
+@media (min-width: 801px) and (max-height: 500px) { html.etc-app { --lu: 8px; --leiste: 64px; --blatt: 8px; } }
+html body :is(.etc, #u#u#u#u) :is(.etc-thema > ol > li, .etc-karte, .etc-hinweis-karte, .etc-ordner-zk .etc-ordner-z, .etc-ordner-teil > ol, .etc-pr-teil, .etc-pr-z, .etc-pr-zeile, .etc-recht-schalter, .ki .ki-ix, .ki .ki-ix a) { border-color: var(--haar); }
+.etc .etc-rg-karte { border-radius: 28px; padding: 20px 24px; } .etc .etc-rg-licht { border-radius: 16px; }
+html body :is(.etc, #u#u#u#u) .etc-graph-info { width: max-content; max-width: calc(100% - 2 * var(--rand)); box-sizing: border-box; right: auto !important; padding: 6px 12px; border-radius: 16px; background: var(--grund); text-shadow: none; }
+@media (min-width: 801px) { html body :is(.etc, #u#u#u#u) .etc-karte-bereich .etc-graph-info { max-width: calc(50vw - 2 * var(--rand)); } }
+html body :is(.etc, #u#u#u#u) .etc-leer-frage { margin-right: 12px; }
+html body :is(.etc, #u#u#u#u) .etc-leer-frage .etc-leeren { min-height: 44px; }
+html.etc-warten .etc .etc-profil-knopf::after { top: 10px; right: 10px; }
+html body :is(.etc, #u#u#u) :is(.etc-blatt, .etc-inline) :is(input[type=text], input[type=url], input[type=password], select, textarea) { background: none; border-radius: 16px; padding: 8px 14px; }
+html body :is(.etc, #u#u#u) :is(.etc-blatt, .etc-inline, .etc-tags-alle) .etc-chip { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 16px; box-sizing: border-box; }
+html body :is(.etc, #u#u#u) :is(.etc-blatt, .etc-inline, .etc-tags-alle) .etc-chip.etc-an { background: var(--ink); color: var(--grund); }
+html body :is(.etc, #u#u#u) .etc-chips-reihe > div { gap: 8px; }
+html body :is(.etc, #u#u#u) .etc-karte :is(.etc-bild-neu, .etc-bild-vorschau .etc-datei) { border-radius: 14px; background: none; }
+html body :is(.etc, #u#u#u) .etc-karte.etc-bearbeiten .etc-text[contenteditable=true] { border-radius: 16px; }
+@media (max-width: 800px) {
+html body :is(.etc, #u#u#u#u) :is(.etc-raster-bild img, .etc-raster-bild.etc-laedt::before) { border-radius: 14px; }
+:is(.etc .etc-kopf, #etc-wolke, #u#u#u) > .etc-aw-zeile .etc-aw-allet { position: sticky; right: -6px; padding: 0 14px 0 10px; margin: 0 -6px 0 0 !important; background: var(--grund); }
+html body :is(.etc, #u#u#u#u) :is(.etc-neu-start, .etc-darstellung [data-modus], .etc-mablage-knopf, .etc-pr-pille) { position: relative; }
+html body :is(.etc, #u#u#u#u) :is(.etc-neu-start, .etc-darstellung [data-modus], .etc-mablage-knopf, .etc-pr-pille)::before { content: ""; position: absolute; inset: -12px -4px; }
+}
+@media (min-width:801px){html body .etc .etc-karte .etc-bilder.etc-mehrere figure.etc-laedt[style*='--v']:not(.etc-gross):not(:has(img[src*='grundrisse'],img[data-src*='grundrisse'])){flex:0 0 auto;width:min(50% - 6px,30vh*var(--v))}}
+.etc{-webkit-tap-highlight-color:transparent}
+@keyframes etc-mablage-ziel-app{0%{background:color-mix(in srgb,var(--ink) 16%,transparent)}100%{background:transparent}}
+html.etc-app body .etc .etc-ordner-f.etc-mablage-ziel .etc-ordner-zk{animation-name:etc-mablage-ziel-app;border-radius:14px}
+.etc-sag { position: fixed; z-index: 2147483000; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom)); transform: translate(-50%, 8px); box-sizing: border-box; width: max-content; max-width: min(420px, calc(100vw - 36px)); padding: 12px 18px; border-radius: 22px; background: #fff; color: #000; box-shadow: 0 0 0 1px rgba(0,0,0,.14), 0 8px 30px rgba(0,0,0,.12); font: 300 14px/20px "Commissioner Flare", sans-serif; text-align: left; cursor: pointer; opacity: 0; transition: opacity .25s, transform .25s; }
+.etc-sag.da { opacity: 1; transform: translate(-50%, 0); }
+.nacht .etc-sag { background: #000; color: #fff; box-shadow: 0 0 0 1px rgba(255,255,255,.28); }
+@media (prefers-reduced-motion: reduce) { .etc-sag { transition: none; } }
+@media print { .etc-sag { display: none; } }
 html.etc-app, html.etc-app body { height: 100%; }
 html.etc-app .etc .etc-buehne { position: fixed; left: 0; top: 0; right: 0; bottom: 0; height: auto; }
 .etc .etc-konto-an, .etc .etc-mit { display: none; }
@@ -1313,9 +1377,6 @@ background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 .etc .etc-karte-neu .etc-tags-bearb > .etc-tags-alle:first-child { margin-top: 0; }
 .etc .etc-karte-neu .etc-text:has(> p:only-child:empty)::before { content: attr(data-leer); color: var(--grau); display: block; }
 .etc .etc-karte-neu .etc-text > p:only-child:empty { margin: 0; }
-.etc .etc-ablage-liste p { display: flex; gap: 10px; margin: 6px 0 0; color: var(--ink); }
-.etc .etc-ablage-liste p span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.etc .etc-ablage-liste button { text-decoration: none; color: var(--grau); }
 @keyframes etc-wechsel { 0% { opacity: 1; filter: none; } 18% { opacity: .35; filter: brightness(1.6); } 100% { opacity: 1; filter: none; } }
 html.etc-wechsel #etc .etc-ihalt, html.etc-wechsel #etc .etc-tafel { animation: etc-wechsel .9s ease-out; }
 @media (prefers-reduced-motion: reduce) { html.etc-wechsel #etc .etc-ihalt, html.etc-wechsel #etc .etc-tafel { animation: none; } }
@@ -1472,7 +1533,7 @@ html.etc-angemeldet.etc-eigen .etc .etc-karte:not(.etc-karte-bild) .etc-mit:has(
 html.etc-angemeldet.etc-eigen .etc .etc-karte .etc-mit > :not([data-mit=aus]) { display: none !important; }
 .etc .etc-konto .etc-pr-tat button, .etc .etc-pr-zeile button, .etc .etc-mit button { position: relative; }
 .etc .etc-konto .etc-pr-tat button::before, .etc .etc-pr-zeile button::before, .etc .etc-mit button::before { content: ""; position: absolute; inset: -8px -7px; }
-.etc .etc-konto .etc-pr-tat button:last-child::before { inset: -8px -18px -8px -12px; }
+.etc .etc-konto .etc-pr-tat button:last-child::before { inset: -12px -18px; }
 }
 .etc .etc-pr-alt[hidden] { display: none !important; }
 html.etc-darf .etc .etc-pr-alt { margin-top: 20px; }
@@ -1482,6 +1543,28 @@ html.etc-darf .etc .etc-pr-alt { margin-top: 20px; }
 .etc .etc-konto .etc-alt-liste .etc-ti { white-space: normal; overflow-wrap: anywhere; } .etc .etc-konto .etc-alt-liste .etc-alt-folge .etc-ti { padding-left: 1.4em; }
 .etc .etc-konto .etc-alt-liste .etc-pr-tat { color: var(--grau); } .etc .etc-konto .etc-alt-ende button { text-decoration: underline; }
 @media (hover: hover) { .etc .etc-konto .etc-alt-liste .etc-pr-zeig:hover .etc-ti { color: var(--grau); } .etc .etc-konto .etc-alt-liste .etc-pr-tat button:hover, .etc .etc-konto .etc-alt-ende button:hover { color: var(--ink); } }
+html body :is(.etc, #u#u#u#u) .etc-ablegen-hinweis { position: absolute; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center; padding: 0 22%; text-align: center; background: var(--grund); opacity: .94; border-radius: inherit; box-shadow: inset 0 0 0 1.5px var(--ink); pointer-events: none; }
+.etc .etc-karte-neu .etc-entwurf-satz { margin: 0 0 14px; }
+.etc .etc-blatt .etc-anm-tat { margin: 0; }
+.etc .etc-blatt .etc-anm-tat button, .etc .etc-blatt .etc-anm-tat a { color: var(--ink); text-decoration: underline; }
+.etc .etc-blatt .etc-anm-tat button.etc-grau { color: var(--grau); }
+.etc .etc-blatt .etc-anm-code { font-size: 28px; line-height: 1.3; letter-spacing: .08em; margin: 8px 0 14px; user-select: all; -webkit-user-select: all; }
+.etc .etc-durch { margin-top: 20px; }
+.etc .etc-durch[hidden], .etc .etc-durch [hidden] { display: none; }
+.etc .etc-durch-z { display: grid; grid-template-columns: var(--spalte) minmax(0, 1fr); gap: 0 16px; align-items: baseline; }
+.etc .etc-durch > .etc-durch-z > button { justify-self: start; text-decoration: underline; }
+.etc .etc-inline .etc-durch p { margin: 0; max-width: var(--satz); text-wrap: pretty; }
+.etc .etc-inline .etc-durch .etc-durch-text p + p { margin-top: .6em; }
+.etc .etc-durch-liste > .etc-durch-z { border-top: 1px solid var(--haar); padding: 9px 0 10px; }
+.etc .etc-durch-liste > .etc-durch-z:first-child { margin-top: 14px; }
+.etc .etc-durch-liste > .etc-durch-z:last-child { border-bottom: 1px solid var(--haar); }
+.etc .etc-inline .etc-durch .etc-durch-tat { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 6px; }
+.etc .etc-inline .etc-durch .etc-durch-tat button { text-decoration: underline; }
+.etc .etc-durch-kurz > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 18px; }
+.etc .etc-inline .etc-durch .etc-durch-kurz .etc-durch-tat { margin-top: 0; }
+.etc .etc-durch-z > div { overflow-wrap: anywhere; }
+.etc .etc-konto .etc-pr-pille.etc-pr-punkt { border-style: dashed; }
+.etc .etc-pr-eigen .etc-meins-zeile[hidden] { display: none !important; }
 .etc.etc-einzel { display: block; max-width: 760px; margin: 0 auto; padding: 18px var(--rand, 16px) 60px; height: auto; overflow: visible; }
 .etc-einzel-kopf { display: flex; gap: 16px; align-items: baseline; padding: 6px 0 28px; }
 .etc-einzel-kopf a { color: inherit; text-decoration: none; font-weight: 500; }

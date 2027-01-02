@@ -1,4 +1,4 @@
-var LAGER = 'etc-app-1', BILDER = 'etc-bilder-1', GRUND = ["./", "fonts/commissioner-latin-full-normal.woff2", "fonts/jspdf.umd.min.js", "texte-c92ffc3a80.json", "projekte-apple-touch-icon.png?v=a8a44f15", "projekte-favicon-192.png?v=a8a44f15"], TEXTE = "texte-c92ffc3a80.json";
+var LAGER = 'etc-app-1', BILDER = 'etc-bilder-1', GRUND = ["./", "fonts/commissioner-latin-full-normal.woff2", "fonts/jspdf.umd.min.js", "texte-ecf395c147.json", "projekte-apple-touch-icon.png?v=a8a44f15", "projekte-favicon-192.png?v=a8a44f15"], TEXTE = "texte-ecf395c147.json";
 var BILDER_MAX = 800, WARTEN = 4000, ALT = 14 * 864e5;
 var WURZEL = new URL('./', self.location).href;
 self.addEventListener('install', function (e) {
@@ -86,8 +86,8 @@ return Promise.race(wege);
 }
 function ohneNetz() {
 return new Response('<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>et cetera</title>'
-+ '<style>body{margin:0;padding:18px 16px;font:14px/1.4 -apple-system,Helvetica,Arial,sans-serif;background:#fff;color:#000}a{color:inherit}'
-+ '@media(prefers-color-scheme:dark){body{background:#000;color:#fff}}</style></head><body><p>Ohne Netz ist diese Seite nicht gespeichert.</p>'
++ '<style>@font-face{font-family:"Commissioner Flare";font-weight:100 900;src:url("' + WURZEL + 'fonts/commissioner-latin-full-normal.woff2") format("woff2-variations")}body{margin:0;padding:18px;font:14px/1.4 "Commissioner Flare",sans-serif;background:#fff;color:#000}a{color:inherit}'
++ '@media(prefers-color-scheme:dark){body{background:#000;color:#fff}}</style></head><body><p>Du bist gerade ohne Internet, und diese Seite ist nicht auf dem Gerät gespeichert. Mit Verbindung bitte neu laden.</p>'
 + '<p><a href="' + WURZEL + '">zum fundus</a></p></body></html>', { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 }
 self.addEventListener('fetch', function (e) {

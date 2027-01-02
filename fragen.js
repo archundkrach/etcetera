@@ -116,7 +116,8 @@ var n = l.indexOf(m) + (e.key === 'ArrowDown' ? 1 : -1); if (n >= l.length) n = 
 }
 var AD = null; function adressen() { if (!AD) { AD = {}; eintraege().forEach(function (e) { AD[e.adresse] = e; }); } return AD; }
 function neuerFaden() { if (!faden) { faden = el('div', 'ki'); faden.L = []; } oben(); return faden; }
-function angebotWeg() { var b = faden && faden.querySelector('.ki-los'); if (b) b.remove(); if (faden && !faden.firstChild) { if (griff) griff.remove(); faden.remove(); faden = null; H.classList.remove('ki-an', 'ki-frage', 'ki-flaeche'); S.menge(undefined); } }
+function erstHinweis() { try { if (localStorage.getItem('etc-frag-hinweis')) return ''; } catch (e) {} return el('p', 'ki-hinweis', 'Hier antwortet kein Mensch. Die Antworten schreibt das Sprachmodell Claude automatisch aus den Einträgen im Fundus. Sie können Fehler enthalten.'); }
+function angebotWeg() { var b = faden && faden.querySelector('.ki-los'), eh = faden && faden.querySelector('.ki-hinweis'); if (eh) eh.remove(); if (b) b.remove(); if (faden && !faden.firstChild) { if (griff) griff.remove(); faden.remove(); faden = null; H.classList.remove('ki-an', 'ki-frage', 'ki-flaeche'); S.menge(undefined); } }
 function zu() { return !S.offen(); }
 function weg() { if (lauf) { lauf.abort(); lauf = null; } if (!faden) return; if (griff) griff.remove(); faden.remove(); faden = null; letzte = null; H.classList.remove('ki-an', 'ki-frage', 'ki-flaeche', 'ki-ruht'); S.menge(undefined); }
 function filtere() {
@@ -129,16 +130,16 @@ function angebot() {
 var s = feld.value.trim(), b0 = faden && faden.L[faden.L.length - 1]; if (b0 && s === b0.f && b0.aus === wahl()) { angebotWeg(); H.classList.remove('ki-ruht'); H.classList.add('ki-an', 'ki-frage'); filtere(); return; }
 if (!fragt(s)) { angebotWeg(); if (faden) { H.classList.toggle('ki-ruht', !!s); H.classList.toggle('ki-an', !s); H.classList.toggle('ki-frage', !s); if (s) S.menge(undefined); else filtere(); } return; }
 neuerFaden(); H.classList.remove('ki-ruht'); H.classList.add('ki-frage'); if (faden.L.length) H.classList.add('ki-an');
-if (!faden.querySelector('.ki-los')) { var b = el('button', 'ki-los', 'antworten'); b.type = 'button'; b.append(el('small', '', 'enter')); b.onclick = function (ev) { ev.stopPropagation(); frage(); }; faden.insertBefore(b, faden.firstChild); }
+if (!faden.querySelector('.ki-los')) { var b = el('button', 'ki-los', 'antworten'); b.type = 'button'; b.append(el('small', '', 'enter')); b.onclick = function (ev) { ev.stopPropagation(); frage(); }; var eh = erstHinweis(); faden.insertBefore(b, faden.firstChild); if (eh) b.after(eh); }
 if (!faden.L.length) filtere(); else b0.k.parentNode && zeigeLetzte(faden.querySelector('.ki-los'));
 }
 function nix() { return an && (!faden || H.classList.contains('ki-ruht')) && feld.value.trim().length > 2 && document.querySelector('.etc-ihalt > .etc-nichts'); }
-function nixAngebot() { var i = document.querySelector('.etc-ihalt'), n = nix(), v = !n && an && !faden && !flaeche() && feld.value.trim().length > 2 && S.verbessert(), da = document.querySelector('.ki-nix'); if (!n && !v) { if (da) da.remove(); return; } if (da) return; var k = el('div', 'ki ki-nix'), b = el('button', 'ki-los', 'antworten'); b.type = 'button'; if (n) b.append(el('small', '', 'enter')); b.onclick = function (ev) { ev.stopPropagation(); k.remove(); frage(); }; k.append(b); if (n) n.after(k); else i.insertBefore(k, i.firstChild); }
+function nixAngebot() { var i = document.querySelector('.etc-ihalt'), n = nix(), v = !n && an && !faden && !flaeche() && feld.value.trim().length > 2 && S.verbessert(), da = document.querySelector('.ki-nix'); if (!n && !v) { if (da) da.remove(); return; } if (da) return; var k = el('div', 'ki ki-nix'), b = el('button', 'ki-los', 'antworten'); b.type = 'button'; if (n) b.append(el('small', '', 'enter')); b.onclick = function (ev) { ev.stopPropagation(); k.remove(); frage(); }; k.append(b, erstHinweis()); if (n) n.after(k); else i.insertBefore(k, i.firstChild); }
 function zeigeLetzte(x) { if (flaeche()) return; var o = S.ort(), r = x.getBoundingClientRect(), q = o.getBoundingClientRect(); if (r.bottom > q.bottom - 20 || r.top < q.top) o.scrollTop += r.top - q.top - 12; }
 async function schick(b, signal) {
-var los = function (c) { var k = { 'Content-Type': 'application/json' }; if (c) k['X-Schalter'] = c; return fetch(C.dienst, { method: 'POST', headers: k, body: JSON.stringify(b), signal: signal }); };
+var los = function (c) { var k = { 'Content-Type': 'application/json' }; if (c) k[/^Bearer /.test(c) ? 'Authorization' : 'X-Schalter'] = c; return fetch(C.dienst, { method: 'POST', headers: k, body: JSON.stringify(b), signal: signal }); };
 var c = C.code ? await C.code() : '', r = await los(c); if (r.status !== 401 && (r.status !== 429 || c) || !C.eigen) return r;
-c = await C.code(12000, r.status === 401 && !!c); if (!c) throw Object.assign(new Error('dienst'), { text: 'Deine Anmeldung ließ sich bei GitHub gerade nicht prüfen, und fragen können nur Mitglieder. Bitte noch einmal fragen oder neu anmelden.' });
+c = await C.code(12000, r.status === 401 && !!c); if (!c) throw Object.assign(new Error('dienst'), { text: 'Deine Anmeldung ließ sich gerade nicht prüfen. Bitte frag noch einmal; hilft das nicht, melde dich ab und wieder an.' });
 return los(c);
 }
 async function rufe(b, signal, melde) {
@@ -150,16 +151,16 @@ for (;;) { var x = await l.read(); if (x.done) break; rest += dec.decode(x.value
 function block(f) {
 neuerFaden(); angebotWeg(); neuerFaden(); H.classList.remove('ki-ruht'); H.classList.add('ki-an', 'ki-frage');
 var b = { f: f, k: el('section', 'ki-b'), a: el('div', 'ki-a ki-warte', sucht()), h: el('div', 'ki-h'), treffer: null, aus: wahl(), sucht: sucht() };
-b.a.setAttribute('aria-live', 'polite'); b.k.append(el('p', 'ki-q', f), b.a, b.h);
+b.a.setAttribute('aria-live', 'polite'); b.k.append(el('p', 'ki-q', f), el('p', 'ki-von', 'automatisch geschrieben vom Sprachmodell Claude'), b.a, b.h); try { localStorage.setItem('etc-frag-hinweis', '1'); } catch (e) {}
 faden.L.forEach(function (x) { x.k.remove(); }); faden.L = [b]; faden.append(b.k); filtere(); if (!flaeche()) S.ort().scrollTop = 0; zeigeLetzte(b.k); return b;
 }
 function geoeffnet(b, e) {
 if (!b || !e || !b.themen || !b.themen.length || !C.dienst || C.eigen && C.eigen()) return; b.auf = b.auf || {}; if (b.auf[e.id]) return; b.auf[e.id] = 1;
-try { fetch(C.dienst, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ schritt: 'klick', themen: b.themen, adresse: e.adresse }) }).catch(function () {}); } catch (x) {}
+Promise.resolve(C.code ? C.code() : '').then(function (c) { if (!/^Bearer /.test(c)) return; return fetch(C.dienst, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', Authorization: c }, body: JSON.stringify({ schritt: 'klick', themen: b.themen, adresse: e.adresse }) }); }).catch(function () {});
 }
 var ZULETZT = 'etc-angesehen', ZUG = ['typ', 'umgang', 'material', 'thema', 'land'];
 function angesehen() { try { var l = JSON.parse(localStorage.getItem(ZULETZT) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
-function merkAnsehen() { var a = decodeURIComponent(location.hash.slice(1)), l; if (!adressen()[a]) return; l = angesehen().filter(function (x) { return x !== a; }); l.push(a); try { localStorage.setItem(ZULETZT, JSON.stringify(l.slice(-60))); } catch (e) {} }
+function merkAnsehen() { if (!H.classList.contains('etc-angemeldet')) return; var a = decodeURIComponent(location.hash.slice(1)), l; if (!adressen()[a]) return; l = angesehen().filter(function (x) { return x !== a; }); l.push(a); try { localStorage.setItem(ZULETZT, JSON.stringify(l.slice(-60))); } catch (e) {} }
 function ohneVorlieben() { try { return localStorage.getItem('etc-vorlieben') === 'aus'; } catch (e) { return false; } }
 function interesse() {
 if (ohneVorlieben()) return undefined; var D = adressen(), je = {}, l = []; eintraege().forEach(function (e) { je[e.id] = e.adresse; });
@@ -307,7 +308,7 @@ var N = m.n.map(function (i) { return D[i]; }); if (N.some(function (e) { return
 if (lauf) { lauf.abort(); lauf = null; } var b = block(f); b.offen = m.offen; b.nach = m.nach; b.kette = m.kette; b.bild = m.bild; b.themen = m.themen; b.gesehen = m.gesehen; b.andere = m.andere; b.neuere = m.neuere; b.verlauf = m.verlauf;
 fertig(b, { art: m.art, gut: m.gut || 0, raus: m.raus, anzahl: m.anzahl, ids: m.ids, alle: m.alle }, N, m.v, ''); return true;
 }
-function hinweis() { var h = an ? 'suchen und fragen' : 'suchen'; feld.placeholder = h; taste.textContent = h; if (window.etcWolke && etcWolke.sucheName) etcWolke.sucheName(h); }
+function hinweis() { var h = an ? (window.matchMedia('(max-width: 800px)').matches ? 'suchen / fragen' : 'suchen und fragen') : 'suchen'; feld.placeholder = h; window.etcSuchWort(h === 'suchen' ? [h] : [h, 'suchen / fragen', 'suchen']);    if (window.etcWolke && etcWolke.sucheName) etcWolke.sucheName(h); }
 
 window.etcFragen.geht = function () { return !!(an && S && !S.auswahl()); };
 window.etcFragen.vorfuehren = function (f, voll, adr, bild) { if (!f) { weg(); return; } var N = adr.map(function (a) { return adressen()[a]; }); if (N.some(function (e) { return !e; })) return; feld.value = getippt = wert = f; var b = block(f); b.demo = true; b.bild = bild; fertig(b, { art: 'was', gut: N.length }, N, voll, ''); };
