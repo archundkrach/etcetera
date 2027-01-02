@@ -1565,6 +1565,16 @@ html body :is(.etc, #u#u#u#u) .etc-ablegen-hinweis { position: absolute; inset: 
 .etc .etc-durch-z > div { overflow-wrap: anywhere; }
 .etc .etc-konto .etc-pr-pille.etc-pr-punkt { border-style: dashed; }
 .etc .etc-pr-eigen .etc-meins-zeile[hidden] { display: none !important; }
+.etc .etc-rm textarea { display: block; box-sizing: border-box; width: 100%; min-height: 6.5em; margin: 16px 0 12px; padding: 8px 14px; font: inherit; line-height: 1.45; color: var(--ink); background: none; border: 1px solid var(--feldrand); border-radius: 16px; resize: vertical; }
+.etc .etc-rm textarea:focus { outline: none; border-color: var(--ink); }
+.etc .etc-rm textarea::placeholder { color: var(--grau); opacity: 1; }
+.etc .etc-rm p.etc-rm-tat { display: flex; justify-content: space-between; align-items: center; margin: 0; }
+.etc .etc-rm .etc-rm-tat button { margin: 0; padding: 0; font: inherit; color: var(--grau); background: none; border: 0; cursor: pointer; }
+.etc .etc-rm .etc-rm-tat button:hover { color: var(--ink); }
+.etc .etc-rm .etc-rm-tat button[type=submit] { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.etc .etc-rm .etc-rm-stand { margin: 8px 0 0; }
+.etc .etc-rm .etc-rm-stand:empty { display: none; }
+@media (max-width: 800px) { .etc .etc-rm textarea { font-size: 16px; } .etc .etc-rm .etc-rm-tat button { min-height: 44px; } }
 .etc.etc-einzel { display: block; max-width: 760px; margin: 0 auto; padding: 18px var(--rand, 16px) 60px; height: auto; overflow: visible; }
 .etc-einzel-kopf { display: flex; gap: 16px; align-items: baseline; padding: 6px 0 28px; }
 .etc-einzel-kopf a { color: inherit; text-decoration: none; font-weight: 500; }
