@@ -3855,7 +3855,7 @@ aus.push(bt);
 return (RASTER[k] = aus);
 }
 function eigenRaster() {
-if (!EG.an || !EG.notizen) return [];
+if (!EG || !EG.an || !EG.notizen) return [];
 if (EG.raster) return EG.raster;
 var aus = [];
 EG.notizen.forEach(function (n) {
