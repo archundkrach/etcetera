@@ -188,7 +188,7 @@ border-radius: 6px; cursor: pointer; box-shadow: 0 .5px 1px rgba(0,0,0,.08); }
 .etc .etc-recht { margin-top: 2em; }
 .etc .etc-recht a { color: inherit; }
 .etc .etc-ueber .etc-impressum-angaben p { margin: 0 0 0.3em; }
-.etc .etc-nichts { padding: 18px var(--rand); color: var(--grau); }
+.etc .etc-nichts { padding: var(--oben, 18px) var(--rand) 18px; color: var(--grau); }
 .etc .etc-wahl-punkt { position: relative; display: block; width: 100%; font: inherit; color: inherit; background: none; border: 0; border-radius: 4px;
 padding: 3px 10px 3px 10px; text-align: left; cursor: default; }
 .etc .etc-wahl-punkt.etc-aktiv { text-decoration: underline; }
@@ -834,6 +834,7 @@ border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.18), 0 2px 6px rgba(0,0,
 .etc .etc-rg-text { margin: 0; }
 .etc .etc-rg-fuss { justify-content: flex-end; margin-top: 10px; }
 .etc .etc-rg button, .etc .etc-rg-hinweis button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+@media (hover: none) { .etc .etc-rg :is(.etc-rg-kopf, .etc-rg-fuss) button, .etc .etc-rg-hinweis p button { position: relative; } .etc .etc-rg :is(.etc-rg-kopf, .etc-rg-fuss) button::before, .etc .etc-rg-hinweis p button::before { content: ""; position: absolute; inset: -12px -7px; } }
 .etc .etc-rg-zu, .etc .etc-rg-zurueck { color: var(--grau); }
 .etc .etc-rg-zu:hover, .etc .etc-rg-zurueck:hover { color: var(--ink); }
 .etc .etc-rg-weiter, .etc .etc-rg .etc-rg-mail { text-decoration: underline; }
@@ -851,7 +852,7 @@ box-shadow: 0 -6px 28px rgba(0,0,0,.12); }
 .etc .etc-rg-hinweis-zu { position: absolute; top: 14px; right: 14px; display: inline-flex; }
 .etc .etc-rg-hinweis-zu:hover { color: var(--grau); }
 @media (max-width: 800px) {
-.etc .etc-rg-hinweis { left: 12px; right: 12px; width: auto; bottom: calc(44px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 14px; padding: 8px 12px 8px 14px; }
+.etc .etc-rg-hinweis { left: var(--lr, 16px); right: var(--lr, 16px); width: auto; bottom: calc(44px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 14px; padding: 8px 12px 8px 14px; }
 .etc .etc-rg-hinweis p:first-child { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .etc .etc-rg-hinweis .etc-rg-hinweis-z { margin: 0 !important; flex: none; }
 .etc .etc-rg-hinweis .etc-rg-hinweis-zu { position: static; flex: none; padding: 16px; margin: -16px -14px -16px -12px; }
@@ -1428,6 +1429,7 @@ html.etc-eigen .etc .etc-pr-teil.etc-pr-eigen { padding-bottom: 0; }
 .etc .etc-meins-zeile { display: flex; }
 .etc .etc-pr-liste { margin: 0 0 .2em; }
 .etc .etc-pr-teil p.etc-pr-z { display: grid; grid-template-columns: var(--spalte) minmax(0, 1fr) auto; gap: 0 16px; align-items: baseline; }
+.etc .etc-pr-mappen button.etc-ti { text-align: left; }
 .etc .etc-pr-z .etc-nr { color: var(--grau); overflow: hidden; text-overflow: ellipsis; }
 .etc .etc-pr-z .etc-ti { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .etc .etc-pr-tat { display: inline-flex; align-items: baseline; gap: 14px; white-space: nowrap; }
@@ -1474,6 +1476,7 @@ html.etc-eigen .etc .etc-pr-teil.etc-pr-neu-teil > p:first-child { margin-top: 0
 .etc .etc-pr-teil:not(.etc-pr-klapp) > .etc-pr-kopf { float: left; width: var(--spalte); margin: 0 0 0 calc(-1 * (var(--spalte) + 16px)) !important; }
 .etc .etc-pr-teil:not(.etc-pr-klapp) > .etc-pr-kopf + * { margin-top: 0 !important; }
 .etc .etc-pr-teil:not(.etc-pr-klapp) > .etc-pr-kopf:has(+ .etc-pr-zeile) { padding-top: 7px; }
+.etc .etc-pr-teil.etc-pr-klapp > .etc-pr-kopf { margin-left: calc(-1 * (var(--spalte) + 16px)) !important; }
 }
 .etc .etc-pr-klein { font-size: 1em !important; }
 .etc .etc-pr-teil p.etc-pr-z, .etc .etc-pr-teil p.etc-pr-zeile { margin: 0 calc(-1 * var(--rand)) 0 calc(-1 * (var(--rand) + var(--spalte) + 16px)); padding: 7px var(--rand) 8px var(--rand); border-bottom: 1px solid var(--linie); }
@@ -1482,6 +1485,7 @@ html.etc-eigen .etc .etc-pr-teil.etc-pr-neu-teil > p:first-child { margin-top: 0
 .etc .etc-pr-teil .etc-pr-liste:not(:empty) + .etc-pr-leer + .etc-pr-klein, .etc .etc-pr-teil .etc-pr-liste:not(:empty) + .etc-pr-klein { margin-top: .6em; }
 @media (max-width: 800px) { .etc .etc-pr-teil p.etc-pr-z, .etc .etc-pr-teil p.etc-pr-zeile { margin-left: calc(-1 * var(--rand)); padding-left: var(--rand); } }
 html:not(.etc-eigen) .etc .etc-nur-profil .etc-pr-teil p.etc-pr-zeile { border-bottom: 0; }
+.etc .etc-nur-profil .etc-pr-mappen > p.etc-pr-z:last-child,
 html.etc-eigen .etc .etc-nur-profil .etc-eigen-liste > p.etc-pr-z:last-child,
 .etc .etc-nur-profil:has(.etc-konto-wartet:not(:empty)) .etc-eigen-liste > p.etc-pr-z:last-child { border-bottom: 0; }
 .etc .etc-karte .etc-dateien-alt { margin: .6em 0; }
@@ -1563,7 +1567,6 @@ html body :is(.etc, #u#u#u#u) .etc-ablegen-hinweis { position: absolute; inset: 
 .etc .etc-durch-kurz > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 18px; }
 .etc .etc-inline .etc-durch .etc-durch-kurz .etc-durch-tat { margin-top: 0; }
 .etc .etc-durch-z > div { overflow-wrap: anywhere; }
-.etc .etc-konto .etc-pr-pille.etc-pr-punkt { border-style: dashed; }
 .etc .etc-pr-eigen .etc-meins-zeile[hidden] { display: none !important; }
 .etc .etc-rm textarea { display: block; box-sizing: border-box; width: 100%; min-height: 6.5em; margin: 16px 0 12px; padding: 8px 14px; font: inherit; line-height: 1.45; color: var(--ink); background: none; border: 1px solid var(--feldrand); border-radius: 16px; resize: vertical; }
 .etc .etc-rm textarea:focus { outline: none; border-color: var(--ink); }
@@ -1575,6 +1578,21 @@ html body :is(.etc, #u#u#u#u) .etc-ablegen-hinweis { position: absolute; inset: 
 .etc .etc-rm .etc-rm-stand { margin: 8px 0 0; }
 .etc .etc-rm .etc-rm-stand:empty { display: none; }
 @media (max-width: 800px) { .etc .etc-rm textarea { font-size: 16px; } .etc .etc-rm .etc-rm-tat button { min-height: 44px; } }
+html body button.etc-eg:is(.etc-eg, #u#u) { position: absolute; left: 22px; bottom: 22px; z-index: 3; display: flex; align-items: center; gap: 10px; height: 44px; margin: 0; padding: 0 16px 0 14px; border: 0; border-radius: 22px !important;
+font: inherit; font-size: 14px; line-height: 1; color: inherit; white-space: nowrap; cursor: pointer; background: var(--glas); -webkit-backdrop-filter: blur(8px) saturate(1.8); backdrop-filter: blur(8px) saturate(1.8); box-shadow: var(--glaskante), var(--glastief); transition: opacity .25s, bottom .4s; -webkit-tap-highlight-color: transparent; }
+html body button.etc-eg:is(.etc-eg, #u#u)[hidden] { display: none; }
+html body button.etc-eg:is(.etc-eg, #u#u) i { position: relative; width: 34px; height: 20px; box-sizing: border-box; border: 1px solid #8a8a8a; border-radius: 10px; transition: background-color .2s, border-color .2s; }
+html body button.etc-eg:is(.etc-eg, #u#u) i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 7px; background: #8a8a8a; transition: transform .2s, background-color .2s; }
+html body button.etc-eg:is(.etc-eg, #u#u)[aria-checked=true] i { background: #000; border-color: #000; } html body button.etc-eg:is(.etc-eg, #u#u)[aria-checked=true] i::after { transform: translateX(14px); background: #fff; }
+html.nacht body button.etc-eg:is(.etc-eg, #u#u)[aria-checked=true] i { background: #fff; border-color: #fff; } html.nacht body button.etc-eg:is(.etc-eg, #u#u)[aria-checked=true] i::after { background: #000; }
+html body button.etc-eg-netz.etc-eg:is(.etc-eg, #u#u) { left: var(--rand); height: 36px; border-radius: 18px !important; padding: 0 14px 0 10px; }
+html body #etc-wolke:is(.ew-tippt, .ew-fach, .bau, .auftakt) button.etc-eg:is(.etc-eg, #u#u) { opacity: 0 !important; pointer-events: none; }
+html body #etc-wolke:not(.ew-app) button.etc-eg:is(.etc-eg, #u#u) { left: var(--lr, 16px); bottom: calc(var(--lb, 70px) + 8px + var(--zeile, 0px)); }
+@media (max-width: 1040px) { html body #etc-wolke.ew-app button.etc-eg:is(.etc-eg, #u#u) { bottom: 84px; } }
+@media (prefers-reduced-motion: reduce) { html body button.etc-eg:is(.etc-eg, #u#u) i, html body button.etc-eg:is(.etc-eg, #u#u) i::after { transition: none; } }
+.etc .etc-karte-neu .etc-text.etc-fehlt { border-bottom: 1.5px dashed var(--ink); } .etc .etc-karte-neu .etc-text.etc-fehlt::before { color: var(--ink); }
+.etc .etc-karte-neu .etc-tags-bearb.etc-fehlt { border-bottom: 1.5px dashed var(--ink); padding-bottom: 8px; }
+.etc .etc-raster-mein img { outline: 1.5px solid var(--ink); outline-offset: 2px; }
 .etc.etc-einzel { display: block; max-width: 760px; margin: 0 auto; padding: 18px var(--rand, 16px) 60px; height: auto; overflow: visible; }
 .etc-einzel-kopf { display: flex; gap: 16px; align-items: baseline; padding: 6px 0 28px; }
 .etc-einzel-kopf a { color: inherit; text-decoration: none; font-weight: 500; }
