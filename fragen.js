@@ -1,7 +1,7 @@
 (function () {
 var C = window.etcFragen || {}, H = document.documentElement, feld, taste, S, faden = null, lauf = null, zuletzt = '', wert = '', letzte = null, an = !C.probe, E = null, NAM = null;
 function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
-function falt(s) { return (s || '').toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ø/g, 'o').replace(/æ/g, 'ae').replace(/ł/g, 'l').replace(/đ/g, 'd'); }
+function falt(s) { return (s || '').toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ø/g, 'o').replace(/æ/g, 'ae').replace(/ł/g, 'l').replace(/đ/g, 'd').replace(/[’‘]/g, "'").replace(/\u00a0/g, ' '); }
 function istFrage(s) { s = s.trim(); return /\?$/.test(s) || /^(wer|was|wie|wo|wann|warum|wieso|weshalb|womit|wodurch|wozu|wofür|worin|woran|woraus|woher|wohin|welche[rsnm]?|und|gibt es|hat|haben|ist|sind|kann|kannst|nenn|nenne|erklär|erkläre|vergleich|vergleiche|empfiehl|zeig|zeige|such|suche|finde|gib|stell|liste|alle|ich)\s+\S/i.test(s) || s.split(/\s+/).length >= 5; }
 
 var TIT = null; function istTitel(s) { if (!TIT) { if (!S) return false; TIT = {}; eintraege().forEach(function (e) { [e.titel, e.titel.split(',')[0], e.titel.split(' – ')[0]].forEach(function (x) { if (x.length > 7 || x === e.titel) TIT[falt(x).trim()] = 1; }); }); } return !!TIT[falt(s).trim()]; }
