@@ -1241,7 +1241,10 @@ html.etc-app.js #etc:not(.etc-js) { background: var(--grund); }
 html.etc-app .etc .etc-links { border-right: 0; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-seiten.etc-seiten.etc-seiten, html.etc-app body :is(.etc, #u#u#u#u) .etc-leiste-ort { display: none !important; }
 
-html.etc-app body :is(.etc, #u#u#u#u) .etc-links .etc-kopf { left: max(24px, calc(50% - 280px)); right: max(24px, calc(50% - 280px)); padding-right: 6px !important; transition: none; }
+html.etc-app body :is(.etc, #u#u#u#u) .etc-links .etc-kopf { left: max(24px, calc(50% - 300px)); right: max(24px, calc(50% - 300px)); padding-right: 6px !important; transition: none; }
+html.etc-app body :is(.etc .etc-kopf, #etc-wolke, #u#u#u#u#u) > .etc-aw-zeile.etc-aw-zeile.etc-aw-zeile.etc-aw-zeile.etc-aw-zeile.etc-aw-zeile:not([hidden]):not(:empty) { flex-wrap: wrap !important; height: auto !important; min-height: 44px !important; padding: 6px !important; }
+html.etc-app body :is(.etc, #u#u#u#u#u) .etc-links .etc-kopf > .etc-aw-seite.etc-aw-zeile.etc-aw-zeile.etc-aw-zeile.etc-aw-zeile:not([hidden]):not(:empty) { max-width: calc(100% + 12px); }
+html.etc-app body :is(.etc, #u#u#u#u#u) .etc-links .etc-kopf > .etc-aw-fach.etc-aw-reihen:not([hidden]) { flex: 0 0 calc(100% + 12px) !important; width: calc(100% + 12px) !important; max-width: none !important; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-knopf:not([hidden]) { cursor: pointer; border-radius: 22px; }
 html.etc-app { --kn: 44px; --fb: clamp(56px, calc((50vw - 148px) / 4 - 10px), 94px); --fr: clamp(4px, calc(2vw - 14px), 14px); }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-liste .etc-wahl-reihe.etc-wahl-r1 .etc-wahl-ws .etc-wahl-punkt:not([hidden]) { flex: 0 0 auto !important; }
@@ -3092,7 +3095,7 @@ ev.preventDefault(); var id = a.getAttribute('data-zur-karte');
 waehle('karte'); if (root.classList.contains('etc-zeige-sammlung')) zeigeSammlung(false);
 setTimeout(function () { if (karteBox) karteBox._zeige(id); }, 60);
 });
-var EINZEL = { m: 'ordner', i: 'ueber', e: 'ueber', p: 'profil' }, einzelTaste = null;
+var EINZEL = { m: 'ordner', i: 'ueber', e: 'ueber', p: 'profil', k: 'karte', n: 'graph', t: 'tafel' }, einzelTaste = null;
 function einzelWeg() { if (einzelTaste) clearTimeout(einzelTaste.zeit); einzelTaste = null; }
 function einzelAuf() {
 var e = einzelTaste; if (!e || e.offen) return; clearTimeout(e.zeit);
@@ -3747,7 +3750,7 @@ window.etcUntenOben = function () { return uhrH; };
 function stand() {
 var b = !wahlListe.hidden || sucheAn || !!(awSeite && awSeite.offen()), s = root.classList.contains('etc-zeige-sammlung');
 kopf.classList.toggle('etc-belegt', b); kopf.classList.toggle('etc-teil', sucheAn || !!(awSeite && awSeite.offen())); seiten.classList.toggle('etc-ruht', s ? rechts.classList.contains('etc-recht-an') : b); if (b) leisteGross();
-var z = awSeite && awSeite.zeile, h = z && !z.hidden && z.childNodes.length ? '52px' : '0px'; if (root.style.getPropertyValue('--pillen') !== h) root.style.setProperty('--pillen', h); bewege();
+var z = awSeite && awSeite.zeile, h = z && !z.hidden && z.childNodes.length ? (z.offsetHeight || 44) + 8 + 'px' : '0px'; if (root.style.getPropertyValue('--pillen') !== h) root.style.setProperty('--pillen', h); bewege();
 }
 if (window.MutationObserver) { var mo = new MutationObserver(stand), at = { attributes: true, attributeFilter: ['hidden', 'class'] };
 [wahlListe, sucheBox, kopf, rechts, root].forEach(function (e) { mo.observe(e, at); }); setTimeout(function () { mo.observe(awSeite.fach, at); mo.observe(awSeite.zeile, { attributes: true, attributeFilter: ['hidden'], childList: true }); stand(); }, 0); }
@@ -8029,7 +8032,7 @@ ziel.dist = kl(Math.max(F * (ex + (HANDY ? 130 : 80)) / (HANDY ? Math.max(110, W
 }
 if (AW) {
 awW = AW.ui({ knopfKlasse: 'ew-awk', zeileKlasse: 'ew-awz',       schluckt: function (z) { return z === cv; }, bleibt: function (z) { return z === weiter || z === loeschW; },    ueberall: function () { fachVon = false; fachNie = true; fachUeberall(); }, nachWahl: function () { weiter.value = ''; loeschW.hidden = true; fachVon = false; if (HANDY) weiter.blur(); }, nachZu: function () { if (UNT) { if (!fachBleibt) sucheLeer(); setTimeout(leisteLegen, 0); } if (!fachBleibt && weiter.value) { weiter.value = ''; loeschW.hidden = true; } if (!fachBleibt) fachVon = false; if (AW.wort) AW.wort(''); },    nachher: function () { awLage(); }, reihen: true, lage: function (f) {
-if (UNT) { leisteLegen(); f.style.left = UNT.l + 'px'; f.style.width = (UNT.r - UNT.l) + 'px'; f.style.top = 'auto'; f.style.bottom = (H - UNT.u + 56 + 8 + (awW.zeile.childNodes.length && !awW.zeile.hidden ? 52 : 0)) + 'px'; return; } f.style.bottom = '';
+if (UNT) { leisteLegen(); f.style.left = UNT.l + 'px'; f.style.width = (UNT.r - UNT.l) + 'px'; f.style.top = 'auto'; f.style.bottom = (H - UNT.u + 56 + 8 + zeileH()) + 'px'; return; } f.style.bottom = '';
 var wr = weiter.getBoundingClientRect(), zr = awW.zeile.getBoundingClientRect(), unten = awW.zeile.childNodes.length && !awW.zeile.hidden ? zr.bottom : wr.bottom;
 var kl = weltK.getBoundingClientRect(), kr = awW.knopf.getBoundingClientRect(), L = kl.width ? kl.left : wr.left, R = kr.width ? kr.right : wr.right;
 f.style.width = (HANDY ? W - 2 * Math.max(8, (kl.left || 18)) : Math.min(R - L, W - 16)) + 'px';
@@ -8123,7 +8126,7 @@ function masseUnten() {
 var ks = seite ? seite.querySelectorAll('.etc-links .etc-kopf, .etc-tafel-bereich > .etc-kopf') : [], r = null, i;
 for (i = 0; i < ks.length && !r; i++) { var q = ks[i].getBoundingClientRect(); if (q.width > 40) r = q; }
 if (!r) { if (!UNT) UNT = { l: 14, r: W - 14, u: H - 14 }; } else { var links = window.etcUntenRand ? window.etcUntenRand() : (window.innerWidth - r.width) / 2; UNT = { l: links, r: window.innerWidth - links, u: window.etcUntenEnde ? window.etcUntenEnde() : r.bottom }; }
-huelle.classList.toggle('ew-app', appW()); if (appW()) { if (UNTM || !r) { var bb = r ? r.width : Math.min(560, W - 48); UNT = { l: Math.round((W - bb) / 2), r: Math.round((W + bb) / 2), u: H - 16 }; } else UNT = { l: r.left, r: r.right, u: H - 16 }; }
+huelle.classList.toggle('ew-app', appW()); if (appW()) { if (UNTM || !r) { var bb = r ? r.width : Math.min(600, W - 48); UNT = { l: Math.round((W - bb) / 2), r: Math.round((W + bb) / 2), u: H - 16 }; } else UNT = { l: r.left, r: r.right, u: H - 16 }; }
 if (!huelle.classList.contains('unten')) { huelle.classList.add('unten'); if (typeof zsKnopf === 'function' && zeitK) zsKnopf(); } leisteLegen();
 }
 function gleite(ri) {
@@ -8142,6 +8145,7 @@ if (!UNT || document.activeElement === weiter || window.etcRundgang && window.et
 clearTimeout(hilfeZ); hilfeL = text.split(/ · |, /); hilfeZ = setTimeout(hilfeNaechst, kurz ? 400 : 900);
 }
 function setz(e, l, o, b, h) { e.style.left = l + 'px'; e.style.top = o + 'px'; e.style.right = 'auto'; if (b != null) e.style.width = b + 'px'; if (h) e.style.height = h + 'px'; }
+function zeileH() { return awW && !awW.zeile.hidden && awW.zeile.childNodes.length ? (awW.zeile.offsetHeight || 44) + 8 : 0; }
 function leisteLegen() {
 if (!UNT) return; var l = UNT.l, r = UNT.r, o = UNT.u - 56, k = o + 6, offen = !!(awW && awW.offen && awW.offen()), tippt = document.activeElement === weiter, wort = !!weiter.value, sucht = !offen && (tippt || wort), ohneZ = offen || tippt;
 huelle.classList.toggle('ew-tippt', tippt); huelle.classList.toggle('ew-sucht', sucht); huelle.classList.toggle('ew-fach', offen);
@@ -8151,11 +8155,11 @@ huelle.style.setProperty('--lb', (H - o) + 'px');
 var teil = offen || sucht, glasR = huelle.querySelector('.ew-glas-r'); huelle.classList.toggle('ew-teil', teil);
 setz(glasK, l, o, r - l - (teil ? 64 : 0), 56); setz(glasR, r - 56, o, 56, 56); setz(weltK, l + 6, k, 44, 44); setz(samK, !appW() || UNTM ? r - 50 : phase === 'ab' ? W - 62 : Math.round((W + r - l) / 2) - 50, k, 44, 44);
 var wl = ohneZ ? l + 6 : l + 57, wr = teil ? r - 64 - (wort ? 40 : 8) : r - 101; setz(weiter, wl, k, wr - wl, 44);
-if (awW) { awW.knopf.hidden = !!weltPr || sucht; awW.zeile.hidden = !!weltPr; setz(awW.knopf, offen ? r - 50 : r - 101, k, 44, 44); setz(awW.zeile, l, o - 52, null, 44); awW.zeile.style.maxWidth = (r - l - (phase === 'wolke' ? 108 : 0)) + 'px';    }
+if (awW) { awW.knopf.hidden = !!weltPr || sucht; awW.zeile.hidden = !!weltPr; setz(awW.knopf, offen ? r - 50 : r - 101, k, 44, 44); awW.zeile.style.maxWidth = (appW() ? Math.min(r - l, W <= 1040 && !offen ? W - 30 - wxLeiste.offsetWidth - l : W) : r - l - (phase === 'wolke' && !offen ? 108 : 0)) + 'px'; setz(awW.zeile, l, o - (zeileH() || 52), null, 44);    }
 setz(loeschW, r - 50, k, 44, 44); loeschW.hidden = !sucht; setz(leerW, r - 64 - 42, k, 40, 44); leerW.hidden = !(teil && wort);
 var kurz = /^\d+ treffer$|^keine treffer$/.test(trefferK.textContent); trefferK.classList.toggle('drin', kurz); trefferK.style.visibility = offen ? 'hidden' : '';
 if (kurz) { trefferK.style.left = 'auto'; trefferK.style.right = (W - r + 64 + 42) + 'px'; trefferK.style.top = k + 'px'; weiter.style.paddingRight = '84px'; }
-else { trefferK.style.right = 'auto'; trefferK.style.left = l + 'px'; trefferK.style.top = (o - 52 - (awW && !awW.zeile.hidden && awW.zeile.childNodes.length ? 52 : 0)) + 'px'; weiter.style.paddingRight = '4px'; }
+else { trefferK.style.right = 'auto'; trefferK.style.left = l + 'px'; trefferK.style.top = (o - 52 - zeileH()) + 'px'; weiter.style.paddingRight = '4px'; }
 abgelegt.style.top = 'auto'; abgelegt.style.bottom = 'calc(var(--lb) + 8px)';
 }
 function masseJetzt() {
@@ -8505,7 +8509,7 @@ var sk = bau.sam[i], se = weich(kl((U - .12 - sk.v) / .55, 0, 1)), ss = sk.s0 + 
 sk.el.style.transform = 'translate(' + (-(sk.dx - so[0]) * (1 - se) - sb).toFixed(1) + 'px,' + (-(sk.dy - so[1]) * (1 - se)).toFixed(1) + 'px) scale(' + ss.toFixed(3) + ')';
 sk.el.style.opacity = kl(se * 2.5, 0, 1).toFixed(3);
 }
-if (jetzt - bau.t0 >= bau.dauer) { var bz = bau.samW && bau.samW.nr ? bau.samW : null; if (bau.ri > 0) { schluss(); bauEnde(bz, 1); return; } bauEnde(bz, -1); if (bau.wandel || bau.samW) { weiter.style.transition = samK.style.transition = 'none'; requestAnimationFrame(function () { requestAnimationFrame(function () { weiter.style.transition = samK.style.transition = ''; }); }); } bauWeg(); phase = 'wolke'; seiteRuht(true); huelle.classList.remove('bau'); letzteRegung = obenHalt ? jetzt + 4000 : jetzt; obenHalt = false; }
+if (jetzt - bau.t0 >= bau.dauer) { var bz = bau.samW && bau.samW.nr ? bau.samW : null; if (bau.ri > 0) { schluss(); bauEnde(bz, 1); return; } bauEnde(bz, -1); if (bau.wandel || bau.samW) { weiter.style.transition = samK.style.transition = 'none'; requestAnimationFrame(function () { requestAnimationFrame(function () { weiter.style.transition = samK.style.transition = ''; }); }); } bauWeg(); phase = 'wolke'; seiteRuht(true); huelle.classList.remove('bau'); if (UNT) leisteLegen(); letzteRegung = obenHalt ? jetzt + 4000 : jetzt; obenHalt = false; }
 return;
 }
 if (phase === 'wolke' && !ZS.an && sel < 0 && weg > 0 && richtung > 0 && !zieht && darfDurch && (vor > RAUM * 2.5 || (vor > RAUM * 1.6 && sichtbar === 0 && lSicht === 0) || (filterAn && vor > RAUM * 1.15 && sichtbar === 0 && lSicht === 0))) ab();
@@ -9557,7 +9561,7 @@ N.forEach(function (n) { if (n.i >= N0) { n.von = NETZ[n.i].slice(); n.nach = NE
 if (phase === 'wolke' && !bau) ordne(); else { HEIM = NETZ; if (phase !== 'aus') inselnBald(); }
 gesText = '\u0001'; sammlungLesen(); spurLesen(); regung(); azBald();
 }
-window.etcWolke = { masse: function () { if (phase !== 'aus') { masse(); if (UNT && awW && awW.offen()) { awLage(); setTimeout(awW.hoehe, 400); var f = awW.fach; f.style.bottom = (H - UNT.u + 64 + (awW.zeile.childNodes.length && !awW.zeile.hidden ? 52 : 0)) + 'px'; } } }, eigen: eigen, huelle: huelle, sucheNeu: function () { if (!suchWort) return; var w = suchWort; suchWort = '\u0000'; suche(grund(weiter.value).trim() === w ? weiter.value : w); },
+window.etcWolke = { masse: function () { if (phase !== 'aus') { masse(); if (UNT && awW && awW.offen()) { awLage(); setTimeout(awW.hoehe, 400); var f = awW.fach; f.style.bottom = (H - UNT.u + 64 + zeileH()) + 'px'; } } }, eigen: eigen, huelle: huelle, sucheNeu: function () { if (!suchWort) return; var w = suchWort; suchWort = '\u0000'; suche(grund(weiter.value).trim() === w ? weiter.value : w); },
 sucheName: function (h) { ruheWort = h; if (!hilfeZ) weiter.placeholder = h; weiter.setAttribute('aria-label', 'in der wolke ' + h); if (weiter.value) sucheNeu(); },
 punkte: function (ids) {
 if (huelle.hidden || !huelle.offsetParent && getComputedStyle(huelle).position !== 'fixed') return [];

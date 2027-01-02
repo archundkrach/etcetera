@@ -1185,7 +1185,10 @@ html.etc-app { --lr: 24px; --lu: 16px; --leiste: 72px; --so: 0px; --blatt: 16px;
 html.etc-app.js #etc:not(.etc-js) { background: var(--grund); }
 html.etc-app .etc .etc-links { border-right: 0; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-seiten.etc-seiten.etc-seiten, html.etc-app body :is(.etc, #u#u#u#u) .etc-leiste-ort { display: none !important; }
-html.etc-app body :is(.etc, #u#u#u#u) .etc-links .etc-kopf { left: max(24px, calc(50% - 280px)); right: max(24px, calc(50% - 280px)); padding-right: 6px !important; transition: none; }
+html.etc-app body :is(.etc, #u#u#u#u) .etc-links .etc-kopf { left: max(24px, calc(50% - 300px)); right: max(24px, calc(50% - 300px)); padding-right: 6px !important; transition: none; }
+html.etc-app body :is(.etc .etc-kopf, #etc-wolke, #u#u#u#u#u) > .etc-aw-zeile.etc-aw-zeile.etc-aw-zeile.etc-aw-zeile.etc-aw-zeile.etc-aw-zeile:not([hidden]):not(:empty) { flex-wrap: wrap !important; height: auto !important; min-height: 44px !important; padding: 6px !important; }
+html.etc-app body :is(.etc, #u#u#u#u#u) .etc-links .etc-kopf > .etc-aw-seite.etc-aw-zeile.etc-aw-zeile.etc-aw-zeile.etc-aw-zeile:not([hidden]):not(:empty) { max-width: calc(100% + 12px); }
+html.etc-app body :is(.etc, #u#u#u#u#u) .etc-links .etc-kopf > .etc-aw-fach.etc-aw-reihen:not([hidden]) { flex: 0 0 calc(100% + 12px) !important; width: calc(100% + 12px) !important; max-width: none !important; }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-knopf:not([hidden]) { cursor: pointer; border-radius: 22px; }
 html.etc-app { --kn: 44px; --fb: clamp(56px, calc((50vw - 148px) / 4 - 10px), 94px); --fr: clamp(4px, calc(2vw - 14px), 14px); }
 html.etc-app body :is(.etc, #u#u#u#u) .etc-kopf > .etc-wahl-liste .etc-wahl-reihe.etc-wahl-r1 .etc-wahl-ws .etc-wahl-punkt:not([hidden]) { flex: 0 0 auto !important; }
